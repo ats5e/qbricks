@@ -14,7 +14,8 @@ export type UseCaseArea = {
    "Beyond KYC: five data products, ranked by value" slide (Oct 2026).
    Support text and products are drawn from his architecture papers and his
    "Data product focus areas" index. Use case 02 has no paper yet: its
-   copy rests on the index and the slide only. */
+   copy rests on the index and the slide only.
+   The "related" labels match the cards on /solutions (UseCases.tsx). */
 export const useCases: UseCaseArea[] = [
   {
     id: "risk-data",
@@ -44,7 +45,7 @@ export const useCases: UseCaseArea[] = [
     related: [
       { label: "AML", href: "/solutions#aml" },
       { label: "KYC", href: "/solutions#kyc" },
-      { label: "pKYC and AMLR", href: "/solutions#pkyc" },
+      { label: "Perpetual KYC and AMLR", href: "/solutions#pkyc" },
     ],
     products: [
       { name: "Monitored transaction set", text: "The full population your scenarios run against, with every exclusion held in an exclusion register." },
@@ -61,7 +62,7 @@ export const useCases: UseCaseArea[] = [
     oneLiner: "Lower losses, sharper provisioning, faster time to decision and better capital efficiency.",
     support:
       "Obligor, facility, collateral, arrears, financials and macro data are built once as contracted data products, checked on every load and reused from origination through early warning, IFRS 9 and IRB. Your decision, rating and ECL engines keep their methods, and any credit decision, stage allocation or PD estimate can be rebuilt as it stood on the day, from the same inputs, rules and model versions.",
-    related: [{ label: "Credit and ESG risk", href: "/solutions#credit-risk" }],
+    related: [{ label: "Credit risk", href: "/solutions#credit-risk" }],
     products: [
       { name: "Affordability assessment", text: "Buffer and stress rate applied per policy version, with a result that can be reproduced." },
       { name: "Obligor signal panel", text: "Early-warning signals for every obligor, with versioned thresholds and missing sources flagged." },
@@ -77,7 +78,7 @@ export const useCases: UseCaseArea[] = [
     oneLiner: "The main revenue lever: cross-sell, retention and pricing, with the uplift of every action measured.",
     support:
       "One resolved customer (client data is resolved by our partner, Quantexa), with households, holdings, interactions and consent, is built as contracted data products that your CRM, marketing and decisioning platforms read. Consent, objections, suppressions and suitability are tested before any offer is ranked, and control groups and an action log measure the incremental value of each action.",
-    related: [{ label: "Contextual MDM", href: "/solutions#mdm" }],
+    related: [{ label: "Master data", href: "/solutions#mdm" }],
     products: [
       { name: "Customer golden record", text: "One resolved customer per person or business (client data is resolved by our partner, Quantexa), with the survivorship rule recorded for every attribute." },
       { name: "Permitted-use flag", text: "Whether the bank may act for a given purpose, derived from consent and objections, with the rule version on every row." },
@@ -93,7 +94,7 @@ export const useCases: UseCaseArea[] = [
     oneLiner: "Lower data licence spend and fewer trade breaks; the reference layer under use cases 1 and 3.",
     support:
       "Instruments, legal entities, prices, calendars, client static and vendor licences are mastered once as foundation data products. Each vendor file and registry extract is checked against its contract on arrival, before it reaches a golden copy, and every product is versioned point in time, so a mark or a report can be replayed with the reference data of the day.",
-    related: [{ label: "Contextual MDM", href: "/solutions#mdm" }],
+    related: [{ label: "Master data", href: "/solutions#mdm" }],
     products: [
       { name: "Instrument golden copy", text: "One record per instrument, with ISIN, CFI classification, currency and maturity checked on arrival." },
       { name: "End-of-day price", text: "One price per instrument per day, with the snapshot time inside the cut and stale prices flagged." },

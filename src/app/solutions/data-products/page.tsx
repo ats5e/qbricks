@@ -1,14 +1,16 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
 import { pageMeta } from "@/lib/seo";
+import { CTA } from "@/lib/story";
 import { useCases } from "./data";
 
 export const metadata = pageMeta({
   title: "Data products for financial services",
   description:
-    "Five banking use cases and the contracted data products QBricks builds for each: risk data and regulatory reporting, AML transaction monitoring, credit risk, Customer 360 and reference data.",
+    "The depth behind the QBricks use cases: sample data products for risk data and regulatory reporting, AML transaction monitoring, credit risk, Customer 360 and reference data.",
   path: "/solutions/data-products",
 });
 
@@ -23,14 +25,19 @@ export default function DataProductsPage() {
         <div className="container-x relative z-10 text-center">
           <p className="eyebrow mb-6">
             <Link href="/solutions" className="hover:underline">
-              Solutions
-            </Link>{" "}
-            · Data products for financial services
+              Use cases
+            </Link>
+            : sample data products for financial services
           </p>
           <h1 className="h-display mx-auto max-w-4xl font-black tracking-tight text-q-ink">Five use cases. One data foundation.</h1>
           <p className="mx-auto mt-8 max-w-3xl text-xl leading-relaxed text-q-gray-700 md:text-2xl">
             From regulatory reporting to revenue, these are the five places banks get the most from governed data. <QBricksText /> builds the data products once, and every engine, model and report reuses them.
           </p>
+          <div className="mt-9 flex justify-center">
+            <Link href={CTA.href} className="btn-primary group">
+              {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -80,7 +87,7 @@ export default function DataProductsPage() {
                 <p className="mt-4 text-sm text-q-gray-500">{brand(uc.scope)}</p>
                 {uc.related.length > 0 && (
                   <p className="mt-3 text-sm text-q-gray-500">
-                    On the solutions page:{" "}
+                    On the use cases page:{" "}
                     {uc.related.map((r, i) => (
                       <span key={r.href}>
                         {i > 0 && " · "}
@@ -118,7 +125,7 @@ export default function DataProductsPage() {
         </section>
       ))}
 
-      {/* Close */}
+      {/* Why data products: built once, reused (David's copy, kept; the buttons moved to the shared closing block) */}
       <section className="bg-white section-y-sm">
         <div className="container-x">
           <div className="premium-card relative overflow-hidden p-8 md:p-12 lg:p-16">
@@ -135,18 +142,17 @@ export default function DataProductsPage() {
               <p className="mt-6 leading-relaxed text-q-gray-700">
                 A resolved party and the reference data sit under every use case, so the second one starts from products that already exist. <QBricksText /> contracts, reconciles, versions and proves them; your engines, platforms and models stay where they are.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/contact" className="btn-primary">
-                  Talk to us about your use case <ArrowRight className="h-5 w-5" />
+              <p className="mt-8">
+                <Link href="/solutions" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">
+                  See the use cases <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link href="/solutions" className="btn-secondary">
-                  All solutions
-                </Link>
-              </div>
+              </p>
             </div>
           </div>
         </div>
       </section>
+
+      <ClosingCta secondary />
     </main>
   );
 }
