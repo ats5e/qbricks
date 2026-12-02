@@ -5,6 +5,7 @@ import { CtaTracker } from "@/components/analytics/CtaTracker";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ONE_LINE } from "@/lib/story";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -13,28 +14,29 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const siteDescription =
-  "QBricks turns systems of record into governed, AI-ready data products in hours. Works with Databricks, Microsoft Fabric, Snowflake or your own database.";
+const siteTitle = "QBricks | Accelerate AI adoption with streaming data";
+const shareTitle = "QBricks: accelerate AI adoption with streaming data";
+const shareDescription = "Governed data products for AI in hours, not months, on far less compute.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://qbricks.ai"),
   title: {
-    default: "QBricks | Governed, AI-Ready Data Without Hand-Built Pipelines",
+    default: siteTitle,
     template: "%s | QBricks",
   },
-  description: siteDescription,
+  description: ONE_LINE,
   openGraph: {
     type: "website",
     siteName: "QBricks",
-    title: "QBricks, No more hand-built data pipelines.",
-    description: "Governed, AI-ready data products, in hours, not years.",
+    title: shareTitle,
+    description: shareDescription,
     url: "https://qbricks.ai",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "QBricks, No more hand-built data pipelines." }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: shareTitle }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "QBricks, No more hand-built data pipelines.",
-    description: "Governed, AI-ready data products, in hours, not years.",
+    title: shareTitle,
+    description: shareDescription,
     images: ["/og-image.png"],
   },
 };
@@ -53,7 +55,7 @@ const organizationJsonLd = {
     addressLocality: "Amsterdam",
     addressCountry: "NL",
   },
-  description: "AI-enabled metadata management platform delivering governed, contract-enforced data products.",
+  description: ONE_LINE,
   sameAs: ["https://infinium-technology.com/"],
   parentOrganization: {
     "@type": "Organization",

@@ -17,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/solutions",
     "/solutions/data-products",
     "/integrations",
-    "/why-qbricks",
     "/resources",
     "/resources/cost-calculator",
     "/resources/10-reasons-why",

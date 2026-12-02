@@ -12,6 +12,12 @@ const nextConfig: NextConfig = staticExport
       trailingSlash: true,
       images: { unoptimized: true },
     }
-  : {};
+  : {
+      // Pages removed in the December 2026 overhaul. Static exports cannot redirect,
+      // so the same rules also live in deploy/siteground.htaccess for qbricks.ai.
+      async redirects() {
+        return [{ source: "/why-qbricks", destination: "/product", permanent: true }];
+      },
+    };
 
 export default nextConfig;

@@ -2,26 +2,26 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { InfiniumLockup } from "@/components/ui/InfiniumLockup";
-import { QBricksText, brand } from "@/components/ui/QBricksText";
+import { brand } from "@/components/ui/QBricksText";
 
-// Mirrors the main navigation (Product, EOS, Solutions, Why QBricks, Resources);
-// solution labels match the cards on /solutions.
+// Mirrors the main navigation (How it works, EOS, Use cases, Resources, About);
+// use case labels match the cards on /solutions.
 const columns = [
   {
     title: "Product",
     links: [
-      ["Product", "/product"],
+      ["How it works", "/product"],
       ["EOS", "/eos"],
       ["Machine learning", "/product/machine-learning"],
       ["Agents", "/product/agents"],
-      ["Why QBricks", "/why-qbricks"],
       ["Integrations", "/integrations"],
       ["Sustainability", "/sustainability"],
     ],
   },
   {
-    title: "Solutions",
+    title: "Use cases",
     links: [
+      ["All use cases", "/solutions"],
       ["pKYC / AMLR", "/solutions#pkyc"],
       ["AML", "/solutions#aml"],
       ["KYC", "/solutions#kyc"],
@@ -44,7 +44,7 @@ const columns = [
     title: "Company",
     links: [
       ["About", "/about"],
-      ["Contact", "/contact"],
+      ["Request a demo", "/contact"],
       ["Privacy", "/privacy"],
     ],
   },
@@ -62,7 +62,7 @@ export function Footer() {
               <Logo height={32} />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-q-gray-500">
-              AI-enabled data management for your organisation. Built for governed, secure, auditable enterprise data.
+              The streaming data management platform that turns the data in your systems of record into governed data products for AI.
             </p>
             <a
               href="https://infinium-technology.com/"
@@ -84,13 +84,7 @@ export function Footer() {
                   {column.links.map(([label, href]) => (
                     <li key={label}>
                       <Link href={href} className="transition-colors hover:text-q-ink">
-                        {label === "Why QBricks" ? (
-                          <>
-                            Why <QBricksText />
-                          </>
-                        ) : (
-                          label
-                        )}
+                        {label}
                       </Link>
                     </li>
                   ))}

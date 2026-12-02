@@ -6,14 +6,15 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
-import { QBricksText } from "@/components/ui/QBricksText";
+import { CTA } from "@/lib/story";
 
+// Five plain links, no menus. Labels follow Context/website-overhaul-dec-2026/STRATEGY.md.
 const navLinks = [
-  { name: "Product", href: "/product" },
+  { name: "How it works", href: "/product" },
   { name: "EOS", href: "/eos" },
-  { name: "Solutions", href: "/solutions" },
-  { name: "Why QBricks", href: "/why-qbricks" },
+  { name: "Use cases", href: "/solutions" },
   { name: "Resources", href: "/resources" },
+  { name: "About", href: "/about" },
 ];
 
 export function Navbar() {
@@ -60,17 +61,11 @@ export function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="navActivePill"
-                      className="absolute inset-0 -z-10 rounded-full border border-q-brand/50 bg-q-brand/10 shadow-[0_0_15px_rgba(232,32,15,0.4)]"
+                      className="absolute inset-0 -z-10 rounded-full border border-q-brand/50 bg-q-brand/10"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
-                  {link.name === "Why QBricks" ? (
-                    <>
-                      Why <QBricksText />
-                    </>
-                  ) : (
-                    link.name
-                  )}
+                  {link.name}
                 </Link>
               );
             })}
@@ -78,11 +73,11 @@ export function Navbar() {
 
           <div className="hidden shrink-0 items-center lg:flex">
             <Link
-              href="/contact"
+              href={CTA.href}
               data-cta="Nav: Request a demo"
               className="group inline-flex items-center gap-2 rounded-full bg-q-brand px-6 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-q-brand-ember"
             >
-              Request a demo
+              {CTA.label}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
@@ -117,13 +112,7 @@ export function Navbar() {
                         isActive ? "bg-black/[0.06] text-q-ink" : "text-q-gray-700 hover:bg-black/[0.04] hover:text-q-ink"
                       }`}
                     >
-                      {link.name === "Why QBricks" ? (
-                        <>
-                          Why <QBricksText />
-                        </>
-                      ) : (
-                        link.name
-                      )}
+                      {link.name}
                     </Link>
                   );
                 })}
@@ -133,7 +122,7 @@ export function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-3 flex items-center justify-center gap-2 rounded-full bg-q-brand px-5 py-3 text-sm font-bold text-white"
               >
-                Request a demo <ArrowRight className="h-4 w-4" />
+                {CTA.label} <ArrowRight className="h-4 w-4" />
               </Link>
             </motion.div>
           )}

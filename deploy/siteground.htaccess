@@ -8,6 +8,10 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# --- Redirects for pages removed or merged (keep in step with next.config.ts) ---
+# December 2026 overhaul: "Why QBricks" merged into the homepage and "How it works".
+RewriteRule ^why-qbricks/?$ /product/ [R=301,L]
+
 # --- React Router: serve index.html for unknown routes ---
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
