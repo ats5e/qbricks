@@ -136,7 +136,7 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ slu
         </div>
       </section>
 
-      <ClosingCta />
+      <ClosingCta secondary />
     </main>
   );
 }

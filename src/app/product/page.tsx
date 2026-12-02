@@ -214,7 +214,7 @@ export default function ProductPage() {
               <h2 className="h-section">What you can run on the data.</h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              Machine learning and agents are two things you can run on the data <QBricksText /> delivers, alongside the models and agent platforms you already use. The agents here are yours, working on data that has already been checked. The agents in step 3 are different: they sit inside <QBricksText /> and help with the work of keeping data governed, such as metadata and quality rules.
+              Machine learning and agents are two things you can run on the data <QBricksText /> delivers, alongside the models and agent platforms you already use. Most of the agents here are yours, working on data that has already been checked. The agents built into <QBricksText />, met in step 3, help with the work of keeping data governed, such as metadata and quality rules.
             </p>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2">

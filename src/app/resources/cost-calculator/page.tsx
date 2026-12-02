@@ -56,7 +56,7 @@ export default function CostCalculatorPage() {
         </div>
       </section>
 
-      <ClosingCta />
+      <ClosingCta secondary />
     </main>
   );
 }

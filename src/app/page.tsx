@@ -20,7 +20,7 @@ export const metadata = pageMeta({
 const pillars = [
   {
     title: "AI projects that keep moving",
-    text: "Your data science teams test and iterate on governed data in hours, not months of waiting on pipelines. Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines.",
+    text: "Your data science teams test and iterate on governed data in hours, not months of waiting on pipelines. Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines. QBricks builds the ETL layer, the pipelines that move and shape your data, for you.",
   },
   {
     title: "A compute bill you can forecast",

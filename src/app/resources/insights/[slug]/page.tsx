@@ -93,7 +93,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <ClosingCta />
+      <ClosingCta secondary />
     </main>
   );
 }

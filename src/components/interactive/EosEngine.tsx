@@ -168,9 +168,6 @@ export function EosEngine() {
             {nb("* Workloads derived from the TPC-H and TPC-DS benchmarks. Our own test runs. Results are not audited and are not comparable to published TPC-H or TPC-DS results.")}
           </motion.p>
 
-          <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.2 }} className="mt-5 text-sm text-q-gray-500">
-            {nb("Our own test runs on workloads derived from TPC-H and TPC-DS. Not independently audited.")}
-          </motion.p>
 
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.24 }} className="mx-auto mt-10 max-w-2xl text-xl font-black leading-snug tracking-tight text-q-ink">
             From system of record to data product, available for consumption via a Python SDK, in{" "}
@@ -190,7 +187,7 @@ export function EosEngine() {
             A new era in data management.
           </motion.p>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-q-gray-600">
-            {nb("Our own test runs on workloads derived from the TPC-H and TPC-DS benchmarks. Results are not audited and are not comparable to published TPC-H or TPC-DS results. The ingestion and pipeline figures come from two separate runs on different data sizes and hardware: ingestion on nine cloud machines, pipeline builds on one machine. They are batch tests of engine speed, not delivery time at a client.")}
+            {nb("Our own test runs on workloads derived from the TPC-H and TPC-DS benchmarks. Results are not audited and are not comparable to published TPC-H or TPC-DS results. The ingestion and pipeline figures come from two separate runs on different data sizes and hardware: ingestion on nine cloud machines, pipeline builds on one machine. They are batch tests of engine speed, not delivery time at a client. \"In minutes\" adds up those separate engine timings: it is not a measured end-to-end run from a system of record.")}
           </p>
 
           <div className="mt-12 grid gap-5 xl:grid-cols-3">

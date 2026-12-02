@@ -218,7 +218,7 @@ export function Sustainability() {
         </div>
       </section>
 
-      <ClosingCta />
+      <ClosingCta secondary />
     </main>
   );
 }

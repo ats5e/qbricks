@@ -162,7 +162,7 @@ export default function IntegrationsPage() {
               </h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              <QBricksText /> delivers data products: clean, approved data sets that carry their rules, quality score and history. They arrive in open, portable formats, such as Delta and Iceberg. The cards below cover the three platforms named at the top of this page and your own database, plus Cloudera and two tools that read the data, Alteryx and Quantexa. Each has its own page with the detail.
+              <QBricksText /> delivers data products: clean, approved data sets that carry their rules, quality score and history. They arrive in open, portable formats, such as Delta and Iceberg. The cards below cover the three platforms named at the top of this page and your own database, plus Cloudera and two tools that read the data, Alteryx and Quantexa. Each platform and tool has its own page with the detail.
             </p>
           </div>
 
