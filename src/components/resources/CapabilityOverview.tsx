@@ -1,347 +1,210 @@
-"use client";
-
 import { Fragment } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, ArrowLeft, Check, ChevronRight, Cpu, FileCheck2, Unlock } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
-import {
-  AiReadyScene,
-  ContractsScene,
-  GovernanceScene,
-  IntegrationsScene,
-  LineageScene,
-  WorkflowScene,
-  type SceneProps,
-} from "@/components/interactive/scenes";
+import { CTA, SECONDARY_CTA, STEPS } from "@/lib/story";
 
-const scenes = {
-  lineage: LineageScene,
-  governance: GovernanceScene,
-  aiready: AiReadyScene,
-  contracts: ContractsScene,
-  integrations: IntegrationsScene,
-  workflow: WorkflowScene,
-} as const;
-
-const pillarIcons = [Cpu, FileCheck2, Unlock];
+/*
+ * The one template behind the six platform pages
+ * (/resources/qbricks-{databricks,fabric,snowflake,quantexa,cloudera,alteryx}).
+ * Every page opens the same way and answers the same questions in the same
+ * order: what QBricks does with this platform, who does what, why it helps,
+ * how the data gets there, and the detail. Only the platform facts change.
+ */
 
 export type CapabilityContent = {
+  /** Full platform name, as in the H1: "Microsoft Fabric". */
   partner: string;
-  partnerLogo?: string;
-  scene: keyof typeof scenes;
-  sceneBadge: string;
-  eyebrow: string;
-  heroIntro: string;
-  handoffLabel: string;
-  handoff: {
-    sourceItems: string[];
-    qbricksItems: string[];
-    productTags: string;
-    partnerItems: string[];
-    partnerTag: string;
-  };
-  pillars: { kicker: string; title: string; text: string }[];
-  gap: { eyebrow: string; title: string; text: string };
-  stepsTitle: string;
-  steps: { title: string; text: string }[];
-  computeNote: string;
-  outcome: string;
+  /** Short name for running text where it differs: "Fabric". */
+  partnerShort?: string;
+  partnerLogo: string;
+  /** Completes "QBricks turns the data in your systems of record into governed data products and ...". */
+  delivers: string;
+  /** What the platform is built to do, in one sentence. */
+  builtFor: string;
+  /** Step 4 on this platform. Our own and the platform's terms are explained here on first use. */
+  deliver: string;
+  /** What the platform's own compute, or people, are kept for. */
+  keptFor: string;
   fits: {
     title: string;
-    intro: string;
     qbricksHandles: string[];
-    partnerHandlesTitle: string;
     partnerHandles: string[];
     complementary: string;
-    cards: { kicker: string; title: string; text: string }[];
-    closing: string;
   };
+  /** Two detail cards: governance, and open formats. */
+  cards: { title: string; text: string }[];
 };
 
-const fadeUp = {
-  initial: { opacity: 0, y: 22 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-90px" },
-} as const;
+/** The opening sentence, the same on every platform page. Plain text, also used for metadata. */
+export function capabilityIntro(content: Pick<CapabilityContent, "delivers">) {
+  return `QBricks turns the data in your systems of record into governed data products and ${content.delivers}, in hours, not months of pipeline building.`;
+}
 
-export function CapabilityOverview({ content, diagram }: { content: CapabilityContent; diagram?: React.ReactNode }) {
-  const Scene = scenes[content.scene];
-  const sceneProps: SceneProps = { badge: content.sceneBadge, logo: content.partnerLogo, logoAlt: content.partner };
-
+function StepArrow() {
   return (
-    <main className="min-h-screen bg-white selection:bg-q-brand/30 selection:text-q-ink">
-      {/* ================= Hero ================= */}
-      <section className="relative overflow-hidden border-b border-black/5 pb-20 page-hero">
-
-        <div className="container-x relative z-10">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <Link href="/resources" className="mb-8 inline-flex items-center gap-2 text-sm font-bold text-q-gray-600 transition-colors hover:text-q-ink">
-              <ArrowLeft className="h-4 w-4" /> Resources
-              <span className="text-q-gray-500">/</span>
-              <span className="text-q-gray-700">Capability overview</span>
-            </Link>
-          </motion.div>
-
-          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: "easeOut" }}>
-              <p className="eyebrow mb-6">{brand(content.eyebrow)}</p>
-              <h1 className="h-display font-black tracking-tight text-q-ink">
-                Trusted data, before it reaches <span className="text-q-brand-ember">{content.partner}.</span>
-              </h1>
-              <p className="mt-7 max-w-2xl text-xl leading-relaxed text-q-gray-700">{brand(content.heroIntro)}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/contact" className="btn-primary group">
-                  Request a demo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link href="/product" className="btn-secondary">
-                  Explore the platform
-                </Link>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative"
-            >
-              <div className="relative h-[320px] rounded-2xl shadow-[0_50px_130px_rgba(0,0,0,0.18)] sm:h-[340px]">
-                <Scene {...sceneProps} />
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Handoff flow */}
-          <motion.p {...fadeUp} transition={{ duration: 0.6 }} className="mt-20 text-xs text-q-gray-500 font-medium">
-            {brand(content.handoffLabel)}
-          </motion.p>
-          <div className="mt-5 grid gap-3 md:grid-cols-[1fr_auto_1.1fr_auto_1fr_auto_1.1fr] md:items-stretch">
-            <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.05 }} className="rounded-2xl border border-black/10 bg-black/[0.03] p-5">
-              <p className="mb-3 text-xs text-q-gray-500 font-medium">Systems of record</p>
-              <ul className="space-y-1.5">
-                {content.handoff.sourceItems.map((item) => (
-                  <li key={item} className="text-[15px] font-bold text-q-ink">{brand(item)}</li>
-                ))}
-              </ul>
-            </motion.div>
-            <FlowArrow delay={0.1} />
-            <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.15 }} className="rounded-2xl border border-q-brand/45 bg-q-brand/[0.06] p-5 shadow-[0_0_50px_rgba(232,32,15,0.12)]">
-              <p className="mb-3 text-sm font-black text-q-ink"><QBricksText /></p>
-              <ul className="space-y-1.5">
-                {content.handoff.qbricksItems.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-[15px] text-q-gray-800">
-                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-q-brand-ember" /> {brand(item)}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-3 inline-block rounded-full border border-q-brand/50 px-3 py-1 text-xs text-q-brand-deep font-medium">
-                Local compute
-              </span>
-            </motion.div>
-            <FlowArrow delay={0.2} />
-            <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.25 }} className="flex flex-col items-center justify-center rounded-2xl border border-black/10 bg-black/[0.03] p-5 text-center">
-              <p className="text-sm text-q-gray-600">data product</p>
-              <p className="mt-1 text-xl font-black text-q-ink">governed</p>
-              <p className="mt-2 text-xs text-q-brand-deep font-medium">{brand(content.handoff.productTags)}</p>
-            </motion.div>
-            <FlowArrow delay={0.3} />
-            <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.35 }} className="rounded-2xl border border-black/10 bg-black/[0.03] p-5">
-              <div className="mb-3 flex h-6 items-center">
-                {content.partnerLogo ? (
-                  <Image src={content.partnerLogo} alt={content.partner} width={120} height={24} className="h-5 w-auto object-contain" />
-                ) : (
-                  <p className="text-sm font-black text-q-ink">{brand(content.partner)}</p>
-                )}
-              </div>
-              <ul className="space-y-1.5">
-                {content.handoff.partnerItems.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-[15px] text-q-gray-800">
-                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-q-gray-500" /> {brand(item)}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-3 inline-block rounded-full border border-black/15 px-3 py-1 text-xs text-q-gray-600 font-medium">
-                {brand(content.handoff.partnerTag)}
-              </span>
-            </motion.div>
-          </div>
-
-          {/* Pillars */}
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {content.pillars.map((pillar, index) => {
-              const Icon = pillarIcons[index % pillarIcons.length];
-              return (
-                <motion.div
-                  key={pillar.title}
-                  {...fadeUp}
-                  transition={{ duration: 0.6, delay: index * 0.08 }}
-                  className="rounded-3xl border border-black/10 bg-black/[0.035] p-6 backdrop-blur-xl"
-                >
-                  <div className="mb-4 flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-q-brand/35 bg-q-brand/10 text-q-brand-ember">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <span className="text-xs text-q-brand-deep font-medium">{brand(pillar.kicker)}</span>
-                  </div>
-                  <h3 className="text-xl font-black text-q-ink">{brand(pillar.title)}</h3>
-                  <p className="mt-2.5 leading-relaxed text-q-gray-600">{brand(pillar.text)}</p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= The gap + what QBricks does ================= */}
-      <section className="section-y relative overflow-hidden bg-white">
-        <div className="container-x relative z-10">
-          <div className="max-w-4xl">
-            <motion.p {...fadeUp} className="eyebrow mb-5">{brand(content.gap.eyebrow)}</motion.p>
-            <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="h-section font-black tracking-tight text-q-ink">
-              {brand(content.gap.title)}
-            </motion.h2>
-            <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.1 }} className="mt-7 text-lg leading-relaxed text-q-gray-700">
-              {brand(content.gap.text)}
-            </motion.p>
-          </div>
-
-          <div className="mt-16">
-            <motion.p {...fadeUp} className="eyebrow mb-4">What <QBricksText /> does</motion.p>
-            <motion.h3 {...fadeUp} transition={{ duration: 0.7 }} className="text-3xl font-black tracking-tight text-q-ink md:text-4xl">
-              {brand(content.stepsTitle)}
-            </motion.h3>
-            <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-4 max-w-2xl text-q-gray-600">
-              Four steps, one continuous flow, running on local compute, with a data contract enforced at every handoff.
-            </motion.p>
-
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {content.steps.map((step, index) => (
-                <motion.div
-                  key={step.title}
-                  {...fadeUp}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="relative overflow-hidden rounded-3xl border border-black/10 bg-gradient-to-b from-black/[0.05] to-black/[0.01] p-6"
-                >
-                  <p className="text-4xl font-black text-q-brand-ember">
-                    <span className="sr-only">Step </span>0{index + 1}
-                  </p>
-                  <h4 className="mt-4 text-lg font-black text-q-ink">{brand(step.title)}</h4>
-                  <p className="mt-2 text-[15px] leading-relaxed text-q-gray-600">{brand(step.text)}</p>
-                </motion.div>
-              ))}
-            </div>
-
-            <motion.p {...fadeUp} transition={{ duration: 0.7 }} className="mt-10 max-w-4xl text-lg leading-relaxed text-q-gray-600">
-              {brand(content.computeNote)}
-            </motion.p>
-
-            <motion.div
-              {...fadeUp}
-              transition={{ duration: 0.8 }}
-              className="relative mt-10 overflow-hidden rounded-[2rem] border border-black/10 bg-gradient-to-br from-black/[0.05] to-transparent p-8 md:p-10"
-            >
-              <p className="relative text-center text-xs text-q-brand-deep font-medium">The outcome</p>
-              <p className="relative mx-auto mt-3 max-w-6xl text-balance text-center text-[clamp(1.35rem,2.6vw,2rem)] font-black leading-[1.12] tracking-tight text-q-brand-ember">
-                {brand(content.outcome)}
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= Partner flow diagram ================= */}
-      {diagram && <Fragment key="partner-diagram">{brand(diagram)}</Fragment>}
-
-      {/* ================= How QBricks fits ================= */}
-      <section className="section-y relative overflow-hidden border-t border-black/5 bg-white">
-        <div className="container-x relative z-10">
-          <motion.p {...fadeUp} className="eyebrow mb-5">How <QBricksText /> fits</motion.p>
-          <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="h-section max-w-4xl font-black tracking-tight text-q-ink">
-            {brand(content.fits.title)}
-          </motion.h2>
-          <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.1 }} className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700">
-            {brand(content.fits.intro)}
-          </motion.p>
-
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            <motion.div {...fadeUp} transition={{ duration: 0.7 }} className="premium-card border-q-brand/25 bg-gradient-to-br from-[#e7d9db]/90 to-[#f4f0f1]/90 p-7 md:p-9">
-              <p className="text-xs text-q-brand-deep font-medium">Upstream, production</p>
-              <h3 className="mt-2 text-2xl font-black text-q-ink"><QBricksText /> handles</h3>
-              <ul className="mt-6 space-y-3.5">
-                {content.fits.qbricksHandles.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-q-gray-800">
-                    <span className="mt-1 font-black text-q-brand-ember">+</span> {brand(item)}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-            <motion.div {...fadeUp} transition={{ duration: 0.7, delay: 0.1 }} className="premium-card p-7 md:p-9">
-              <p className="text-xs text-q-gray-500 font-medium">Downstream, consumption</p>
-              <div className="mt-2 flex h-8 items-center">
-                {content.partnerLogo ? (
-                  <span className="flex items-center gap-3">
-                    <Image src={content.partnerLogo} alt={content.partner} width={140} height={28} className="h-6 w-auto object-contain" />
-                    <span className="text-2xl font-black text-q-ink">handles</span>
-                  </span>
-                ) : (
-                  <h3 className="text-2xl font-black text-q-ink">{brand(content.fits.partnerHandlesTitle)}</h3>
-                )}
-              </div>
-              <ul className="mt-6 space-y-3.5">
-                {content.fits.partnerHandles.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-q-gray-800">
-                    <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-q-gray-500" /> {brand(item)}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          </div>
-
-          <motion.p {...fadeUp} transition={{ duration: 0.7 }} className="mx-auto mt-10 max-w-3xl text-center text-lg leading-relaxed text-q-gray-600">
-            {brand(content.fits.complementary)}
-          </motion.p>
-
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {content.fits.cards.map((card, index) => (
-              <motion.div
-                key={card.title}
-                {...fadeUp}
-                transition={{ duration: 0.6, delay: index * 0.08 }}
-                className="rounded-3xl border border-black/10 bg-black/[0.035] p-7 backdrop-blur-xl"
-              >
-                <p className="text-xs text-q-brand-deep font-medium">{brand(card.kicker)}</p>
-                <h3 className="mt-2 text-xl font-black text-q-ink">{brand(card.title)}</h3>
-                <p className="mt-3 leading-relaxed text-q-gray-600">{brand(card.text)}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Closing CTA */}
-          <motion.div {...fadeUp} transition={{ duration: 0.8 }} className="premium-card mt-16 p-8 text-center md:p-12">
-            <h2 className="h-section mx-auto max-w-3xl">
-              {brand(content.fits.closing)}
-            </h2>
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link href="/contact" className="btn-primary group">
-                Request a demo <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link href="/resources" className="btn-secondary">
-                <Check className="h-5 w-5 text-q-brand-deep" /> More resources
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-    </main>
+    <li className="flex items-center justify-center text-q-gray-400" aria-hidden="true">
+      <ArrowDown className="h-5 w-5 lg:hidden" />
+      <ArrowRight className="hidden h-5 w-5 lg:block" />
+    </li>
   );
 }
 
-function FlowArrow({ delay }: { delay: number }) {
+export function CapabilityOverview({ content }: { content: CapabilityContent }) {
+  const short = content.partnerShort ?? content.partner;
+
   return (
-    <motion.div {...fadeUp} transition={{ duration: 0.5, delay }} className="hidden items-center justify-center md:flex">
-      <ArrowRight className="h-5 w-5 text-q-brand-ember" />
-    </motion.div>
+    <main className="min-h-screen bg-white selection:bg-q-brand/30 selection:text-q-ink">
+      {/* What QBricks does with this platform */}
+      <section className="page-hero border-b border-black/5 bg-white pb-16 lg:pb-20">
+        <div className="container-x">
+          <Link
+            href="/integrations"
+            className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-q-gray-600 transition-colors hover:text-q-ink"
+          >
+            <ArrowLeft className="h-4 w-4" /> Integrations
+          </Link>
+          <div className="max-w-4xl">
+            <Image
+              src={content.partnerLogo}
+              alt={content.partner}
+              width={220}
+              height={56}
+              className="mb-8 h-8 w-auto max-w-[11rem] object-contain object-left"
+            />
+            <h1 className="h-display">
+              <QBricksText /> works with {content.partner}.
+            </h1>
+            <p className="mt-7 max-w-3xl text-xl leading-relaxed text-q-gray-700">{brand(capabilityIntro(content))}</p>
+            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-q-gray-600">
+              A data product is a clean, approved data set that carries its rules, quality score and history. Nothing is ripped out: {short} keeps doing what it does today.
+            </p>
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+              <Link href={CTA.href} className="btn-primary group">
+                {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link href={SECONDARY_CTA.href} className="btn-secondary">
+                {SECONDARY_CTA.label}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Who does what: does it replace what I run */}
+      <section id="who-does-what" className="section-y-sm bg-white">
+        <div className="container-x">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="eyebrow mb-3">Who does what</p>
+              <h2 className="h-section">{brand(content.fits.title)}</h2>
+              <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
+                <QBricksText /> does not replace any part of {short}. The pipeline work you choose moves to EOS, the engine inside <QBricksText />, and everything else stays where it is.
+              </p>
+              <p className="mt-4 leading-relaxed text-q-gray-600">{brand(content.fits.complementary)}</p>
+            </div>
+            <div className="grid gap-8 sm:grid-cols-2 lg:pt-10">
+              <div>
+                <h3 className="border-b border-black/10 pb-3 font-black text-q-ink">
+                  <QBricksText /> handles
+                </h3>
+                <ul className="divide-y divide-black/[0.08]">
+                  {content.fits.qbricksHandles.map((item) => (
+                    <li key={item} className="py-3 leading-snug text-q-gray-700">
+                      {brand(item)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="border-b border-black/10 pb-3 font-black text-q-ink">{short} handles</h3>
+                <ul className="divide-y divide-black/[0.08]">
+                  {content.fits.partnerHandles.map((item) => (
+                    <li key={item} className="py-3 leading-snug text-q-gray-700">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why it helps: why can I not do this with what I have */}
+      <section className="section-y-sm border-t border-black/5 bg-white">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="eyebrow mb-3">Why it helps</p>
+              <h2 className="h-section">{short} works best on data that is already checked.</h2>
+            </div>
+            <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
+              {content.builtFor} It works best when the data that reaches it is already clean, consistent and agreed. In most organisations, getting it there takes months of pipelines built by hand. <QBricksText /> takes on that part.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* How the data gets there */}
+      <section id="how-it-works" className="section-y-sm border-t border-black/5 bg-white">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="eyebrow mb-3">How it works</p>
+              <h2 className="h-section">From your systems of record to {content.partner}, in four steps.</h2>
+            </div>
+            <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
+              The first three steps are the same wherever the data is going. The rules in step two are ones you agree in advance, written down as a data contract. Only the last step changes with the platform.
+            </p>
+          </div>
+
+          <ol className="mt-12 grid gap-4 lg:grid-cols-[minmax(0,1fr)_1.5rem_minmax(0,1fr)_1.5rem_minmax(0,1fr)_1.5rem_minmax(0,1.35fr)] lg:items-stretch">
+            {STEPS.map((step, index) => {
+              const last = index === STEPS.length - 1;
+              return (
+                <Fragment key={step.name}>
+                  {index > 0 && <StepArrow />}
+                  <li className={`rounded-3xl border bg-white p-6 ${last ? "border-q-brand/40" : "border-black/10"}`}>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-q-brand text-sm font-black text-white">{index + 1}</span>
+                    <h3 className="mt-4 text-xl font-black tracking-tight text-q-ink">
+                      {step.name}
+                      {last && <span className="font-bold text-q-gray-600"> to {short}</span>}
+                    </h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-q-gray-600">{brand(last ? content.deliver : step.text)}</p>
+                  </li>
+                </Fragment>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+
+      {/* The detail */}
+      <section className="section-y-sm border-t border-black/5 bg-white">
+        <div className="container-x">
+          <p className="eyebrow mb-3">In more detail</p>
+          <h2 className="h-section max-w-3xl">Where the work runs, who governs what, and what format the data is in.</h2>
+          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+            <article className="premium-card p-7 md:p-8">
+              <h3 className="text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">Where the work runs</h3>
+              <p className="mt-4 leading-relaxed text-q-gray-700">
+                The pipeline work runs on EOS: one machine in place of a cluster, and it can run on compute you already own. The engine runs as a container inside your environment, and data never leaves your tenancy. {brand(content.keptFor)}
+              </p>
+            </article>
+            {content.cards.map((card) => (
+              <article key={card.title} className="premium-card p-7 md:p-8">
+                <h3 className="text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">{brand(card.title)}</h3>
+                <p className="mt-4 leading-relaxed text-q-gray-700">{brand(card.text)}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ClosingCta />
+    </main>
   );
 }
