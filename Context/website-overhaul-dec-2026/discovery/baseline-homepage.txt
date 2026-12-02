@@ -1,0 +1,78 @@
+Captured 2 Dec 2026 from the live homepage on main (37bfcdb), rendered text in reading order.
+
+[Browser tab title] QBricks | Governed, AI-Ready Data Without Hand-Built Pipelines
+[Navigation] Product · EOS · Solutions · Why QBricks · Resources · [button] Request a demo
+
+===== FIRST SCREEN =====
+
+Significantly reduce your compute costs.
+
+QBricks combines a high-performance SQL engine with the tools to manage, govern and provide AI ready data.
+
+Powered by EOS, designed to reduce unnecessary decoding, data movement and join processing.
+
+[button] Evaluate your workload
+[button] Explore the benchmarks
+
+[Picture: a large letter Q built from red and clear glass bricks]
+
+===== END OF FIRST SCREEN =====
+
+No more hand-built data pipelines.
+
+QBricks builds them for you from data contracts and runs them on EOS, at a fraction of the compute.
+
+Everyone is racing to deploy AI. The issue? The underlying data is not ready.
+
+MIT NANDA's 2025 report, The GenAI Divide: State of AI in Business, found that around 95% of enterprise generative AI pilots delivered no measurable return. The models were not the problem: the pilots never fitted the way the business works. In our experience, the first thing that does not fit is the data underneath.
+
+To date, the answer to the data quality issue has been to throw money at the problem. Money for data remediation, for data engineers, for data management platforms, for pipeline building and on-going pipeline management, all underpinned by cloud and compute costs.
+
+Organisations are now recognising that all of these costs outweigh the potential savings that can be made by adopting AI. The value of AI is now under scrutiny.
+
+A different approach is needed. QBricks.
+
+Regulatory confidence
+Every transformation, agent action and exception can be tracked and viewed by Risk, Compliance and Internal Audit.
+
+Speed without chaos
+Single-file deployment turns complex infrastructure and workloads into a controlled, repeatable process.
+
+Provable data lineage
+Contracts, products, lineage and knowledge graphs show where every number came from, in a shared language business and technology both read.
+
+Trusted data should not cost this much.
+From our white papers
+
+$650B
+of annual revenue, in perpetuity, required for a 10% return on the AI infrastructure buildout, per J.P. Morgan analysts.
+White paper · Why the AI numbers don't add up
+
+100×
+the compute a reasoning model can need over single-shot inference, while most "AI spend" still feeds data preparation.
+White paper · Why the AI numbers don't add up
+
+2×
+the cost of every data fabric capacity upgrade step, a blunt instrument for what is usually one inefficient pipeline.
+White paper · The hidden cost of Fabric compute
+
+Where QBricks takes cost out
+Model the saving on your own numbers across the four cost lines an organisation carries to keep data fit for use.
+[link] Open the calculator
+
+What changes with QBricks
+Today | With QBricks
+Thousands of ungoverned notebooks | Data governance enforced (ODCS). No notebooks
+Teams of data engineers | Small engineering team (at set-up)
+Lengthy pipeline build and deployment time-lines | Streaming data, automated pipeline builds, materialised views
+AI required data locked at the Bronze layer | AI ready data available in hours not years
+On-going compute costs | Low compute costs. No cloud requirement
+
+Works with the platforms your organisation already runs on.
+QBricks interfaces with Databricks, Microsoft Fabric, Snowflake or your own database via SQL push-down, delivering governed, portable data products in open formats.
+The Open Data Contract Standard (ODCS) sits at the core.
+
+See what QBricks would do with your workload.
+Bring us a representative workload. You get a straight answer on where QBricks helps, where it does not, and what adoption would take.
+[button] Evaluate your workload
+[button] Explore the platform
