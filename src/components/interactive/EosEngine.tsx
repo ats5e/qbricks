@@ -1,10 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
 import { IngestFlow } from "@/components/interactive/IngestFlow";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 
 // Copy follows David's revised EOS page (28 Sept 2026). Ingestion figures follow the
 // Ingest Performance Report v3.2 (per TB, 29 Sept 2026), per David on 5 Oct 2026.
@@ -104,6 +103,10 @@ export function EosEngine() {
       <section className="relative overflow-hidden border-b border-black/5 pb-24 page-hero">
 
         <div className="container-x relative z-10 text-center">
+          {/* Placing line (Dec 2026 overhaul): the only addition to David's hero. */}
+          <p className="eyebrow mb-5">
+            EOS is the engine inside <QBricksText />.
+          </p>
 
           <motion.h1 {...fadeUp} transition={{ duration: 0.7 }} className="h-display mx-auto max-w-4xl">
             Meet <span className="text-q-brand-ember">EOS</span>.
@@ -139,10 +142,7 @@ export function EosEngine() {
           </motion.p>
 
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.2 }} className="mt-5 text-sm text-q-gray-500">
-            Benchmarked against recognised industry standards ·{" "}
-            <Link href="/contact" className="text-q-gray-700 underline decoration-q-ink/20 underline-offset-4 transition-colors hover:text-q-ink">
-              Results available on request
-            </Link>
+            Benchmarked against recognised industry standards · Results available on request
           </motion.p>
 
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.24 }} className="mx-auto mt-10 max-w-2xl text-xl font-black leading-snug tracking-tight text-q-ink">
@@ -280,7 +280,7 @@ export function EosEngine() {
       </section>
 
       {/* Why EOS is different */}
-      <section className="section-y border-b border-black/5 bg-white">
+      <section className="section-y bg-white">
         <div className="container-x">
           <motion.h2 {...fadeUp} className="h-section">
             Why EOS is different<span className="text-q-brand-ember">.</span>
@@ -300,38 +300,12 @@ export function EosEngine() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="section-y bg-white">
-        <div className="container-x">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="h-section">
-              See EOS on your own&nbsp;workload<span className="text-q-brand-ember">.</span>
-            </h2>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-q-gray-700">
-              We&apos;ll run your pipeline estate on one right-sized node and show you the compute bill before and after.
-            </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link
-                href="/contact"
-                className="btn-primary"
-              >
-                Request a demo <ArrowRight className="h-5 w-5" />
-              </Link>
-              <Link
-                href="/sustainability"
-                className="btn-secondary"
-              >
-                Less compute, less carbon <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
 
           <p className="mx-auto mt-16 max-w-5xl text-center text-xs leading-relaxed text-q-gray-500">{brand(basis)}</p>
         </div>
       </section>
+
+      <ClosingCta secondary />
     </main>
   );
 }

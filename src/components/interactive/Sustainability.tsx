@@ -3,7 +3,9 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Leaf } from "lucide-react";
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
+import { CTA } from "@/lib/story";
 
 const fadeUp = {
   initial: { opacity: 0, y: 22 },
@@ -28,7 +30,7 @@ const workedExample = [
 
 const scaleCards = [
   {
-    value: "10–42",
+    value: "10 to 42",
     unit: "GW",
     text: "Off the 2030 global demand curve, depending on adoption, up to a fifth of forecast capacity.",
   },
@@ -45,7 +47,7 @@ const scaleCards = [
 ];
 
 const basis =
-  "Basis: Infinium QBricks impact model, Aug 2026, modelled scenarios, not predictions. Worked example: illustrative energy model, provisioned capacity × 8,760 h; QBricks on Azure D32als_v6, ~7.5 W/vCPU incl. server overhead, PUE 1.2; warehouse ≈ 560 slots (~0.5 vCPU-eq/slot), PUE 1.1; grid average 0.37 kg CO₂/kWh. Pipeline share of estate: working assumption 40%, stress-tested at 20–30%; internal estimate, not externally sourced. Cost savings are subject to the QBricks gain share, not shown here.";
+  "Basis: Infinium QBricks impact model, Aug 2026, modelled scenarios, not predictions. Worked example: illustrative energy model, provisioned capacity × 8,760 h; QBricks on Azure D32als_v6, ~7.5 W/vCPU incl. server overhead, PUE 1.2; warehouse ≈ 560 slots (~0.5 vCPU-eq/slot), PUE 1.1; grid average 0.37 kg CO₂/kWh. Pipeline share of estate: working assumption 40%, stress-tested at 20 to 30%; internal estimate, not externally sourced. Cost savings are subject to the QBricks gain share, not shown here.";
 
 export function Sustainability() {
   return (
@@ -70,7 +72,7 @@ export function Sustainability() {
             transition={{ duration: 0.7 }}
             className="h-display mx-auto max-w-4xl font-black tracking-tight text-q-ink"
           >
-            Less Compute. Less <span className="text-q-brand-ember">Carbon</span>.
+            Less compute. Less <span className="text-q-brand-ember">carbon</span>.
           </motion.h1>
 
           <motion.p
@@ -78,16 +80,14 @@ export function Sustainability() {
             transition={{ duration: 0.7, delay: 0.08 }}
             className="mx-auto mt-7 max-w-2xl text-xl leading-relaxed text-q-gray-700"
           >
-            Energy is watts times hours. <QBricksText /> shrinks both, the same workload on one small node instead of an over-provisioned cluster, with the memory footprint to match. The cheapest megawatt is the one you never need.
+            <QBricksText /> runs the same pipeline work on far less compute. Less compute means less energy, and less energy means less carbon. This page shows how much, in modelled scenarios, not predictions.
           </motion.p>
 
-          <motion.p
-            {...fadeUp}
-            transition={{ duration: 0.7, delay: 0.16 }}
-            className="mt-9 text-sm font-bold text-q-gray-500"
-          >
-            Emissions the grid never sees
-          </motion.p>
+          <div className="mt-9 flex justify-center">
+            <Link href={CTA.href} className="btn-primary">
+              {CTA.label} <ArrowRight className="h-5 w-5" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -162,8 +162,13 @@ export function Sustainability() {
             The quiet 40% of the data centre
           </motion.h2>
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-5 max-w-3xl text-lg leading-relaxed text-q-gray-700">
-            Data preparation and pipelines, ETL, Spark clusters, orchestration, warehouse transforms, account for roughly 40% of today’s data-centre compute estate. That is our impact model’s working assumption, not an external figure, and we stress-test it at 20 to 30%. <QBricksText /> removes up to 85% of that layer’s compute for every workload that migrates. At scale, that is capacity that never has to be built.
+            Data preparation and pipelines (ETL, clusters, orchestration, warehouse transforms) account for roughly 40% of today’s data-centre compute estate. That is our impact model’s working assumption, not an external figure, and we stress-test it at 20 to 30%. Our estimate is up to 85% less compute per job moved to EOS, the engine inside <QBricksText />. At scale, that is capacity that never has to be built.
           </motion.p>
+          <p className="mt-5">
+            <Link href="/eos#benchmarks" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">
+              Read the EOS benchmarks <ArrowRight className="h-4 w-4" />
+            </Link>
+          </p>
 
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {scaleCards.map((card, index) => (
@@ -187,33 +192,7 @@ export function Sustainability() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="section-y border-t border-black/5 bg-white">
-        <div className="container-x">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="h-section font-black tracking-tight text-q-ink">
-              Cut the compute. Cut the&nbsp;carbon.
-            </h2>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-q-gray-700">
-              We will model your own pipeline estate, the energy, the emissions and the platform cost, on one right-sized node.
-            </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link
-                href="/contact"
-                className="btn-primary"
-              >
-                Request a demo <ArrowRight className="h-5 w-5" />
-              </Link>
-              <Link
-                href="/eos"
-                className="btn-secondary"
-              >
-                Meet EOS, the engine behind it <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ClosingCta />
     </main>
   );
 }

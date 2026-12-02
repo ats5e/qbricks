@@ -214,7 +214,7 @@ export function IngestFlow() {
       $("qBar").setAttribute("width", (260 * pI).toFixed(1));
       unit("qEl", (R.ingestS * pI).toFixed(1));
       unit("qRows", (R.rowsB * pI).toFixed(2));
-      unit("qTp", t >= 300 ? R.tph.toFixed(1) : "–");
+      unit("qTp", t >= 300 ? R.tph.toFixed(1) : "0.0");
       $("qCost").textContent = "€" + (R.cost * pI).toFixed(2);
 
       // SQL pipeline build
@@ -481,7 +481,7 @@ export function IngestFlow() {
               <text className="t-small" x="856" y="198">Rows ingested</text>
               <text className="t-num" x="856" y="218" data-k="qRows" style={{ fontSize: 18 }}>0.00<tspan className="t-unit" dx="4">B</tspan></text>
               <text className="t-small" x="720" y="238">Throughput</text>
-              <text className="t-num" x="720" y="258" data-k="qTp" style={{ fontSize: 18 }}>–<tspan className="t-unit" dx="4">TB/h</tspan></text>
+              <text className="t-num" x="720" y="258" data-k="qTp" style={{ fontSize: 18 }}>0.0<tspan className="t-unit" dx="4">TB/h</tspan></text>
               <text className="t-small" x="856" y="238">Compute cost</text>
               <text className="t-num" x="856" y="258" data-k="qCost" style={{ fontSize: 18 }}>€0.00</text>
 

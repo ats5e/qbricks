@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Sustainability",
   description:
-    "Less compute, less carbon. QBricks runs the same pipeline workload on one right-sized node instead of an over-provisioned cluster: −88% energy per year, −96% annual platform cost, and emissions the grid never sees.",
+    "Less compute, less carbon. QBricks runs the same pipeline work on far less compute, so it uses less energy. Our worked example models 88% less energy a year for one pipeline. Modelled scenarios, not predictions.",
   path: "/sustainability",
 });
 
