@@ -1,25 +1,22 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, animate, useMotionValue, useTransform } from "framer-motion";
-import { Calculator as CalculatorIcon, ArrowRight, Info } from "lucide-react";
-import Link from "next/link";
+import { Calculator as CalculatorIcon, Info } from "lucide-react";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
 
-// Custom hook for localStorage
+// A value kept in localStorage. Only used inside CalculatorBody, which renders
+// in the browser after mount, so the saved value can be read as the initial state.
 function useLocalStorage<T>(key: string, initialValue: T) {
-  const [storedValue, setStoredValue] = useState<T>(initialValue);
-
-  useEffect(() => {
+  const [storedValue, setStoredValue] = useState<T>(() => {
     try {
       const item = window.localStorage.getItem(key);
-      if (item) {
-        setStoredValue(JSON.parse(item));
-      }
+      if (item) return JSON.parse(item) as T;
     } catch (error) {
       console.warn(error);
     }
-  }, [key]);
+    return initialValue;
+  });
 
   const setValue = (value: T | ((val: T) => T)) => {
     try {
@@ -34,6 +31,8 @@ function useLocalStorage<T>(key: string, initialValue: T) {
   };
   return [storedValue, setValue] as const;
 }
+
+const subscribeNever = () => () => {};
 
 // Animated Counter component
 function Counter({ value, isMillion = false }: { value: number; isMillion?: boolean }) {
@@ -58,9 +57,18 @@ function Counter({ value, isMillion = false }: { value: number; isMillion?: bool
 }
 
 export default function Calculator() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // False on the server and during hydration, true in the browser afterwards.
+  const mounted = useSyncExternalStore(subscribeNever, () => true, () => false);
 
+  // Render a skeleton until mounted to prevent a hydration mismatch
+  if (!mounted) {
+    return <div className="min-h-[800px] animate-pulse rounded-3xl bg-black/[0.02]" />;
+  }
+
+  return <CalculatorBody />;
+}
+
+function CalculatorBody() {
   const [fteToday, setFteToday] = useLocalStorage("qb-fteToday", 30);
   const [fteWith, setFteWith] = useLocalStorage("qb-fteWith", 1);
   const [loadedCost, setLoadedCost] = useLocalStorage("qb-loadedCost", 220000);
@@ -72,7 +80,7 @@ export default function Calculator() {
 
   const [runs, setRuns] = useLocalStorage("qb-runs", 900);
   const [costPerRun, setCostPerRun] = useLocalStorage("qb-costPerRun", 600);
-  const [shareRemoved, setShareRemoved] = useLocalStorage("qb-shareRemoved", 90);
+  const [shareRemoved, setShareRemoved] = useLocalStorage("qb-shareRemoved", 85);
 
   const [runMaintainToday, setRunMaintainToday] = useLocalStorage("qb-runMaintainToday", 300000);
   const [runMaintainWith, setRunMaintainWith] = useLocalStorage("qb-runMaintainWith", 30000);
@@ -85,17 +93,12 @@ export default function Calculator() {
 
   const totalAnnualSaving = savingRemediation + savingPipelineAnnual + savingCompute + savingOngoing;
 
-  // Render a skeleton if not mounted to prevent hydration mismatch
-  if (!mounted) {
-    return <div className="min-h-[800px] animate-pulse rounded-3xl bg-black/[0.02]" />;
-  }
-
   return (
     <div>
       <div className="mb-12 max-w-3xl">
-        <h2 className="h-sub">Model the savings</h2>
+        <h2 className="h-sub">Enter your own figures</h2>
         <p className="mt-4 text-lg text-q-gray-600">
-          This is an indicative example model only. Enter your own baseline figures to estimate the gross cost reduction <QBricksText /> can deliver.
+          This is an indicative example model only. The figures it opens with are placeholders, not results. Replace them with your own baseline to estimate the gross saving.
         </p>
       </div>
 
@@ -133,7 +136,7 @@ export default function Calculator() {
           {/* 02 */}
           <div className="rounded-2xl border border-black/5 bg-black/[0.02] p-6 md:p-8">
             <h3 className="mb-6 flex items-center gap-3 text-xl font-bold text-q-ink">
-              <span className="text-sm text-q-gray-500 font-medium">02</span> Pipeline build & engineering
+              <span className="text-sm text-q-gray-500 font-medium">02</span> Pipeline build and engineering
             </h3>
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
@@ -156,7 +159,7 @@ export default function Calculator() {
               </div>
               <div>
                 <label htmlFor="calc-7" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
-                  Annual maint. avoided <span>€{maintenanceAvoided.toLocaleString()}</span>
+                  Annual maintenance avoided <span>€{maintenanceAvoided.toLocaleString()}</span>
                 </label>
                 <input id="calc-7" type="range" min="0" max="300000" step="10000" value={maintenanceAvoided} onChange={e => setMaintenanceAvoided(Number(e.target.value))} className="w-full accent-q-gray-400" />
               </div>
@@ -166,7 +169,7 @@ export default function Calculator() {
           {/* 03 */}
           <div className="rounded-2xl border border-black/5 bg-black/[0.02] p-6 md:p-8">
             <h3 className="mb-6 flex items-center gap-3 text-xl font-bold text-q-ink">
-              <span className="text-sm text-q-gray-500 font-medium">03</span> Build & processing compute
+              <span className="text-sm text-q-gray-500 font-medium">03</span> Build and processing compute
             </h3>
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
@@ -183,7 +186,7 @@ export default function Calculator() {
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="calc-10" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
-                  Share removed by push-down <span>{shareRemoved}%</span>
+                  Share of compute removed <span>{shareRemoved}%</span>
                 </label>
                 <input id="calc-10" type="range" min="0" max="100" value={shareRemoved} onChange={e => setShareRemoved(Number(e.target.value))} className="w-full accent-q-brand" />
               </div>
@@ -193,7 +196,7 @@ export default function Calculator() {
           {/* 04 */}
           <div className="rounded-2xl border border-black/5 bg-black/[0.02] p-6 md:p-8">
             <h3 className="mb-6 flex items-center gap-3 text-xl font-bold text-q-ink">
-              <span className="text-sm text-q-gray-500 font-medium">04</span> Ongoing compute & maintenance
+              <span className="text-sm text-q-gray-500 font-medium">04</span> Ongoing compute and maintenance
             </h3>
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
@@ -218,7 +221,7 @@ export default function Calculator() {
           <div className="sticky top-24 rounded-[2rem] border border-black/10 bg-q-gray-100 p-8 shadow-2xl">
             <div className="mb-8 flex items-center gap-3 text-q-brand-ember">
               <CalculatorIcon className="h-6 w-6" />
-              <h3 className="text-xl font-bold text-q-ink">Savings Summary</h3>
+              <h3 className="text-xl font-bold text-q-ink">Savings summary</h3>
             </div>
             
             <div className="space-y-6">
@@ -228,7 +231,7 @@ export default function Calculator() {
               </div>
               
               <div className="border-t border-black/10 pt-4">
-                <p className="mb-1 text-sm text-q-gray-600">02 Pipeline annual maint. avoided</p>
+                <p className="mb-1 text-sm text-q-gray-600">02 Pipeline maintenance avoided, per year</p>
                 <p className="text-2xl font-bold text-q-brand-deep"><Counter value={savingPipelineAnnual} /></p>
                 
                 <div className="mt-3 rounded-xl bg-black/5 p-3 text-sm">
@@ -243,7 +246,7 @@ export default function Calculator() {
               </div>
               
               <div className="border-t border-black/10 pt-4">
-                <p className="mb-1 text-sm text-q-gray-600">04 Ongoing compute & maintain</p>
+                <p className="mb-1 text-sm text-q-gray-600">04 Ongoing compute and maintenance</p>
                 <p className="text-2xl font-bold text-q-brand-deep"><Counter value={savingOngoing} /></p>
               </div>
               
@@ -254,35 +257,18 @@ export default function Calculator() {
                 </p>
               </div>
               
-              <div className="flex items-start gap-3 text-xs text-q-gray-500 mt-6">
-                <Info className="h-5 w-5 shrink-0 mt-0.5 text-q-gray-600" />
-                <div>
-                  <div className="mb-2">
-                    <p className="mb-1"><strong className="text-q-gray-700">Savings shown are gross.</strong></p>
-                    <p>Gains are subject to a gain share model.</p>
-                  </div>
-                  <p>These numbers are indicative and illustrative only. Actual results may vary depending on a client&apos;s individual environment.</p>
+              <div className="mt-6 flex items-start gap-3 text-sm leading-relaxed text-q-gray-600">
+                <Info className="mt-0.5 h-5 w-5 shrink-0 text-q-gray-600" />
+                <div className="space-y-2">
+                  <p>
+                    <strong className="text-q-ink">What this leaves out: the <QBricksText /> fee.</strong> Savings shown are gross. Gains are subject to a gain share model.
+                  </p>
+                  <p>These numbers are indicative and illustrative only. Actual results may vary depending on a client&apos;s individual environment. Not commercial or financial advice.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Summary Band + CTA */}
-      <div className="mt-24 rounded-3xl border border-black/10 bg-black/[0.02] p-12 text-center">
-        <h2 className="h-section mb-6">Four cost lines, one engine</h2>
-        <p className="mx-auto mb-10 max-w-2xl text-xl text-q-gray-700">
-          Reclaim <span className="font-bold text-q-brand-deep"><Counter value={totalAnnualSaving} isMillion={true} /></span> across your data estate.
-        </p>
-        
-        <Link href="/contact" className="btn-primary">
-          Request a demo <ArrowRight className="h-5 w-5" />
-        </Link>
-        
-        <p className="mt-8 text-xs text-q-gray-500">
-          Indicative figures only, pending your measured baseline. Not commercial or financial advice.
-        </p>
       </div>
     </div>
   );

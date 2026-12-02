@@ -1,49 +1,51 @@
 import { ArrowRight, Play, Plus } from "lucide-react";
 import { whitepaperImage, whitepapers } from "./whitepapers/data";
 import { insightImage, insights } from "./insights/data";
-import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
 import { pageMeta } from "@/lib/seo";
+import { CTA } from "@/lib/story";
 
 export const metadata = pageMeta({
   title: "Resources",
   description:
-    "Insights and FAQ on AI-ready metadata management, data contracts, lakehouse governance, AML and KYC data foundations.",
+    "White papers, insights, a video and a cost calculator from QBricks, plus plain answers on data products, data contracts and EOS, the engine inside QBricks.",
   path: "/resources",
 });
 
-const capabilityOverviews = [
+// One card per platform page under /resources/qbricks-*.
+const platformPages = [
   {
     partner: "Databricks",
     logo: "/assets/partners/Databricks-dark.png",
     href: "/resources/qbricks-databricks",
-    text: "Governed, AI-ready data products delivered straight into Unity Catalog.",
+    text: "Governed data products delivered into Databricks and registered in Unity Catalog.",
   },
   {
     partner: "Microsoft Fabric",
     logo: "/assets/partners/Fabric-dark.png",
     href: "/resources/qbricks-fabric",
-    text: "Contract-enforced Delta Parquet landed in OneLake, read instantly by Power BI.",
+    text: "Governed data products landed in OneLake as Delta tables, ready for Power BI.",
   },
   {
     partner: "Snowflake",
     logo: "/assets/partners/Snowflake.png",
     href: "/resources/qbricks-snowflake",
-    text: "Open Iceberg tables into the data cloud, credits stay free for Cortex AI.",
+    text: "Governed data products delivered to Snowflake as open Iceberg tables.",
   },
   {
     partner: "Quantexa",
     logo: "/assets/partners/Quantexa-dark.png",
     href: "/resources/qbricks-quantexa",
-    text: "Entity-ready products, field-mapped to the Quantexa data model.",
+    text: "Data products mapped field by field to the Quantexa data model.",
   },
   {
     partner: "Cloudera",
     logo: "/assets/partners/Cloudera_logo.webp",
     href: "/resources/qbricks-cloudera",
-    text: "Trusted, ODCS-governed data products for the Cloudera lakehouse.",
+    text: "Governed data products delivered to your Cloudera platform.",
   },
   {
     partner: "Alteryx",
@@ -53,36 +55,87 @@ const capabilityOverviews = [
   },
 ];
 
-const faqs: Array<{ id: string; question: ReactNode; answer: ReactNode }> = [
-  { id: "what-is-qbricks", question: <>What exactly is <QBricksText />?</>, answer: "An AI-enabled metadata management platform that builds and deploys data quality and ETL workflows through Data Contracts and Data Products." },
-  { id: "deployment-speed", question: "How fast can we deploy?", answer: "Hours, not weeks. Single-file deployment covers both infrastructure and workloads." },
-  { id: "supported-platforms", question: "Which platforms does it work with?", answer: <>Databricks, Microsoft Fabric, Snowflake, or your own on-premise database, via SQL push-down. <QBricksText /> is cloud-agnostic, delivering in open, portable formats.</> },
-  { id: "security", question: "How secure is it?", answer: "Enterprise-grade security applying your organisation's own standards, full auditability and human-in-the-loop control over agentic automation." },
-  { id: "expected-results", question: "What results can we expect?", answer: "Fewer data-quality issues, deployment in hours, lower compute cost on local compute, and end-to-end auditability." },
+// The plain glossary of the site. Wording follows Context/website-overhaul-dec-2026/STRATEGY.md
+// (sections 1, 3, 4 and 5). The same text feeds the visible FAQ and the FAQ structured data.
+const faqs: Array<{ id: string; question: string; answer: string[]; link?: { label: string; href: string } }> = [
+  {
+    id: "what-is-qbricks",
+    question: "What is QBricks?",
+    answer: [
+      "QBricks is a streaming data management platform: it turns the data in your systems of record into governed data products for AI, in hours, not months, on far less compute.",
+      "It connects to your systems of record, such as core banking and payments, streams changes as they land, and checks every record against rules you agreed in advance. It then builds the pipelines automatically from those rules, not by hand, and delivers the data to the platform you already run.",
+    ],
+    link: { label: "See how it works", href: "/product" },
+  },
+  {
+    id: "what-is-a-data-product",
+    question: "What is a data product?",
+    answer: [
+      "A data product is a clean, approved data set that carries its rules, quality score and history with it. It is what QBricks delivers to your AI teams.",
+      "Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines.",
+    ],
+    link: { label: "See sample data products", href: "/solutions/data-products" },
+  },
+  {
+    id: "what-is-a-data-contract",
+    question: "What is a data contract?",
+    answer: [
+      "A data contract is the set of rules you agree in advance for a data set, written down: its schema, its quality thresholds and who owns it.",
+      "Every record is checked against its data contract before it lands. Anything that fails is stopped and shown to a person. The contracts are written in the Open Data Contract Standard (ODCS).",
+    ],
+  },
+  {
+    id: "what-is-eos",
+    question: "What is EOS?",
+    answer: [
+      "EOS is the engine inside QBricks. It does the work: it takes the data in, builds the pipelines and runs the queries.",
+      "Pipeline work runs on one machine in place of a cluster. We put the saving at up to 85% less compute per job moved to EOS (our estimate).",
+    ],
+    link: { label: "Read about EOS", href: "/eos" },
+  },
+  {
+    id: "does-it-replace-my-platform",
+    question: "Does it replace Databricks, Microsoft Fabric or Snowflake?",
+    answer: [
+      "No. QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database.",
+      "QBricks takes on connecting to your systems of record, checking every record against its data contract, and building the pipelines and the data products on low-cost compute. Your platform keeps hosting and cataloguing your data, BI and analytics, large-scale engineering and streaming, machine learning and generative AI. The pipeline work you choose moves to EOS, and everything else stays where it is.",
+    ],
+    link: { label: "See how it fits each platform", href: "/integrations" },
+  },
+  {
+    id: "where-does-it-run",
+    question: "Where does it run?",
+    answer: [
+      "The engine runs as a container inside your environment, and data never leaves your tenancy. The container inherits the host platform's identity, encryption and access controls.",
+    ],
+  },
+  {
+    id: "how-fast-is-it",
+    question: "How fast is it?",
+    answer: [
+      "A new governed data product is ready for your AI team in hours, not months of waiting on pipelines.",
+      "What we have measured is the speed of the engine. In our own test runs, not independently audited, EOS took in 1 TB of raw CSV data every 50.6 seconds (a single run of 12.08 TB on nine cloud machines, 29 Sept 2026) and built complex data sets across 866 million records in 14.5 seconds on one machine (22 queries derived from TPC-H). These are batch tests of engine speed, not delivery time at a client.",
+    ],
+    link: { label: "Read the benchmarks", href: "/eos#benchmarks" },
+  },
 ];
 
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    { q: "What exactly is QBricks?", a: "An AI-enabled metadata management platform that builds and deploys data quality and ETL workflows through Data Contracts and Data Products." },
-    { q: "How fast can we deploy?", a: "Hours, not weeks. Single-file deployment covers both infrastructure and workloads." },
-    { q: "Which platforms does it work with?", a: "Databricks, Microsoft Fabric, Snowflake, or your own on-premise database, via SQL push-down. QBricks is cloud-agnostic, delivering in open, portable formats." },
-    { q: "How secure is it?", a: "Enterprise-grade security applying your organisation's own standards, full auditability and human-in-the-loop control over agentic automation." },
-    { q: "What results can we expect?", a: "Fewer data-quality issues, deployment in hours, lower compute cost on local compute, and end-to-end auditability." },
-  ].map(({ q, a }) => ({
+  mainEntity: faqs.map(({ question, answer }) => ({
     "@type": "Question",
-    name: q,
-    acceptedAnswer: { "@type": "Answer", text: a },
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer.join(" ") },
   })),
 };
 
 const sections = [
   { id: "white-papers", label: "White papers" },
-  { id: "watch", label: "Watch" },
+  { id: "watch", label: "Video" },
   { id: "insights", label: "Insights" },
-  { id: "capability-overviews", label: "Capability overviews" },
-  { id: "faq", label: "FAQ" },
+  { id: "platforms", label: "Platform pages" },
+  { id: "faq", label: "Questions" },
 ];
 
 const videos = [
@@ -90,10 +143,11 @@ const videos = [
     href: "/resources/10-reasons-why",
     poster: "/assets/brand/poster-10-reasons.webp",
     title: <>10 reasons why <QBricksText /></>,
-    text: "See how governed data becomes an AI-ready foundation, no hand-built pipelines, delivered in open, portable formats.",
+    text: "Ten reasons to use QBricks to get governed data to your AI teams, in one short video.",
   },
-
 ];
+
+const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
 
 function SectionHead({ id, label }: { id: string; label: string }) {
   return (
@@ -136,12 +190,17 @@ export default function ResourcesPage() {
         <div className="container-x relative z-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-4">Resources</p>
-            <h1 className="h-display">Make data your competitive edge.</h1>
+            <h1 className="h-display">White papers, insights and plain answers.</h1>
             <p className="mt-6 text-lg leading-relaxed text-q-gray-700 md:text-xl">
-              Capability overviews, white papers and field-tested thinking on governed, AI-ready data, plus an illustrative calculator to model the saving on your own numbers. Everything a CDO, risk or financial-crime team needs to make the case for getting the data foundation right.
+              Everything we have published on <QBricksText />, the streaming data management platform that turns the data in your systems of record into governed data products for AI. Read the papers, watch the video, model the saving on your own numbers, or look up a term in the questions at the foot of the page.
             </p>
+            <div className="mt-8">
+              <Link href={CTA.href} className="btn-primary group">
+                {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
           </div>
-          <nav className="mt-10 flex flex-wrap gap-2" aria-label="Resources sections">
+          <nav className="mt-10 flex flex-wrap gap-2" aria-label="On this page">
             {sections.map((s) => (
               <a key={s.id} href={`#${s.id}`} className="rounded-full border border-black/10 bg-white/80 px-4 py-2 text-sm font-bold text-q-gray-700 backdrop-blur transition-colors hover:border-q-brand/40 hover:text-q-ink">
                 {s.label}
@@ -154,7 +213,7 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <div className="container-x space-y-24 py-20 lg:py-28">
+      <div className="container-x space-y-24 pb-8 pt-20 lg:pt-28">
         {/* White papers */}
         <section>
           <SectionHead id="white-papers" label="White papers" />
@@ -169,15 +228,15 @@ export default function ResourcesPage() {
               <p className="text-sm font-medium text-q-brand-deep">{brand(featured.category)}</p>
               <h3 className="mt-3 text-3xl font-black leading-tight tracking-tight text-q-ink md:text-4xl">{brand(featured.title)}</h3>
               <p className="mt-5 text-lg leading-relaxed text-q-gray-600">{brand(featured.standfirst.slice(0, 220))}…</p>
-              <span className="btn-primary mt-8 w-fit group-hover:-translate-y-0.5 group-hover:bg-q-brand-ember">
-                Read & download <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <span className="mt-8 inline-flex items-center gap-2 font-bold text-q-ink transition-colors group-hover:text-q-brand-deep">
+                Read and download <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </span>
             </div>
           </Link>
           {/* Half-width columns so an odd last card sits centred instead of stranded on the left */}
           <div className="grid gap-6 md:grid-cols-4 md:[&>*]:col-span-2 md:max-xl:[&>*:last-child:nth-child(odd)]:col-start-2 xl:grid-cols-6 xl:[&>*:last-child:nth-child(3n+1)]:col-start-3 xl:[&>*:nth-last-child(2):nth-child(3n+1)]:col-start-2">
             {papers.map((paper) => (
-              <StoryCard key={paper.slug} href={`/resources/whitepapers/${paper.slug}`} image={whitepaperImage(paper.slug)} kicker={paper.category} title={paper.title} cta="Read & download" />
+              <StoryCard key={paper.slug} href={`/resources/whitepapers/${paper.slug}`} image={whitepaperImage(paper.slug)} kicker={paper.category} title={paper.title} cta="Read and download" />
             ))}
           </div>
         </section>
@@ -186,11 +245,11 @@ export default function ResourcesPage() {
         <Link href="/resources/cost-calculator" className="group grid overflow-hidden rounded-[2rem] border border-black/[0.08] bg-q-panel transition-shadow duration-300 hover:shadow-[0_40px_90px_rgba(0,0,0,0.08)] lg:grid-cols-[1fr_0.8fr]">
           <div className="flex flex-col justify-center p-8 md:p-12">
             <p className="eyebrow mb-3">Illustrative cost calculator</p>
-            <h2 className="h-sub">Where <QBricksText /> takes cost out</h2>
+            <h2 className="h-sub">Model the saving on your own numbers</h2>
             <p className="mt-4 max-w-xl text-lg text-q-gray-700">
-              Model the saving on your own numbers across the four cost lines an organisation carries to keep data fit for use.
+              Four cost lines an organisation carries to keep data fit for use, with your own figures in each. The result is a gross saving: it leaves out the <QBricksText /> fee.
             </p>
-            <span className="mt-8 inline-flex items-center gap-2 font-bold text-q-ink transition-colors group-hover:text-q-brand-ember">
+            <span className="mt-8 inline-flex items-center gap-2 font-bold text-q-ink transition-colors group-hover:text-q-brand-deep">
               Open the calculator <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </span>
           </div>
@@ -201,7 +260,7 @@ export default function ResourcesPage() {
 
         {/* Watch */}
         <section>
-          <SectionHead id="watch" label="Watch" />
+          <SectionHead id="watch" label="Video" />
           <div className="grid gap-6">
             {videos.map((v) => (
               <Link key={v.href} href={v.href} className="group overflow-hidden rounded-[2rem] border border-black/[0.08] bg-white transition-shadow duration-300 hover:shadow-[0_40px_90px_rgba(0,0,0,0.08)] lg:grid lg:grid-cols-[1.5fr_1fr] lg:items-center">
@@ -215,7 +274,7 @@ export default function ResourcesPage() {
                 </div>
                 <div className="p-7 md:p-10">
                   <h3 className="text-2xl font-black tracking-tight text-q-ink">{v.title}</h3>
-                  <p className="mt-3 text-lg leading-relaxed text-q-gray-600">{v.text}</p>
+                  <p className="mt-3 text-lg leading-relaxed text-q-gray-600">{brand(v.text)}</p>
                 </div>
               </Link>
             ))}
@@ -232,20 +291,22 @@ export default function ResourcesPage() {
           </div>
         </section>
 
-        {/* Capability overviews */}
+        {/* Platform pages */}
         <section>
-          <SectionHead id="capability-overviews" label="Capability overviews" />
+          <SectionHead id="platforms" label="How it fits your platform" />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {capabilityOverviews.map((item) => (
+            {platformPages.map((item) => (
               <Link key={item.partner} href={item.href} className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_70px_rgba(0,0,0,0.08)]">
                 <div className="flex h-32 items-center justify-center border-b border-black/[0.06] bg-q-panel">
                   <Image src={item.logo} alt={item.partner} width={320} height={40} className="h-8 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-lg font-black leading-snug text-q-ink">Trusted data for {item.partner}</h3>
-                  <p className="mt-2.5 flex-1 text-[15px] leading-relaxed text-q-gray-600">{brand(item.text)}</p>
+                  <h3 className="text-lg font-black leading-snug text-q-ink">
+                    <QBricksText /> with {item.partner}
+                  </h3>
+                  <p className="mt-2.5 flex-1 text-[15px] leading-relaxed text-q-gray-600">{item.text}</p>
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-q-ink transition-colors group-hover:text-q-brand-deep">
-                    Read the overview <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    See who does what <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
               </Link>
@@ -253,30 +314,37 @@ export default function ResourcesPage() {
           </div>
         </section>
 
-        {/* FAQ */}
+        {/* Questions: the plain glossary of the site */}
         <section className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <SectionHead id="faq" label="FAQ" />
+            <SectionHead id="faq" label="Questions, in plain words" />
           </div>
           <div className="divide-y divide-black/[0.08] border-y border-black/[0.08]">
-            {faqs.map(({ id, question, answer }) => (
-              <details key={id} className="group py-5 [&_summary::-webkit-details-marker]:hidden">
+            {faqs.map(({ id, question, answer, link }) => (
+              <details key={id} id={id} className="group scroll-mt-28 py-5 [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-black text-q-ink">
                   <span>{brand(question)}</span>
                   <Plus className="h-5 w-5 shrink-0 text-q-brand-ember transition-transform duration-300 group-open:rotate-45" />
                 </summary>
-                <p className="mt-3 max-w-2xl leading-relaxed text-q-gray-600">{brand(answer)}</p>
+                {answer.map((paragraph) => (
+                  <p key={paragraph} className="mt-3 max-w-2xl leading-relaxed text-q-gray-600">
+                    {brand(paragraph)}
+                  </p>
+                ))}
+                {link && (
+                  <p className="mt-4">
+                    <Link href={link.href} className={textLink}>
+                      {link.label} <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </p>
+                )}
               </details>
             ))}
           </div>
         </section>
-
-        <div className="text-center">
-          <Link href="/contact" className="btn-primary">
-            Request a demo <ArrowRight className="h-5 w-5" />
-          </Link>
-        </div>
       </div>
+
+      <ClosingCta secondary />
     </main>
   );
 }

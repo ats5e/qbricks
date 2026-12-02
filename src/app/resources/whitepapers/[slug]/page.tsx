@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { whitepaperImage, whitepapers } from "../data";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { clip, pageMeta } from "@/lib/seo";
+import { CTA } from "@/lib/story";
 
 export function generateStaticParams() {
   return whitepapers.map(({ slug }) => ({ slug }));
@@ -70,8 +72,8 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ slu
               <p className="mt-7 max-w-2xl text-lg leading-relaxed text-q-gray-700">{brand(paper.standfirst)}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <DownloadButton href={paper.pdf} />
-                <Link href="/contact" className="btn-secondary">
-                  Request a demo <ArrowRight className="h-4 w-4" />
+                <Link href={CTA.href} className="btn-secondary">
+                  {CTA.label} <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
@@ -110,7 +112,7 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ slu
           </div>
 
           {/* Solution */}
-          <div className="relative mt-16 overflow-hidden rounded-[2rem] border border-q-brand/25 bg-gradient-to-br from-[#f5e9e9]/80 to-transparent p-8 md:p-12">
+          <div className="relative mt-16 overflow-hidden rounded-[2rem] border border-q-brand/25 bg-white p-8 md:p-12">
             <div className="relative max-w-4xl">
               <h2 className="h-sub">
                 {brand(paper.solutionTitle)}
@@ -119,20 +121,22 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ slu
             </div>
           </div>
 
-          {/* Pull quote + CTA */}
+          {/* Pull quote and download */}
           <div className="mt-16 text-center">
             <p className="mx-auto max-w-4xl h-sub">
               “{paper.quote}”
             </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <div className="mt-8 flex flex-col items-center justify-center gap-6 sm:flex-row">
               <DownloadButton href={paper.pdf} large />
-              <Link href="/resources" className="btn-secondary">
-                More resources
+              <Link href="/resources" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">
+                Browse all resources <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
         </div>
       </section>
+
+      <ClosingCta />
     </main>
   );
 }

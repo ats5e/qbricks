@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { insights, insightImage } from "../data";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { clip, pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -64,7 +65,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <section className="bg-white pb-16 pt-12 md:pb-24 md:pt-14 lg:pb-32 lg:pt-16">
+      <section className="bg-white pb-16 pt-12 md:pb-20 md:pt-14 lg:pt-16">
         <div className="container-x">
           <div className="max-w-3xl space-y-14">
             {insight.sections.map((section) => (
@@ -78,22 +79,21 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
               </div>
             ))}
 
-            <div className="relative overflow-hidden rounded-[2rem] border border-q-brand/25 bg-gradient-to-br from-[#f5e9e9]/80 to-transparent p-8 md:p-10">
+            <div className="relative overflow-hidden rounded-[2rem] border border-q-brand/25 bg-white p-8 md:p-10">
               <p className="text-xs text-q-brand-deep font-medium">The takeaway</p>
               <p className="mt-3 text-2xl font-black leading-snug tracking-tight text-q-ink md:text-3xl">{brand(insight.takeaway)}</p>
             </div>
 
-            <div className="flex flex-col gap-4 sm:flex-row">
-              <Link href="/contact" className="btn-primary">
-                Request a demo <ArrowRight className="h-5 w-5" />
+            <p>
+              <Link href="/resources" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">
+                Browse all resources <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/resources" className="btn-secondary">
-                More resources
-              </Link>
-            </div>
+            </p>
           </div>
         </div>
       </section>
+
+      <ClosingCta />
     </main>
   );
 }
