@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { InfiniumLockup } from "@/components/ui/InfiniumLockup";
 import { brand } from "@/components/ui/QBricksText";

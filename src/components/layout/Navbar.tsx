@@ -29,10 +29,6 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
-
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:pt-4">
       <div className="mx-auto w-full max-w-6xl">
@@ -43,7 +39,7 @@ export function Navbar() {
               : "border-black/[0.06] bg-black/[0.03] backdrop-blur-xl"
           }`}
         >
-          <Link href="/" className="group flex shrink-0 items-center" aria-label="QBricks home">
+          <Link href="/" onClick={() => setMobileMenuOpen(false)} className="group flex shrink-0 items-center" aria-label="QBricks home">
             <Logo height={22} className="transition-transform group-hover:scale-[1.03]" />
           </Link>
 

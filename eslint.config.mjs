@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Not site source: the static export, reference material, static assets and the video project.
+    ".next-export/**",
+    "Context/**",
+    "collateral/**",
+    "public/**",
+    "video/**",
   ]),
 ]);
 
