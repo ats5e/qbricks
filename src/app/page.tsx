@@ -93,7 +93,7 @@ const useCases = [
   { id: "kyc", label: "KYC", outcome: "Faster onboarding, a reliable single view and a clean audit trail." },
   { id: "fraud", label: "Fraud and financial crime", outcome: "Stronger detection, fewer false positives and a clear audit trail." },
   { id: "mdm", label: "Master data", outcome: "Customer intelligence and cross-sell built on a single view you can trust." },
-  { id: "credit-risk", label: "Credit and ESG risk", outcome: "Defensible risk models and reporting, with the audit trail built in." },
+  { id: "credit-risk", label: "Credit risk", outcome: "Defensible risk models and reporting, with the audit trail built in." },
 ];
 
 const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
@@ -236,10 +236,10 @@ export default function Home() {
             </div>
           </div>
 
-          <ul className="mt-14 flex flex-wrap items-center justify-center gap-x-10 gap-y-6 lg:justify-between">
+          <ul className="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-6 lg:flex-nowrap lg:justify-between lg:gap-x-6">
             {logos.map((logo) => (
-              <li key={logo.name} className="flex h-10 items-center opacity-80 grayscale">
-                <Image src={logo.src} alt={logo.name} width={220} height={56} className={`w-auto object-contain ${logo.cls}`} />
+              <li key={logo.name} className="flex h-10 min-w-0 items-center opacity-80 grayscale lg:shrink">
+                <Image src={logo.src} alt={logo.name} width={220} height={56} className={`w-auto max-w-full object-contain ${logo.cls}`} />
               </li>
             ))}
           </ul>

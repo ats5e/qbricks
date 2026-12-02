@@ -6,7 +6,7 @@ const OG_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: "QBricks
 export function clip(text: string, max = 155) {
   if (text.length <= max) return text;
   const cut = text.slice(0, max - 1);
-  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:.–-]+$/, "")}…`;
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:.\u2013-]+$/, "")}…`;
 }
 
 // Per-page metadata: title, description, canonical URL and matching share
