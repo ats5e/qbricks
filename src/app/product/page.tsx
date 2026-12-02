@@ -16,7 +16,8 @@ export const metadata = pageMeta({
 
 // Depth for each step, in plain words. Wording and sources follow
 // Context/website-overhaul-dec-2026/STRATEGY.md section 3; nothing here goes further than its source.
-// The top-layer sentence of each step comes from STEPS in src/lib/story.ts.
+// The top-layer sentence of each step (STEPS in src/lib/story.ts) is shown once, in the picture above;
+// each step section opens with its depth, not the summary again.
 const depth = [
   {
     heading: "It starts with the systems you already record your data in.",
@@ -28,7 +29,7 @@ const depth = [
       },
       {
         title: "Two ways in",
-        text: "Directly from the system of record, with nothing in between, or from a governed database you already land data in. Either way, every record is processed and governed in the same way.",
+        text: "Directly from the system of record, or from a governed database you already land data in. Either way, every record is processed and governed in the same way.",
       },
     ],
   },
@@ -51,8 +52,8 @@ const depth = [
     ],
   },
   {
-    heading: "Pipelines built from the rules, not by hand.",
-    intro: "How the pipelines are built, what a data product carries, and what agents may change:",
+    heading: "Pipelines generated from the rules you agreed.",
+    intro: "How the pipelines are built, what a data product carries, and what the agents inside QBricks do:",
     points: [
       {
         title: "The ETL layer",
@@ -60,11 +61,11 @@ const depth = [
       },
       {
         title: "Built from metadata",
-        text: "Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines. Each data product carries its contract, its quality score and its lineage: the record of where the data came from and what was done to it.",
+        text: "Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines. Each data product carries its rules, as a data contract, its quality score and its history, known as lineage: the record of where the data came from and what was done to it.",
       },
       {
-        title: "What agents inside QBricks may change",
-        text: "Nothing on their own. Agents help with the metadata work: they propose improvements to metadata and quality rules, while isolated from your data. A person approves every change.",
+        title: "The agents inside QBricks",
+        text: "QBricks has agents built in. They help with the metadata work: they propose improvements to metadata and quality rules, while isolated from the data lake. A person approves every change.",
       },
     ],
   },
@@ -74,7 +75,7 @@ const depth = [
     points: [
       {
         title: "Into your data platform",
-        text: "As tables in open formats (Delta and Iceberg), so they stay portable, in Databricks, Microsoft Fabric or Snowflake. They are registered in your governance catalog, the place your organisation lists and controls its data, such as Unity Catalog on Databricks.",
+        text: "As tables in open formats (Delta and Iceberg), so they stay portable, in Databricks, Microsoft Fabric or Snowflake. They are registered in your governance catalogue, the place your organisation lists and controls its data, such as Unity Catalog on Databricks.",
       },
       {
         title: "Into your own database",
@@ -101,7 +102,7 @@ const onTheData = [
     label: "Agents",
     href: "/product/agents",
     title: "Agents that work on governed data, not around it",
-    text: "Build agents of your own on the data QBricks delivers, or connect the agent platforms you already use. The page also introduces the crew of agents inside QBricks.",
+    text: "Build agents of your own on the data QBricks delivers, connect the agent platforms you already use, or put the agents built into QBricks to work.",
     link: "Read about agents",
   },
 ];
@@ -137,10 +138,10 @@ export default function ProductPage() {
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
               <p className="eyebrow mb-3">The four steps</p>
-              <h2 className="h-section">From your systems of record to your AI teams.</h2>
+              <h2 className="h-section">What happens at each step.</h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              A data product is a clean, approved data set that carries its rules, quality score and history. With <QBricksText />, a new one reaches your AI team in hours, not months of waiting on pipelines. That is what the hours measure: the time to a new data product, in place of the wait for pipelines built by hand. Streaming is how changes arrive after that: as they land, in place of a nightly batch.
+              A data product is a clean, approved data set that carries its rules, quality score and history. The hours in our claim are the time to a new data product for your AI team, in place of months of waiting on pipelines. That is our stated aim, not a measured result at a client. After that, changes stream in as they land, in place of a nightly batch.
             </p>
           </div>
           <div className="mt-12">
@@ -149,7 +150,7 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {/* One section per step: the plain sentence first, then the depth */}
+      {/* One section per step: straight to the depth. The plain sentence is in the picture above. */}
       {depth.map((step, index) => (
         <section key={STEPS[index].name} id={STEPS[index].name.toLowerCase()} className="section-y-sm scroll-mt-24 border-b border-black/5 bg-white">
           <div className="container-x">
@@ -161,8 +162,7 @@ export default function ProductPage() {
                 <h2 className="h-sub">{step.heading}</h2>
               </div>
               <div className="lg:pt-1">
-                <p className="text-lg leading-relaxed text-q-gray-700">{brand(STEPS[index].text)}</p>
-                <p className="mt-8 font-semibold leading-relaxed text-q-ink">{step.intro}</p>
+                <p className="text-lg font-semibold leading-relaxed text-q-ink">{brand(step.intro)}</p>
                 <dl className="mt-4 divide-y divide-black/10 border-y border-black/10">
                   {step.points.map((point) => (
                     <div key={point.title} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[11rem_minmax(0,1fr)]">
@@ -214,7 +214,7 @@ export default function ProductPage() {
               <h2 className="h-section">What you can run on the data.</h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              Machine learning and agents are two things you can run on the data <QBricksText /> delivers, alongside the models and agent platforms you already use. These are not the agents in step 3. Those sit inside <QBricksText /> and only help with metadata, with a person approving every change. The agents here are yours, working on data that has already been checked.
+              Machine learning and agents are two things you can run on the data <QBricksText /> delivers, alongside the models and agent platforms you already use. The agents here are yours, working on data that has already been checked. The agents in step 3 are different: they sit inside <QBricksText /> and help with the work of keeping data governed, such as metadata and quality rules.
             </p>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
@@ -233,7 +233,7 @@ export default function ProductPage() {
           </div>
           <p className="mt-10">
             <Link href="/resources/10-reasons-why" className={textLink}>
-              Watch the 10 reasons video <ArrowRight className="h-4 w-4" />
+              Watch the video: 10 reasons why <QBricksText /> <ArrowRight className="h-4 w-4" />
             </Link>
           </p>
         </div>

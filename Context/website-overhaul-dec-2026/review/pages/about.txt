@@ -1,0 +1,46 @@
+Route /about/
+[Browser tab title] About | QBricks
+[Meta description] QBricks is a streaming data management platform, developed and owned by Infinium Consulting B.V., based in Amsterdam.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+[Image: QBricks logo]
+
+[Graphic: Infinium faceted glass cube mark]
+Infinium
+
+# The people behind QBricks.
+
+QBricks is a streaming data management platform: it turns the data in your systems of record into governed data products for AI, in hours, not months, on far less compute.
+
+[button] Request a demo 
+
+----- section -----
+
+Our mission
+
+## The right data, fast, to accelerate AI adoption.
+
+In most organisations the right data takes months to reach the people building models. We built QBricks for banks and financial institutions to remove that wait: governed data, ready for your AI teams in hours, not months of waiting on pipelines, on far less compute.
+
+See the use cases 
+
+----- section -----
+
+[Graphic: Infinium faceted glass cube mark]
+Infinium
+Part of Infinium
+
+## Developed and owned by Infinium.
+
+QBricks is developed and owned by Infinium Consulting B.V., based in Amsterdam. Infinium delivers the data, AI and transformation programmes that QBricks was built to accelerate.
+
+Visit Infinium 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo [button] See how it works

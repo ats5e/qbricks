@@ -1,0 +1,95 @@
+Route /resources/cost-calculator/
+[Browser tab title] Cost calculator: model the saving on your own numbers | QBricks
+[Meta description] An illustrative calculator for four cost lines an organisation carries to keep data fit for use. Enter your own figures. Savings shown are gross and leave out the QBricks fee.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Illustrative cost calculator
+
+# Model the saving on your own numbers.
+
+Keeping data fit for use costs an organisation in four places. Put your own figures in each and see what moving that work to QBricks could change.
+
+These numbers are indicative and illustrative only. Actual results may vary depending on a client's individual environment. Savings shown are gross: they leave out the QBricks fee.
+
+Go to the calculator 
+
+----- section -----
+
+## The four cost lines
+
+What each one costs today, and what changes when the work moves to QBricks.
+
+01
+
+### Data remediation team
+
+Today
+
+A standing team you pay every month. Analysts and data stewards triage, reconcile and fix quality exceptions by hand. Backlogs grow faster than they clear.
+
+Cost driver: number of FTE × loaded cost per FTE
+
+With QBricks
+
+Every record is checked against its data contract, the rules you agreed in advance, before it lands. Anything that fails is stopped and shown to a person. Quality is enforced as the data comes in, not after, so the people who fixed exceptions by hand can move to other work.
+
+What the calculator counts: Remediation team cost reduced
+
+02
+
+### Pipeline build and engineering
+
+Today
+
+Data engineers hand-build remediation and reconciliation pipelines for each source and each rule. Build cycles are long and day rates are high.
+
+Cost driver: person-weeks × day rate
+
+With QBricks
+
+QBricks builds the pipelines automatically, not by hand. The rules are written once, in the data contract, and the pipelines are generated from them.
+
+What the calculator counts: Hand-built engineering avoided (one-off and ongoing)
+
+03
+
+### Build and processing compute
+
+Today
+
+Quality jobs spin up dedicated clusters and scan full data sets again on every run.
+
+Cost driver: cost per run × runs per year
+
+With QBricks
+
+Pipeline work runs on EOS, the engine inside QBricks, on one machine in place of a cluster. After the first load it moves only what has changed. Up to 85% less compute per job moved to EOS (our estimate).
+
+What the calculator counts: Processing compute reduced
+
+04
+
+### Ongoing compute and maintenance
+
+Today
+
+Pipelines, clusters and rules need constant upkeep: re-runs, uptime, version maintenance. Every rule change is an engineering ticket.
+
+Cost driver: run and maintain cost per year
+
+With QBricks
+
+The engine runs as a container inside your environment. A rule change is a change to the data contract, approved by a person, not a pipeline re-engineered by hand.
+
+What the calculator counts: Run and maintain cost reduced
+
+----- section calculator -----
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

@@ -11,16 +11,15 @@ const content: CapabilityContent = {
   builtFor:
     "Databricks is built to host, analyse and serve coherent data at scale.",
   deliver:
-    "Each data product is published as open Delta and Iceberg tables and registered in Unity Catalog, the Databricks governance catalog, through its open APIs. It can also be delivered to your own database.",
+    "Each data product is published as open Delta and Iceberg tables and registered in Unity Catalog, the Databricks governance catalogue, through its open APIs. It can also be delivered to your own database.",
   keptFor:
-    "Your Databricks compute stays free for what it is for: analytics, ML and AI.",
+    "Your Databricks compute stays free for what it is for: analytics, machine learning and AI.",
   fits: {
-    title: "Built to work with Databricks, not around it.",
     qbricksHandles: [
-      "Connecting to systems of record and creating governed data contracts in the Open Data Contract Standard (ODCS) format",
-      "Cleaning, validation and ODCS enforcement",
-      "Data products, lineage and agentic metadata",
-      "Local, low-cost compute",
+      "Connecting to your systems of record",
+      "Checking every record against its data contract",
+      "Building the pipelines and the data products",
+      "Running that work on low-cost compute",
     ],
     partnerHandles: [
       "Lakehouse hosting and cataloguing at scale",
@@ -29,7 +28,7 @@ const content: CapabilityContent = {
       "Machine learning and generative AI (Mosaic AI)",
     ],
     complementary:
-      "Where Databricks hosts, analyses and serves, QBricks prepares and governs what it works from, so the two are complementary, never competing.",
+      "Where Databricks hosts, analyses and serves, QBricks prepares and governs what it works from.",
   },
   cards: [
     {
@@ -44,7 +43,7 @@ const content: CapabilityContent = {
 };
 
 export const metadata = pageMeta({
-  title: "QBricks with Databricks",
+  title: "QBricks works with Databricks",
   description: capabilityIntro(content),
   path: "/resources/qbricks-databricks",
   absolute: true,

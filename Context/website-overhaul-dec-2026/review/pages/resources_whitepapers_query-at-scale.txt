@@ -1,0 +1,69 @@
+Route /resources/whitepapers/query-at-scale/
+[Browser tab title] Why querying enterprise data at scale should not cost a fortune | QBricks
+[Meta description] Financial institutions have never held more data, and have never been more reluctant to query it. Modern data management solutions encourage you to put…
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Resources/White paper
+
+# Why querying enterprise data at scale should not cost a fortune.
+
+Financial institutions have never held more data, and have never been more reluctant to query it. Modern data management solutions encourage you to put your data in their platform and then charge you compute to query it, so every full-population screen, multi-year link analysis and supervisory replay carries a visible, variable bill. This paper explains why querying 1 TB and more in seconds is an operating condition for financial services, and how QBricks delivers it for a fixed, containerised fee.
+
+Download the white paper[button] Request a demo 
+
+1TB+
+
+interactive query target for screening, link analysis and replay
+
+10s
+
+euro instant payment window that screening has to keep pace with
+
+€0
+
+marginal cost of a query on a QBricks container
+
+----- section -----
+
+## Why current platforms make institutions ration the question
+
+01
+
+### Queries are rationed
+
+Teams sample, pre-aggregate or restrict look-back windows to protect budgets: exactly the shortcuts that break full-population screening and lineage replay.
+
+02
+
+### Cost is unpredictable
+
+A sanctions list change, a market event or a supervisory request produces a compute spike nobody budgeted for, so the controls that matter most are the ones finance pushes back on.
+
+03
+
+### Duplication multiplies the bill
+
+Each use case builds its own pipeline and its own copy of the data, and every copy is re-scanned by every job that touches it.
+
+04
+
+### Governance gets charged twice
+
+Quality checks, lineage capture and reconciliation are themselves compute jobs. Platforms that meter compute make good governance more expensive than bad governance.
+
+## A fixed, containerised fee for querying at scale
+
+QBricks removes the variable from the equation. Its query and ingestion engine runs as a container inside your environment, including on local compute where residency demands it, for a fixed, containerised fee. Capacity is sized once, to the estate, and the price does not move with the number of queries run, the terabytes scanned or the day of the month. Data lands incrementally under an ODCS data contract, so full-population queries read a single governed estate that is already clean, deduplicated and lineaged. The container inherits the host platform's identity, encryption and access controls, and data never leaves your tenancy. When the marginal cost of a question is zero, the sanctions team screens everyone every time, the fraud team joins five years instead of ninety days, and the data office answers the supervisor on the spot.
+
+“When every query has a price, the first casualty is the query that matters most.”
+
+Download the white paperBrowse all resources 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

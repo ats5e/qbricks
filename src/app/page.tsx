@@ -24,12 +24,12 @@ const pillars = [
   },
   {
     title: "A compute bill you can forecast",
-    text: "The same pipeline work runs on one machine in place of a cluster. We estimate up to 85% less compute, the processing power you pay for, on each job you move to EOS. Your compute bill becomes one committed line item. The QBricks fee is separate.",
+    text: "The same pipeline work runs on one machine in place of a cluster. We estimate up to 85% less compute, the processing power you pay for, on each job you move to EOS. The compute bill for that pipeline work becomes one committed line item. These figures are compute only: the QBricks fee is separate.",
     link: { label: "Open the calculator", href: "/resources/cost-calculator" },
   },
   {
     title: "Governed from the start",
-    text: "Governed means every record is checked and every decision is recorded. Each data product carries its contract, quality score and lineage, so models and agents work on approved data, and Risk, Compliance and Internal Audit can see what happened to it.",
+    text: "Governed means every record is checked and every decision is recorded. Each data product carries its rules (the data contract), its quality score and its history (lineage), so models and agents work on approved data, and Risk, Compliance and Internal Audit can see what happened to it.",
   },
 ];
 
@@ -86,14 +86,14 @@ const logos = [
   { name: "Quantexa", src: "/assets/partners/Quantexa-dark.png", cls: "h-6 max-w-[8rem]" },
 ];
 
-// Labels and outcomes as on /solutions (src/components/interactive/UseCases.tsx).
+// Labels and aims as on /solutions (src/components/interactive/UseCases.tsx).
 const useCases = [
-  { id: "pkyc", label: "Perpetual KYC and AMLR", outcome: "Reviews triggered by risk, not the calendar, on current, traceable data." },
-  { id: "aml", label: "AML", outcome: "Fewer false positives, defensible investigations and lower cost." },
-  { id: "kyc", label: "KYC", outcome: "Faster onboarding, a reliable single view and a clean audit trail." },
-  { id: "fraud", label: "Fraud and financial crime", outcome: "Stronger detection, fewer false positives and a clear audit trail." },
-  { id: "mdm", label: "Master data", outcome: "Customer intelligence and cross-sell built on a single view you can trust." },
-  { id: "credit-risk", label: "Credit risk", outcome: "Defensible risk models and reporting, with the audit trail built in." },
+  { id: "pkyc", label: "Perpetual KYC and AMLR", aim: "Reviews triggered by risk, not the calendar, on current, traceable data." },
+  { id: "aml", label: "AML", aim: "Fewer false positives, defensible investigations and lower cost." },
+  { id: "kyc", label: "KYC", aim: "Faster onboarding, a reliable single view and a clean audit trail." },
+  { id: "fraud", label: "Fraud and financial crime", aim: "Stronger detection, fewer false positives and a clear audit trail." },
+  { id: "mdm", label: "Master data", aim: "Customer intelligence and cross-sell built on a single view you can trust." },
+  { id: "credit-risk", label: "Credit risk", aim: "Defensible risk models and reporting, with the audit trail built in." },
 ];
 
 const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
@@ -160,7 +160,7 @@ export default function Home() {
               </h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              EOS does the work: it takes the data in, builds the pipelines and runs the queries. These are the figures from our own test runs, each with the conditions it was measured under.
+              EOS does the work: it takes the data in, builds the pipelines and runs the queries. Three of these figures come from our own test runs, each with the conditions it was measured under. The fourth is our estimate.
             </p>
           </div>
 
@@ -185,7 +185,7 @@ export default function Home() {
 
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-2xl text-sm leading-relaxed text-q-gray-600">
-              Our own batch tests of engine speed, not delivery time at a client. Not independently audited, and not comparable to published TPC results. Figures are compute only. Cost savings are subject to the <QBricksText /> gain share and are not shown here.
+              These are our own batch tests of engine speed. They do not measure delivery time at a client: &ldquo;in hours, not months&rdquo; is our stated aim, not a measured result. Not independently audited, and not comparable to published TPC results. Figures are compute only. Cost savings are subject to the <QBricksText /> gain share and are not shown here.
             </p>
             <Link href="/eos#benchmarks" className={`${textLink} shrink-0`}>
               Read the benchmarks <ArrowRight className="h-4 w-4" />
@@ -236,7 +236,10 @@ export default function Home() {
             </div>
           </div>
 
-          <ul className="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-6 lg:flex-nowrap lg:justify-between lg:gap-x-6">
+          <p className="mt-14 text-center text-sm text-q-gray-600">
+            Platforms and tools <QBricksText /> works with.
+          </p>
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-6 lg:flex-nowrap lg:justify-between lg:gap-x-6">
             {logos.map((logo) => (
               <li key={logo.name} className="flex h-10 min-w-0 items-center opacity-80 grayscale lg:shrink">
                 <Image src={logo.src} alt={logo.name} width={220} height={56} className={`w-auto max-w-full object-contain ${logo.cls}`} />
@@ -254,7 +257,7 @@ export default function Home() {
               <p className="eyebrow mb-3">Use cases</p>
               <h2 className="h-section">What banks can use it for.</h2>
               <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                The same four steps, pointed at the data behind the work a bank has to get right.
+                The same four steps, pointed at the data behind the work a bank has to get right. The aim in each case is listed here.
               </p>
               <p className="mt-6">
                 <Link href="/solutions" className={textLink}>
@@ -270,7 +273,7 @@ export default function Home() {
                     className="group grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[13rem_minmax(0,1fr)_auto] sm:items-baseline"
                   >
                     <span className="font-black leading-tight tracking-tight text-q-ink transition-colors group-hover:text-q-brand-deep">{uc.label}</span>
-                    <span className="text-[15px] leading-relaxed text-q-gray-600">{uc.outcome}</span>
+                    <span className="text-[15px] leading-relaxed text-q-gray-600">{uc.aim}</span>
                     <ArrowRight className="hidden h-4 w-4 self-center text-q-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-q-brand-deep sm:block" />
                   </Link>
                 </li>

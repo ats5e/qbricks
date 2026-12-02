@@ -1,0 +1,113 @@
+Route /resources/qbricks-fabric/
+[Browser tab title] QBricks with Microsoft Fabric
+[Meta description] QBricks turns the data in your systems of record into governed data products and lands them in Microsoft Fabric, ready for Power BI and Copilot, in hours, not months of pipeline building.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Integrations
+
+[Image: Microsoft Fabric]
+
+# QBricks works with Microsoft Fabric.
+
+QBricks turns the data in your systems of record into governed data products and lands them in Microsoft Fabric, ready for Power BI and Copilot, in hours, not months of pipeline building.
+
+A data product is a clean, approved data set that carries its rules, quality score and history. Nothing is ripped out: Fabric keeps doing what it does today.
+
+[button] Request a demo [button] See how it works
+
+----- section who-does-what -----
+
+Who does what
+
+## Built to work with Fabric, not around it.
+
+QBricks does not replace any part of Fabric. The pipeline work you choose moves to EOS, the engine inside QBricks, and everything else stays where it is.
+
+Where Fabric stores, serves and analyses, QBricks prepares and governs what it works from, so the two are complementary, never competing.
+
+### QBricks handles
+
+Connecting to systems of record and creating governed data contracts in the Open Data Contract Standard (ODCS) format
+
+Cleaning, validation and ODCS enforcement
+
+Data products, lineage and agentic metadata
+
+Local, low-cost compute
+
+### Fabric handles
+
+OneLake storage, shortcuts and mirroring
+
+Power BI with Direct Lake
+
+Real-Time Intelligence and eventstreams
+
+Copilot and AI experiences
+
+----- section -----
+
+Why it helps
+
+## Fabric works best on data that is already checked.
+
+Microsoft Fabric is built to unify storage, BI and AI on one SaaS foundation. It works best when the data that reaches it is already clean, consistent and agreed. In most organisations, getting it there takes months of pipelines built by hand. QBricks takes on that part.
+
+----- section how-it-works -----
+
+How it works
+
+## From your systems of record to Microsoft Fabric, in four steps.
+
+The first three steps are the same wherever the data is going. The rules in step two are ones you agree in advance, written down as a data contract. Only the last step changes with the platform.
+
+1
+
+### Connect
+
+QBricks connects to your systems of record, such as core banking and payments, and streams changes as they land.
+
+2
+
+### Check
+
+Every record is checked against rules you agreed in advance. Anything that fails is stopped and shown to a person.
+
+3
+
+### Build
+
+QBricks builds the pipelines automatically from those rules, not by hand, and produces data products: clean, approved data sets.
+
+4
+
+### Deliver to Fabric
+
+Each data product lands as open Delta Parquet in OneLake, where Fabric stores its data. It is the format Fabric reads natively, so Power BI reads it in Direct Lake mode with no import and no translation.
+
+----- section -----
+
+In more detail
+
+## Where the work runs, who governs what, and what format the data is in.
+
+### Where the work runs
+
+The pipeline work runs on EOS: one machine in place of a cluster, and it can run on compute you already own. The engine runs as a container inside your environment, and data never leaves your tenancy. Your Fabric capacity stays free for what it is for: Power BI, Real-Time Intelligence and Copilot.
+
+### Governance, end to end
+
+QBricks checks quality and meaning as data is created. Fabric governs discovery and access as data is consumed, through domains, workspaces and Purview. The data is trusted by the time it lands in OneLake, and controlled once it is there.
+
+### Open by default
+
+Delta Parquet is an open format, so your data stays portable: readable by Fabric today and by anything else tomorrow.
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

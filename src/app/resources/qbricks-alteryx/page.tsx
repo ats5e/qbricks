@@ -15,12 +15,11 @@ const content: CapabilityContent = {
   keptFor:
     "Your analysts start from governed data, so their time goes on analysis and automation, not on cleaning the same sources again.",
   fits: {
-    title: "Built to work with Alteryx, not around it.",
     qbricksHandles: [
-      "Connecting to systems of record and creating governed data contracts in the Open Data Contract Standard (ODCS) format",
-      "Cleaning, validation and ODCS enforcement",
-      "Data products, lineage and agentic metadata",
-      "Local, low-cost compute",
+      "Connecting to your systems of record",
+      "Checking every record against its data contract",
+      "Building the pipelines and the data products",
+      "Running that work on low-cost compute",
     ],
     partnerHandles: [
       "Self-service prep and blending",
@@ -29,7 +28,7 @@ const content: CapabilityContent = {
       "Reporting and regulatory delivery",
     ],
     complementary:
-      "Where Alteryx empowers the analyst, QBricks governs the enterprise source the workflow starts from, so the two are complementary, never competing.",
+      "Where Alteryx lets analysts prepare and analyse data, QBricks prepares and governs what they work from.",
   },
   cards: [
     {
@@ -44,7 +43,7 @@ const content: CapabilityContent = {
 };
 
 export const metadata = pageMeta({
-  title: "QBricks with Alteryx",
+  title: "QBricks works with Alteryx",
   description: capabilityIntro(content),
   path: "/resources/qbricks-alteryx",
   absolute: true,

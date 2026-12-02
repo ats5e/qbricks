@@ -16,16 +16,16 @@ type UseCase = {
 const cases: UseCase[] = [
   {
     id: "pkyc",
-    label: "Perpetual KYC (pKYC) and AMLR",
-    pain: "The EU AML Regulation (AMLR) applies from 10 July 2027. KYC becomes continuous: event-driven reviews must update the customer record, and supervisors will ask for the data behind every decision.",
-    help: "QBricks streams every owner, sanctions and transaction change as it lands, checks it against rules you agree in advance, written down as a data contract in the Open Data Contract Standard (ODCS), and recomputes only the customers affected. The engine runs as a container inside your environment, and data never leaves your tenancy.",
+    label: "Perpetual KYC and AMLR",
+    pain: "The EU AML Regulation (AMLR) applies from 10 July 2027. Know your customer (KYC) checks become continuous: reviews are triggered by events, not the calendar, and must update the customer record. Supervisors will ask for the data behind every decision.",
+    help: "QBricks streams every owner, sanctions and transaction change as it lands, in place of a nightly batch. Each change is checked against rules you agree in advance, written down as a data contract, and only the customers affected are recomputed. The engine runs as a container (a self-contained package of software) inside your own environment, and your data does not leave it.",
     aim: "Reviews triggered by risk, not the calendar, on current, traceable data.",
   },
   {
     id: "aml",
     label: "AML",
-    pain: "Alerts and investigations are only as good as the data feeding them. Poor matching and ungoverned data drive false positives.",
-    help: "QBricks checks every record against its data contract and keeps its lineage, so your monitoring tools work on data you can show to the regulator.",
+    pain: "Alerts and investigations are only as good as the data feeding them. Poor matching and unchecked data drive false positives.",
+    help: "Every record is checked against its data contract before it lands, and QBricks keeps its lineage: a record of where each figure came from. Your monitoring tools work on data you can show to the regulator.",
     aim: "Fewer false positives, defensible investigations and lower cost.",
     dataProducts: "/solutions/data-products#aml",
   },
@@ -33,29 +33,29 @@ const cases: UseCase[] = [
     id: "kyc",
     label: "KYC",
     pain: "Customer data is fragmented across systems, so keeping KYC current is costly and prone to error.",
-    help: "QBricks checks customer data from each system of record against its data contract and builds it into data products, each carrying its lineage. Client data is resolved by our partner, Quantexa.",
+    help: "QBricks brings customer data from each system of record together into data products, checked against the same agreed rules on the way in. Each one carries its history, so a reviewer can see where a customer's details came from.",
     aim: "Faster onboarding, a reliable single view and a clean audit trail.",
   },
   {
     id: "fraud",
     label: "Fraud and financial crime",
     pain: "Fraud signals sit in separate systems. Weak links between them mean missed patterns and inflated false positives.",
-    help: "QBricks shows hierarchy, linkages and complex relationships across your data, with full lineage. Entities are resolved by our partner, Quantexa.",
+    help: "QBricks shows how records in separate systems connect: the hierarchy, links and relationships across your data, such as which company owns which, with the lineage behind each one.",
     aim: "Stronger detection, fewer false positives and a clear audit trail.",
   },
   {
     id: "mdm",
     label: "Master data",
-    pain: "Traditional master data management (MDM) is brittle and loses the business context needed for customer intelligence.",
-    help: "QBricks holds the metadata (the description of your data and the rules it must meet) with the hierarchy, linkages and lineage behind each record, so master data keeps its context.",
+    pain: "Master data is the core record every system shares, such as customers and legal entities. Traditional master data management (MDM) is brittle and loses the business context needed for customer intelligence.",
+    help: "QBricks holds the metadata (the description of your data and the rules it must meet) with the hierarchy, links and lineage behind each record, so each customer record keeps what it is linked to. QBricks works with Quantexa for entity resolution: working out which records refer to the same person or company.",
     aim: "Customer intelligence and cross-sell built on a single view you can trust.",
     dataProducts: "/solutions/data-products#customer-360",
   },
   {
     id: "credit-risk",
     label: "Credit risk",
-    pain: "Credit risk depends on accurate, well-understood data with clear lineage. Regulators expect to see the working.",
-    help: "QBricks checks every input against its data contract and keeps its lineage, so risk teams can show where each figure came from.",
+    pain: "Credit risk depends on accurate, well-understood data with a clear record of where it came from. Regulators expect to see the working.",
+    help: "QBricks keeps every accepted and rejected record with the rule that decided it, so risk teams can show where each figure in a model or report came from.",
     aim: "Defensible risk models and reporting, with the audit trail built in.",
     dataProducts: "/solutions/data-products#credit-risk",
   },
@@ -82,7 +82,7 @@ export function UseCases() {
                         href={useCase.dataProducts}
                         className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline"
                       >
-                        See the data products <ArrowRight className="h-4 w-4" />
+                        See the sample data products <ArrowRight className="h-4 w-4" />
                       </Link>
                     </p>
                   )}

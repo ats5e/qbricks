@@ -1,9 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
 import { IngestFlow } from "@/components/interactive/IngestFlow";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+import { CTA, SECONDARY_CTA } from "@/lib/story";
 
 // Copy follows David's revised EOS page (28 Sept 2026). Ingestion figures follow the
 // Ingest Performance Report v3.2 (per TB, 29 Sept 2026), per David on 5 Oct 2026.
@@ -14,11 +17,13 @@ const fadeUp = {
   viewport: { once: true, margin: "-90px" },
 } as const;
 
+// Dec 2026 review: no figure, tile or table row changed. Labels only: "derived", "estimated",
+// "up to ... (our estimate)" and the hardware basis now sit beside the figures they qualify.
 // Query card and TPC footnote per David, 21 Oct 2026; query figures from his "EOS vs Spark" slide (25 Oct 2026).
 const heroStats = [
-  { label: "Ingestion", value: "50.6", unit: "s", detail: "per TB of raw CSV · €0.48 compute per TB" },
-  { label: "Complex pipeline builds", value: "14.5", unit: "s", detail: "866M records · full 22-query TPC-H suite*" },
-  { label: "Query", value: "266.7", unit: "s", detail: "1.81× Spark's speed · all 99 TPC\u2011DS queries at 1\u00a0TB*" },
+  { label: "Ingestion", value: "50.6", unit: "s", detail: "per TB of raw CSV · €0.48 compute per TB · single run on nine cloud machines" },
+  { label: "Complex pipeline builds", value: "14.5", unit: "s", detail: "866M records · full 22-query TPC-H-derived suite* · one machine" },
+  { label: "Query", value: "266.7", unit: "s", detail: "1.81× Spark's estimated speed · all 99 TPC\u2011DS\u2011derived queries at 1\u00a0TB*" },
 ];
 
 const benchmarks = [
@@ -26,19 +31,19 @@ const benchmarks = [
     kicker: "01 · Ingestion",
     tag: "CSV at scale",
     title: "1 TB of CSV ingested every 50.6 seconds. €0.48 compute per TB",
-    text: "Raw, uncompressed CSV turned into governed, query-ready data at 71 TB an hour. Measured on a 12.08 TB run of 86.6 BN records, with every table validated.",
+    text: "Raw, uncompressed CSV turned into governed, query-ready data at 71 TB an hour. Measured on a single 12.08 TB run of 86.6 BN records on nine cloud machines (576 vCPU), 29 Sept 2026, with every table validated.",
     range: ["0.0s", "50.6s per TB"],
     facts: [
-      { value: "12.08 TB", label: "Raw CSV, one run" },
+      { value: "12.08 TB", label: "Raw CSV, one run, nine machines" },
       { value: "86.6 BN", label: "Records" },
       { value: "€0.48", label: "Compute per TB" },
     ],
   },
   {
     kicker: "02 · Complex pipeline builds",
-    tag: "TPC-H SF100",
-    title: "866M records through the full TPC-H suite in 14.5 seconds",
-    text: "TPC-H is the industry-standard analytics benchmark: one retail schema and 22 fixed queries of joins, aggregations and sub-queries. There's no network shuffle or cluster tuning to hide behind, so the result shows pure engine efficiency.",
+    tag: "TPC-H-derived, SF100",
+    title: "866M records through the full TPC-H-derived suite in 14.5 seconds",
+    text: "Our workload is derived from TPC-H, the industry-standard analytics benchmark: one retail schema and 22 fixed queries of joins, aggregations and sub-queries. It ran on one machine. There's no network shuffle or cluster tuning to hide behind, so the result shows pure engine efficiency.",
     range: ["0.0s", "14.5s"],
     facts: [
       { value: "22", label: "Queries, fixed by spec" },
@@ -48,20 +53,20 @@ const benchmarks = [
   },
   {
     kicker: "03 · Query",
-    tag: "TPC-DS 1 TB",
-    title: "All 99 TPC-DS queries in 266.7 seconds, 1.81× Spark's speed",
-    text: "TPC-DS is the industry-standard decision-support benchmark: 99 complex queries of joins, aggregations and sub-queries. EOS finishes the full suite in just over half of Spark's estimated time (0.55×), 81% faster. Compiled Rust and no JVM mean less compute on every query.",
+    tag: "TPC-DS-derived, 1 TB",
+    title: "All 99 TPC-DS-derived queries in 266.7 seconds, 1.81× Spark's estimated speed",
+    text: "Our workload is derived from TPC-DS, the industry-standard decision-support benchmark: 99 complex queries of joins, aggregations and sub-queries. EOS finishes the full suite in just over half of Spark's estimated time (0.55×), 81% faster. The Spark time is an estimate, not a measured run. Compiled Rust and no JVM mean less compute on every query.",
     range: ["0.0s", "266.7s"],
     facts: [
       { value: "99", label: "Queries, best of two" },
-      { value: "1.81×", label: "Spark's speed" },
+      { value: "1.81×", label: "Spark's estimated speed" },
       { value: "9.5%", label: "Gain from table statistics" },
     ],
   },
 ];
 
 const nodeStats = [
-  { value: "−85", unit: "%", label: "Compute per migrated workload" },
+  { prefix: "up to", value: "−85", unit: "%", label: "Compute per migrated workload (our estimate)" },
   { value: "−90", unit: "%", label: "Cost per workload vs managed Spark" },
   { value: "1", unit: " VM", label: "32 vCPU / 64 GiB, ≈ $31/day, replaces the cluster (for pipelines)" },
 ];
@@ -78,7 +83,7 @@ const eosRows = [
   { label: "The work itself", tag: "remains", accent: false },
   { label: "Shuffle, replication, serialisation", tag: "removed", accent: true },
   { label: "Idle headroom, minimums, transfers", tag: "removed", accent: true },
-  { label: "Compute per migrated workload", tag: "−85%", accent: true },
+  { label: "Compute per migrated workload (our estimate)", tag: "up to −85%", accent: true },
 ];
 
 const features = [
@@ -89,8 +94,8 @@ const features = [
   { n: "05", t: "Capped compute cost", d: "The whole pipeline estate runs on one right-sized VM as a single committed line item. Compression also shrinks your lakehouse storage bill." },
   { n: "06", t: "Governed by design", d: "Every record is checked against an Open Data Contract Standard contract. Fully auditable, with a human in the loop." },
   { n: "07", t: "Python SDK", d: "Data science teams connect with a few lines of Python and pull governed data products in seconds, with no hand-built pipeline and no wait on engineering." },
-  { n: "08", t: "Best-in-class ingestion", d: "1 TB of raw CSV landed every 50.6 seconds, at €0.48 compute per TB. 86.6 BN records validated in a single 12 TB run." },
-  { n: "09", t: "Best-in-class pipeline builds", d: "Complex, multi-join pipelines over 866M records built in 14.5 seconds across the full TPC-H suite. Uses managed tables to deliver incremental changes." },
+  { n: "08", t: "Best-in-class ingestion", d: "1 TB of raw CSV landed every 50.6 seconds, at €0.48 compute per TB. 86.6 BN records ingested in a single 12 TB run on nine cloud machines, with all 8 tables validated." },
+  { n: "09", t: "Best-in-class pipeline builds", d: "Complex, multi-join pipelines over 866M records built in 14.5 seconds across the full TPC-H-derived suite, on one machine. Uses managed tables to deliver incremental changes." },
 ];
 
 const basis =
@@ -120,6 +125,16 @@ export function EosEngine() {
             Streaming data. No Spark. <span className="text-q-brand-deep">Low compute.</span>
           </motion.p>
 
+          {/* The single sitewide call to action (Dec 2026 overhaul). */}
+          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link href={CTA.href} className="btn-primary">
+              {CTA.label} <ArrowRight className="h-5 w-5" />
+            </Link>
+            <Link href={SECONDARY_CTA.href} className="btn-secondary">
+              {SECONDARY_CTA.label}
+            </Link>
+          </div>
+
           <motion.div {...fadeUp} transition={{ duration: 0.7, delay: 0.16 }} className="mx-auto mt-14 grid max-w-5xl gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
             {heroStats.map((stat) => (
               <a
@@ -138,11 +153,11 @@ export function EosEngine() {
           </motion.div>
 
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.18 }} className="mx-auto mt-4 max-w-5xl text-left text-xs leading-relaxed text-q-gray-500">
-            * Workloads derived from the TPC-H and TPC-DS benchmarks. Results are not audited and are not comparable to published TPC-H or TPC-DS results.
+            * Workloads derived from the TPC-H and TPC-DS benchmarks. Our own test runs. Results are not audited and are not comparable to published TPC-H or TPC-DS results.
           </motion.p>
 
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.2 }} className="mt-5 text-sm text-q-gray-500">
-            Benchmarked against recognised industry standards · Results available on request
+            Our own test runs on workloads derived from TPC-H and TPC-DS. Not independently audited.
           </motion.p>
 
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.24 }} className="mx-auto mt-10 max-w-2xl text-xl font-black leading-snug tracking-tight text-q-ink">
@@ -160,8 +175,11 @@ export function EosEngine() {
             From system of record to data product in minutes<span className="text-q-brand-ember">.</span>
           </motion.h2>
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-5 text-lg text-q-gray-700">
-            A new era in Data Management.
+            A new era in data management.
           </motion.p>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-q-gray-600">
+            Our own test runs on workloads derived from the TPC-H and TPC-DS benchmarks. Results are not audited and are not comparable to published TPC-H or TPC-DS results. The ingestion and pipeline figures come from two separate runs on different data sizes and hardware: ingestion on nine cloud machines, pipeline builds on one machine. They are batch tests of engine speed, not delivery time at a client.
+          </p>
 
           <div className="mt-12 grid gap-5 xl:grid-cols-3">
             {benchmarks.map((b, index) => (
@@ -234,6 +252,9 @@ export function EosEngine() {
             {nodeStats.map((stat, index) => (
               <motion.div key={stat.label} {...fadeUp} transition={{ duration: 0.6, delay: index * 0.08 }} className="border-l-[3px] border-q-brand pl-5">
                 <p className="text-[2.5rem] font-black leading-none tracking-tight text-q-ink">
+                  {"prefix" in stat && (
+                    <span className="mr-2 text-base font-bold tracking-normal text-q-gray-600">{stat.prefix}</span>
+                  )}
                   {brand(stat.value)}
                   <span className="text-q-brand-ember">{brand(stat.unit)}</span>
                 </p>
@@ -273,7 +294,7 @@ export function EosEngine() {
                   Insulate your organisation from rising compute costs, memory shortages and environmental and geopolitical impact.
                 </div>
               </div>
-              <p className="mt-6 text-sm leading-relaxed text-q-gray-600">One committed line item, forecastable to the euro.</p>
+              <p className="mt-6 text-sm leading-relaxed text-q-gray-600">One committed line item for pipeline compute.</p>
             </motion.div>
           </div>
         </div>

@@ -29,7 +29,6 @@ export type CapabilityContent = {
   /** What the platform's own compute, or people, are kept for. */
   keptFor: string;
   fits: {
-    title: string;
     qbricksHandles: string[];
     partnerHandles: string[];
     complementary: string;
@@ -40,7 +39,7 @@ export type CapabilityContent = {
 
 /** The opening sentence, the same on every platform page. Plain text, also used for metadata. */
 export function capabilityIntro(content: Pick<CapabilityContent, "delivers">) {
-  return `QBricks turns the data in your systems of record into governed data products and ${content.delivers}, in hours, not months of pipeline building.`;
+  return `QBricks turns the data in your systems of record into governed data products and ${content.delivers}, in hours, not months of waiting on pipelines.`;
 }
 
 function StepArrow() {
@@ -99,7 +98,9 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
               <p className="eyebrow mb-3">Who does what</p>
-              <h2 className="h-section">{brand(content.fits.title)}</h2>
+              <h2 className="h-section">
+                What <QBricksText /> takes on, and what stays with {short}.
+              </h2>
               <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
                 <QBricksText /> does not replace any part of {short}. The pipeline work you choose moves to EOS, the engine inside <QBricksText />, and everything else stays where it is.
               </p>
@@ -108,7 +109,7 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
             <div className="grid gap-8 sm:grid-cols-2 lg:pt-10">
               <div>
                 <h3 className="border-b border-black/10 pb-3 font-black text-q-ink">
-                  <QBricksText /> handles
+                  <QBricksText /> takes on
                 </h3>
                 <ul className="divide-y divide-black/[0.08]">
                   {content.fits.qbricksHandles.map((item) => (
@@ -119,7 +120,7 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
                 </ul>
               </div>
               <div>
-                <h3 className="border-b border-black/10 pb-3 font-black text-q-ink">{short} handles</h3>
+                <h3 className="border-b border-black/10 pb-3 font-black text-q-ink">{short} keeps</h3>
                 <ul className="divide-y divide-black/[0.08]">
                   {content.fits.partnerHandles.map((item) => (
                     <li key={item} className="py-3 leading-snug text-q-gray-700">
@@ -204,7 +205,7 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
         </div>
       </section>
 
-      <ClosingCta />
+      <ClosingCta secondary />
     </main>
   );
 }

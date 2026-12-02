@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
-import { pageMeta } from "@/lib/seo";
+import { clip, pageMeta } from "@/lib/seo";
 import { CTA } from "@/lib/story";
 
 export const metadata = pageMeta({
@@ -74,13 +74,13 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
       "A data product is a clean, approved data set that carries its rules, quality score and history with it. It is what QBricks delivers to your AI teams.",
       "Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines.",
     ],
-    link: { label: "See sample data products", href: "/solutions/data-products" },
+    link: { label: "See the sample data products", href: "/solutions/data-products" },
   },
   {
     id: "what-is-a-data-contract",
     question: "What is a data contract?",
     answer: [
-      "A data contract is the set of rules you agree in advance for a data set, written down: its schema, its quality thresholds and who owns it.",
+      "A data contract is the set of rules you agree in advance for a data set, written down: the structure of the data, the quality thresholds it must meet and who owns it.",
       "Every record is checked against its data contract before it lands. Anything that fails is stopped and shown to a person. The contracts are written in the Open Data Contract Standard (ODCS).",
     ],
   },
@@ -98,7 +98,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     question: "Does it replace Databricks, Microsoft Fabric or Snowflake?",
     answer: [
       "No. QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database.",
-      "QBricks takes on connecting to your systems of record, checking every record against its data contract, and building the pipelines and the data products on low-cost compute. Your platform keeps hosting and cataloguing your data, BI and analytics, large-scale engineering and streaming, machine learning and generative AI. The pipeline work you choose moves to EOS, and everything else stays where it is.",
+      "QBricks takes on connecting to your systems of record, checking every record against its data contract, and building the pipelines and the data products on low-cost compute. Your platform keeps doing what it does today: hosting and cataloguing your data, serving BI and analytics, and running your machine learning and AI. The pipeline work you choose moves to EOS, and everything else stays where it is. Each platform page lists who does what.",
     ],
     link: { label: "See how it fits each platform", href: "/integrations" },
   },
@@ -113,8 +113,8 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     id: "how-fast-is-it",
     question: "How fast is it?",
     answer: [
-      "A new governed data product is ready for your AI team in hours, not months of waiting on pipelines.",
-      "What we have measured is the speed of the engine. In our own test runs, not independently audited, EOS took in 1 TB of raw CSV data every 50.6 seconds (a single run of 12.08 TB on nine cloud machines, 29 Sept 2026) and built complex data sets across 866 million records in 14.5 seconds on one machine (22 queries derived from TPC-H). These are batch tests of engine speed, not delivery time at a client.",
+      "Our aim is a new governed data product, ready for your AI team in hours, not months of waiting on pipelines. That is a stated aim, not a measured result.",
+      "What we have measured is the speed of the engine. In our own test runs, not independently audited and not comparable to published TPC results, EOS took in 1 TB of raw CSV data every 50.6 seconds (a single run of 12.08 TB on nine cloud machines, 29 Sept 2026) and built complex data sets across 866 million records in 14.5 seconds on one machine (22 queries derived from TPC-H). These are batch tests of engine speed, not delivery time at a client.",
     ],
     link: { label: "Read the benchmarks", href: "/eos#benchmarks" },
   },
@@ -134,7 +134,7 @@ const sections = [
   { id: "white-papers", label: "White papers" },
   { id: "watch", label: "Video" },
   { id: "insights", label: "Insights" },
-  { id: "platforms", label: "Platform pages" },
+  { id: "platforms", label: "How it fits your platform" },
   { id: "faq", label: "Questions" },
 ];
 
@@ -176,7 +176,10 @@ function StoryCard({ href, image, kicker, title, cta }: { href: string; image: s
 }
 
 export default function ResourcesPage() {
-  const [featured, ...papers] = whitepapers;
+  // Lead with a paper on the lead message (data products), not the regulation paper, which goes last.
+  const featured = whitepapers.find((paper) => paper.slug === "shift-right") ?? whitepapers[0];
+  const rest = whitepapers.filter((paper) => paper !== featured);
+  const papers = [...rest.filter((paper) => paper.slug !== "realtime-regulation"), ...rest.filter((paper) => paper.slug === "realtime-regulation")];
 
   return (
     <main className="min-h-screen bg-white">
@@ -192,7 +195,7 @@ export default function ResourcesPage() {
             <p className="eyebrow mb-4">Resources</p>
             <h1 className="h-display">White papers, insights and plain answers.</h1>
             <p className="mt-6 text-lg leading-relaxed text-q-gray-700 md:text-xl">
-              Everything we have published on <QBricksText />, the streaming data management platform that turns the data in your systems of record into governed data products for AI. Read the papers, watch the video, model the saving on your own numbers, or look up a term in the questions at the foot of the page.
+              Everything we have published on <QBricksText />. Read the papers, watch the video or open the cost calculator. New to <QBricksText />? The questions at the foot of the page explain what it is and what each term means.
             </p>
             <div className="mt-8">
               <Link href={CTA.href} className="btn-primary group">
@@ -227,7 +230,7 @@ export default function ResourcesPage() {
             <div className="flex flex-col justify-center p-8 md:p-12">
               <p className="text-sm font-medium text-q-brand-deep">{brand(featured.category)}</p>
               <h3 className="mt-3 text-3xl font-black leading-tight tracking-tight text-q-ink md:text-4xl">{brand(featured.title)}</h3>
-              <p className="mt-5 text-lg leading-relaxed text-q-gray-600">{brand(featured.standfirst.slice(0, 220))}…</p>
+              <p className="mt-5 text-lg leading-relaxed text-q-gray-600">{brand(clip(featured.standfirst, 220))}</p>
               <span className="mt-8 inline-flex items-center gap-2 font-bold text-q-ink transition-colors group-hover:text-q-brand-deep">
                 Read and download <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </span>
@@ -247,7 +250,7 @@ export default function ResourcesPage() {
             <p className="eyebrow mb-3">Illustrative cost calculator</p>
             <h2 className="h-sub">Model the saving on your own numbers</h2>
             <p className="mt-4 max-w-xl text-lg text-q-gray-700">
-              Four cost lines an organisation carries to keep data fit for use, with your own figures in each. The result is a gross saving: it leaves out the <QBricksText /> fee.
+              Four cost lines an organisation carries to keep data fit for use: the remediation team, pipeline building, build compute and ongoing compute. Put your own figures in each. The result is a gross saving: it leaves out the <QBricksText /> fee.
             </p>
             <span className="mt-8 inline-flex items-center gap-2 font-bold text-q-ink transition-colors group-hover:text-q-brand-deep">
               Open the calculator <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -267,7 +270,7 @@ export default function ResourcesPage() {
                 <div className="relative aspect-video overflow-hidden bg-q-panel">
                   <Image src={v.poster} alt="" fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(min-width: 1024px) 60vw, 100vw" />
                   <span className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-q-brand text-white shadow-[0_12px_40px_rgba(232,32,15,0.35)] transition-transform duration-300 group-hover:scale-105">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-q-brand text-white shadow-[0_12px_40px_rgba(0,0,0,0.18)] transition-transform duration-300 group-hover:scale-105">
                       <Play className="ml-1 h-6 w-6 fill-current" />
                     </span>
                   </span>
@@ -302,11 +305,11 @@ export default function ResourcesPage() {
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="text-lg font-black leading-snug text-q-ink">
-                    <QBricksText /> with {item.partner}
+                    <QBricksText /> works with {item.partner}
                   </h3>
                   <p className="mt-2.5 flex-1 text-[15px] leading-relaxed text-q-gray-600">{item.text}</p>
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-q-ink transition-colors group-hover:text-q-brand-deep">
-                    See who does what <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    Read how it fits {item.partner} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
               </Link>

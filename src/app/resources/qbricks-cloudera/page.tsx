@@ -11,16 +11,15 @@ const content: CapabilityContent = {
   builtFor:
     "Cloudera is built to host, serve and govern coherent data at scale.",
   deliver:
-    "Each data product is delivered as open Apache Iceberg tables and can be registered through Apache Polaris, the open catalog Cloudera has adopted.",
+    "Each data product is delivered as open Apache Iceberg tables and can be registered through Apache Polaris, an open catalogue.",
   keptFor:
     "Cloudera's compute stays free for what it is for: serving, analytics and AI.",
   fits: {
-    title: "Built to work with Cloudera, not around it.",
     qbricksHandles: [
-      "Connecting to systems of record and creating governed data contracts in the Open Data Contract Standard (ODCS) format",
-      "Cleaning, validation and ODCS enforcement",
-      "Data products, lineage and agentic metadata",
-      "Local, low-cost compute",
+      "Connecting to your systems of record",
+      "Checking every record against its data contract",
+      "Building the pipelines and the data products",
+      "Running that work on low-cost compute",
     ],
     partnerHandles: [
       "Hosting and cataloguing at scale",
@@ -29,7 +28,7 @@ const content: CapabilityContent = {
       "Machine learning and enterprise AI",
     ],
     complementary:
-      "Where Cloudera hosts, serves and governs access, QBricks prepares and governs what it works from, so the two are complementary, never competing.",
+      "Where Cloudera hosts, serves and governs access, QBricks prepares and governs what it works from.",
   },
   cards: [
     {
@@ -44,7 +43,7 @@ const content: CapabilityContent = {
 };
 
 export const metadata = pageMeta({
-  title: "QBricks with Cloudera",
+  title: "QBricks works with Cloudera",
   description: capabilityIntro(content),
   path: "/resources/qbricks-cloudera",
   absolute: true,

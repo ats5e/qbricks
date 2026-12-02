@@ -1,0 +1,57 @@
+Route /product/agents/
+[Browser tab title] Agents on governed data | QBricks
+[Meta description] Put the QBricks Agentic Crew, led by Stanley, to work, build agents of your own, or connect your governed data to the agentic platforms you already use through the QBricks API.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+How it works · Agents
+
+# Agents that work on governed data, not around it
+
+Put the QBricks Agentic Crew to work, build agents of your own, or connect your governed data to the agentic platforms you already use.
+
+----- section -----
+
+Agents are only as trustworthy as the data they act on. In financial services, an agent that reads an unchecked table or skips a control is a liability, not a productivity gain. QBricks gives agents a governed foundation: ODCS data contracts, quality scores and lineage on every dataset they touch, and a human in the loop wherever a decision matters.
+
+----- section crew -----
+
+01 · The Agentic Crew, led by Stanley
+
+## Meet Stanley, and the crew that runs your data governance
+
+A team of AI agents built into QBricks that does the repetitive, specialist work of keeping data governed, so your people can focus on the decisions.
+
+Governing data at a bank or insurer takes an army: analysts profiling sources, engineers building pipelines, data stewards writing rules, compliance teams mapping regulation. QBricks gives you a crew of agents that does much of that work from day one. Stanley leads the crew, assigning work, checking results and bringing your team in when a human decision is needed.
+
+----- section build -----
+
+02 · Build your own agents
+
+## Your processes. Your agents. Our guardrails.
+
+Build agents for the work only your institution does, on the same governed foundation, controls and audit trail as the QBricks crew.
+
+Every institution has processes no off-the-shelf agent will understand: a reconciliation that follows your own rules, a review step unique to your risk framework, a report your regulator asks for in a particular way. QBricks lets you build agents for those processes without giving up control of the data they use.
+
+----- section connect -----
+
+03 · Connect your agent platform
+
+## Governed data for every agent you run
+
+Your customer-facing and operational agents may live on another platform. The QBricks API gives them data that has already passed its contract.
+
+Many institutions are deploying agents on dedicated agentic platforms, such as Wonderful, for customer service across voice, chat and email, or for back-office workflows. Those agents are only as good as the answers behind them. When an agent quotes a balance, a fee or a claim status, that answer needs to come from data your institution can stand behind. QBricks is the governed layer between your systems of record and the agents that speak for you.
+
+----- section -----
+
+Read about machine learning 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo [button] See how it works

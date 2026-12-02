@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { InfiniumLockup } from "@/components/ui/InfiniumLockup";
 import { brand } from "@/components/ui/QBricksText";
+import { CTA } from "@/lib/story";
 
 // Mirrors the main navigation (How it works, EOS, Use cases, Resources, About);
 // use case labels match the cards on /solutions.
@@ -43,7 +44,7 @@ const columns = [
     title: "Company",
     links: [
       ["About", "/about"],
-      ["Request a demo", "/contact"],
+      [CTA.label, CTA.href],
       ["Privacy", "/privacy"],
     ],
   },

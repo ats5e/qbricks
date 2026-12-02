@@ -32,10 +32,10 @@ export default function AboutPage() {
             <InfiniumLockup className="text-[26px]" />
           </div>
           <h1 className="h-display mx-auto max-w-5xl font-black tracking-tight text-q-ink">
-            The people behind <QBricksText />.
+            Who is behind <QBricksText />.
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-xl leading-relaxed text-q-gray-700">
-            <QBricksText /> is a streaming data management platform: it turns the data in your systems of record into governed data products for AI, in hours, not months, on far less compute.
+            <QBricksText /> is a streaming data management platform. It takes the data in your core systems, such as core banking and payments, checks it, and delivers it to your AI teams as governed data products.
           </p>
           <div className="mt-9 flex justify-center">
             <Link href={CTA.href} className="btn-primary group">
@@ -50,12 +50,12 @@ export default function AboutPage() {
         <div className="container-x">
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
-              <p className="eyebrow mb-3">Our mission</p>
+              <p className="eyebrow mb-3">Why we built it</p>
               <h2 className="h-section">The right data, fast, to accelerate AI adoption.</h2>
             </div>
             <div className="lg:pt-8">
               <p className="text-lg leading-relaxed text-q-gray-700">
-                In most organisations the right data takes months to reach the people building models. We built <QBricksText /> for banks and financial institutions to remove that wait: governed data, ready for your AI teams in hours, not months of waiting on pipelines, on far less compute.
+                In most organisations the right data takes months to reach the people building models. Data scientists wait for pipelines to be built by hand, find what is missing, and wait again. We built <QBricksText /> to remove that wait: governed data, ready in hours, not months of waiting on pipelines, on far less compute. Today we focus on banks and financial institutions.
               </p>
               <p className="mt-6">
                 <Link href="/solutions" className={textLink}>
@@ -73,12 +73,12 @@ export default function AboutPage() {
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
               <InfiniumLockup className="mb-6 text-[26px]" />
-              <p className="eyebrow mb-3">Part of Infinium</p>
-              <h2 className="h-section">Developed and owned by Infinium.</h2>
+              <p className="eyebrow mb-3">The company</p>
+              <h2 className="h-section">A product of Infinium.</h2>
             </div>
             <div className="lg:pt-8">
               <p className="text-lg leading-relaxed text-q-gray-700">
-                <QBricksText /> is developed and owned by Infinium Consulting B.V., based in Amsterdam. Infinium delivers the data, AI and transformation programmes that <QBricksText /> was built to accelerate.
+                Infinium Consulting B.V., based in Amsterdam, develops and owns <QBricksText />. It delivers the data, AI and transformation programmes that <QBricksText /> was built to accelerate.
               </p>
               <p className="mt-6">
                 <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className={textLink}>

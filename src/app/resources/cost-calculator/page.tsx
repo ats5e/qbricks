@@ -30,7 +30,7 @@ export default function CostCalculatorPage() {
           </p>
           <p className="mt-8">
             <a href="#calculator" className={textLink}>
-              Go to the calculator <ArrowRight className="h-4 w-4" />
+              Open the calculator <ArrowRight className="h-4 w-4" />
             </a>
           </p>
         </div>

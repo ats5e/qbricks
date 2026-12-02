@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { QBricksText } from "@/components/ui/QBricksText";
-import { CTA, SECONDARY_CTA, WORKS_WITH } from "@/lib/story";
+import { CTA, SECONDARY_CTA } from "@/lib/story";
 
 const QBrickHero = dynamic(() => import("@/components/interactive/QBrickHero"), { ssr: false });
 
@@ -56,11 +56,11 @@ export function Hero() {
             </h1>
 
             <p className="mt-7 max-w-xl text-xl leading-relaxed text-q-gray-700">
-              <QBricksText /> is a streaming data management platform. It turns the data in your systems of record into governed data products, ready for your AI teams in hours, not months, on far less compute.
+              <QBricksText /> is a streaming data management platform. It takes the data in your core systems, such as core banking and payments, checks it, and delivers it to your AI teams as governed data products, in hours, not months, on far less compute.
             </p>
 
             <p className="mt-4 max-w-xl text-base leading-relaxed text-q-gray-600">
-              For banks and financial institutions. {WORKS_WITH}
+              For banks and financial institutions. It runs alongside Databricks, Microsoft Fabric, Snowflake or your own database. Nothing to rip out.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 whitespace-nowrap sm:flex-row sm:flex-wrap">

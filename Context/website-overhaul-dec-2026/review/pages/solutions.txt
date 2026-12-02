@@ -1,0 +1,99 @@
+Route /solutions/
+[Browser tab title] Use cases | QBricks
+[Meta description] What banks can use QBricks for: perpetual KYC and AMLR, AML, KYC, fraud and financial crime, master data and credit risk, with sample data products for each.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Use cases
+
+# What banks can use QBricks for.
+
+The same four steps (connect, check, build, deliver), pointed at the data behind each of these jobs.
+
+[button] Request a demo [button] See how it works
+
+----- section use-cases -----
+
+## Perpetual KYC (pKYC) and AMLR
+
+The EU AML Regulation (AMLR) applies from 10 July 2027. KYC becomes continuous: event-driven reviews must update the customer record, and supervisors will ask for the data behind every decision.
+
+QBricks streams every owner, sanctions and transaction change as it lands, checks it against rules you agree in advance, written down as a data contract in the Open Data Contract Standard (ODCS), and recomputes only the customers affected. The engine runs as a container inside your environment, and data never leaves your tenancy.
+
+The aim
+
+Reviews triggered by risk, not the calendar, on current, traceable data.
+
+## AML
+
+Alerts and investigations are only as good as the data feeding them. Poor matching and ungoverned data drive false positives.
+
+QBricks checks every record against its data contract and keeps its lineage, so your monitoring tools work on data you can show to the regulator.
+
+The aim
+
+Fewer false positives, defensible investigations and lower cost.
+
+See the data products 
+
+## KYC
+
+Customer data is fragmented across systems, so keeping KYC current is costly and prone to error.
+
+QBricks checks customer data from each system of record against its data contract and builds it into data products, each carrying its lineage. Client data is resolved by our partner, Quantexa.
+
+The aim
+
+Faster onboarding, a reliable single view and a clean audit trail.
+
+## Fraud and financial crime
+
+Fraud signals sit in separate systems. Weak links between them mean missed patterns and inflated false positives.
+
+QBricks shows hierarchy, linkages and complex relationships across your data, with full lineage. Entities are resolved by our partner, Quantexa.
+
+The aim
+
+Stronger detection, fewer false positives and a clear audit trail.
+
+## Master data
+
+Traditional master data management (MDM) is brittle and loses the business context needed for customer intelligence.
+
+QBricks holds the metadata (the description of your data and the rules it must meet) with the hierarchy, linkages and lineage behind each record, so master data keeps its context.
+
+The aim
+
+Customer intelligence and cross-sell built on a single view you can trust.
+
+See the data products 
+
+## Credit risk
+
+Credit risk depends on accurate, well-understood data with clear lineage. Regulators expect to see the working.
+
+QBricks checks every input against its data contract and keeps its lineage, so risk teams can show where each figure came from.
+
+The aim
+
+Defensible risk models and reporting, with the audit trail built in.
+
+See the data products 
+
+----- section -----
+
+Data products
+
+## What gets built for each use case.
+
+Each use case runs on data products. A data product is a clean, approved data set that carries its rules, quality score and history. One level deeper, we set out sample data products for risk data and regulatory reporting, AML transaction monitoring, credit risk, Customer 360 and reference data.
+
+See the sample data products 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo [button] See how it works

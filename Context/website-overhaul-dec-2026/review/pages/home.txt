@@ -1,0 +1,206 @@
+Route /
+[Browser tab title] QBricks | Accelerate AI adoption with streaming data
+[Meta description] QBricks is a streaming data management platform. It turns the data in your systems of record into governed data products, ready for your AI teams in hours, not months, on far less compute.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+===== FIRST SCREEN =====
+
+# Accelerate AI adoption with streaming data.
+
+QBricks is a streaming data management platform. It turns the data in your systems of record into governed data products, ready for your AI teams in hours, not months, on far less compute.
+
+For banks and financial institutions. Works with Databricks, Microsoft Fabric, Snowflake or your own database.
+
+[button] Request a demo[button] See how it works
+
+Or test it on your own data: give us one real data job and we will show you the compute bill before and after.
+
+[Picture: a large letter Q built from red and clear glass bricks]
+
+===== END OF FIRST SCREEN =====
+
+----- section how-it-works -----
+
+How it works
+
+## From your systems of record to your AI teams, in four steps.
+
+In most organisations the right data takes months to reach the people building models. Data scientists wait for pipelines to be built by hand, find what is missing, and wait again. QBricks removes the wait.
+
+In
+
+Your systems of record
+
+Core banking, payments, cards, CRM.
+
+QBricks
+
+Runs on EOS, the engine inside
+
+1
+
+### Connect
+
+QBricks connects to your systems of record, such as core banking and payments, and streams changes as they land.
+
+2
+
+### Check
+
+Every record is checked against rules you agreed in advance. Anything that fails is stopped and shown to a person.
+
+3
+
+### Build
+
+QBricks builds the pipelines automatically from those rules, not by hand, and produces data products: clean, approved data sets.
+
+4
+
+### Deliver
+
+The data arrives where your teams already work, ready for models, agents and reports.
+
+Your data platform
+
+Your data scientists
+
+Your models and agents
+
+See each step in detail 
+
+----- section what-you-get -----
+
+What you get
+
+## The right data, fast, at lower cost.
+
+### AI projects that keep moving
+
+Your data science teams test and iterate on governed data in hours, not months of waiting on pipelines. Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines.
+
+### A compute bill you can forecast
+
+The same pipeline work runs on one machine in place of a cluster. We estimate up to 85% less compute, the processing power you pay for, on each job you move to EOS. Your compute bill becomes one committed line item. The QBricks fee is separate.
+
+Open the calculator 
+
+### Governed from the start
+
+Governed means every record is checked and every decision is recorded. Each data product carries its contract, quality score and lineage, so models and agents work on approved data, and Risk, Compliance and Internal Audit can see what happened to it.
+
+----- section eos -----
+
+The engine
+
+## EOS, the engine inside QBricks.
+
+EOS does the work: it takes the data in, builds the pipelines and runs the queries. These are the figures from our own test runs, each with the conditions it was measured under.
+
+50.6s
+
+to take in 1 TB of raw CSV data, at €0.48 of compute
+
+Single run on nine cloud machines, 29 Sept 2026. 12.08 TB in total.
+
+14.5s
+
+to build complex data sets across 866M records
+
+22 queries derived from TPC-H, on one machine (32 vCPU, 64 GiB).
+
+266.7s
+
+to run 99 queries across 1 TB of data
+
+Queries derived from TPC-DS, with table statistics. Best of two runs.
+
+up to85%
+
+less compute per job moved to EOS
+
+Our estimate, yours to test.
+
+Our own batch tests of engine speed, not delivery time at a client. Not independently audited, and not comparable to published TPC results. Figures are compute only. Cost savings are subject to the QBricks gain share and are not shown here.
+Read the benchmarks 
+
+----- section works-with -----
+
+Works with what you run
+
+## Nothing to rip out.
+
+QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database. The pipeline work you choose moves to EOS, and everything else stays where it is. The engine runs as a container inside your environment, and data never leaves your tenancy.
+
+See how it fits each platform 
+
+### QBricks takes on
+
+Connecting to your systems of record
+
+Checking every record against its data contract
+
+Building the pipelines and the data products
+
+Running that work on low-cost compute
+
+### Your platform keeps
+
+Hosting and cataloguing your data
+
+BI and analytics
+
+Large-scale engineering and streaming
+
+Machine learning and generative AI
+
+[Image: Databricks]
+
+[Image: Microsoft Fabric]
+
+[Image: Snowflake]
+
+[Image: Cloudera]
+
+[Image: Oracle]
+
+[Image: Alteryx]
+
+[Image: Quantexa]
+
+----- section use-cases -----
+
+Use cases
+
+## What banks can use it for.
+
+The same four steps, pointed at the data behind the work a bank has to get right.
+
+See the use cases 
+
+Perpetual KYC and AMLRReviews triggered by risk, not the calendar, on current, traceable data.
+
+AMLFewer false positives, defensible investigations and lower cost.
+
+KYCFaster onboarding, a reliable single view and a clean audit trail.
+
+Fraud and financial crimeStronger detection, fewer false positives and a clear audit trail.
+
+Master dataCustomer intelligence and cross-sell built on a single view you can trust.
+
+Credit riskDefensible risk models and reporting, with the audit trail built in.
+
+----- section -----
+
+[Graphic: Infinium faceted glass cube mark]
+Infinium
+QBricks is developed and owned by Infinium Consulting B.V., based in Amsterdam. Infinium delivers the data, AI and transformation programmes that QBricks was built to accelerate.
+
+About us 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo [button] See how it works

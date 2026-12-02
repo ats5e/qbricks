@@ -1,0 +1,1148 @@
+{
+ "cold": [
+  {
+   "persona": "ceo",
+   "first_one_sentence": "QBricks is some kind of software for banks that gets the bank's data ready for AI projects faster and with a smaller computing bill, though I could not tell you how or what it replaces.",
+   "first_what": "A software product for banks to do with data and AI. The headline says it speeds up \"AI adoption\". Beyond that it describes itself as a \"streaming data management platform\" that makes \"governed data products\", which means nothing to me. I take it to be plumbing my technology people would buy, not something I would use.",
+   "first_who": "It says banks and financial institutions, so my sector. But the wording is aimed at my CIO, chief data officer or head of data science, not at me. Naming Databricks, Microsoft Fabric and Snowflake tells me it is for whoever runs those, and I only vaguely know we have one of them.",
+   "first_get": "Two promises I can hold on to: data ready for the AI teams \"in hours, not months\", and \"far less compute\", which I read as a lower cloud bill. No number, no pound or euro figure, no named bank that has done it. Nothing on risk or on growth. The offer to show the compute bill before and after on one real job is the most concrete thing on the screen.",
+   "first_next": "Honestly, forward the link to my CIO or head of data with \"is this relevant to us?\" I would not click \"Request a demo\" myself because I do not yet know what I would be seeing a demo of. The \"give us one real data job\" offer is something I would ask my tech team to take up, not me.",
+   "first_confused": "Almost every noun. \"Streaming data\" (I think of video streaming). \"Streaming data management platform\". \"Systems of record\". \"Governed data products\". \"Compute\". \"One real data job\". The headline assumes my problem is slow AI adoption caused by data, but it never says so in plain words or tells me why AI is slow today. I cannot tell whether this replaces something we already pay for or is yet another thing on top. No size of saving, no proof, no customer names. The picture of a glass letter Q tells me nothing.",
+   "first_score": 2,
+   "whole_one_sentence": "QBricks is software that sits between a bank's core systems (core banking, payments, cards, CRM) and its AI and analytics teams, automatically checking and preparing the data so those teams get clean, approved data in hours instead of months, at a claimed much lower computing cost, with an audit trail for Risk and Compliance.",
+   "whole_what": "Software that takes data out of our core banking, payments, cards and CRM systems, checks every record against agreed rules, and hands clean, approved data sets to the people building models and reports. It runs alongside the data platform we already have rather than replacing it, and inside our own environment. It is made by a Dutch consultancy, Infinium, in Amsterdam, which also sells the delivery programmes around it.",
+   "whole_who": "Banks, and within the bank mainly the data and technology leadership. The use cases at the bottom (KYC, AML, fraud, credit risk, cross-sell) are the first part that speaks to me, the COO, and to my Chief Risk Officer, but they come very late and are one line each. The middle of the page, with seconds, terabytes and query counts, is written for engineers.",
+   "whole_get": "Three things, and the page is clearer on these than the first screen was. Speed: AI and data science teams stop waiting months for data. Cost: an estimated \"up to 85% less compute\" on each job moved, and a more predictable bill. Risk: every record checked, failures stopped and shown to a person, and a record that Risk, Compliance and Internal Audit can inspect. Also reassurance that nothing has to be ripped out and data does not leave our environment. What I do not get: any figure in money, any idea of what QBricks itself costs, any customer name, any case study, any sense of how long it takes to put in or how many of my people it needs.",
+   "whole_next": "Send it to my CIO and chief data officer and ask them to take the \"one real data job, compute bill before and after\" test, because that is low commitment and gives me a number I can judge. I would also ask them two questions the page does not answer: what does QBricks charge (the page mentions a separate fee and a \"gain share\"), and which banks already use it. I would not request the demo myself.",
+   "whole_confused": "1. Price. It says \"The QBricks fee is separate\" and later \"Cost savings are subject to the QBricks gain share and are not shown here.\" So the 85% is not what I save; they take a cut and will not say how much. That makes the headline cost claim hard to trust.\n2. Proof. No customers, no bank names, no testimonials. The only evidence is their own tests, which the page itself says are \"not independently audited\" and \"not delivery time at a client\". Honest, but it tells me nobody has verified this and maybe nobody is live.\n3. The benchmark section is meaningless to me: 50.6s, 1 TB of CSV, TPC-H, TPC-DS, 32 vCPU, 64 GiB. I cannot tell if these are good. A whole section I skip.\n4. \"Hours, not months\" versus the small print that the figures are engine speed, not delivery time at a client. So is the hours claim proven or not?\n5. EOS. A second product name appears in the navigation and gets its own section. I do not see why I need to know the engine has a name.\n6. Jargon that is used before or without explanation: streaming, pipelines, data products, metadata, data contract, lineage, cluster, container, tenancy, compute. Some are defined in passing (compute, governed, data products), which helps, but a lot is not.\n7. \"Your compute bill becomes one committed line item.\" Committed to whom? It sounds like I am signing up to a fixed spend, which is a commitment, not a saving.\n8. If my existing platform keeps hosting, analytics, engineering, streaming and machine learning, I am paying for both. The page does not say plainly what I stop paying for.\n9. The partner logos (Cloudera, Oracle, Alteryx, Quantexa) appear with no explanation of the relationship.\n10. Who is behind it: a consultancy I have not heard of. It reads as though the product is a way into a consulting engagement, and I cannot tell how big or established either is.\n11. Growth, one of my three concerns, gets a single phrase (\"cross-sell\") near the bottom. The use cases, which are the part I actually care about, are the thinnest section on the page and carry no numbers.\n12. Typo in the use cases: \"Perpetual KYC and AMLRReviews\".",
+   "whole_score": 3
+  },
+  {
+   "persona": "cfo",
+   "first_one_sentence": "QBricks is software for banks that gets data out of core systems and into a usable, checked form for AI teams faster and supposedly with a smaller computing bill.",
+   "first_what": "A data software platform. It takes data from the bank's main systems (I assume core banking and the like) and prepares it for the AI people, quickly and with less computing cost. \"Streaming data management platform\" and \"governed data products\" mean little to me; I am inferring the rest.",
+   "first_who": "Banks and financial institutions, it says so plainly. Within the bank it reads as aimed at the CIO, CDO or head of data and AI, not at me. The one line that speaks to finance is the compute bill before and after.",
+   "first_get": "Two promises: data ready for AI teams in hours instead of months, and \"far less compute\", which I take to mean a lower cloud bill. No figure, no price, no payback period, no customer name. The offer to run one real job and show the bill before and after is the only thing here I would call proof-shaped, and it is the most interesting line on the screen for me.",
+   "first_next": "I would not request a demo myself. I would forward it to my CIO or head of data and ask two things: is our cloud compute bill a big enough line to matter, and is the before-and-after test on one job worth an afternoon. If I clicked anything it would be \"See how it works\", hoping for numbers.",
+   "first_confused": "\"Streaming data\", \"governed data products\" and \"systems of record\" are jargon to a finance person. \"Far less compute\" has no number and does not say less than what. \"Hours, not months\" is a classic vendor claim with nothing behind it on this screen. I do not know what it costs, how it is priced, or whether it replaces Databricks/Snowflake or is an extra cost on top of them. \"Accelerate AI adoption\" is a headline every vendor uses; it tells me nothing about money. No customer or bank named.",
+   "first_score": 3,
+   "whole_one_sentence": "QBricks is an add-on data engine from a Dutch consultancy that sits alongside a bank's existing data platform, automatically checks and prepares core-system data for AI and risk teams, and claims to do that work on up to 85% less computing power, with the vendor taking a share of the saving.",
+   "whole_what": "A piece of software (an engine called EOS inside a product called QBricks) that runs inside the bank's own environment next to Databricks, Fabric or Snowflake. It connects to core banking, payments, cards and CRM, checks every record against agreed rules, builds the data feeds automatically instead of by hand, and delivers clean approved data sets to the data teams. It takes over the pipeline work and leaves the rest of the platform alone. Owned by Infinium Consulting B.V. in Amsterdam, which also sells the surrounding delivery programmes.",
+   "whole_who": "Banks and financial institutions. The buyer is clearly the data/technology leadership, with Risk, Compliance and Internal Audit as secondary audiences (audit trail, KYC, AML, fraud, credit risk). There is one section pitched at finance, \"A compute bill you can forecast\", but the page is not written for a CFO overall.",
+   "whole_get": "Claimed: (1) AI and data projects that stop waiting months for data; (2) up to 85% less compute on each job moved across, with the compute bill becoming \"one committed line item\"; (3) every record checked and recorded so audit and compliance can trace it; (4) no replacement of existing platforms, data stays in our tenancy. What I actually get as evidence: the vendor's own test timings, which they openly say are not independently audited, not delivery time at a client, and not comparable to published benchmarks. I give them credit for that honesty, but it means the 85% is an estimate, not a result. No client names, no case study, no bank that has saved money, no price.",
+   "whole_next": "Have my CIO or head of data take the \"one real data job, bill before and after\" test, on a job we choose, with our own people verifying the numbers. Before that I would want three answers in writing: what the QBricks fee and the \"gain share\" actually are, what the net saving is after them, and a reference bank I can call. I would open the calculator, but I expect it to show gross compute savings only. I would not sign anything on the strength of this page.",
+   "whole_confused": "1. The money is the weakest part. \"The QBricks fee is separate\" and, buried in small print, \"Cost savings are subject to the QBricks gain share and are not shown here.\" So the headline 85% is not what I keep, and the page will not tell me what I do keep. That is the single number I need and it is missing. 2. \"A compute bill you can forecast\" and \"one committed line item\" are asserted, not explained. Committed to whom, for how long, at what level? If I commit and volumes fall, who carries it? 3. \"Up to 85%\" is \"up to\", is \"our estimate\", and is per job moved, not on my total bill. I cannot tell what share of my total cloud spend is this kind of job, so I cannot size the saving at all. 4. The benchmark numbers (50.6s for 1 TB at EUR 0.48, 22 queries from TPC-H, 32 vCPU) mean nothing to me and there is no comparison beside them, so I cannot tell whether they are good. Seconds are not savings. 5. \"Hours, not months\" is repeated but never evidenced; the page itself says the tests are \"not delivery time at a client\". 6. No customers, no named bank, no payback period, no implementation cost or effort, no timeline. The partner logos (Databricks, Snowflake, Oracle, Quantexa and so on) look like compatibility, not endorsements or clients, and it is not stated which. 7. The owner is a consultancy that \"delivers the programmes QBricks was built to accelerate\", so I suspect the software comes with a consulting bill attached that is not mentioned. 8. If it runs next to Databricks or Snowflake, am I paying for both? The page says nothing to rip out, which also means nothing gets switched off. 9. Jargon remains unexplained in places: EOS (what does it stand for?), data contract, lineage, metadata, \"AMLR\", \"perpetual KYC\". The use-case list is a list of benefits any vendor would claim (\"fewer false positives, lower cost\") with no figures.",
+   "whole_score": 3
+  },
+  {
+   "persona": "cdo",
+   "first_one_sentence": "QBricks is a streaming data management platform for banks that pulls data out of core systems and turns it into governed data products for AI teams quickly and on less compute, sitting alongside Databricks, Fabric or Snowflake.",
+   "first_what": "A data platform, described as \"streaming data management\". It takes data from my systems of record and produces governed data products for AI teams, faster and with a smaller compute bill. It claims to work alongside Databricks, Fabric, Snowflake or my own database rather than replace them. In my terms it sounds like an ingestion/CDC plus pipeline and data-product layer, but I am inferring that; the page does not say it.",
+   "first_who": "Banks and financial institutions, stated outright. The buyer seems to be whoever owns data and AI delivery and the platform bill: me, the head of data engineering, possibly the CTO. The beneficiaries named are \"your AI teams\".",
+   "first_get": "Three promises: data ready for AI teams in hours rather than months, governed data products, and \"far less compute\". There is also a concrete proof offer: hand over one real data job and they show the compute bill before and after. That offer is the most credible thing on the screen. No number is attached to \"far less\", and \"governed\" is not explained.",
+   "first_next": "I would click \"See how it works\", not \"Request a demo\". I do not yet know enough to spend a meeting on it. The one-job compute test is tempting, but I would want to know where it runs and whether my data leaves my environment before I raised it with security.",
+   "first_confused": "1. The headline is generic. \"Accelerate AI adoption with streaming data\" could be any of thirty vendors and does not tell me what category this is. 2. \"Streaming data management platform\" is not a category I buy. Is it CDC, a Kafka-type bus, a stream processor, an ETL replacement, a data product/contract tool, or a catalogue? 3. \"Works with Databricks, Fabric, Snowflake\" does not tell me whether it sits in front of them, runs inside them, or competes with them for the pipeline workload. I already have ingestion and pipelines there, so what am I replacing? 4. \"Governed\" by what: my existing catalogue and policies, or yet another governance layer? 5. \"Hours, not months\" compared with what baseline? Months in my bank is mostly approvals, access and data ownership, not pipeline code. 6. \"Far less compute\" with no figure and no explanation of why. 7. Where does it run, and who is behind it? Nothing on deployment, data residency or the company. 8. \"EOS\" in the navigation means nothing to me.",
+   "first_score": 3,
+   "whole_one_sentence": "QBricks is a container-deployed engine (EOS) from a Dutch consultancy that streams changes from a bank's core systems, validates each record against data contracts, auto-generates the pipelines from metadata and delivers governed data products into Databricks, Fabric or Snowflake, claiming far less compute than doing that work on the platform itself.",
+   "whole_what": "A pipeline and data-product layer that takes over part of the work I currently do on my lakehouse. It connects to core banking, payments, cards and CRM, streams changes, checks every record against pre-agreed rules (data contracts), generates the pipelines from metadata rather than hand-coding, and lands data products carrying contract, quality score and lineage in my existing platform. The work runs on their own engine, EOS, as a container inside my tenancy, on one machine rather than a cluster. My platform keeps hosting, catalogue, BI, large-scale engineering, ML and gen AI. So in practice it is an ETL/ingestion offload with built-in data contracts, sold on compute savings and speed to AI teams.",
+   "whole_who": "Banks and financial institutions that already run Databricks, Fabric or Snowflake and have a large pipeline compute bill and slow data delivery to data science. The buyer is the CDO or head of data platform, with Risk, Compliance and Internal Audit as secondary audiences. The use cases are all financial crime, KYC/AML, master data and credit risk, so it leans to the regulated, audit-heavy side of a bank.",
+   "whole_get": "1. Pipelines generated from metadata and rules, so data scientists are not waiting on hand-built pipelines. 2. Record-level checks against data contracts, with failures stopped and shown to a person. 3. Data products with contract, quality score and lineage attached, visible to Risk, Compliance and Audit. 4. An estimated \"up to 85%\" less compute per job moved to EOS, with the compute bill as one committed line item. 5. Deployment as a container in my own tenancy, with data not leaving it and nothing ripped out. 6. A free-looking test on one real job with a before and after compute bill. What I also get, and it took reading the small print to see it: a separate QBricks fee and a gain share on the savings, neither of which is quantified.",
+   "whole_next": "I would read the benchmarks page and the \"how it fits each platform\" page before speaking to anyone, then open the calculator. If those held up I would take the one-job test, choosing an expensive, ugly ingestion job from core banking, and have my platform lead and security architect in the room. Before any of that I would ask three things by email: the commercial model (fee plus gain share), a reference bank in production, and how its contracts, lineage and quality scores land in my existing catalogue.",
+   "whole_confused": "1. The commercials are buried and contradictory in tone. \"A compute bill you can forecast\" and \"one committed line item\" sit beside \"The QBricks fee is separate\" and a footnote saying savings are \"subject to the QBricks gain share and are not shown here\". So the 85% is not what I keep. Tell me what I keep. 2. \"Up to 85%\" is called \"our estimate\" and the benchmarks are their own, unaudited, not comparable to published TPC results. I respect the honesty, but it leaves me with no independent evidence and no baseline: 85% less than what, on which platform, at what configuration? 3. The benchmarks are batch tests (CSV ingest, TPC-H and TPC-DS style queries), yet the headline product is \"streaming\". There is no streaming figure at all: no latency, no throughput on change data, no behaviour under late or out-of-order events. The lead claim and the evidence do not match. 4. One benchmark says \"single run on nine cloud machines\" while the cost story is \"one machine in place of a cluster\". Which is it? 5. No customers, no named bank, no case study, no production reference. For a bank that is a serious gap. The owner is a consultancy in Amsterdam, which makes me wonder whether this is a product or a delivery accelerator that comes with a services engagement. 6. Governance overlap is unresolved. I already have a catalogue, lineage and data quality tooling. Does QBricks write contracts, lineage and scores into Unity Catalog, Purview or Collibra, or does it become a second source of truth? The page says my platform keeps \"cataloguing\" and then says each data product carries its own contract and lineage. 7. \"Your platform keeps large-scale engineering and streaming\" while QBricks is itself a streaming platform that builds pipelines. The boundary is unclear: which jobs move and which stay, and who decides? 8. \"Hours, not months\" is never substantiated. The footnote even concedes the figures are engine speed, \"not delivery time at a client\". The months in my bank come from source-system access, data ownership and agreeing the rules, and the page admits rules must be \"agreed in advance\". That is the slow part and it is not addressed. 9. How it connects to core banking is not stated: log-based CDC, vendor APIs, file drops? Which cores and mainframes are supported? 10. Nothing on security, resilience, support, certifications or operational ownership of a new engine in my estate, which my model risk and operational resilience teams will ask on day one. 11. The logo row includes Cloudera, Oracle, Alteryx and Quantexa with no explanation: integrations, partners or just names? 12. The use case tiles are outcome slogans (\"fewer false positives\", \"defensible\") with no mechanism or number, and one tile appears to have a typo (\"Perpetual KYC and AMLRReviews\"). 13. EOS is never expanded or explained beyond \"the engine\", and having two names (QBricks and EOS) adds confusion rather than removing it.",
+   "whole_score": 4
+  },
+  {
+   "persona": "architect",
+   "first_one_sentence": "QBricks appears to be a CDC/streaming ingestion and data-product layer that sits between a bank's source systems and its lakehouse or warehouse, claiming to deliver governed data sets faster and on less compute than doing the same work on the platform itself.",
+   "first_what": "A vendor product calling itself a \"streaming data management platform\". From the first screen I read it as some combination of change capture from systems of record, pipeline execution and governance that outputs \"governed data products\". It sits alongside Databricks, Fabric, Snowflake or a plain database rather than replacing them. Whether it is an engine, a control plane, a metadata tool or all three is not stated.",
+   "first_who": "Banks and financial institutions, stated outright. The buyer seems to be whoever owns the data platform budget and the AI programme (CDO, head of data engineering, platform owner). The headline talks to an AI sponsor, the compute line talks to someone who pays the Databricks or Snowflake bill.",
+   "first_get": "Three promises: data from source systems reaches AI teams \"in hours, not months\"; the data is \"governed\"; and it runs on \"far less compute\". Plus an offer to run one of my real jobs and show the compute bill before and after. None of the three is quantified or given a basis on this screen. \"Far less\" than what baseline, and hours from what starting point, is not said.",
+   "first_next": "I would click \"See how it works\", not \"Request a demo\". I am not giving a vendor a call until I know what the thing technically is. The \"one real data job, bill before and after\" offer is the most credible line on the screen and I would note it, but handing a real job from a bank to an unknown vendor needs security and procurement sign-off, so it is not a casual next step.",
+   "first_confused": "1. \"Streaming data management platform\" is not a category I recognise. Is it CDC, a stream processor, a query engine, a data contract tool, a catalogue? 2. \"Hours, not months\" is a delivery-time claim with no definition: hours after what has already been set up? Months is an organisational delay, not a technical one, so how does software remove it? 3. \"Far less compute\" has no number, no baseline and no workload. 4. \"Works with Databricks, Fabric, Snowflake\" does not say whether it runs inside them, beside them, or pulls work off them. If it reduces my compute it must be taking jobs off those platforms, which is a different statement from \"works with\". 5. The headline \"Accelerate AI adoption\" is generic and could front any data vendor; \"streaming\" in the headline is not followed up, since the benefit claims are about batch-style pipeline cost and delivery time. 6. \"Governed data products\" is undefined. 7. Where does it run, and does my data leave my tenancy? Not stated on this screen, and for a bank that is a first-order question. 8. I do not know who the company is.",
+   "first_score": 3,
+   "whole_one_sentence": "QBricks is a containerised engine (EOS) plus a metadata and data-contract layer, from an Amsterdam consultancy, that captures changes from a bank's source systems, validates each record against agreed rules, generates the pipelines and data sets from that metadata, and runs that work on a single machine inside the bank's own environment instead of on Databricks, Fabric or Snowflake cluster compute.",
+   "whole_what": "A pipeline and ingestion engine with a contract-driven generation layer on top. It connects to systems of record and streams changes, checks records against pre-agreed rules (data contracts) and quarantines failures for a person, generates pipelines from metadata, and lands \"data products\" in my existing platform. The engine, EOS, ingests, builds pipelines and runs queries, and is deployed as a container in my tenancy. The commercial pitch is workload offload: move chosen pipeline jobs off my platform's cluster onto EOS on one machine, with an estimated \"up to 85% less compute\", priced partly as a gain share. It is built and owned by a consulting firm, Infinium Consulting B.V., which also sells the delivery programmes.",
+   "whole_who": "Banks and financial institutions with core banking, payments, cards and CRM sources and an existing Databricks, Fabric or Snowflake estate. Aimed at data platform owners and CDOs who are under pressure on compute spend and on AI delivery, with a secondary nod to Risk, Compliance and Internal Audit and to financial crime teams (KYC, AML, fraud, credit risk). In practice the pitch is to the person who signs the platform bill.",
+   "whole_get": "Concretely: change capture from source systems; record-level validation against contracts with failures held for review; pipelines generated from rules rather than hand-coded; data sets that carry contract, quality score and lineage; delivery into my existing platform; an engine that runs in a container in my tenancy so data stays put. On numbers: self-run engine tests (1 TB of CSV ingested in 50.6s at EUR 0.48 on nine machines; 22 TPC-H-derived queries over 866M records in 14.5s on 32 vCPU / 64 GiB; 99 TPC-DS-derived queries on 1 TB in 266.7s) and an \"up to 85% less compute\" estimate. Credit where due: the page states the conditions, says the figures are not audited, not comparable to published TPC results, are engine speed rather than client delivery time, and that the 85% is their estimate. That honesty raises my trust more than the figures do. What I do not get is any evidence for the headline claim of \"hours, not months\", any customer proof, or a net cost figure after their fee.",
+   "whole_next": "Read the benchmarks page and the per-platform fit page before speaking to anyone. Then, if those hold up, take the proof-of-value offer on one expensive, non-sensitive batch job with my own before and after measurement. Before that I would send a question list: CDC mechanism and supported sources (log-based or query-based, which core banking systems, mainframe or not); delivery semantics, ordering and schema evolution handling; output table formats (Delta, Iceberg, native Snowflake tables) and how it registers with Unity Catalog, Purview or Horizon; what happens when a job does not fit on one machine, plus HA, restart and failover; SQL dialect coverage and how existing Spark or dbt jobs get migrated; security model and certifications; gain share terms and the net saving after the QBricks fee; reference customers in production at a bank.",
+   "whole_confused": "1. \"Streaming\" is in the title and headline but every piece of evidence is batch: the footnote itself says \"our own batch tests\". There is no latency, throughput, ordering or exactly-once claim anywhere. As a streaming architect I see no streaming evidence at all, so the lead word is unsupported. 2. Internal contradiction: QBricks \"streams changes as they land\", yet the \"Your platform keeps\" list includes \"Large-scale engineering and streaming\". Which side does streaming live on? Likewise if EOS \"runs the queries\", why does my platform keep BI and analytics? The boundary is muddy. 3. \"Hours, not months\" is repeated three times with no basis, and the page's own disclaimer says the figures are \"not delivery time at a client\". The months in a bank come from source access, data owner sign-off, contract negotiation and change control. \"Rules you agreed in advance\" quietly assumes the slow part is already done. 4. \"One machine in place of a cluster\" is the core technical claim and gets no explanation. Why is it faster: vectorised, native, columnar, in-memory? What is the ceiling? One machine is also a single point of failure and nothing is said about HA or recovery. And the headline ingestion figure used nine machines, which sits awkwardly next to the one-machine story. 5. Benchmark detail is incomplete: \"12.08 TB in total\" beside a 1 TB figure is unclear (is 50.6s a per-TB average across a 12 TB run?); no instance types; \"derived from\" TPC-H and TPC-DS with no scale factor for the 866M records; \"best of two runs\"; ingest of CSV to what target format? No competitor baseline, so the 85% has no visible derivation; it is labelled an estimate, and \"up to\" makes it a ceiling not an expectation. 6. Commercials are opaque and slightly worrying: \"Your compute bill becomes one committed line item\", \"The QBricks fee is separate\", and \"cost savings are subject to the QBricks gain share and are not shown here\". So the net saving to me is unknown, and a \"committed\" line item sounds like a commitment I make, not a saving. Who am I committing to, the cloud provider or QBricks? 7. \"Data products built from metadata\" and \"pipelines built automatically from rules\" is code generation from specs. Somebody still writes the specs and mappings; the page does not say who or how long that takes, and I have heard this promise from every metadata-driven ETL tool for twenty years. 8. No CDC specifics: no source list, no mechanism, nothing on schema drift, deletes, late data or replays. 9. No output format or catalogue integration detail, so \"nothing to rip out\" is asserted, not shown. Moving jobs off Databricks or Snowflake is a migration, whatever the heading says. 10. Logos for Cloudera, Oracle, Alteryx and Quantexa appear with no explanation; they could be read as partners or customers and are neither stated. 11. Use cases are generic outcome phrases (\"fewer false positives\", \"stronger detection\") with no mechanism or number; a data pipeline engine does not reduce AML false positives by itself. \"AMLR\" looks like a typo or an unexplained acronym. 12. No named customers, no production references, no security certifications, no mention of support model. The owner is a consultancy, which makes me suspect the product is a vehicle for services and raises questions on roadmap, support and longevity. 13. \"Quality score\" is undefined. 14. The \"calculator\" presumably computes from their own 85% estimate, so it is circular until tested on my job.",
+   "whole_score": 3
+  }
+ ],
+ "pages": [
+  {
+   "page": "product",
+   "one_sentence": "QBricks is a streaming ingestion and pipeline-generation layer that sits between my systems of record (core banking, payments, cards, CRM) and my existing platform (Databricks, Fabric, Snowflake or my own database): it validates every record against pre-agreed ODCS data contracts, generates the ETL from those contracts, runs it on its own single-machine engine called EOS inside my tenancy, and delivers governed, catalogued data products for models, agents and reports.",
+   "page_purpose": "A \"how it works\" explainer: walk me through four steps (Connect, Check, Build, Deliver), tell me where it runs and that it sits alongside rather than replaces my platform, then push me to a demo on one of my own data jobs with a before/after compute bill.",
+   "next_step": "I would not request a demo yet. I would click \"See how it fits each platform\" and \"Read about EOS\" first, because this page leaves my two real questions unanswered: how it captures change from a core banking system (log-based CDC? which connectors? what load on the source?) and what EOS actually is and why it needs one machine where I use a cluster. If those pages hold up, I would hand it to my head of data engineering and ask them to pick one expensive nightly job for the before/after compute test, which is a concrete and low-risk offer.",
+   "score": 4,
+   "confusions": [
+    "\"That is what the hours measure: the time to a new data product, in place of the wait for pipelines built by hand. Streaming is how changes arrive after that: as they land, in place of a nightly batch.\" - This reads like a defensive footnote answering an objection I had not raised. It is also awkward prose. And it dodges the real question: hours from what starting point? The contract has to be agreed \"up front, before any data lands\" - in a bank, agreeing structure, thresholds and ownership is the part that takes months, not the pipeline coding. Is that inside the 'hours' or not?",
+    "\"in hours, not months, on far less compute\" - a headline claim with no evidence on the page. No customer, no reference bank, no benchmark. The only number is \"up to 85% less compute per job moved to EOS (our estimate)\". 'Up to' plus 'our estimate' is honest, but it tells me nothing about a typical result.",
+    "\"Runs on EOS, the engine inside\" - EOS is named five times and never explained. Is it a query engine, a stream processor, a runtime? Why does it need \"one machine in place of a cluster\"? What happens to availability and failover on one machine, and what is the ceiling on volume? For a bank that is a resilience question, not a detail. The acronym is never expanded either.",
+    "\"QBricks connects to your systems of record, such as core banking and payments, and streams changes as they land.\" - No mechanism. Is this log-based CDC, triggers, API polling, MQ? Which core banking systems? What load does it place on the production system? \"Directly from the system of record, with nothing in between\" will alarm my CTO rather than reassure them; nobody lets a new vendor attach directly to core banking without knowing how.",
+    "\"or from a governed database you already land data in\" - vague. Do you mean my existing staging layer / ODS / replica? Say so. 'Governed database' is not a term I use.",
+    "\"Anything that fails is stopped and shown to a person.\" - Shown to which person, where, and what happens next? Is there a quarantine queue, a workflow, an SLA? And what happens to dependent records: if one payment record is rejected, does the rest of the batch or the downstream product still publish, incomplete? For a streaming feed from core banking, 'stopped' needs much more precision. This is the most important governance claim on the page and the least specified.",
+    "\"Bad data is rejected before it uses any compute further down the line.\" - a cost argument dropped into the middle of a control argument. It also is not literally true: checking it used compute.",
+    "\"Before-and-after files keep every accepted and rejected record, with the rule that decided it.\" - 'Before-and-after files' is an odd, home-made term. Files where, in what format, retained for how long, under whose access control? Keeping a full copy of every record including rejected ones is itself a data-residency and retention question.",
+    "\"its quality score\" - a data product \"carries its rules, quality score and history\" but the score is never defined. Scored how, against what, by whom?",
+    "\"This is the ETL layer, the pipelines that move and shape your data.\" and \"metadata, the description of your data and the rules it must meet\" and \"your governance catalog, the place your organisation lists and controls its data\" - these glossary asides are pitched below my level. I do not need ETL, metadata, lineage or a catalog defined, and the definitions sit next to things I do need explained (EOS, the connection method, the quality score) which get nothing. The explanation budget is spent in the wrong places.",
+    "\"What agents inside QBricks may change / Nothing on their own. Agents help with the metadata work: they propose improvements to metadata and quality rules, while isolated from your data.\" - Agents appear from nowhere in step 3. Nothing before this said there were agents inside the product. 'Isolated from your data' is a strong claim with no explanation of how they propose quality rules without seeing data. Then: \"The page also introduces the crew of agents inside QBricks\" - 'crew' is cute, and 'the page also introduces' is site-map narration, not a reason to click.",
+    "\"These are not the agents in step 3. Those sit inside QBricks and only help with metadata, with a person approving every change. The agents here are yours\" - if the page has to stop and tell me its own two uses of 'agents' are different things, the naming is the problem. It reads as a patch over a confusion the page created.",
+    "\"Use our models, build your own in SQL, or take the data to the models you already trust.\" - 'Our models'? Up to this point QBricks was a data management platform. Now it also has models, ML in SQL and an agent-building capability. That widens the product scope in the last section with no explanation and makes me less sure what I am buying. It also cuts against 'alongside what you run'.",
+    "\"The pipeline work you choose moves to EOS, and everything else stays where it is.\" - This is the single most useful sentence for my 'does it fit what I run' question, and it is buried in section seven. It also quietly changes the story: the top of the page says QBricks builds new pipelines from contracts; this says existing pipeline work migrates onto EOS. Which is it - greenfield data products, or re-platforming my existing ETL to cut the Databricks bill? Those are different projects with different sponsors.",
+    "\"Into your own database / Data products can be delivered to your own database instead, including one on your own premises.\" - thin. Which databases? This card says almost nothing.",
+    "\"Watch the 10 reasons video\" - a stray link with no context at the bottom of the ML and agents section. Ten reasons for what?",
+    "\"Straight to your data scientists / Through the QBricks Python SDK ... with no waiting on engineering for each new data set.\" - as a CDO my first reaction is: under what access control? A page this insistent on governance then offers a direct pull path and says nothing about entitlements, masking or PII. Nothing on the whole page mentions access control, personal data or encryption.",
+    "Missing rather than confusing: no word on who operates it (my team or yours), licensing/commercial model, what replaces or coexists with my existing CDC and data quality tooling, or any named customer. For 'whether it fits what I already run', the page tells me the destinations it supports but not what it displaces."
+   ],
+   "contradictions_or_repeats": [
+    "Each of the four step summaries is printed twice, word for word: once in the four-steps overview and again as the opening paragraph of its own section. E.g. \"QBricks connects to your systems of record, such as core banking and payments, and streams changes as they land.\" appears at step 1 and again under \"Step 1 \u00b7 Connect\"; same for \"Every record is checked against rules you agreed in advance. Anything that fails is stopped and shown to a person.\", \"QBricks builds the pipelines automatically from those rules, not by hand, and produces data products: clean, approved data sets.\" and \"The data arrives where your teams already work, ready for models, agents and reports.\" On a single scrolling page that is four paragraphs of pure repeat.",
+    "The headings then say the same thing a third time: \"## Rules agreed first. Every record checked against them.\" directly above \"Every record is checked against rules you agreed in advance.\"; \"## Pipelines built from the rules, not by hand.\" directly above \"QBricks builds the pipelines automatically from those rules, not by hand\"; \"## Delivered to where your teams already work.\" directly above \"The data arrives where your teams already work\".",
+    "\"not by hand\" / \"built by hand\" / \"hand-built pipelines\" appears five times (intro paragraph, step 3, Build heading, Build paragraph, 'Built from metadata' card).",
+    "\"in hours, not months\" is stated in the hero, restated in the next section (\"in hours, not months of waiting on pipelines\"), then explained a third time (\"That is what the hours measure\").",
+    "The definition of a data product is given three times: \"A data product is a clean, approved data set that carries its rules, quality score and history\", then \"data products: clean, approved data sets\" (twice), then \"Each data product carries its contract, its quality score and its lineage\". The first says 'rules ... and history', the last says 'contract ... and lineage' - same things under different names, which makes me wonder if they are different.",
+    "\"EOS, the engine inside QBricks\" / \"Runs on EOS, the engine inside\" / \"The engine runs as a container\" - introduced three times, explained zero times.",
+    "The Databricks / Fabric / Snowflake list appears twice in close succession (Deliver section and Where it runs), as does 'your own database'.",
+    "\"a person approving every change\" is stated in step 3 and repeated in the 'After delivery' section.",
+    "\"Request a demo\" appears three times (nav, hero, footer); acceptable, but the closing offer \"Give us one real data job ... show you the compute bill before and after\" is far stronger than the generic button label and is only at the very bottom.",
+    "Tension rather than flat contradiction: the product is called \"a streaming data management platform\", yet the page itself says streaming is only \"how changes arrive after that\" and the headline benefit (hours not months) is about pipeline generation from contracts, not streaming. The label leads with the less important half.",
+    "Tension: \"Directly from the system of record, with nothing in between\" versus the engine running \"as a container inside your environment\" delivering into my platform - something is in between; it is QBricks. And 'Two ways in' is described as equivalent (\"Either way, every record is processed and governed in the same way\") while one is real-time change capture from source and the other reads from a database I already load, presumably on my existing batch schedule - so 'streams changes as they land' cannot be equally true of both.",
+    "Tension: the page positions QBricks as sitting \"alongside what you run\" and delivering to \"the models you already trust\", then offers \"our models\", ML \"in SQL\" and building \"agents of your own\" on it - which is a competing platform claim, not an alongside one.",
+    "Tension: the cost claim is framed two ways - a new-build speed story at the top (hours to a new data product) and a migration/cost story at the bottom (\"per job moved to EOS\", \"show you the compute bill before and after\"). The demo offer only tests the second; nothing offers to prove the first."
+   ]
+  },
+  {
+   "page": "eos",
+   "one_sentence": "QBricks appears to be a data-pipeline platform for turning source-system extracts (CSV, on this page) into contract-checked \"data products\" for a lakehouse or data science team, running on EOS, its own Rust fork of Apache DataFusion that it pitches as a cheaper single-VM replacement for managed Spark.",
+   "page_purpose": "A technical credibility page for the EOS engine: show benchmark numbers (CSV ingest, TPC-H-derived, TPC-DS-derived), argue that single-node execution removes Spark's distributed overhead and cost, and push me to a demo on my own workload.",
+   "next_step": "I would not book the demo yet. I would take up \"Results available on request\" and ask for the full benchmark methodology: the hardware for the TPC-DS run, a measured Spark or Photon baseline on the same hardware, and the query-by-query times. I would then click \"How it works\" to find out what the page does not say: output table format (Delta, Iceberg or Vortex only), CDC and streaming sources, HA and failover on one VM, concurrency, and what the \"gain share\" commercial model is. If those answers held up, I would hand over one real job for the before-and-after compute bill.",
+   "score": 3,
+   "confusions": [
+    "\"Streaming data. No Spark. Low compute.\" The page leads with streaming, but every measured number is a batch load of CSV files. The only support is \"Incremental changes are streamed as they land\" and \"Uses managed tables to deliver incremental changes\". There is nothing on CDC, Kafka, log-based capture, latency, ordering or exactly-once, so I cannot tell what \"streaming\" means here beyond Arrow record batches moving inside the engine.",
+    "\"Complex pipeline builds 14.5s\" and \"builds the SQL pipeline in 14.5 s\". This is the wall time to execute 22 TPC-H-derived queries at SF100. Running read queries is not building a pipeline, and nothing says results were written, merged or materialised. The flow section then treats it as a pipeline step that takes 14.5 s after a 12 TB ingest, although it was measured on a different 100 GB dataset on different hardware.",
+    "\"1.81\u00d7 Spark's speed\" is the headline of the Query tile and the H3, but the last footnote says \"the Spark time (\u2248483.6s) is an estimate, not a measured run\". A headline speed-up against a number that was never measured is the sort of thing that makes me discount the whole page. There is also no Spark version, no mention of Photon or managed versus OSS, and no hardware for either side of the TPC-DS run.",
+    "\"SQL prompts replace hand-built pipelines.\" What is a SQL prompt? Is an LLM generating SQL, or do I write SQL myself? It is never explained and never mentioned again.",
+    "\"Achieve large scale, complex joins (60M \u00d7 15M rows) in less than a second.\" There is no hardware, no join type, no selectivity and no footnote. 60M \u00d7 15M is also not large for a bank.",
+    "\"\u221285% Compute per migrated workload\" and \"\u221290% Cost per workload vs managed Spark\". The footnote reduces the first to \"QBricks engineering estimate, up to 85%\". An \"up to\" estimate is shown as a flat \u221285%, twice. The \u221290% has no basis given anywhere.",
+    "\"Every Spark billing unit comes with a fixed 16 GB of DRAM.\" I do not recognise this as a fact about DBUs or any managed Spark SKU; memory depends on the instance type. Which vendor's billing unit is meant? An unsupported claim like this damages trust in the rest.",
+    "\"Cost savings are subject to the QBricks gain share and aren't shown here.\" The commercial model, apparently a share of my savings, appears only in the last clause of a footnote. What is the gain share, and how does it square with the cost claims above it?",
+    "\"Raw, uncompressed CSV turned into governed, query-ready data\" and \"every table validated\" / \"8/8 tables validated\". Validated how: row counts, checksums, or the per-record ODCS contract check claimed under \"Governed by design\"? Is contract checking inside the 50.6 s/TB? What format and store was it written to?",
+    "\"\u20ac0.48 compute per TB\" is qualified only in small print: \"Compute cost covers the timed ingestion window only\". So it excludes cluster start-up, storage, egress and licence, and it is unclear whether the price basis is pay-as-you-go or spot. Currency also switches to \"\u2248 $31/day at the $1.286/hr US baseline\" for the other benchmark.",
+    "\"866M records\" is the sum of rows across all eight TPC-H tables at SF100 (\"~866M rows total, lineitem ~600M\"). Nobody quotes TPC-H that way; the usual statement is SF100 or ~100 GB. It reads as choosing the biggest-looking number.",
+    "\"There's no network shuffle or cluster tuning to hide behind, so the result shows pure engine efficiency.\" The logic is muddled. A single-node run has no shuffle by construction; that is a property of the test setup, not evidence about the engine.",
+    "\"99 Queries, best of two\" and \"9.5% Gain from table statistics\". Best-of-two is cherry-picking unless both runs are shown. The 9.5% statistic is given a headline tile but I cannot see why I should care.",
+    "\"tuned for the single-node execution path that managed Spark can't take\". This is vague. Spark has local mode and Databricks has single-node clusters and Photon; what exactly can it not do?",
+    "\"Vortex columnar format\" and \"publishes a governed data product... to the lakehouse\". Does it land as Vortex files, or as Delta/Iceberg/Parquet that my Databricks, Snowflake or Fabric estate can read? The interop story is absent, and for me it is the main question.",
+    "\"Fully auditable, with a human in the loop.\" In the loop of what? Nothing on the page describes a step where a human approves anything.",
+    "\"Source systems hand over CSV.\" In a bank most systems of record are reached by CDC, MQ or database extracts. Is CSV the only ingest path, or just the benchmark format? The footnote adds \"Source systems, data product details and SDK code are illustrative\", so the flow is a mock-up.",
+    "Nothing addresses the obvious objections to \"1 VM... replaces the cluster (for pipelines)\": failover, concurrency, datasets larger than memory, spill behaviour, and what the bracketed \"(for pipelines)\" excludes.",
+    "\"ODCS data contract\" is used unexpanded in the flow section and only spelled out six cards later as \"Open Data Contract Standard\", whereas ODPS is expanded on first use.",
+    "Filler with no content: \"represents the next generation of SQL engines\", \"at lightning speed\", \"A new era in Data Management.\", \"State-of-the-art compression\", \"Best-in-class ingestion\", \"Best-in-class pipeline builds\", and \"Insulate your organisation from rising compute costs, memory shortages and environmental and geopolitical impact.\"",
+    "\"Memory prices are rising fast, so you're locked into a rising market.\" This is a macro assertion with no source, in a section that is supposed to be about engine architecture."
+   ],
+   "contradictions_or_repeats": [
+    "Single node versus nine machines: the page says \"Single node.\", \"EOS removes the coordination layer\", \"One right-sized VM node\" and \"The whole pipeline estate runs on one right-sized VM\", but the headline ingest number was run on \"nine Azure D64ds_v5 workers (576 vCPU)\". The hero tile \"50.6s per TB of raw CSV\" does not mention the nine machines; only the meta description and footnotes do. So ingestion is distributed, and the \"distributed tax\" argument is undercut by the page's own lead benchmark.",
+    "\"Benchmarked against recognised industry standards\" and \"TPC-H is the industry-standard analytics benchmark\" sit next to \"Results are not audited and are not comparable to published TPC-H or TPC-DS results.\" Headlines also say \"full 22-query TPC-H suite\" and \"the full TPC-H suite\" while the footnotes say \"TPC-H-derived\" and \"TPC-DS-derived statements\".",
+    "\"One committed line item, forecastable to the euro\" and \"Capped compute cost\" against \"Cost savings are subject to the QBricks gain share and aren't shown here.\" A gain share is variable by definition.",
+    "\"1 TB of CSV ingested every 50.6 seconds\" and \"1 TB of raw CSV landed every 50.6 seconds\" imply a sustained rate, but the footnote says \"single run, 29 Sept 2026\" of 610.8 s. It is an average over one ten-minute run.",
+    "\"\u221285%\" presented as a flat figure twice, against \"QBricks engineering estimate, up to 85%\" in the footnote.",
+    "\"1 VM... No cluster, no tuning\" for the TPC-H run, but the TPC-DS run is \"EOS with table statistics, best of two runs\" with a tile for the gain from statistics, which is tuning.",
+    "The same ratio is stated three ways in one sentence: \"1.81\u00d7 Spark's speed\", \"just over half of Spark's estimated time (0.55\u00d7)\" and \"81% faster\".",
+    "\"71 TB an hour\" in the benchmark copy against \"71.2 TB per hour\" in the flow graphic.",
+    "\"50.6 s\" / \"\u20ac0.48 per TB\" appear in the meta description, hero tile, benchmark H3, benchmark tiles, flow paragraph, flow graphic, card 08 and two footnotes. \"14.5 s\" / \"866M\" get the same treatment. Cards 08 and 09 under \"Why EOS is different\" simply restate the benchmark section.",
+    "\"From system of record to data product... in minutes\" appears as the hero closing line and again immediately as the next section's H2.",
+    "\"EOS is the engine inside QBricks.\" opens the page and \"EOS powers QBricks.\" closes the next paragraph.",
+    "The Spark coordination-tax list (\"Shuffle, serialisation, replication\", \"Idle and autoscale headroom\") is given once under \"Today with Spark\" and again under \"With EOS\" as \"removed\", and \"Compute per migrated workload \u221285%\" is repeated in the same section.",
+    "No JVM / Rust is argued twice: \"Compiled Rust and no JVM mean less compute on every query\" and the card \"Built with Rust... No JVM and no pauses\"."
+   ]
+  },
+  {
+   "page": "solutions",
+   "one_sentence": "QBricks appears to be software that sits inside a bank's own systems, checks and tidies the bank's customer and transaction data against agreed rules, and keeps a record of where each figure came from so compliance, fraud and credit teams can defend their numbers to the regulator -- though I am inferring most of that, because the page never actually says what QBricks is.",
+   "page_purpose": "To list the banking jobs QBricks can be applied to (ongoing customer checks, anti-money-laundering, fraud, master customer data, credit risk), give a one-line promised outcome for each, and push me to request a demo. It reads like a menu for a compliance or data head rather than a pitch to me: it assumes I already know what the product is and how it works.",
+   "next_step": "I would not book a demo myself. I would forward the link to my Chief Risk Officer or head of financial crime with a note saying \"the July 2027 EU AML deadline and 'fewer false positives, lower cost' caught my eye, is this worth 30 minutes?\" If I had another minute I might click \"See how it works\" because this page never told me what the thing is. The closing offer (\"show you the compute bill before and after\") is the only concrete commercial hook, but I do not know what a compute bill is or how big mine is, so it does not move me to act on my own.",
+   "score": 2,
+   "confusions": [
+    "\"The same four steps (connect, check, build, deliver), pointed at the data behind each of these jobs.\" -- This is the very first sentence under the headline and it refers to 'the same four steps' as if I have already read another page. I landed here cold. Same as what? It tells me nothing about what QBricks is.",
+    "No sentence anywhere says what QBricks is (software? a service? a consultancy?), who else uses it, what it costs, or how long it takes. For a first-time visitor that is the biggest gap on the page.",
+    "\"written down as a data contract in the Open Data Contract Standard (ODCS)\" -- I do not know what a data contract is, and naming a standard with an acronym makes it worse, not better. 'Data contract' then appears four more times without ever being explained in plain words.",
+    "\"The engine runs as a container inside your environment, and data never leaves your tenancy.\" -- 'container' and 'tenancy' are IT words. I think this is saying 'your data stays inside the bank', which I care about a lot as a risk point, so just say that.",
+    "\"recomputes only the customers affected\" -- I can guess this is a cost point, but it is phrased for an engineer. Tell me it is cheaper or faster and by roughly how much.",
+    "\"QBricks streams every owner, sanctions and transaction change as it lands\" -- 'streams' and 'as it lands' are jargon. Does this mean 'picks up changes straight away instead of overnight'?",
+    "\"keeps its lineage\", \"with full lineage\", \"each carrying its lineage\", \"clear lineage\" -- 'lineage' appears seven times and is never defined. I eventually worked out it means 'a record of where the data came from', but only because the credit risk section says \"show where each figure came from\".",
+    "\"builds it into data products\" / \"See the data products\" / \"Each use case runs on data products.\" -- 'data product' is used from the KYC section onward but only defined near the bottom of the page (\"A data product is a clean, approved data set that carries its rules, quality score and history\"). The definition comes after I have already needed it three times.",
+    "\"Client data is resolved by our partner, Quantexa.\" and \"Entities are resolved by our partner, Quantexa.\" -- I do not know what 'resolved' or 'entities' means here, and I do not know who Quantexa is. It also makes me wonder: do I have to buy a second product from someone else for this to work? That is a cost and procurement question the page raises and does not answer.",
+    "\"QBricks shows hierarchy, linkages and complex relationships across your data\" -- abstract. Hierarchy of what? Give me one example, such as 'who really owns this company'.",
+    "\"QBricks holds the metadata (the description of your data and the rules it must meet) with the hierarchy, linkages and lineage behind each record, so master data keeps its context.\" -- the bracket helps, but the sentence still stacks five technical nouns and ends on 'keeps its context', which means nothing to me.",
+    "\"Traditional master data management (MDM) is brittle and loses the business context needed for customer intelligence.\" -- 'master data', 'MDM', 'brittle', 'business context' in one sentence. I could not tell you what problem this section solves for my bank.",
+    "\"Perpetual KYC (pKYC) and AMLR\" -- acronyms in a heading. KYC and AML I know as a banker; 'pKYC' and 'AMLR' I had to read the paragraph to decode. Also, if my bank is not in the EU, does this section matter to me? The page does not say.",
+    "\"event-driven reviews must update the customer record\" -- 'event-driven' is jargon; the later line \"Reviews triggered by risk, not the calendar\" says the same thing far better and should be the one I read first.",
+    "\"ungoverned data\", \"system of record\", \"Customer 360\", \"reference data\" -- more insider terms with no explanation.",
+    "\"One level deeper, we set out sample data products for risk data and regulatory reporting, AML transaction monitoring, credit risk, Customer 360 and reference data.\" -- reads like site navigation notes rather than something written for me. 'One level deeper' is filler.",
+    "\"Give us one real data job. We will run it and show you the compute bill before and after.\" -- This is the only concrete offer and I like the idea of a before-and-after cost figure, but I do not know what a 'data job' or a 'compute bill' is, and nothing earlier on the page has mentioned compute cost at all, so it arrives out of nowhere.",
+    "No numbers anywhere. Every section ends with claims like \"Fewer false positives, defensible investigations and lower cost\" or \"Faster onboarding\" with no percentage, no pound or dollar figure, no customer name, no evidence. As a CEO I discount unquantified claims to zero.",
+    "Nothing on growth except one passing mention: \"Customer intelligence and cross-sell built on a single view you can trust.\" Everything else is compliance. If there is a revenue story, it is buried.",
+    "\"See the data products\" appears under AML, Master data and Credit risk but not under Perpetual KYC, KYC or Fraud. I cannot tell whether that means those three have nothing to show or it is just inconsistent."
+   ],
+   "contradictions_or_repeats": [
+    "Every section follows the same formula and says nearly the same thing: 'QBricks checks [X] against its data contract and keeps its lineage'. Compare AML: \"QBricks checks every record against its data contract and keeps its lineage\" with Credit risk: \"QBricks checks every input against its data contract and keeps its lineage\" and KYC: \"QBricks checks customer data from each system of record against its data contract\". By the third one I stopped reading and concluded all six use cases are the same product with a different label.",
+    "'Fewer false positives' is promised three times: AML (\"Poor matching and ungoverned data drive false positives\" / \"Fewer false positives, defensible investigations and lower cost\"), and Fraud (\"inflated false positives\" / \"Stronger detection, fewer false positives and a clear audit trail\").",
+    "'Audit trail' is the closing promise in three sections: \"a clean audit trail\" (KYC), \"a clear audit trail\" (Fraud), \"with the audit trail built in\" (Credit risk). 'Single view' appears twice (\"a reliable single view\" in KYC, \"a single view you can trust\" in Master data).",
+    "The Quantexa sentence is repeated almost word for word in KYC and Fraud (\"Client data is resolved by our partner, Quantexa.\" / \"Entities are resolved by our partner, Quantexa.\"), using two different words (client data vs entities) for what I assume is the same thing.",
+    "'Perpetual KYC (pKYC) and AMLR', 'AML' and 'KYC' are three separate headings that overlap heavily. I cannot tell why they are three use cases and not one, and the first heading already contains both of the other two.",
+    "The page's meta description lists the use cases as \"perpetual KYC and AMLR, AML, KYC, fraud and financial crime, master data and credit risk\", but the data products section at the bottom lists a different set: \"risk data and regulatory reporting, AML transaction monitoring, credit risk, Customer 360 and reference data\". It says \"What gets built for each use case\" yet the two lists do not match: there is no fraud or KYC sample, and 'regulatory reporting', 'Customer 360' and 'reference data' were never use cases above.",
+    "The link label changes: \"See the data products\" three times, then \"See the sample data products\" at the bottom -- presumably the same destination. And the same pair of buttons, \"Request a demo\" and \"See how it works\", appears at the top and again at the bottom, plus \"Request a demo\" in the navigation.",
+    "The closing pitch is about cost of computing (\"show you the compute bill before and after\"), but the six use cases above are sold almost entirely on regulatory defensibility and audit trail. 'Lower cost' is mentioned once, in AML. The page argues one benefit for 90 lines and then closes on a different one.",
+    "The tab title says \"Use cases\", the URL says \"/solutions/\" -- minor, but it adds to the feeling the page is not sure what it is."
+   ]
+  },
+  {
+   "page": "integrations",
+   "one_sentence": "QBricks appears to be a containerised pipeline engine (called EOS) that runs inside my own tenancy, pulls from systems of record, validates records against data contracts, and writes \"data products\" as Delta/Iceberg tables into whatever platform I already run, with the pitch being that this ingestion/ETL work costs less compute there than on Databricks, Fabric or Snowflake.",
+   "page_purpose": "To reassure me that QBricks sits alongside my existing platform rather than replacing it: it lists the division of labour (what moves to QBricks, what stays on the platform), states the hand-off format per platform (Delta, Iceberg, Unity Catalog, OneLake, Polaris), and routes me to per-platform detail pages or a demo.",
+   "next_step": "Click \"Read how it fits Databricks\" (my platform) to look for the real mechanics: how tables get registered in Unity Catalog (external vs managed, who commits to the Delta log), how sources are connected (log-based CDC or batch pulls), and what \"low-cost compute\" actually is. I would not request a demo yet; I would also open \"How it works\" to find out what EOS is as an engine. If neither page gives numbers and a basis for the cost claim, I leave.",
+   "score": 3,
+   "confusions": [
+    "\"Nothing to rip out.\" versus \"The pipeline work you choose moves to EOS\" - something is being moved off my platform (my existing Spark/dbt/ADF jobs), so there is a migration and a rewrite. The headline oversells; say plainly what gets re-implemented and by whom.",
+    "\"EOS, the engine inside QBricks\" - a second product name introduced with no explanation. What kind of engine? Query engine, stream processor, ETL runtime? It is in the nav as its own item, yet this page never says what it is or what the letters mean.",
+    "\"Running that work on low-cost compute\" - the central commercial claim and it has no basis. Low-cost relative to what, on what hardware, by how much? Is it cheaper because of the engine's efficiency or just because it is not billed in DBUs/credits/CUs? No number, no benchmark, no method.",
+    "\"Your platform keeps ... Large-scale engineering and streaming\" - this is the line that confused me most. If large-scale engineering and streaming stay on the platform, what scale is QBricks for? It reads as an admission that EOS only handles small or medium batch jobs. It also leaves unclear whether QBricks does CDC or streaming ingestion at all.",
+    "\"Connecting to your systems of record\" - how? Log-based CDC, JDBC batch pulls, file drops, APIs? Which sources (core banking, mainframe, Oracle, SQL Server, Kafka)? For a bank this is the hard part and it gets five words.",
+    "\"Checking every record against its data contract\" - who authors the contract, in what format, and what happens to a failing record (reject, quarantine, flag)? 'Every record' is a strong claim with no detail on latency or cost.",
+    "\"Building the pipelines and the data products\" - is this a tool my engineers use, or is something generating pipelines automatically? 'QBricks takes on ... building' sounds like a managed service or code generation, not software. Unclear which.",
+    "\"data products: clean, approved data sets that carry their rules, quality score and history\" - approved by whom? How does a Delta or Iceberg table 'carry' rules and a quality score - table properties, sidecar tables, catalog tags? What is 'history': lineage, table time travel or SCD2? Sounds good, specifies nothing.",
+    "\"They arrive in open formats, which any platform can read, so your data stays portable.\" - filler for my level, and 'any platform can read' is loose; Delta vs Iceberg interop is exactly where things are not that simple.",
+    "\"Data products arrive as open Delta and Iceberg tables, registered in Unity Catalog\" - both formats at once (UniForm?) or a choice? Registered as external tables or managed? Who writes the commits and does it respect UC lineage and access controls? The glosses 'the Databricks governance catalog' and 'where Fabric stores its data' are aimed at someone who does not know the platforms, which is not the reader this page otherwise assumes.",
+    "\"open Apache Iceberg tables, which Snowflake reads natively\" - externally managed Iceberg in Snowflake has real constraints (catalog integration, refresh, read-only, performance vs native tables). 'Natively' glosses over all of that.",
+    "\"can be registered through Apache Polaris, the open catalog Cloudera has adopted\" - 'can be' is hedged, and the statement about Cloudera's catalog is one I would want verified; it reads as an inference rather than a tested integration.",
+    "\"Data products land in the stores your Alteryx workflows already read: warehouse tables, databases or files.\" - this is not an Alteryx integration; it says QBricks writes to a database and Alteryx can read a database. Padding the logo row.",
+    "\"already mapped, field by field, to the Quantexa data model, ready for entity resolution\" - the only genuinely specific claim on the page and it is unsupported: mapped by whom, maintained how when the Quantexa model changes? Also Quantexa and Alteryx are applications, not data platforms, so the 'platform you run' framing breaks down.",
+    "\"The engine runs as a container inside your environment, and data never leaves your tenancy.\" - good, but incomplete for a bank: does it phone home for licensing, telemetry or control plane? What orchestrates the container (Kubernetes, ACI, a VM)? Is it air-gap capable?",
+    "\"Give us one real data job. We will run it and show you the compute bill before and after.\" - sits awkwardly next to 'data never leaves your tenancy'. 'Give us' a job implies handing over code and data to the vendor. Where does the test run, on whose compute, and how is 'before' measured?",
+    "Seven logos, no evidence. No statement of partner status, certification, version support or a named customer running any of these. I cannot tell tested integrations from 'we write a file format you can read'.",
+    "Cloudera has a card and a detail page but is missing from the headline list; Oracle has a logo but no detail page. The page cannot decide whether Oracle is a source, a target or just an example."
+   ],
+   "contradictions_or_repeats": [
+    "Platform list is inconsistent: hero and meta description say \"Databricks, Microsoft Fabric, Snowflake or your own database\" (four), but the page then shows seven cards including Cloudera, Alteryx and Quantexa.",
+    "\"Nothing to rip out.\" contradicts \"The pipeline work you choose moves to EOS\" - moving pipelines off the incumbent platform is removing something.",
+    "\"data never leaves your tenancy\" versus \"Give us one real data job. We will run it\" - the demo offer implies the vendor takes the job and runs it.",
+    "\"Your platform keeps ... Large-scale engineering and streaming\" undercuts \"QBricks takes on ... Building the pipelines\" - the boundary between the two is never defined, so they read as overlapping claims on the same work.",
+    "\"everything else stays where it is\" in the body repeats the heading directly above it, \"what stays where it is\", word for word.",
+    "The meta description, the section heading \"What QBricks takes on, and what stays where it is\" and the sub-headings \"QBricks takes on\" / \"Your platform keeps\" say the same thing three times before any content arrives.",
+    "\"Data products arrive as open ... tables\" is repeated near-verbatim across the Databricks, Snowflake and Cloudera cards, and \"open\" appears in almost every card after the intro already said \"They arrive in open formats\".",
+    "\"Request a demo\" appears three times (nav, hero, closing section) on a short page.",
+    "Section label and heading duplicate each other: \"Platform by platform\" then \"How QBricks hands data to the platform you run\"; \"Who does what\" then \"What QBricks takes on, and what stays where it is.\""
+   ]
+  },
+  {
+   "page": "resources",
+   "one_sentence": "QBricks appears to be software that sits between a bank's core systems (core banking, payments) and the data platform it already pays for (Databricks, Snowflake, Fabric), cleaning and checking the data on the way through for AI use, and claiming to do that preparation work on much cheaper computing than we use today.",
+   "page_purpose": "A library page: a list of the vendor's white papers, opinion articles, one video, a savings calculator, partner-platform pages and a glossary-style Q&A. For me it is a place to pick up reading material and find out what the product is from the Q&A at the bottom; it is not a page that makes a commercial case itself.",
+   "next_step": "I would open \"The CFO is waking up to the cost of compute\" and the cost calculator, because those are the only two items obviously aimed at me. I would then forward the page to my CIO/CDO and ask whether the \"up to 85% less compute\" claim is credible and what share of our data platform bill it would actually apply to. I would not request a demo yet: there is no price, no payback period, no named customer and no independent proof on this page. The offer at the bottom (\"show you the compute bill before and after\") is the most interesting thing here and is what I would ask my technology team to take up if they think it is worth an hour.",
+   "score": 3,
+   "confusions": [
+    "The opening definition is jargon to me: \"the streaming data management platform that turns the data in your systems of record into governed data products for AI.\" I had to get to the bottom of the page (\"What is QBricks?\", \"What is a data product?\") before I understood any of it. The plain explanation is at the foot of the page; the jargon is at the top.",
+    "No price anywhere, and the calculator admits it ignores it: \"The result is a gross saving: it leaves out the QBricks fee.\" A saving that excludes the vendor's own fee is not a saving I can take to a board. I respect the honesty, but it tells me the number I care about (net saving, payback period) is not available here.",
+    "\"Illustrative cost calculator\" and \"Four cost lines an organisation carries to keep data fit for use\" - which four cost lines? Illustrative of what? I cannot tell whether this maps to anything in my budget before clicking.",
+    "The headline number is weak on proof: \"We put the saving at up to 85% less compute per job moved to EOS (our estimate).\" 'Up to', 'per job moved', and 'our estimate' in one sentence. It does not tell me what percentage of my total bill is the kind of job that can be moved, so I cannot size it.",
+    "The speed evidence is self-reported and written for engineers: \"In our own test runs, not independently audited, EOS took in 1 TB of raw CSV data every 50.6 seconds (a single run of 12.08 TB on nine cloud machines, 29 Sept 2026) and built complex data sets across 866 million records in 14.5 seconds on one machine (22 queries derived from TPC-H).\" I do not know what TPC-H is, whether those figures are good, or what they cost. A single run is not proof.",
+    "\"These are batch tests of engine speed, not delivery time at a client.\" So there is no client evidence at all. No named customer, no case study, no reference bank anywhere on the page. For a bank buyer that is the biggest gap.",
+    "\"EOS\" is never spelled out. \"EOS is the engine inside QBricks\" - is it a separate product, a separate line on the invoice, or just a brand name for a component? It also appears in the top navigation as if I should already know it.",
+    "Unexplained technical terms throughout: \"Unity Catalog\", \"OneLake as Delta tables\", \"open Iceberg tables\", \"Open Data Contract Standard (ODCS)\", \"schema\", \"runs as a container inside your environment\", \"your tenancy\", \"Spark\", \"metadata\". The section is headed \"Questions, in plain words\" but several answers are not in plain words.",
+    "\"Are you stuck at the Bronze layer when implementing Databricks?\" - I have no idea what the Bronze layer is.",
+    "\"Shift the system of record right.\" and \"A new paradigm in data management.\" - these titles tell me nothing about what I would learn. 'New paradigm' reads as filler.",
+    "\"Regulators feel the need, the need for speed.\" - a film joke as the lead paper title, followed by a serious legal claim: \"That model is now incompatible with the law.\" That is a strong statement to make to a bank with no regulation named, and the teaser is cut off mid-sentence: \"attaches hard clocks to data: ten secon\u2026\". It looks broken and I am left not knowing which law or which deadline.",
+    "Only the first white paper has any description. The other ten are a title and \"Read and download\". I cannot judge which are worth my time, and it does not say whether downloading requires me to hand over my email.",
+    "\"Compute is becoming a commodity. Hedge it like one.\" and \"QBricks: a hedge to the cost of rising memory, Spark and compute.\" - 'hedge' has a precise meaning in my world. I doubt software is a hedge in that sense; it reads as borrowed finance language to get my attention.",
+    "\"in hours, not months\" and \"on far less compute\" - no baseline. Hours versus whose months? Less compute than what?",
+    "\"Why 95% of AI use cases fail\" - an unsourced statistic in a headline. I am sceptical of that figure on sight.",
+    "\"See who does what\" under six partner logos (Databricks, Microsoft Fabric, Snowflake, Quantexa, Cloudera, Alteryx). It is unclear whether these are formal partnerships or simply products it can feed. Logos imply endorsement; the text does not claim one.",
+    "The navigation strip reads as one run-on word: \"White papersVideoInsightsPlatform pagesQuestionsCost calculator\". Also the section it calls \"Platform pages\" is headed \"How it fits your platform\" lower down, so the label and the heading do not match.",
+    "\"10 reasons why QBricks\" - \"Ten reasons to use QBricks to get governed data to your AI teams, in one short video.\" No length given and no hint of any of the ten reasons. Feels like filler.",
+    "The intro says \"or look up a term in the questions at the foot of the page\" - an admission that the page uses terms I will need to look up."
+   ],
+   "contradictions_or_repeats": [
+    "The claim \"in hours, not months\" is undercut by the page's own caveat. \"A new governed data product is ready for your AI team in hours, not months of waiting on pipelines\" is immediately followed by \"These are batch tests of engine speed, not delivery time at a client.\" So the hours claim is stated as fact twice but the only evidence offered is explicitly not about delivery time.",
+    "It is called a \"streaming data management platform\" that \"streams changes as they land\", yet the only measurements are described as \"batch tests\". The lead regulation paper says batch \"is now incompatible with the law\". The proof is for the thing they say is obsolete.",
+    "The savings message is inconsistent in strength: \"far less compute\", \"low-cost compute\", \"up to 85% less compute per job moved to EOS (our estimate)\", and a calculator giving a \"gross saving\" that \"leaves out the QBricks fee\". Four different ways of saying cheaper, none of them a net figure.",
+    "The one-line definition is repeated nearly word for word: the intro says \"the streaming data management platform that turns the data in your systems of record into governed data products for AI\" and the Q&A says \"QBricks is a streaming data management platform: it turns the data in your systems of record into governed data products for AI\".",
+    "\"Governed data products delivered...\" opens almost every platform card (Databricks, Fabric, Snowflake, Cloudera), with \"See who does what\" repeated six times. The cards read as the same sentence with a different product name.",
+    "\"Model the saving on your own numbers\" appears in the intro and again as the calculator heading; \"Request a demo\" appears three times (navigation, top of page, bottom).",
+    "Compute cost is the subject of at least five of the eleven white papers (\"Why querying enterprise data at scale should not cost a fortune\", \"Compute is becoming a commodity\", \"a hedge to the cost of rising memory, Spark and compute\", \"The CFO is waking up to the cost of compute\", \"the hidden cost of compute\"). They look like the same argument written five times; I cannot tell which one to read.",
+    "\"systems of record\" is repeated four times and \"checks/checking every record against\" the rules/data contract three times in the Q&A.",
+    "Positioning is slightly mixed: the page says it does not replace Databricks, Fabric or Snowflake, but white paper titles attack them (\"Are you stuck at the Bronze layer when implementing Databricks?\", \"The challenges when implementing Microsoft Fabric, and the hidden cost of compute\") while their logos are shown as platforms it works with. If the saving comes from moving work off those platforms, someone's bill with them goes down, and the page does not say that plainly."
+   ]
+  },
+  {
+   "page": "about",
+   "one_sentence": "QBricks seems to be software, made by a Dutch consulting firm called Infinium, that gets a bank's existing data ready for its AI projects in hours rather than months and claims to do it at lower computing cost.",
+   "page_purpose": "It is meant to be an About page telling me who is behind the product, but it mostly repeats the product pitch and tells me almost nothing about the people: one sentence saying a consulting firm in Amsterdam owns it. No names, no leadership, no track record, no clients, no size, no years in business, no regulatory or security credentials. As a bank executive assessing supplier risk, the page does not do its job.",
+   "next_step": "I would not request a demo myself. At best I would forward the link to my CIO or head of data with \"is this relevant to us?\", or click \"Visit Infinium\" to find out whether there is a credible firm behind it. If I only had this page, I would most likely leave, because nothing here tells me who I would be dealing with or which banks already use it.",
+   "score": 2,
+   "confusions": [
+    "\"The people behind QBricks.\" - the headline promises people, and there are none. No founders, no leadership team, no names, no faces, no experience. This is the one thing I came to an About page for.",
+    "\"QBricks is a streaming data management platform\" - I do not know what 'streaming data management' means. To me streaming is video. This is the very first sentence and it loses me.",
+    "\"it turns the data in your systems of record into governed data products for AI\" - 'systems of record', 'governed' and 'data products' are three pieces of jargon in one clause. I think it means 'takes data from our core banking systems and makes it safe and usable for AI', but I am guessing.",
+    "\"on far less compute\" - I assume this means lower IT or cloud cost, but it never says cost or money in the first two sections. How much less? Less than what? No number.",
+    "\"in hours, not months\" - a big claim with no proof, no customer, no example. Months to hours sounds too good, and nothing on the page backs it up.",
+    "\"not months of waiting on pipelines\" - I do not know what a pipeline is in this context. The sentence is also clumsy: 'in hours, not months of waiting on pipelines, on far less compute' reads as three fragments stuck together.",
+    "\"the people building models\" / \"your AI teams\" - this is addressed to someone else's problem. It tells me my data scientists wait a long time; it does not tell me what that costs me in revenue, cost or risk.",
+    "\"The right data, fast, to accelerate AI adoption.\" - a slogan. 'Accelerate AI adoption' is something every vendor says; it does not tell me what business outcome I get.",
+    "\"Infinium delivers the data, AI and transformation programmes that QBricks was built to accelerate.\" - generic consultancy language. Who is Infinium? How big, how long established, which banks have they worked with? Also makes me wonder whether buying QBricks means buying consulting days.",
+    "\"Developed and owned by Infinium Consulting B.V., based in Amsterdam.\" - a legal entity name and a city is all I get on ownership. Nothing on financial stability, regulation, security certifications or where my data would sit, which are my first risk questions about any supplier.",
+    "\"Give us one real data job. We will run it and show you the compute bill before and after.\" - the before-and-after bill is the most concrete and appealing line on the page, but 'data job' is unclear to me, and handing a bank's real data to a firm I know nothing about is a risk conversation the page does not acknowledge at all.",
+    "\"Test it on your own data.\" - sounds simple, but for a bank this is a procurement, security and compliance exercise. No reassurance about how that is done safely.",
+    "\"Our mission\" section - reads as filler. It is the opening pitch reworded rather than a mission or anything about the company.",
+    "Navigation item \"EOS\" - no idea what this is. An unexplained acronym in the main menu.",
+    "No mention of risk, regulators, security or compliance anywhere, and no customer names or results. For a product aimed at 'banks and financial institutions' that absence stands out."
+   ],
+   "contradictions_or_repeats": [
+    "\"in hours, not months\" appears in the opening paragraph and again in the mission paragraph (\"in hours, not months of waiting on pipelines\"), with \"takes months\" in the same paragraph as well. Same claim three times in about 80 words, never substantiated.",
+    "\"on far less compute\" appears word for word in both the opening paragraph and the mission paragraph, then a third time as \"the compute bill\" in the demo section.",
+    "The opening paragraph and the mission paragraph are the same statement written twice: governed data, for AI, hours not months, far less compute. The second adds only \"for banks and financial institutions\".",
+    "\"Developed and owned by Infinium.\" (heading) is followed immediately by \"QBricks is developed and owned by Infinium Consulting B.V., based in Amsterdam.\" The body repeats the heading, and above it there is also the label \"Part of Infinium\" plus the Infinium name and logo shown twice on the page.",
+    "\"Request a demo\" appears three times (navigation, top section, bottom section) on a very short page.",
+    "The headline \"The people behind QBricks.\" contradicts the content: the page describes a product and a holding company, not people.",
+    "\"Part of Infinium\" versus \"owned by Infinium\" versus QBricks described as a 'platform': it is unclear whether QBricks is a company, a division or just a product of a consultancy, and so unclear who I would actually be contracting with.",
+    "The page says it was built \"for banks and financial institutions\", yet the opening line and the rest speak generically about \"most organisations\" and never mention anything specific to banking."
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "group": "home-product",
+   "findings": [
+    {
+     "page": "/ (home)",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/page.tsx (L163)",
+     "quote": "These are the figures from our own test runs, each with the conditions it was measured under.",
+     "problem": "The block has four figures and the fourth (up to 85%) is an engineering estimate, not a measurement (EosEngine.tsx L98: \"QBricks engineering estimate, up to 85%\"). The intro labels all four as measured test-run figures, which words the estimate more strongly than its source. The card's own basis line (\"Our estimate, yours to test\") is correct but contradicts the intro.",
+     "fix": "Three figures from our own test runs, each with the conditions it was measured under, and one estimate, labelled as ours.",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/ (home)",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/page.tsx (L27)",
+     "quote": "Your compute bill becomes one committed line item.",
+     "problem": "Unscoped. The source limits this to pipeline work: \"The whole pipeline estate runs on one right-sized VM as a single committed line item\" (EosEngine.tsx L90) and \"replaces the cluster (for pipelines)\" (L67). The published papers say large joins, streaming and ML stay on Spark (WP L149, L176), and the same homepage says \"everything else stays where it is\", so the customer's whole compute bill does not become one line item. STRATEGY pillar 2 requires \"for pipeline work\" every time.",
+     "fix": "The compute bill for that pipeline work becomes one committed line item.",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/ (home)",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/page.tsx (L27)",
+     "quote": "The QBricks fee is separate.",
+     "problem": "No source describes a \"fee\" in these terms. The sources carry two conflicting commercial models (gain share vs fixed containerised fee, PRODUCT-TRUTH D12), and D12 says to publish nothing beyond the existing gain share footnote until David decides. \"Fee\" implies a pricing model that is not settled. The sourced sentence already sits in the EOS block on the same page.",
+     "fix": "These figures are compute only. Cost savings are subject to the QBricks gain share and are not shown here.",
+     "severity": "minor"
+    },
+    {
+     "page": "/ (home)",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/page.tsx (L91 to L96, intro at L257)",
+     "quote": "AMLFewer false positives, defensible investigations and lower cost. / KYCFaster onboarding, a reliable single view and a clean audit trail. / Fraud and financial crimeStronger detection, fewer false positives and a clear audit trail.",
+     "problem": "In the source (src/components/interactive/UseCases.tsx) each of these lines is the field \"aim\" and /solutions presents it as the aim. On the homepage the code names them \"outcome\" and they render as bare result statements under the use case name, with nothing saying they are aims. No source has a customer, case study or measured result for fewer false positives, faster onboarding, stronger detection or lower cost (PRODUCT-TRUTH section 6), so as rendered they imply achieved outcomes. \"Lower cost\" is also a cost claim with no basis.",
+     "fix": "Keep the six lines verbatim but frame them. Change the intro sentence at L257 to: \"The same four steps, pointed at the data behind the work a bank has to get right. The aim in each case:\" (and rename the field from outcome to aim so the code matches the source).",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/product",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/product/page.tsx (L67)",
+     "quote": "they propose improvements to metadata and quality rules, while isolated from your data.",
+     "problem": "Stronger than the source. Every source says \"isolated from the data lake\" (WP L95: \"Agents improve metadata and quality rules while isolated from the data lake, and a person approves every change\"; WP L344; FeaturesBento.tsx L31). \"Isolated from your data\" is a broader security claim (no access to any customer data) that no source makes.",
+     "fix": "they propose improvements to metadata and quality rules, while isolated from the data lake.",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/product",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/product/page.tsx (L217)",
+     "quote": "Those sit inside QBricks and only help with metadata, with a person approving every change.",
+     "problem": "\"Only\" is an invented limit and is contradicted by David's own agents page, linked directly below, where the built-in crew does \"the repetitive, specialist work of keeping data governed\" (profiling sources, building pipelines, writing rules, mapping regulation) and Stanley brings the team in \"when a human decision is needed\". The sourced statement (WP L95) covers metadata and quality rules, and human approval of changes to those; STRATEGY section 9 item 10 lists \"exactly what agents may change\" as unknown, needed from David.",
+     "fix": "Those sit inside QBricks and help with the work of keeping data governed, such as metadata and quality rules, and a person approves every change to those.",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/product",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/product/page.tsx (L67)",
+     "quote": "What agents inside QBricks may change / Nothing on their own.",
+     "problem": "An absolute not stated in any source. The sources support \"a person approves every change\" to metadata and quality rules (WP L95) and \"executes with human approval\" (Agentic.tsx L48 to L52); the agents page says a human is brought in \"when a human decision is needed\", which is weaker. STRATEGY section 9 item 10 says exactly what agents may change is not known. The sentence that follows already carries the sourced claim.",
+     "fix": "Remove \"Nothing on their own.\" and open with the sourced sentence: \"Agents help with the metadata work: they propose improvements to metadata and quality rules, while isolated from the data lake. A person approves every change.\"",
+     "severity": "minor"
+    },
+    {
+     "page": "/product",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/product/page.tsx (L143)",
+     "quote": "That is what the hours measure: the time to a new data product, in place of the wait for pipelines built by hand.",
+     "problem": "\"Measure\" implies a measurement exists. \"In hours\" is a stated claim only (OP L63, L100); no measured elapsed time at a client or anywhere else exists (PRODUCT-TRUTH section 6 and D6; STRATEGY section 1 calls it \"a stated claim, not a measured one\").",
+     "fix": "That is what \"hours\" refers to: the time to a new data product, in place of the wait for pipelines built by hand. It is our stated aim, not a measured result at a client.",
+     "severity": "should-fix"
+    }
+   ],
+   "summary": "Read PRODUCT-TRUTH.md (all 613 lines) and STRATEGY.md in full, then checked every number and factual claim on the four rendered pages against them, the one-pager (in the main checkout; the overhaul worktree has no collateral/ folder), EosEngine.tsx, UseCases.tsx and whitepapers/data.ts. No files changed.\n\nVerdict: no invented numbers, customers, certifications, prices, latency claims or named competitor comparisons on any of the four pages. Eight wording problems, none must-fix: six should-fix, two minor.\n\nEOS figures: intact and correctly based on the homepage. 50.6 s carries nine machines, single run, 29 Sept 2026, 12.08 TB, CSV and EUR 0.48; 14.5 s carries 22 TPC-H-derived queries, one machine, 32 vCPU / 64 GiB, 866M records; 266.7 s carries 99 TPC-DS-derived queries, 1 TB, table statistics, best of two runs, with no hardware attached; up to 85% is labelled \"our estimate\" at every use (home pillar, home card, /product). \"One machine\" is never attached to the ingestion figure. The unaudited / not comparable to TPC / compute only / gain share lines are present. No Spark, 1.81x, 90%, 99%, $31 or \"minutes\" on these pages. The only slip is the block intro calling all four figures measured.\n\nHome (/): four findings. The EOS intro labels the estimate as measured; \"Your compute bill becomes one committed line item\" drops the pipeline scope; \"The QBricks fee is separate\" is pricing language no source uses (D12); and the six use case lines are \"aims\" in the source but render as bare outcomes (fewer false positives, faster onboarding, lower cost) with no customer evidence. Everything else traces: hero and one-liner (OP L62, L63; layout L17), four steps, pillars (OP L100 to L102), tenancy line with its container condition (WP L122), division of labour (Databricks page L75 to L88), Infinium sentence (about L62). Partner names and logos appear only in a \"works with\" sense; Quantexa's logo sits under \"Works with what you run\" with no partnership claim.\n\n/product: four findings. \"Isolated from your data\" is stronger than the source's \"isolated from the data lake\"; \"only help with metadata\" is an invented limit contradicted by the agents page; \"Nothing on their own\" is an unsourced absolute; \"what the hours measure\" implies a measurement that does not exist. The rest traces: incremental change in place of the nightly reload, two routes in, ODCS contract contents, rejection before downstream compute, before-and-after files, Delta and Iceberg with the D22 catalog wording, own database on premises, Python SDK with the D28 engineering wording (the unsupported \"in seconds\" is correctly dropped), no latency or real-time claim.\n\n/product/machine-learning: clean against the rule. The copy is unchanged from David's verbatim text of 25 Oct 2026 (no diff in the worktree). Note for David, not a defect of this overhaul: capabilities named here (graph neural networks, prediction sets, \"Production models\", \"the time to test and iterate falls significantly\") have no source other than that copy (PRODUCT-TRUTH section 7).\n\n/product/agents: clean against the rule, same status: David's verbatim copy, unchanged. Single-source items for David: the QBricks API, \"does much of that work from day one\", and Wonderful named as an example third-party agent platform (used in a works-with sense, not a comparison). Its \"human in the loop wherever a decision matters\" is weaker than /product's \"a person approves every change\"; the fix belongs on /product (findings above), not here."
+  },
+  {
+   "group": "eos-cost",
+   "summary": "Read-only review of four rendered pages against PRODUCT-TRUTH.md (all 613 lines), STRATEGY.md and the page sources. No file was changed.\n\nDavid's EOS figures are intact: 50.6 s, \u20ac0.48, 14.5 s, 266.7 s, 1.81\u00d7, 9.5%, up to 85%, the three benchmark tables and the full basis footnote match main (diff of EosEngine.tsx shows only the placing line, the de-linked \"Results available on request\" and the closing block). The new /eos meta description is correctly labelled (own tests, not audited, single run, nine machines, one machine only on the 14.5 s figure).\n\n/resources/10-reasons-why: page text is clean; it is the agreed one sentence with \"not months of waiting on pipelines\". One thing outside the text I could not check: the video itself. PRODUCT-TRUTH D17 records that the 10 reasons voice-over still says \"no more pipelines\", so the film may contradict the page.\n\n/resources/cost-calculator: static copy is clean and sourced (one machine for pipeline work, \"our estimate\" on 85%, container line, gross of fee). One should-fix on the calculator's opening defaults, which are not in the rendered text file but are what the visitor sees.\n\n/sustainability: the new hero and meta are correctly labelled as modelled. Problems are in the inherited figures: the -96% cost tile and $7,300 row (forbidden cost percentage, and it conflicts with the sourced $31 a day), the \"typical tier-2 bank runs ~300\" totals stated as fact, an example that reads like a real bank, and unsourced outside equivalences.\n\n/eos: every problem is in David's inherited copy, which the strategy says to keep and list for him (STRATEGY section 9 items 11 and 12 already cover Spark, -90% and the 60M \u00d7 15M join). I still report them because they fail the no-invented-facts rule as written; the fixes are label-only and leave every figure untouched. The ones not already on David's list: the flat \"-85%\" with no \"up to\" or \"estimate\" on the card, \"86.6 BN records validated\" (source says 8/8 tables validated), \"Best-in-class\", the ingest-to-product section presenting two separate tests as one flow, the retired \"forecastable to the euro\", the \"every Spark billing unit\" memory line, and benchmark headings that say \"the full TPC-H suite\" without \"derived\".\n\nNo customer, certification, price or independent audit is implied on any of the four pages, apart from the \"A bank's FCRM pipeline\" wording on /sustainability. No partner name (Databricks, Snowflake, Fabric, Cloudera, Alteryx, Quantexa) appears on these pages; the only named comparison is Spark on /eos.",
+   "findings": [
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/EosEngine.tsx",
+     "quote": "\u221290% Cost per workload vs managed Spark",
+     "problem": "No basis anywhere (PRODUCT-TRUTH section 7 and D5). It is a cost saving percentage, which STRATEGY forbids, on the same page whose footnote says \"Cost savings are subject to the QBricks gain share and aren't shown here\". It is also a named comparison. Already listed for David (STRATEGY 9.12) but it fails the rule as published.",
+     "fix": "Remove the tile until David supplies a basis. The -85% compute tile and the 1 VM tile stay.",
+     "severity": "must-fix"
+    },
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/EosEngine.tsx",
+     "quote": "Achieve large scale, complex joins (60M \u00d7 15M rows) in less than a second.",
+     "problem": "A measured-sounding figure with no basis: no hardware, data set, date or run is in any source (PRODUCT-TRUTH proven numbers table, status \"No basis\"). Listed for David (STRATEGY 9.12).",
+     "fix": "Remove the sentence, or David supplies the run details and they are added to the basis footnote.",
+     "severity": "must-fix"
+    },
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/EosEngine.tsx",
+     "quote": "\u221285% Compute per migrated workload",
+     "problem": "Shown twice as a flat -85% with no \"up to\" and no estimate label on the card. The source is \"QBricks engineering estimate, up to 85%\" (EosEngine L98; one-pager L93 \"up to ... Our estimate, yours to test\"). The card is worded more strongly than its own footnote.",
+     "fix": "Both places: \"up to \u221285%\" with the label \"Compute per job moved to EOS (our estimate)\".",
+     "severity": "must-fix"
+    },
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/EosEngine.tsx",
+     "quote": "86.6 BN records validated in a single 12 TB run.",
+     "problem": "The basis says \"8/8 tables validated\", not that 86.6 billion records were validated. Also rounds 12.08 TB to 12 TB (PRODUCT-TRUTH D16).",
+     "fix": "\"86.6 BN records ingested in a single 12.08 TB run on nine cloud machines, with all 8 tables validated.\"",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/EosEngine.tsx",
+     "quote": "1.81\u00d7 Spark's speed \u00b7 all 99 TPC\u2011DS queries at 1 TB*",
+     "problem": "The hero card and the heading \"All 99 TPC-DS queries in 266.7 seconds, 1.81\u00d7 Spark's speed.\" state the comparison with no condition. The Spark time (\u2248483.6 s) is an estimate, not a measured run (EosEngine L98; PRODUCT-TRUTH D13). The same result is also given three ways (1.81\u00d7, 0.55\u00d7, 81% faster). Named comparison is listed for David (STRATEGY 9.11).",
+     "fix": "Card: \"all 99 TPC\u2011DS-derived queries at 1 TB* \u00b7 1.81\u00d7 Spark's estimated speed\". Heading: \"All 99 TPC-DS-derived queries in 266.7 seconds, 1.81\u00d7 Spark's estimated speed.\" Stat tile label: \"Spark's estimated speed\". In the body drop \"(0.55\u00d7), 81% faster\" so one phrasing remains. If David applies his no-named-comparison rule, keep 266.7 s only.",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/EosEngine.tsx",
+     "quote": "866M records through the full TPC-H suite in 14.5 seconds.",
+     "problem": "The benchmark section headings and body (\"the full TPC-H suite\", \"All 99 TPC-DS queries\", \"TPC-H SF100\", \"TPC-DS 1 TB\") present the runs as the TPC benchmarks themselves with no asterisk; only the hero cards carry the \"derived, not audited, not comparable\" note. The basis says \"TPC-H-derived\" and \"TPC-DS-derived statements\".",
+     "fix": "\"866M records through the full 22-query TPC-H-derived suite in 14.5 seconds.*\" and repeat the existing disclaimer line under the three benchmark cards: \"* Workloads derived from the TPC-H and TPC-DS benchmarks. Our own test runs. Results are not audited and are not comparable to published TPC-H or TPC-DS results.\"",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/EosEngine.tsx",
+     "quote": "Benchmarked against recognised industry standards \u00b7 Results available on request",
+     "problem": "Reads as if EOS was run against the official standards, directly under a note saying results are not comparable to published TPC results. No independent validation exists (PRODUCT-TRUTH section 6). \"Results available on request\" was retired by STRATEGY section 8 and is now a dead line with no link.",
+     "fix": "\"Our own test runs on workloads derived from TPC-H and TPC-DS. Not independently audited.\"",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/IngestFlow.tsx",
+     "quote": "Source systems hand over CSV. QBricks ingests it at 50.6 s per TB, builds the SQL pipeline in 14.5 s, generates the ODCS data contract, and publishes a governed data product",
+     "problem": "Two separate tests are joined into one flow: ingestion was 12.08 TB (86.6 BN rows) on nine workers; the 14.5 s build was a different data set (TPC-H SF100, ~100 GB, 866M rows) on one VM. The animation shows \"Extracting 12.08 TB\" then a pipeline \"producing 866 million rows\". Together with \"From system of record to data product in minutes\" it implies a measured end-to-end time from a real system of record; none exists (PRODUCT-TRUTH section 6, D6, D10) and the input was generated benchmark CSV. The note under the graphic does not say the figures are from separate runs.",
+     "fix": "Keep the sentence and figures. Add to the note under the graphic: \"The ingestion and pipeline build figures come from two separate test runs on different data sizes and hardware. They are batch tests of engine speed, not one end-to-end run, not streaming results and not delivery time at a client.\"",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/EosEngine.tsx",
+     "quote": "Raw, uncompressed CSV turned into governed, query-ready data at 71 TB an hour. Measured on a 12.08 TB run of 86.6 BN records, with every table validated.",
+     "problem": "The ingestion card carries no hardware, while the neighbouring cards and sections say \"1 VM\", \"Single node\" and \"runs on one right-sized VM\". A reader will attach one machine to the 50.6 s figure, which ran on nine workers (576 vCPU). PRODUCT-TRUTH D10: never attach one VM to the ingestion figure. Also 71 vs 71.2 TB an hour (D16).",
+     "fix": "\"Raw, uncompressed CSV turned into governed, query-ready data at 71.2 TB an hour. Measured on a single 12.08 TB run of 86.6 BN records on nine cloud machines (576 vCPU), 29 Sept 2026, with every table validated.\"",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/EosEngine.tsx",
+     "quote": "Best-in-class ingestion",
+     "problem": "\"Best-in-class ingestion\" and \"Best-in-class pipeline builds\" are comparative claims against the market. No source compares EOS with any other engine on a measured basis; the only comparison is against an estimated Spark time.",
+     "fix": "\"Ingestion at scale\" and \"Fast pipeline builds\" (or list for David if he wants his headings kept).",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/EosEngine.tsx",
+     "quote": "One committed line item, forecastable to the euro.",
+     "problem": "STRATEGY glossary lists \"forecastable to the euro\" under Never and the change log says the phrase is retired: no price is published and the line describes the compute bill, not the QBricks fee (PRODUCT-TRUTH D12). It still renders on /eos.",
+     "fix": "\"One committed line item for pipeline compute. The QBricks fee is separate.\"",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/EosEngine.tsx",
+     "quote": "Every Spark billing unit comes with a fixed 16 GB of DRAM. Memory prices are rising fast, so you're locked into a rising market.",
+     "problem": "Market fact with no named source (PRODUCT-TRUTH section 4). The only backing is one paper line, \"1 DPU = 4 vCPU + 16 GB memory\", which is one vendor's unit, not \"every Spark billing unit\". It is also a criticism of a named platform.",
+     "fix": "Remove, or: \"Cluster billing units bundle a fixed amount of memory with each unit of compute, so a cluster bill follows memory prices.\" David to supply a source if the 16 GB figure stays.",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/IngestFlow.tsx",
+     "quote": "SQL pipeline build: 14.5 s for 866 million rows, TPC-H SF100, September 2026.",
+     "problem": "The main basis footnote dates only the ingestion run (29 Sept 2026). No source dates the pipeline build run; STRATEGY change log notes \"only the ingestion run is dated\". The note also omits the hardware for this figure.",
+     "fix": "\"SQL pipeline build: 14.5 s for ~866 million rows, 22 queries derived from TPC-H SF100, on one machine (32 vCPU, 64 GiB).\" Drop \"September 2026\" unless David confirms the date.",
+     "severity": "minor"
+    },
+    {
+     "page": "/eos",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/EosEngine.tsx",
+     "quote": "No JVM and no pauses mean predictable low latency with a fraction of the memory footprint.",
+     "problem": "A latency promise and a memory claim with no figure behind either. STRATEGY glossary bars any latency promise; no latency is measured in any source. Same card family: \"pull governed data products in seconds\" has no measurement either.",
+     "fix": "\"No JVM and no garbage collection pauses.\" For the SDK card: \"Data science teams connect with a few lines of Python and pull governed data products, with no hand-built pipeline and no wait on engineering.\"",
+     "severity": "minor"
+    },
+    {
+     "page": "/sustainability",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/Sustainability.tsx",
+     "quote": "\u221296% Annual platform cost, same workload",
+     "problem": "A cost saving percentage as a headline tile. STRATEGY: never any cost saving percentage, and 96% is on the Never list for top-layer copy. The page's own basis says cost savings are not shown. The $7,300 behind it does not match the sourced price of the same VM: Azure D32als_v6 at $1.286/hr for 8,760 h is about $11,265 a year (\u2248 $31/day on /eos), not $7,300 (PRODUCT-TRUTH D15; STRATEGY 9.16). The warehouse cost of $196,224 has no stated price basis at all.",
+     "fix": "Remove the tile (three tiles remain) and remove the table row \"Annual platform cost $7,300 $196,224 \u221296%\" until David confirms how both sums were derived.",
+     "severity": "must-fix"
+    },
+    {
+     "page": "/sustainability",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/Sustainability.tsx",
+     "quote": "A typical tier-2 bank runs ~300 of them: ~5.3 GWh and ~2,000 tCO\u2082e avoided every year.",
+     "problem": "\"A typical tier-2 bank runs ~300\" is stated as a fact with no source, and the totals are stated as savings achieved. The arithmetic is right (300 \u00d7 17.7 MWh; 300 \u00d7 6.6 t) but the count is still awaiting David's confirmation (TRIAGE QB-030) and may have been 100.",
+     "fix": "\"Scaled to 300 such pipelines, the same model gives about 5.3 GWh and about 2,000 tCO\u2082e a year. Modelled, not measured.\" (Hold the sentence if David has not confirmed 300.)",
+     "severity": "must-fix"
+    },
+    {
+     "page": "/sustainability",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/Sustainability.tsx",
+     "quote": "A bank\u2019s FCRM pipeline, 3 runs a day, 1,095 runs a year, on a single QBricks node versus a provisioned cloud warehouse.",
+     "problem": "Reads as a real bank's pipeline; no customer or client run exists in any source. The warehouse side (\u2248 560 slots, \u2248 280 vCPU-equivalent) is an assumption with no source for why this pipeline needs that size, and it drives the 9\u00d7 and -88%. \"provisioned\" in the sentence contradicts the column heading \"Cloud warehouse, on-demand\". FCRM is not expanded.",
+     "fix": "\"An illustrative example, not a client result: a financial crime risk management (FCRM) pipeline, 3 runs a day, 1,095 runs a year, modelled on one QBricks machine against a cloud warehouse we assume is provisioned at about 280 vCPU-equivalent.\" Make the column heading \"Cloud warehouse, provisioned (assumed)\".",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/sustainability",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/Sustainability.tsx",
+     "quote": "\u221288% Energy per year, same pipeline",
+     "problem": "The headline tiles (-88%, 9\u00d7) carry no label that they are modelled; a reader who lands on the tiles sees them as results. They come from an \"illustrative energy model\" (Sustainability basis line), not a measurement.",
+     "fix": "\"\u221288% Energy per year in our modelled example, same pipeline\" and \"9\u00d7 Smaller provisioned compute in our modelled example\".",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/sustainability",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/Sustainability.tsx",
+     "quote": "Avoided per year in that case, more than Belgium\u2019s annual emissions, plus ~260 TWh of electricity and ~130 bn litres of cooling water.",
+     "problem": "The scale cards state modelled outputs in the indicative (\"never need to be built\", \"Avoided per year\") and lean on outside facts with no source in the repository: Belgium's annual emissions, \"up to a fifth of forecast capacity\" (an unnamed 2030 demand forecast), and \"6.6 tCO\u2082e a year is roughly 1.4 passenger cars\". PRODUCT-TRUTH flags these as own-model figures that read like external statistics.",
+     "fix": "Cards: \"In our model, 10 to 42 GW off the 2030 global demand curve, depending on adoption.\" / \"In our model's full-potential case, 420 data centres of 100 MW that would not need to be built; 105 in the cautious case.\" / \"Modelled as avoided per year in that case, with about 260 TWh of electricity and about 130 bn litres of cooling water.\" Remove the Belgium, \"a fifth of forecast capacity\" and passenger car comparisons unless a named source is added to the basis line.",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/sustainability",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/Sustainability.tsx",
+     "quote": "The quiet 40% of the data centre",
+     "problem": "The heading states the 40% as fact; the body then says it is a working assumption stress-tested at 20 to 30%. Heading is stronger than its own source.",
+     "fix": "\"Pipeline compute: about 40% of the data centre, on our assumption\"",
+     "severity": "minor"
+    },
+    {
+     "page": "/resources/cost-calculator",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/cost-calculator/Calculator.tsx",
+     "quote": "Share of compute removed",
+     "problem": "Not in the rendered text file but shown to every visitor: the calculator opens on defaults of 30 FTE falling to 1, 40 person-weeks falling to 8, 85% of compute removed and \u20ac300,000 falling to \u20ac30,000, which display a \"Total annual saving\" of about \u20ac7.2 m a year before anything is entered. The 85% default is the ceiling of an \"up to\" estimate used as the typical case, and the 30 to 1 team reduction has no source. The intro does say the opening figures are placeholders, but the total reads as a claim.",
+     "fix": "Open with the \"with QBricks\" inputs equal to the \"today\" inputs so the total starts at \u20ac0, or keep the defaults and put directly above the total: \"Example inputs, not results. Replace them with your own.\" Relabel the slider \"Share of compute removed (our estimate: up to 85% per job moved to EOS)\".",
+     "severity": "should-fix"
+    }
+   ]
+  },
+  {
+   "group": "usecases-integrations",
+   "findings": [
+    {
+     "page": "/solutions/data-products/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/solutions/data-products/data.ts",
+     "quote": "Cuts false positives, often by 30 to 60 percent, and analyst effort; enables perpetual KYC.",
+     "problem": "A figure with no basis. PRODUCT-TRUTH section 7 lists it as resting on \"the index and the slide only\" (data.ts L13 to L17: use case 02 has no paper). No test, customer or third-party source exists for 30 to 60 percent, and \"often\" implies repeated observed results at clients, which PRODUCT-TRUTH section 6 says do not exist (no customers, no case studies). It reads as a measured QBricks outcome.",
+     "fix": "\"Aims to cut false positives and analyst effort; enables perpetual KYC.\" Add \"30 to 60 percent: source and basis\" to the needed-from-David list; restore the figure only with a named basis beside it.",
+     "severity": "must-fix"
+    },
+    {
+     "page": "/solutions/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/UseCases.tsx",
+     "quote": "Entities are resolved by our partner, Quantexa.",
+     "problem": "New wording on the Fraud card with no source. The only sourced Quantexa sentence is \"client data is resolved by our partner, Quantexa\" on the Customer 360 use case (data.ts L79, L82). The live Fraud card did not name Quantexa. PRODUCT-TRUTH D8 says to keep the partner wording where it already is, and the brief allows Quantexa only in a \"works with\" sense. Stated unconditionally, it also implies every fraud deployment includes Quantexa.",
+     "fix": "Remove the sentence, or replace with: \"QBricks works with Quantexa for entity resolution.\"",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/solutions/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/UseCases.tsx",
+     "quote": "Client data is resolved by our partner, Quantexa.",
+     "problem": "On the KYC card this is newly added. The sentence is sourced only for the Customer 360 use case (data.ts L79, L82); the live KYC card did not name Quantexa. Spreading an unconditional partnership statement to a new use case goes beyond the source and beyond the \"works with\" rule, and implies Quantexa is part of every KYC deployment.",
+     "fix": "Remove from the KYC card, or replace with: \"QBricks works with Quantexa for entity resolution.\"",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/solutions/data-products/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/solutions/data-products/data.ts",
+     "quote": "Each ICT incident scored against the DORA classification criteria within minutes, with major incidents flagged and a timestamp kept.",
+     "problem": "\"within minutes\" is a latency promise. No source gives any latency or freshness figure (PRODUCT-TRUTH section 3 and section 6), and STRATEGY section 5 forbids any latency promise and allows \"in minutes\" only beside the EOS benchmark it comes from.",
+     "fix": "\"Each ICT incident scored against the DORA classification criteria, with major incidents flagged and a timestamp kept.\"",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/integrations/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/integrations/page.tsx",
+     "quote": "They arrive in open formats, which any platform can read, so your data stays portable.",
+     "problem": "\"which any platform can read\" is an absolute that no source makes. The sources say \"open, portable formats\" (OP L103; Integrations.tsx L59) and name specific formats per platform.",
+     "fix": "\"They arrive in open, portable formats, such as Delta and Iceberg, so your data stays portable.\"",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/solutions/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/solutions/page.tsx",
+     "quote": "with sample data products for each.",
+     "problem": "Meta description overstates. Sample data products exist for five areas (risk data, AML transaction monitoring, credit risk, Customer 360, reference data). Of the six use cases listed, Fraud and financial crime has no sample data products and no link to any; the page body itself lists only the five.",
+     "fix": "\"What banks can use QBricks for: perpetual KYC and AMLR, AML, KYC, fraud and financial crime, master data and credit risk, with sample data products one level deeper.\"",
+     "severity": "minor"
+    },
+    {
+     "page": "/solutions/data-products/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/solutions/data-products/page.tsx",
+     "quote": "Shared foundation: use cases 1, 2 and 5 reuse the same entity resolution, lineage and data quality controls.",
+     "problem": "Three statements on one page disagree about what is shared: this line (1, 2 and 5), \"the reference layer under use cases 1 and 3\" (data.ts, use case 05) and \"A resolved party and the reference data sit under every use case\" (closing block). PRODUCT-TRUTH D27 already records the first two. Not invented, but a reader checking the facts finds the page contradicting itself. Kept copy approved by David, so this is for him.",
+     "fix": "Leave the David-approved lines and change the closing sentence to: \"The same resolved party and reference data sit under several use cases, so the second one starts from products that already exist.\" List the 1, 2, 5 versus 1 and 3 mismatch for David.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Read PRODUCT-TRUTH.md in full (all 613 lines, including disagreements, \"Not in the sources\" and \"Claims to handle with care\") and STRATEGY.md in full, then checked the six rendered pages against them and against the live source files in the main checkout. No files changed.\n\nOverall: these six pages are largely clean. No EOS figures (50.6 s, 14.5 s, 266.7 s, up to 85%) appear on any of them, so nothing there is mislabelled. No customers, case studies, certifications, prices, audits or measured client timings are implied. No named competitor comparison: Databricks, Snowflake, Fabric, Cloudera and Alteryx appear only in a \"works with\" sense, and the live criticism of those platforms (\"DBUs burn\", \"credits burn\", \"capacity units burn\") has been removed. \"Real-time\" was correctly removed from the pKYC card. Regulatory dates (10 July 2027, 1 January 2027, 72.5% in 2030) match the sources.\n\nPer page:\n- /resources/qbricks-databricks: clean. Every claim traces to the live page or STRATEGY wording; \"guarantees\" was softened to \"checks\"; \"one machine\" is attached only to pipeline work.\n- /resources/qbricks-snowflake: clean. Polaris, Horizon, SQL push-down and Iceberg lines all match the live source.\n- /resources/qbricks-fabric: clean. Direct Lake, OneLake, Purview and Copilot lines all match the live source.\n- /integrations: one should-fix (\"which any platform can read\" is an unsourced absolute). The rest traces, including the Cloudera/Polaris, Quantexa field-mapping and Oracle lines.\n- /solutions: two should-fix (the Quantexa partner sentence newly spread to the KYC and Fraud cards, one in wording that has no source) and one minor (meta description promises sample data products for each of six use cases; fraud has none).\n- /solutions/data-products: one must-fix (\"often by 30 to 60 percent\" has no basis and implies observed client results), one should-fix (\"within minutes\" is a latency promise), one minor (three conflicting statements of which use cases share a foundation). This page is David-approved kept copy, so the 30 to 60 percent figure and the shared-foundation mismatch should also go on the needed-from-David list.\n\nNot flagged, but resting on a single stated source as STRATEGY already records for David: \"data never leaves your tenancy\" (WP L122) and \"in hours, not months\"."
+  },
+  {
+   "group": "platform-company",
+   "findings": [
+    {
+     "page": "/resources/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/insights/data.ts (L14)",
+     "quote": "Why 95% of AI use cases fail, and what organisations can do about it",
+     "problem": "Third-party figure with no basis, worded more strongly than its source. PRODUCT-TRUTH D18 and TRIAGE QB-004 record that this is the older misstatement of the MIT report. The article's own body (L16) says \"around 95% of enterprise generative AI pilots delivered no measurable return\" (MIT NANDA, 2025). \"AI use cases fail\" is broader (all AI, not generative AI pilots) and stronger (fail, not no measurable return), and the title is shown on the hub with no attribution.",
+     "fix": "Why 95% of generative AI pilots show no measurable return, and what organisations can do about it",
+     "severity": "must-fix"
+    },
+    {
+     "page": "/resources/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/whitepapers/data.ts (L240, L297)",
+     "quote": "Are you stuck at the Bronze layer when implementing Databricks? / The challenges when implementing Microsoft Fabric, and the hidden cost of compute.",
+     "problem": "Partner names may appear only in a \"works with\" sense. STRATEGY section 5 lists \"stuck\" and \"any criticism of a named platform\" under Never. Both titles frame a named partner as the problem, on the same hub that says \"QBricks works with Databricks, Microsoft Fabric, Snowflake\". They are the published PDF titles, so a retitle on the hub would have to be matched in the PDFs, or the decision passed to David.",
+     "fix": "Retitle on the hub and in the PDFs: \"Are you stuck at the Bronze layer of your lakehouse?\" and \"The hidden cost of compute when capacity is bought in steps.\" If the PDF titles cannot change, add both to STRATEGY section 9 for David's decision, as was done for Spark on /eos.",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/resources/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/whitepapers/data.ts (L159)",
+     "quote": "QBricks: a hedge to the cost of rising memory, Spark and compute.",
+     "problem": "STRATEGY section 4 says top-layer copy never names Spark and that the Spark comparison stays on /eos only. This hub card names Spark as a cost to hedge against. It is a published paper title, so it is David's call.",
+     "fix": "\"QBricks: a hedge to the rising cost of memory and compute.\" (hub and PDF), or list for David with the other Spark items in STRATEGY section 9 item 11.",
+     "severity": "minor"
+    },
+    {
+     "page": "/resources/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/page.tsx (L117)",
+     "quote": "In our own test runs, not independently audited, EOS took in 1 TB of raw CSV data every 50.6 seconds (a single run of 12.08 TB on nine cloud machines, 29 Sept 2026) and built complex data sets across 866 million records in 14.5 seconds on one machine (22 queries derived from TPC-H).",
+     "problem": "The figures and their basis are correct and correctly labelled (50.6 s on nine machines, 14.5 s on one machine, batch tests, not delivery time). One required part of the basis is missing: the source disclaimer (EosEngine.tsx L138) and STRATEGY section 4 both say TPC-derived results are \"not comparable to published TPC results\". The answer names TPC-H without that line.",
+     "fix": "Change \"In our own test runs, not independently audited,\" to \"In our own test runs, not independently audited and not comparable to published TPC results,\". Leave the rest of the sentence as it is.",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/resources/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/page.tsx (L101)",
+     "quote": "Your platform keeps hosting and cataloguing your data, BI and analytics, large-scale engineering and streaming, machine learning and generative AI.",
+     "problem": "This list is the \"Databricks handles\" list (qbricks-databricks page L83 to L88) applied to all three platforms and to \"your own database\". The Fabric and Snowflake pages give different lists (OneLake, Power BI, Real-Time Intelligence; warehousing, data sharing, Cortex AI, Horizon). \"Large-scale engineering\" and \"generative AI\" are sourced for Databricks only. Handing \"streaming\" to the platform also sits against \"streaming data management platform\" in the first answer on the same page (PRODUCT-TRUTH D9, open with David).",
+     "fix": "Your platform keeps doing what it does today: hosting and cataloguing your data, serving BI and analytics, and running your machine learning and AI. Each platform page lists who does what.",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/about/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/about/page.tsx (L53 to L55)",
+     "quote": "Our mission / The right data, fast, to accelerate AI adoption.",
+     "problem": "Presented as the company's mission statement. The only mission in the sources is different: \"To fix the layer the market skips: the governed data management foundation that makes AI, analytics and regulatory reporting trustworthy.\" (live about page L43, PRODUCT-TRUTH company facts). The new line is a reworking of the reserve headline in STRATEGY section 9 item 2, not a sourced mission. The words are supportable as a message (OP L62, L63); the label \"Our mission\" is not.",
+     "fix": "Change the eyebrow \"Our mission\" to \"Why we built it\" and keep the heading. Or add the new mission wording to STRATEGY section 9 for David to confirm.",
+     "severity": "should-fix"
+    },
+    {
+     "page": "/about/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/about/page.tsx (L58)",
+     "quote": "We built QBricks for banks and financial institutions to remove that wait",
+     "problem": "A statement of design intent with no source. The one-pager names no sector (PRODUCT-TRUTH D3), and the previous about page said \"Built for every organisation\". STRATEGY allows \"for banks and financial institutions\" as an audience line only and lists it for David (section 9 item 1). \"We built it for\" goes a step further than an audience line.",
+     "fix": "We built QBricks to remove that wait: governed data, ready for your AI teams in hours, not months of waiting on pipelines, on far less compute. Today we focus on banks and financial institutions.",
+     "severity": "minor"
+    },
+    {
+     "page": "/about/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/about/page.tsx (L35)",
+     "quote": "The people behind QBricks.",
+     "problem": "The sources name no team, founders or headcount (PRODUCT-TRUTH section 6), and the page names no people. The heading promises people and the page delivers a company.",
+     "fix": "Who is behind QBricks.",
+     "severity": "minor"
+    },
+    {
+     "page": "/resources/qbricks-cloudera/",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/qbricks-cloudera/page.tsx (deliver field)",
+     "quote": "can be registered through Apache Polaris, the open catalog Cloudera has adopted",
+     "problem": "A factual statement about a third party's product decision. Its only source is the previous live page; no collateral or paper supports it and it has not been confirmed by Cloudera or David. The Iceberg and Polaris delivery claim itself is sourced (PRODUCT-TRUTH \"What comes out\").",
+     "fix": "Each data product is delivered as open Apache Iceberg tables and can be registered through Apache Polaris, an open catalog.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Six pages checked against PRODUCT-TRUTH.md, STRATEGY.md and the underlying live-site and paper sources. Read only; nothing was changed.\n\n**Result:** one must-fix, four should-fix, four minor. No invented customers, certifications, prices, latency figures or independent audits were found on any of the six pages.\n\n- **/resources/** carries most of the problems.\n  - **Must-fix:** the insight title \"Why 95% of AI use cases fail\" is the old misstatement of the MIT figure; the article body already has the corrected wording.\n  - **Should-fix:** two white paper titles criticise Databricks and Microsoft Fabric by name, and a third names Spark (minor). These are published PDF titles, so they need either a retitle in both places or David's decision.\n  - **Should-fix:** the \"How fast is it?\" answer lacks \"not comparable to published TPC results\".\n  - **Should-fix:** the \"Does it replace\" answer applies the Databricks-only \"handles\" list to every platform.\n  - David's EOS figures on this page are intact and correctly labelled: 50.6 s with the nine-machine single run of 12.08 TB on 29 Sept 2026, 14.5 s on one machine with 22 TPC-H-derived queries, and up to 85% marked \"our estimate\". 266.7 s does not appear here.\n  - The eleven listed papers match the published set; the two unpublished agent papers are correctly absent.\n- **/about/** has no wrong facts; the Infinium sentence is verbatim from source.\n  - **Should-fix:** \"Our mission\" labels a line that is not the sourced mission.\n  - **Minor:** \"We built QBricks for banks and financial institutions\" has no source, and the heading \"The people behind QBricks\" promises people the sources do not name.\n- **/contact/** is clean. Both office addresses, the email, the Formspree line and the \"one real data job\" offer all trace to source. The \"Company website\" field in the rendered text is the hidden spam trap, not a visible field.\n- **/resources/qbricks-cloudera/** has one minor point: \"the open catalog Cloudera has adopted\" is a third-party fact sourced only from the old live page. Everything else traces.\n- **/resources/qbricks-alteryx/** is clean.\n- **/resources/qbricks-quantexa/** is clean. The old \"higher match rates, fewer false positives\" promise has been softened to \"depend on clean, consistent, well-mapped inputs\", and the 99% figure is absent.\n\nOn all three integration pages the partner is named in a \"works with\" sense only, \"one machine\" is attached only to pipeline work, and the tenancy line carries its container condition. \"In hours, not months of pipeline building\" is a stated claim, not a measured one; it matches the old pages' wording and is already listed for David in STRATEGY section 9 item 3."
+  }
+ ],
+ "consistency": {
+  "summary": "Read STRATEGY.md in full and all 39 rendered page files; grepped src and public in /Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul. Read only, nothing changed.\n\nOverall: the rewritten pages (home, /product, /solutions, /integrations, /about, /contact, /resources, calculator, six platform pages) tell one story and match the one sentence. Nav, footer, closing block, primary CTA, tab titles, root metadata, JSON-LD, sitemap and the share card (public/og-image.png, viewed) are all on the new story. No link to /why-qbricks remains in src; the redirect exists in next.config.ts and deploy/siteground.htaccess, and the sitemap omits it. No hits in src for \"Significantly reduce your compute costs\", \"Why QBricks\" (other than the kept \"10 reasons why QBricks\" video title), \"Evaluate your workload\", \"Explore the benchmarks\", \"no memory tax\", or regulator-led leads on main pages.\n\nWhat still breaks consistency, in order of weight:\n1. The kept David pages (/product/agents, /product/machine-learning, /solutions/data-products) carry the old vocabulary and in two places contradict the rewritten pages: \"EOS, the QBricks SQL engine\", QBricks as a \"governed layer\"/\"governed foundation\", \"dataset\", \"human in the loop\", \"pull the data\", and a \"Five use cases\" count against the six on /solutions. The Agents page also contradicts /product on what the built-in agents do (\"runs your data governance\" vs \"only help with metadata\"). These pages have no primary button in the hero and no one-sentence placement line.\n2. Platform page template (CapabilityOverview.tsx and the six page.tsx files) uses \"handles\" where home and /integrations use \"takes on / keeps\", \"months of pipeline building\" in place of the fixed phrase, and \"Local, low-cost compute\", \"ODCS enforcement\", \"agentic metadata\" in the who-does-what list.\n3. /eos is David's copy and is protected by the strategy (section 4), so its retired phrases (\"forecastable to the euro\", \"Results available on request\", \"SQL prompts replace hand-built pipelines\", \"EOS powers QBricks\", \"right-sized\", \"in minutes\", \"Source systems\") are flagged as list-for-David, not must-fix, except where they directly contradict a rule the strategy says applies everywhere.\n4. Small link-label and heading duplications, and stale files in public and the repo root.\n\nItems I could not verify: whether the homepage use-case cards and anchor ids (#pkyc etc.) resolve, and the text of the 10 reasons video itself. Whitepaper and insight body wording was not reviewed (out of scope); their templates are consistent (Download the white paper + Request a demo, Browse all resources, shared closing block).",
+  "findings": [
+   {
+    "page": "/product/machine-learning",
+    "file": "src/app/product/machine-learning/page.tsx (L28)",
+    "quote": "QBricks ships with a library of models built directly into EOS, the QBricks SQL engine.",
+    "problem": "Glossary breach: EOS is described differently from everywhere else. The term is \"EOS, the engine inside QBricks\"; \"SQL engine\" is on the never list for what QBricks is.",
+    "fix": "\"QBricks ships with a library of models built directly into EOS, the engine inside QBricks.\"",
+    "severity": "must-fix"
+   },
+   {
+    "page": "/product/agents",
+    "file": "src/app/product/agents/page.tsx (L46)",
+    "quote": "QBricks is the governed layer between your systems of record and the agents that speak for you.",
+    "problem": "Describes QBricks as a \"layer\", which the glossary lists under never. A different category from the one sentence.",
+    "fix": "\"QBricks turns the data in your systems of record into governed data products, so the agents that speak for you answer from data that has already been checked.\"",
+    "severity": "must-fix"
+   },
+   {
+    "page": "/product/agents",
+    "file": "src/app/product/agents/page.tsx (L19, L35)",
+    "quote": "QBricks gives agents a governed foundation: ODCS data contracts, quality scores and lineage on every dataset they touch, and a human in the loop wherever a decision matters.",
+    "problem": "Four glossary breaches in one sentence: \"foundation\" as what QBricks is, ODCS unexpanded, \"dataset\" for data product, \"human in the loop\" as a noun. \"governed foundation\" repeats at L35.",
+    "fix": "\"QBricks gives agents governed data products: each carries its data contract, quality score and lineage, and a person approves wherever a decision matters.\" At L35 replace \"on the same governed foundation, controls and audit trail\" with \"on the same governed data products, controls and audit trail\".",
+    "severity": "must-fix"
+   },
+   {
+    "page": "/product/agents vs /product",
+    "file": "src/app/product/agents/page.tsx (crew section); src/app/product/page.tsx (on-the-data section)",
+    "quote": "Meet Stanley, and the crew that runs your data governance",
+    "problem": "Tells a different story from /product, which says the agents inside QBricks may change \"Nothing on their own\" and \"only help with metadata, with a person approving every change\". One page says the crew runs governance, the other says it only proposes metadata changes.",
+    "fix": "Heading: \"Meet Stanley, and the crew that helps with your metadata work\". Add to the paragraph under it: \"The crew proposes; a person approves every change.\" If David's copy must stay verbatim, list this contradiction for David and keep the /product wording.",
+    "severity": "must-fix"
+   },
+   {
+    "page": "/product/agents and /product/machine-learning",
+    "file": "src/app/product/agents/page.tsx; src/app/product/machine-learning/page.tsx",
+    "quote": "# Agents that work on governed data, not around it / # Machine learning where your governed data already lives",
+    "problem": "Neither page has the primary button in its top layer (every other page has \"Request a demo\" in the hero), and neither places QBricks with the one sentence. The strategy says \"Call to action aligned\" for both.",
+    "fix": "Add the [Request a demo] button plus secondary [See how it works] under each hero paragraph, as on /solutions. Add the strategy's introduction line: \"Something you can run on the data QBricks delivers, alongside the models and agent platforms you already use.\"",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/product/machine-learning",
+    "file": "src/app/product/machine-learning/page.tsx",
+    "quote": "QBricks breaks the cycle with streaming data products that your data science teams can design and build themselves, so the time to test and iterate falls significantly.",
+    "problem": "Speed claim not in the agreed form (\"in hours, not months of waiting on pipelines\" at least once per page). Same paragraph uses \"ODCS contracts\" unexpanded; the page also says \"contract-governed data\" (three times) and \"contract-checked, quality-assured data products\" for what the rest of the site calls governed data products.",
+    "fix": "\"...so they test and iterate in hours, not months of waiting on pipelines. The same data contracts, quality rules and lineage that govern your data also govern the features and predictions.\" Replace \"contract-governed data\" with \"governed data\" and \"contract-checked, quality-assured data products\" with \"governed data products\". Update the meta description to match (\"Train, score and explain models on governed data without moving it...\").",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/solutions/data-products vs /solutions",
+    "file": "src/app/solutions/data-products/page.tsx (L32, L47, L48)",
+    "quote": "Five use cases. One data foundation. / The Top 5 / Five use cases, crucial for the running of a financial organisation.",
+    "problem": "\"Use cases\" names two different sets: six on /solutions (pKYC and AMLR, AML, KYC, fraud, master data, credit risk) and five here (risk data, AML monitoring, credit risk, Customer 360, reference data). The strategy says count language goes. The H1 and H2 also say the same thing twice, and \"foundation\" is on the never list. The page's own meta description already frames it correctly as \"sample data products\".",
+    "fix": "H1: \"Sample data products for five areas of banking.\" Eyebrow \"The Top 5\" becomes \"The five areas\". H2: \"Five areas that matter to the running of a bank.\" Closing section eyebrow \"One foundation\" becomes \"Built once\". If David's approved wording must stay, list for David.",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/solutions/data-products",
+    "file": "src/app/solutions/data-products/page.tsx (hero paragraph and closing section)",
+    "quote": "these are the five places banks get the most from governed data",
+    "problem": "Asserts banks already get value; the glossary bans any wording that asserts banks already use it. Also \"contracted data products\", \"foundation data products\", \"The same products\" and \"QBricks contracts, reconciles, versions and proves them\" are alternate names for governed data products.",
+    "fix": "\"these are five places a bank can get the most from governed data\". Replace \"contracted data products\" and \"foundation data products\" with \"data products, each with its data contract\" on first use and \"data products\" after.",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/solutions/data-products",
+    "file": "src/app/solutions/data-products/page.tsx (hero)",
+    "quote": "[button] Request a demo",
+    "problem": "Secondary \"See how it works\" is in the hero of /solutions but missing here and on /integrations, /about, /resources, /sustainability heroes. Not wrong (the secondary is optional), but hero button sets differ page to page with no rule: some have both, some one, two have none.",
+    "fix": "Pick one rule and apply it: hero carries [Request a demo] + [See how it works] on every page except /product and /contact. Same rule for the closing block (currently missing the secondary on platform pages, calculator, sustainability, whitepaper and insight templates).",
+    "severity": "minor"
+   },
+   {
+    "page": "/resources/qbricks-* (six platform pages)",
+    "file": "src/components/resources/CapabilityOverview.tsx (L111, L122)",
+    "quote": "QBricks handles / Databricks handles",
+    "problem": "Same thing called two names: home and /integrations head these lists \"QBricks takes on\" and \"Your platform keeps\".",
+    "fix": "\"QBricks takes on\" and \"{platform} keeps\".",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/resources/qbricks-* (six platform pages), hero and meta description",
+    "file": "src/components/resources/CapabilityOverview.tsx (L43)",
+    "quote": "in hours, not months of pipeline building.",
+    "problem": "The speed claim has one fixed form: \"in hours, not months of waiting on pipelines\". This variant appears in six heroes and six meta descriptions.",
+    "fix": "\"in hours, not months of waiting on pipelines.\"",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/resources/qbricks-* (six platform pages), who does what list",
+    "file": "src/app/resources/qbricks-{databricks,fabric,snowflake,cloudera,alteryx,quantexa}/page.tsx (L20 to L24)",
+    "quote": "Connecting to systems of record and creating governed data contracts in the Open Data Contract Standard (ODCS) format / Cleaning, validation and ODCS enforcement / Data products, lineage and agentic metadata / Local, low-cost compute",
+    "problem": "The same four responsibilities are worded differently from home and /integrations (\"Connecting to your systems of record / Checking every record against its data contract / Building the pipelines and the data products / Running that work on low-cost compute\"). \"Cleaning, validation\" vs \"checked\", \"agentic metadata\" (removed term family), \"Local\" compute, \"ODCS enforcement\".",
+    "fix": "Use the home list verbatim as the first four items on every platform page; keep only platform-specific extras (for example \"Field mapping to the Quantexa data model\").",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/resources/qbricks-* (six platform pages)",
+    "file": "src/app/resources/qbricks-*/page.tsx (L32 or L33); CapabilityOverview.tsx",
+    "quote": "Built to work with Databricks, not around it. ... QBricks does not replace any part of Databricks. ... so the two are complementary, never competing.",
+    "problem": "Says the same thing three times in one section (heading, first line, last line), on top of the hero's \"Nothing is ripped out: Databricks keeps doing what it does today.\" The heading also echoes the Agents H1 \"...on governed data, not around it\".",
+    "fix": "Heading: \"What QBricks takes on, and what stays with {platform}.\" (matches /integrations). Drop \", so the two are complementary, never competing\" from the second paragraph.",
+    "severity": "minor"
+   },
+   {
+    "page": "/resources/qbricks-alteryx",
+    "file": "src/app/resources/qbricks-alteryx/page.tsx",
+    "quote": "Where Alteryx empowers the analyst, QBricks governs the enterprise source the workflow starts from",
+    "problem": "\"enterprise source\" is a third name for the data QBricks delivers; the other five pages say \"prepares and governs what it works from\".",
+    "fix": "\"Where Alteryx lets analysts prepare and analyse data, QBricks prepares and governs what they work from.\"",
+    "severity": "minor"
+   },
+   {
+    "page": "/eos",
+    "file": "src/components/interactive/EosEngine.tsx (L276)",
+    "quote": "One committed line item, forecastable to the euro.",
+    "problem": "\"forecastable to the euro\" is retired in the glossary (saving claim, never) and the change log (\"Phrase retired\"). The page is David's copy, so the strategy says list, do not change.",
+    "fix": "List for David with the proposed replacement: \"One committed line item.\" Do not change without his sign-off.",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/eos",
+    "file": "src/components/interactive/EosEngine.tsx (L145)",
+    "quote": "Benchmarked against recognised industry standards \u00b7 Results available on request",
+    "problem": "\"Results available on request\" is on the retired CTA list (as an action). It reads as a second offer competing with \"Request a demo\", and \"recognised industry standards\" sits awkwardly beside the footnote that says results are not comparable to published TPC results.",
+    "fix": "List for David; proposed: \"Our own test runs, not independently audited. The basis for each figure is set out below.\"",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/eos",
+    "file": "src/components/interactive/EosEngine.tsx (L221)",
+    "quote": "SQL prompts replace hand-built pipelines. Single node.",
+    "problem": "Old positioning as a headline (\"hand-built pipelines\" headline was flagged in the brief). It also tells a different build story: elsewhere pipelines are \"built automatically from those rules\" (data contracts), not from \"SQL prompts\". Eyebrow \"The distributed tax\" is the sibling of the retired \"no memory tax\" framing.",
+    "fix": "List for David; proposed heading: \"Pipeline work on one machine in place of a cluster.\" and eyebrow \"Why it needs less compute\".",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/eos",
+    "file": "src/components/interactive/EosEngine.tsx (L116, L160, L89, L264); src/components/interactive/IngestFlow.tsx (L357)",
+    "quote": "EOS powers QBricks. / From system of record to data product in minutes. / One right-sized VM node / Source systems hand over CSV.",
+    "problem": "Glossary slips on the David page: \"powers\" (never: \"powered by\" as the lead) straight after the new placing line \"EOS is the engine inside QBricks.\", so the page says it twice in two vocabularies; \"in minutes\" against the site-wide \"in hours, not months\" (allowed only beside the benchmark it comes from, here it is an H2 and a hero line); \"right-sized\" (never; use \"one machine\"); \"Source systems\" (never; use \"systems of record\"). Also \"human in the loop\" at L90 and \"A new era in Data Management.\" (title case, a second tagline).",
+    "fix": "List all for David. Proposed: delete \"EOS powers QBricks.\" (the placing line already says it); H2 \"What we measured.\"; \"One machine\" for \"One right-sized VM node\"; \"Your systems of record hand over CSV.\"; \"with a person approving every exception\".",
+    "severity": "minor"
+   },
+   {
+    "page": "/eos",
+    "file": "src/app/eos/page.tsx / src/components/interactive/EosEngine.tsx",
+    "quote": "# Meet EOS.",
+    "problem": "Hero has no primary button; every other main page has \"Request a demo\" in the top layer. Strategy allows \"the single sitewide call to action\" on this page.",
+    "fix": "Add [Request a demo] and [See how it works] under the hero lines, same component as other pages.",
+    "severity": "minor"
+   },
+   {
+    "page": "/ (home) and /product",
+    "file": "src/app/page.tsx (L112); src/app/product/page.tsx (L140); src/components/resources/CapabilityOverview.tsx (L157)",
+    "quote": "From your systems of record to your AI teams, in four steps. / From your systems of record to your AI teams. / From your systems of record to Databricks, in four steps.",
+    "problem": "The same heading repeats across home, /product and six platform pages, and on /product it sits directly under the H1 \"How QBricks works.\" and an eyebrow \"The four steps\". The step sentences then appear twice on /product: once in the picture and again verbatim as the first line of each step section (four duplicated paragraphs on one page).",
+    "fix": "Keep the heading on home only. On /product change the H2 to \"The four steps, and what happens in each.\" and drop the repeated plain sentence at the top of each step section (go straight from the step heading to the \"Exactly what streams...\" intro line), or drop the step text from the picture on that page. Platform pages can keep their variant since it names the platform.",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/product",
+    "file": "src/app/product/page.tsx (where-it-runs section) vs src/app/page.tsx (works-with section)",
+    "quote": "The engine runs as a container inside your environment, and data never leaves your tenancy. Works with Databricks, Microsoft Fabric, Snowflake or your own database. The pipeline work you choose moves to EOS, and everything else stays where it is.",
+    "problem": "The same three sentences appear in the home \"Nothing to rip out\" section, /product \"Where it runs\", /integrations, and the resources FAQ. Intended as fixed lines, but on /product the paragraph is a straight re-order of the home paragraph and the following line repeats the 85% claim already made on home and EOS. Acceptable as fixed wording; flagged so it is a decision, not an accident.",
+    "fix": "No change needed if deliberate. If trimming, keep the tenancy sentence on /product and cut the \"Works with...\" sentence there (it is already in the one-sentence area of home and on /integrations).",
+    "severity": "minor"
+   },
+   {
+    "page": "/about",
+    "file": "src/app/about/page.tsx (L53 to L80)",
+    "quote": "Part of Infinium / ## Developed and owned by Infinium. / QBricks is developed and owned by Infinium Consulting B.V., based in Amsterdam.",
+    "problem": "Says the same thing three times in one section (eyebrow, heading, first sentence), and the identical paragraph is also the homepage strip and the meta description. \"Part of Infinium\" is also a slightly different relationship from the footer's \"A product of\".",
+    "fix": "Eyebrow: \"Who is behind it\". Heading: \"Infinium, based in Amsterdam.\" Keep the paragraph as is. Use \"A product of Infinium\" wherever a short form is needed.",
+    "severity": "minor"
+   },
+   {
+    "page": "/about",
+    "file": "src/app/about/page.tsx (L53)",
+    "quote": "Our mission / ## The right data, fast, to accelerate AI adoption.",
+    "problem": "A third headline-level phrasing next to the H1 line \"Accelerate AI adoption with streaming data.\" and the pillar heading \"The right data, fast, at lower cost.\" It is David's lead in his words, so defensible, but it is the reserve headline from strategy section 9 item 2 surfacing on a live page.",
+    "fix": "Either keep and note for David, or use the pillar heading verbatim: \"The right data, fast, at lower cost.\"",
+    "severity": "minor"
+   },
+   {
+    "page": "/solutions",
+    "file": "src/components/interactive/UseCases.tsx; src/app/solutions/page.tsx",
+    "quote": "QBricks streams every owner, sanctions and transaction change as it lands, checks it against rules you agree in advance, written down as a data contract in the Open Data Contract Standard (ODCS), and recomputes only the customers affected.",
+    "problem": "ODCS is \"depth only\" in the glossary but appears in the first use case of a top-level page. Also \"Client data is resolved by our partner, Quantexa\" / \"Entities are resolved by our partner, Quantexa\" claims a partnership, while the homepage logo rule says \"no partnership is claimed\".",
+    "fix": "\"...checks it against rules you agree in advance, written down as a data contract, and recomputes only the customers affected.\" For Quantexa: \"Client data can be resolved in Quantexa, which QBricks works with.\" or confirm the partnership with David and keep.",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/solutions",
+    "file": "src/components/interactive/UseCases.tsx",
+    "quote": "so your monitoring tools work on data you can show to the regulator. / Regulators expect to see the working.",
+    "problem": "Regulator mentions are inside use cases, which the strategy allows; not a regulator-led lead. The pKYC and AMLR card is first and opens with a regulation date, so the Use cases page effectively leads with regulation.",
+    "fix": "No wording change required. Consider ordering the cards so AML or KYC is first and pKYC and AMLR second, so the page does not open on a compliance deadline. Low priority; list for David.",
+    "severity": "minor"
+   },
+   {
+    "page": "/resources",
+    "file": "src/app/resources/page.tsx (white paper list, first card)",
+    "quote": "Regulators feel the need, the need for speed. For two decades, financial institutions have run on batch data. That model is now incompatible with the law.",
+    "problem": "The first item on the Resources hub, and the only white paper card showing a body excerpt, is regulator-led. Paper content is out of scope, but the hub's ordering and which card gets the featured excerpt is template territory, and David's lead is explicitly not regulator-led.",
+    "fix": "Feature a paper on the lead message in the first slot (for example \"Shift the system of record right.\" or \"A new paradigm in data management.\") and move the regulation paper down the list.",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/resources",
+    "file": "src/app/resources/page.tsx (L83)",
+    "quote": "A data contract is the set of rules you agree in advance for a data set, written down: its schema, its quality thresholds and who owns it.",
+    "problem": "Minor variant: /product explains the same thing as \"the structure of the data, the quality thresholds it must meet and who owns it\". The FAQ is meant to be the plain glossary, and \"schema\" is the less plain word.",
+    "fix": "\"...written down: the structure of the data, the quality thresholds it must meet and who owns it.\"",
+    "severity": "minor"
+   },
+   {
+    "page": "/resources",
+    "file": "src/app/resources/page.tsx (video and platform sections)",
+    "quote": "## How it fits your platform / ### QBricks with Databricks",
+    "problem": "Platform page naming differs in three places: cards and tab titles say \"QBricks with Databricks\", the page H1 says \"QBricks works with Databricks.\", and the on-page jump nav calls the section \"Platform pages\" while the heading is \"How it fits your platform\". Link labels to the same destinations also vary: \"See who does what\" (resources), \"Read how it fits Databricks\" (/integrations), \"See how it fits each platform\" (home, /product).",
+    "fix": "Tab title and card title: \"QBricks works with Databricks\" to match the H1. Jump nav label: \"How it fits your platform\". Card link: \"Read how it fits Databricks\" (matching /integrations).",
+    "severity": "minor"
+   },
+   {
+    "page": "Sitewide link labels",
+    "file": "src/app/product/page.tsx (L200); src/app/resources/page.tsx (L94, L77); src/components/interactive/Sustainability.tsx (L169); src/app/resources/cost-calculator/page.tsx (L33); src/app/solutions/page.tsx (L57)",
+    "quote": "Read about EOS / Read the EOS benchmarks / Go to the calculator / See sample data products",
+    "problem": "Same destinations, different link words. The strategy's examples are \"Read the benchmarks\", \"See the use cases\", \"Open the calculator\". /eos is linked as \"Read the benchmarks\", \"Read about EOS\" and \"Read the EOS benchmarks\"; the calculator as \"Open the calculator\" and \"Go to the calculator\"; data products as \"See the sample data products\", \"See sample data products\" and \"See the data products\".",
+    "fix": "\"Read the benchmarks\" for /eos#benchmarks and \"Read about EOS\" only for /eos top; change Sustainability to \"Read the benchmarks\". Calculator page: \"Open the calculator\". Resources FAQ: \"See the sample data products\".",
+    "severity": "minor"
+   },
+   {
+    "page": "404",
+    "file": "src/app/not-found.tsx (L24 to L35)",
+    "quote": "Back to the homepage (btn-primary) / Request a demo (btn-secondary)",
+    "problem": "The one place where \"Request a demo\" is styled as the secondary and another action is the primary button. Arguably right for a 404, but it is the only page where the hierarchy is inverted.",
+    "fix": "Keep \"Request a demo\" as the primary button and make \"Back to the homepage\" a text link, or accept as a deliberate exception.",
+    "severity": "minor"
+   },
+   {
+    "page": "/contact (mobile nav)",
+    "file": "src/components/layout/Navbar.tsx (L117)",
+    "quote": "href=\"/contact\"",
+    "problem": "Mobile menu button hardcodes the href while the desktop one uses CTA.href. Not visible to readers, but the wording constants are meant to live in one place (src/lib/story.ts).",
+    "fix": "href={CTA.href}",
+    "severity": "minor"
+   },
+   {
+    "page": "/privacy",
+    "file": "src/app/privacy/page.tsx (L22, L23)",
+    "quote": "anything you choose to tell us about your workload. / arrange a demo or evaluation",
+    "problem": "Leftover of the retired \"Evaluate your workload\" framing. The form field is now \"The job you would like us to run\". Privacy is marked untouched (legal text), so this is a note, not a change.",
+    "fix": "If legal text may be touched: \"anything you choose to tell us about the job you would like us to run\" and \"arrange a demo\". Otherwise leave and list for Jack.",
+    "severity": "minor"
+   },
+   {
+    "page": "/sustainability",
+    "file": "src/components/interactive/Sustainability.tsx (L20, L28)",
+    "quote": "\u221296% Annual platform cost, same workload",
+    "problem": "A cost saving percentage in a headline stat band. The glossary rules out 96% in top-layer copy and \"any cost saving percentage\"; every other page says compute only. Known open item (strategy section 9 item 16, $7,300 against $31 a day) and the page is \"keep, light edit\".",
+    "fix": "Remove the \u221296% tile from the stat band (keep the row in the worked-example table with its modelled basis), or list for David alongside item 16. Also \"single QBricks node\" should be \"one machine\" in the worked example intro.",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/product/agents, /product/machine-learning (tab titles)",
+    "file": "src/app/product/agents/page.tsx; src/app/product/machine-learning/page.tsx",
+    "quote": "Put the QBricks Agentic Crew, led by Stanley, to work, build agents of your own, or connect your governed data to the agentic platforms you already use through the QBricks API.",
+    "problem": "Meta description leads with a product module name (\"Agentic Crew\", \"Stanley\") and \"agentic\", not with the story. Every other main page's description places QBricks or the page's job in plain words.",
+    "fix": "\"Agents you can run on the data QBricks delivers: build your own, connect the agent platforms you already use, or put the crew of agents inside QBricks to work on metadata.\"",
+    "severity": "minor"
+   },
+   {
+    "page": "/integrations (tab title)",
+    "file": "src/app/integrations/page.tsx",
+    "quote": "[Browser tab title] Integrations | QBricks",
+    "problem": "Title does not carry the page's new job; H1 is \"Nothing to rip out.\" and the footer label is \"Integrations\". Fine as a label but weak as a title for the reassurance page. Same for \"EOS | QBricks\".",
+    "fix": "\"Works with Databricks, Microsoft Fabric and Snowflake | QBricks\" and \"EOS, the engine inside QBricks\" (absolute).",
+    "severity": "minor"
+   },
+   {
+    "page": "/resources/10-reasons-why",
+    "file": "src/app/resources/10-reasons-why/page.tsx (L6, L19, L21)",
+    "quote": "10 reasons why QBricks (video)",
+    "problem": "Not a breach: the strategy keeps this page. Flagged only because \"Why QBricks\" was on the grep list; it survives here as the video's own title. The video itself is the September build and may carry old lines (\"no memory tax\" era); its content could not be checked from the rendered text.",
+    "fix": "No change to the page. Have someone watch the video against the glossary before launch, since /product and /resources now link to it.",
+    "severity": "minor"
+   },
+   {
+    "page": "Source, not rendered",
+    "file": "src/app/globals.css (L270)",
+    "quote": "/* Command centre & without/with redesigned graphics */",
+    "problem": "Leftover old positioning in a CSS comment; the styles under it likely belong to removed sections.",
+    "fix": "Delete the comment and any now-unused rules beneath it (check for unused class names first).",
+    "severity": "minor"
+   },
+   {
+    "page": "Publicly served orphan files",
+    "file": "public/assets/qbricks-gainshare-calculator_6.html; public/assets/Website graphics /_ds/qbricks-design-system-7fa0540f-0a52-4039-ac1e-90f8b01aafd4/readme.md (L3, L24) and _ds_bundle.js",
+    "quote": "metadata management platform / Command Centre / QBricks \u00b7 Gain-Share Negotiation Calculator",
+    "problem": "Not referenced anywhere in src but shipped in public, so reachable by URL on the live site. They carry the old category label (\"metadata management platform\"), \"Command Centre\", and an internal gain-share negotiation calculator that the site otherwise says is \"not shown here\".",
+    "fix": "Move these out of public (for example to Context/) so they are not deployed. The gain-share calculator in particular should not be on the public host.",
+    "severity": "must-fix"
+   },
+   {
+    "page": "Repo root scripts",
+    "file": "replaceQBricks.mjs (L6); fix_use_client.mjs (L8); fix_newlines.mjs (L8)",
+    "quote": "\"src/app/why-qbricks/page.tsx\"",
+    "problem": "Three helper scripts still list the removed /why-qbricks page file. No effect on the site, but they will error or recreate confusion if run.",
+    "fix": "Remove the why-qbricks entry from each list, or delete the scripts if they are one-off leftovers.",
+    "severity": "minor"
+   },
+   {
+    "page": "404 background image",
+    "file": "src/app/not-found.tsx (L15)",
+    "quote": "/assets/brand/hero-why.webp",
+    "problem": "Asset named for the removed Why QBricks page is still in use (decorative, empty alt). Harmless to readers; noted for the removed-things check.",
+    "fix": "Optional: rename the file to hero-glass.webp and update the reference.",
+    "severity": "minor"
+   }
+  ]
+ },
+ "rules": {
+  "findings": [
+   {
+    "page": "/eos/",
+    "file": "src/components/interactive/EosEngine.tsx",
+    "quote": "1.81\u00d7 Spark's speed (lines 21, 52, 57); \"Cost per workload vs managed Spark\" (65); \"tuned for the single-node execution path that managed Spark can't take\" (85); \"Streaming data. No Spark.\" (120); \"Spark splits your data up, runs it in parallel and recompiles it, and you pay for all of that\" (225); \"Today with Spark\" (247); \"Every Spark billing unit comes with a fixed 16 GB of DRAM\" (258); also line 53 \"just over half of Spark's estimated time (0.55\u00d7), 81% faster\" and the footnote at 97",
+    "problem": "Rule 5: named comparison. Spark is a named technology and \"managed Spark\" reads as Databricks; the page has \"N\u00d7 Spark's speed\", a \"vs managed Spark\" stat and a \"Today with Spark / With EOS\" two-column comparison. This is on main already and comes from David's own \"EOS vs Spark\" slide (code comment, line 17), so it needs his decision rather than a silent edit. This branch left it untouched.",
+    "fix": "If the rule is applied strictly, keep numbers and timings only: line 21 detail -> \"all 99 TPC\u2011DS queries at 1 TB*\"; line 52 title -> \"All 99 TPC-DS queries in 266.7 seconds\"; line 53 drop the sentence \"EOS finishes the full suite in just over half of Spark's estimated time (0.55\u00d7), 81% faster.\"; line 57 replace the \"1.81\u00d7 / Spark's speed\" fact with another measured figure; line 65 label -> \"Cost per migrated workload\"; line 85 -> \"...tuned for the single-node execution path.\"; line 120 -> \"Streaming data. Low compute.\"; line 225 -> \"A distributed cluster splits your data up, runs it in parallel and recompiles it...\"; line 247 -> \"Today with a distributed cluster\"; line 258 -> \"Every cluster billing unit...\"; remove the Spark estimate from the footnote at 97. Otherwise record David's exception.",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/resources/ and /resources/whitepapers/stuck-at-bronze/",
+    "file": "src/app/resources/whitepapers/data.ts",
+    "quote": "Are you stuck at the Bronze layer when implementing Databricks? (line 186); \"Five reasons banks stall\" (line 194)",
+    "problem": "Rule 6: \"stuck\" and \"stall\" used about the customer, in a card heading on /resources, the whitepaper H1, the browser title and a sub-heading. It also names Databricks as the place the customer is stuck, which is not a \"works with\" mention (rule 5). The title mirrors the PDF title and the slug/PDF filename (stuck-at-bronze), so changing the web title makes it differ from the PDF.",
+    "fix": "Line 186 title -> \"Getting past the Bronze layer when implementing Databricks.\"; line 194 pointsTitle -> \"Five reasons banks stay at Bronze\". Leave slug and PDF path as they are (URL change is out of scope), or accept as a published-paper title.",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/product/machine-learning/",
+    "file": "src/app/product/machine-learning/page.tsx",
+    "quote": "Most machine learning projects in financial services stall long before the model.",
+    "problem": "Rule 6: \"stall\" language about the customer's projects (line 19). Present on main, still rendered.",
+    "fix": "\"Most machine learning projects in financial services slow down long before the model.\"",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/eos/",
+    "file": "src/components/interactive/EosEngine.tsx",
+    "quote": "A new era in Data Management.",
+    "problem": "Rule 8: Title Case inside a sentence (line 163).",
+    "fix": "\"A new era in data management.\"",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/solutions/data-products/",
+    "file": "src/app/solutions/data-products/page.tsx",
+    "quote": "The Top 5",
+    "problem": "Rule 8: Title Case eyebrow label (line 47).",
+    "fix": "\"The top five\"",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/integrations/ and /resources/qbricks-databricks/",
+    "file": "src/app/integrations/page.tsx",
+    "quote": "registered in Unity Catalog, the Databricks governance catalog",
+    "problem": "Rule 8: US spelling \"catalog\" as a common noun (the site uses \"cataloguing\" and \"catalogues\" elsewhere). Occurs at src/app/integrations/page.tsx:38 and src/app/resources/qbricks-databricks/page.tsx:14. The product name \"Unity Catalog\" is correct and stays.",
+    "fix": "\"registered in Unity Catalog, the Databricks governance catalogue\" in both files.",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/integrations/ and /resources/qbricks-cloudera/",
+    "file": "src/app/integrations/page.tsx",
+    "quote": "Apache Polaris, the open catalog Cloudera has adopted",
+    "problem": "Rule 8: US spelling \"catalog\". Occurs at src/app/integrations/page.tsx:59 and src/app/resources/qbricks-cloudera/page.tsx:14.",
+    "fix": "\"Apache Polaris, the open catalogue Cloudera has adopted\" in both files.",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/resources/qbricks-snowflake/",
+    "file": "src/app/resources/qbricks-snowflake/page.tsx",
+    "quote": "catalogues through Apache Polaris, the open catalog standard it originated",
+    "problem": "Rule 8: US spelling \"catalog\" (line 14), inconsistent with \"catalogues\" four words earlier.",
+    "fix": "\"catalogues through Apache Polaris, the open catalogue standard it originated\"",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/product/",
+    "file": "src/app/product/page.tsx",
+    "quote": "They are registered in your governance catalog, the place your organisation lists and controls its data",
+    "problem": "Rule 8: US spelling \"catalog\" (line 77).",
+    "fix": "\"They are registered in your governance catalogue, the place your organisation lists and controls its data\"",
+    "severity": "should-fix"
+   },
+   {
+    "page": "/solutions/data-products/",
+    "file": "src/app/solutions/data-products/data.ts",
+    "quote": "Cuts false positives, often by 30 to 60 percent, and analyst effort; enables perpetual KYC.",
+    "problem": "Rule 8: \"percent\" is the US form; the rest of the site uses the % sign (line 42).",
+    "fix": "\"Cuts false positives, often by 30 to 60%, and analyst effort; enables perpetual KYC.\"",
+    "severity": "minor"
+   },
+   {
+    "page": "/resources/ and /resources/insights/data-contracts-explained/",
+    "file": "src/app/resources/insights/data.ts",
+    "quote": "Data Contracts explained: governance that actually scales",
+    "problem": "Rule 8: Title Case in a heading (line 73); shown as a card heading on /resources, the article H1 and the browser title. Body text is out of scope but this title is a heading.",
+    "fix": "\"Data contracts explained: governance that actually scales\"",
+    "severity": "minor"
+   },
+   {
+    "page": "/resources/ and every /resources/whitepapers/* page",
+    "file": "src/app/resources/whitepapers/data.ts",
+    "quote": "Regulation / Real-Time Data; Compute Economics / Query at Scale; Compute Economics / Compute Futures; Compute Economics / Memory Pricing; AI Economics / Enterprise Data; ESG / Sustainable Data Platforms; Banking / Data Engineering; Finance / Data Platform Economics; Microsoft Fabric / Data Platforms; Platform Architecture / Compute Economics; Data Product Strategy",
+    "problem": "Rule 8: all 11 whitepaper category labels are Title Case (lines 23, 50, 77, 104, 131, 158, 185, 215, 242, 272, 299). The insight categories beside them are already sentence case (\"AI readiness\", \"Lakehouse governance\"), so the two lists are inconsistent on the same page.",
+    "fix": "\"Regulation / real-time data\"; \"Compute economics / query at scale\"; \"Compute economics / compute futures\"; \"Compute economics / memory pricing\"; \"AI economics / enterprise data\"; \"ESG / sustainable data platforms\"; \"Banking / data engineering\"; \"Finance / data platform economics\"; \"Microsoft Fabric / data platforms\"; \"Platform architecture / compute economics\"; \"Data product strategy\".",
+    "severity": "minor"
+   },
+   {
+    "page": "/resources/ and video pages",
+    "file": "src/app/resources/page.tsx",
+    "quote": "shadow-[0_12px_40px_rgba(232,32,15,0.35)]",
+    "problem": "Rule 7: brand-red shadow glow under the play button, at src/app/resources/page.tsx:270 and src/components/resources/PosterVideo.tsx:33. Both are on main already and still rendered.",
+    "fix": "Replace with a neutral shadow in both places: shadow-[0_12px_40px_rgba(0,0,0,0.18)].",
+    "severity": "minor"
+   },
+   {
+    "page": "site-wide stylesheet (not rendered)",
+    "file": "src/app/globals.css",
+    "quote": "@keyframes journey-core-pulse { ... box-shadow: 0 0 90px rgba(232,32,15,0.24) ... }; [id^=\"data-journey-\"] ... box-shadow: 0 0 18px rgba(255,58,38,0.95); @keyframes cc-hub-pulse { box-shadow: 0 0 34px rgba(232,32,15,0.35) }; @keyframes qb-pulse drop-shadow(0 0 18px rgba(255,58,38,0.6))",
+    "problem": "Rule 7: red glow CSS left behind for components this branch deleted (DataJourneyDiagram, CommandCentre, flowGraphics). No tsx file references journey-core-pulse, data-journey-, cc-hub-pulse, cc-halo, cc-green-glow, qb-pulse or qb-land, so nothing renders it, but it ships in the stylesheet (around lines 185-225, 300-315, 420-430 and the overrides at 463-472). Also unused: .glass-panel, .glass-panel-premium, .gradient-border-wrapper/content, .bg-dot-pattern, .animate-float, .animate-float-slow, .animate-shimmer.",
+    "fix": "Delete the dead keyframes, the [id^=\"data-journey-\"] rules and the unused classes from globals.css.",
+    "severity": "minor"
+   },
+   {
+    "page": "/ (home, EOS section)",
+    "file": "src/app/page.tsx",
+    "quote": "50.6s / 14.5s / 266.7s / up to 85% (four figure cards, grid at line 167)",
+    "problem": "Rule 9: a row of four stat tiles added on this branch. They are static (no count-up animation) and each carries its measurement basis, so they are substantive figures, not decoration; flagged only so a person confirms the row is wanted against the brief.",
+    "fix": "Keep if the brief lists the EOS figures on the home page; otherwise reduce to one sentence of figures with the \"Read the benchmarks\" link.",
+    "severity": "minor"
+   }
+  ],
+  "summary": "Read-only review; no files changed. Checked src (tsx, ts, css), the 38 rendered text files in review/pages, and the 44 built HTML files in .next-export (visible text, attributes, metadata and JSON-LD).\n\nClean, nothing to report:\n- Rule 1 (dashes): no em or en dashes and no \" - \" dashes in any site copy, alt text, aria-label, metadata or JSON-LD. The only source hits outside the whitepaper data are two code comments in src/components/ui/InfiniumLockup.tsx (lines 47, 49), which are allowed.\n- Rule 2 (word mark): no plain-text \"QBricks\" in the visible body text of any built page; every string holding the name goes through brand() or QBricksText. Stateful components (UseCases, CostLines, Sustainability, EosEngine) were checked in source too.\n- Rule 3: no \"A.I.\" in src or site pages.\n- Rule 4: no \"DAVE\" in src, built pages, or text/svg/html in public.\n- Rule 7: no font-mono classes, no uppercase or wide-tracked labels (.eyebrow is tracking-normal, sentence case), no parallax, and no whileInView/useScroll/useInView added on this branch (the existing ones in Sustainability, IngestFlow, EosEngine are unchanged from main; Navbar gained only an active-link pill).\n- Rule 5 on the partner pages: Databricks, Snowflake, Fabric, Cloudera, Alteryx and Quantexa appear only as \"works with\"; no vendor comparison tables. The sustainability table compares against a generic \"Cloud warehouse, on-demand\", not a named vendor.\n\nFindings: 15 (0 must-fix, 9 should-fix, 6 minor). The largest is the Spark comparison on /eos/, which is on main already and comes from David's own slide, so it needs his decision. The rest are \"stuck/stall\" wording, US \"catalog\", a few Title Case labels, a red play-button shadow and dead glow CSS.\n\nOut of scope, reported as counts only:\n- Whitepaper body text in src/app/resources/whitepapers/data.ts: 5 en dashes on lines 95, 109, 116, 117, 118 (\"47\u201359 percent\", \"+93\u201398%\", \"2027\u201328\", \"$700\u2013800 billion\", \"2028\u201329\"), rendered on /resources/whitepapers/memory-compute-hedge/ (4) and /compute-commodity-hedge/ (1). No em dashes, no \" - \". Insights data: 0 dashes.\n- Insight body text uses \"stalls\"/\"stall\" twice (insights/data.ts lines 21, 179) and lowercase \"catalog\" three times (35, 64, 94); whitepaper body has \"catalog\" twice (149, 171) and \"percent\".\n- Whitepaper title \"QBricks: a hedge to the cost of rising memory, Spark and compute.\" names Spark (published paper title).\n- Pre-existing public assets copied into the export but not linked from any page in src: public/assets/qbricks-gainshare-calculator_6.html (63 em/en dashes) and public/assets/Website graphics /QBricks Animated Graphics.dc.html (3 \"A.I.\" strings, in David's graphics pack). Consider excluding both from the export.\n- IngestFlow.tsx line 64 uses a monospace font for the SQL code shown inside the animated graphic; it is code, not a label, and is on main.\n- QBrickHero uses WebGL emissive lighting on the red glass Q; treated as the approved red-glass imagery, not a glow wash.\n- Sustainability and EOS stat tiles, the EOS chips and the cost calculator's animated totals all exist on main and were not added by this branch.\n- Videos, PDF contents and privacy legal text not reviewed."
+ }
+}

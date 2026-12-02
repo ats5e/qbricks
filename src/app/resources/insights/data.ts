@@ -11,7 +11,7 @@ export const insights: Insight[] = [
   {
     slug: "why-ai-use-cases-fail",
     category: "AI readiness",
-    title: "Why 95% of AI use cases fail, and what organisations can do about it",
+    title: "Why 95% of generative AI pilots show no measurable return, and what organisations can do about it",
     standfirst:
       "MIT NANDA's 2025 report, The GenAI Divide: State of AI in Business, found that around 95% of enterprise generative AI pilots delivered no measurable return. The models were not the problem: the pilots never fitted the way the business works. In our experience, the first thing that does not fit is the data underneath, and that is fixable.",
     sections: [
@@ -70,7 +70,7 @@ export const insights: Insight[] = [
   {
     slug: "data-contracts-explained",
     category: "Data contracts",
-    title: "Data Contracts explained: governance that actually scales",
+    title: "Data contracts explained: governance that actually scales",
     standfirst:
       "Policies describe how data should behave. Data contracts make it behave that way, machine-readable agreements, enforced automatically on every record, at the point of ingestion. It is the difference between governance as documentation and governance as engineering.",
     sections: [

@@ -356,7 +356,7 @@ export function IngestFlow() {
         <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-5 max-w-3xl text-lg leading-relaxed text-q-gray-700">
           {brand("Source systems hand over CSV. QBricks ingests it at ")}
           <strong className="font-bold text-q-ink">50.6 s per TB</strong>, builds the SQL pipeline in{" "}
-          <strong className="font-bold text-q-ink">14.5 s</strong>, generates the ODCS data contract, and publishes a governed data
+          <strong className="font-bold text-q-ink">14.5 s</strong>, generates the Open Data Contract Standard (ODCS) data contract, and publishes a governed data
           product with an ODPS (Open Data Product Standard) specification, to the lakehouse or to the data science team.
         </motion.p>
 
@@ -577,7 +577,10 @@ export function IngestFlow() {
           <p className="mt-5 max-w-5xl text-xs leading-relaxed text-q-gray-500">
             Ingest figures from a single measured run on 29 September 2026: TPC-H-derived SF10000 CSV (12.08 TB, 86.6 billion rows), nine
             workers, 576 vCPUs, Azure West Europe. Compute cost covers the timed ingestion window only. SQL pipeline build: 14.5 s for 866
-            million rows, TPC-H SF100, September 2026. Source systems, data product details and SDK code are illustrative.
+            million rows, 22 queries derived from TPC-H SF100, on one machine (32 vCPU, 64 GiB). The ingestion and pipeline build figures
+            come from two separate test runs on different data sizes and hardware. They are batch tests of engine speed, not one end-to-end
+            run, not streaming results and not delivery time at a client. Not independently audited. Source systems, data product details
+            and SDK code are illustrative.
           </p>
         </div>
       </div>

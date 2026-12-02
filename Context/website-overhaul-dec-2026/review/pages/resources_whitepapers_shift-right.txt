@@ -1,0 +1,69 @@
+Route /resources/whitepapers/shift-right/
+[Browser tab title] Shift the system of record right | QBricks
+[Meta description] Your operational systems were never built to answer questions. Stop treating them as where truth lives. Every analytical, AI and regulatory workload in…
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Resources/White paper
+
+# Shift the system of record right.
+
+Your operational systems were never built to answer questions. Stop treating them as where truth lives. Every analytical, AI and regulatory workload in your enterprise re-extracts and re-interprets the same source systems, thousands of pipelines, each a private, ungoverned copy of the truth. The fix is not more pipelines. It is to publish truth as governed data products in the lakehouse, and let that become the record your enterprise actually consumes.
+
+Download the white paper[button] Request a demo 
+
+1
+
+governed publication replacing a thousand private extractions
+
+Right
+
+of the contract boundary is where the record now lives
+
+Hours
+
+from system of record to governed lakehouse
+
+----- section -----
+
+## Why the status quo is the risk
+
+01
+
+### Semantic drift
+
+"Shift left" told producers to fix quality at the source. A decade on, every notebook still re-derives "customer" and "revenue" differently. There is no record, only copies, each drifting from the last.
+
+02
+
+### The source can't be fixed
+
+The operational systems haven't changed because they can't: optimised for transactions, owned by vendors, frozen by process. Asking them to become the analytical record was always going to fail.
+
+03
+
+### Ungoverned sprawl
+
+Meanwhile consumption exploded rightward, BI, ML, agents, regulators. Each stands up its own extract. Lineage ends at the extract, and audit becomes archaeology.
+
+04
+
+### AI on sand
+
+Every model reads one of these private copies. The problem is not the AI solution you are trying to implement, it is the quality of the data beneath it.
+
+## The operating model: the record moves right
+
+A data product is a versioned, contract-bound publication: schema, semantics, quality thresholds and ownership agreed up front in an Open Data Contract Standard (ODCS) contract, enforced on every streaming record, with a human in the loop on every exception. Once the contract holds, the product is more trustworthy than any private read of the source, so the system of record has shifted right, past the contract boundary and into the lakehouse. The ERP still captures transactions; the data product becomes the record everyone reads. For the CDO, three things change: you fund named data products with contracts and SLAs instead of point-to-point pipelines; governance moves into the flow, enforced at the boundary on every incremental change rather than inspected after the fact; and audit becomes a property of construction, before-and-after files, lineage and versioned contracts make the shifted record defensible to any regulator.
+
+“The ERP still captures transactions. The data product becomes the record everyone reads.”
+
+Download the white paperBrowse all resources 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

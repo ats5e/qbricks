@@ -186,7 +186,7 @@ function CalculatorBody() {
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="calc-10" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
-                  Share of compute removed <span>{shareRemoved}%</span>
+                  <span>Share of compute removed (our estimate: up to 85% per job moved to EOS)</span> <span>{shareRemoved}%</span>
                 </label>
                 <input id="calc-10" type="range" min="0" max="100" value={shareRemoved} onChange={e => setShareRemoved(Number(e.target.value))} className="w-full accent-q-brand" />
               </div>
@@ -250,7 +250,11 @@ function CalculatorBody() {
                 <p className="text-2xl font-bold text-q-brand-deep"><Counter value={savingOngoing} /></p>
               </div>
               
-              <div className="rounded-2xl border border-q-brand/30 bg-white p-6 pt-5 mt-8">
+              <p className="mt-8 text-sm font-bold leading-relaxed text-q-gray-700">
+                Example inputs, not results. Replace them with your own.
+              </p>
+
+              <div className="rounded-2xl border border-q-brand/30 bg-white p-6 pt-5 mt-3">
                 <p className="text-sm font-bold text-q-brand-dark mb-1">Total annual saving</p>
                 <p className="text-4xl font-black text-q-brand-deep">
                   <Counter value={totalAnnualSaving} isMillion={true} />

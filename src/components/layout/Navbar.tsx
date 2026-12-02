@@ -114,7 +114,7 @@ export function Navbar() {
                 })}
               </div>
               <Link
-                href="/contact"
+                href={CTA.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-3 flex items-center justify-center gap-2 rounded-full bg-q-brand px-5 py-3 text-sm font-bold text-white"
               >

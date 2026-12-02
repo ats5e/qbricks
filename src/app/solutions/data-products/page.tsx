@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
 import { pageMeta } from "@/lib/seo";
-import { CTA } from "@/lib/story";
+import { CTA, SECONDARY_CTA } from "@/lib/story";
 import { useCases } from "./data";
 
 export const metadata = pageMeta({
@@ -31,20 +31,23 @@ export default function DataProductsPage() {
           </p>
           <h1 className="h-display mx-auto max-w-4xl font-black tracking-tight text-q-ink">Five use cases. One data foundation.</h1>
           <p className="mx-auto mt-8 max-w-3xl text-xl leading-relaxed text-q-gray-700 md:text-2xl">
-            From regulatory reporting to revenue, these are the five places banks get the most from governed data. <QBricksText /> builds the data products once, and every engine, model and report reuses them.
+            From regulatory reporting to revenue, these are five places a bank can get the most from governed data. <QBricksText /> builds the data products once, and every engine, model and report reuses them.
           </p>
-          <div className="mt-9 flex justify-center">
+          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link href={CTA.href} className="btn-primary group">
               {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link href={SECONDARY_CTA.href} className="btn-secondary">
+              {SECONDARY_CTA.label}
             </Link>
           </div>
         </div>
       </section>
 
-      {/* The Top 5 */}
+      {/* The top five */}
       <section className="border-b border-black/5 bg-white section-y-sm">
         <div className="container-x">
-          <p className="eyebrow mb-3">The Top 5</p>
+          <p className="eyebrow mb-3">The top five</p>
           <h2 className="h-sub">Five use cases, crucial for the running of a financial organisation.</h2>
 
           <ol className="mt-10 divide-y divide-black/10 border-y border-black/10">
@@ -140,7 +143,7 @@ export default function DataProductsPage() {
                 <span className="block">Every use case reuses them.</span>
               </h2>
               <p className="mt-6 leading-relaxed text-q-gray-700">
-                A resolved party and the reference data sit under every use case, so the second one starts from products that already exist. <QBricksText /> contracts, reconciles, versions and proves them; your engines, platforms and models stay where they are.
+                The same resolved party and reference data sit under several use cases, so the second one starts from products that already exist. <QBricksText /> contracts, reconciles, versions and proves them; your engines, platforms and models stay where they are.
               </p>
               <p className="mt-8">
                 <Link href="/solutions" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">

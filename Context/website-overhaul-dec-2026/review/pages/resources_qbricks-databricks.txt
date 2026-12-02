@@ -1,0 +1,113 @@
+Route /resources/qbricks-databricks/
+[Browser tab title] QBricks with Databricks
+[Meta description] QBricks turns the data in your systems of record into governed data products and delivers them straight into Databricks, in hours, not months of pipeline building.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Integrations
+
+[Image: Databricks]
+
+# QBricks works with Databricks.
+
+QBricks turns the data in your systems of record into governed data products and delivers them straight into Databricks, in hours, not months of pipeline building.
+
+A data product is a clean, approved data set that carries its rules, quality score and history. Nothing is ripped out: Databricks keeps doing what it does today.
+
+[button] Request a demo [button] See how it works
+
+----- section who-does-what -----
+
+Who does what
+
+## Built to work with Databricks, not around it.
+
+QBricks does not replace any part of Databricks. The pipeline work you choose moves to EOS, the engine inside QBricks, and everything else stays where it is.
+
+Where Databricks hosts, analyses and serves, QBricks prepares and governs what it works from, so the two are complementary, never competing.
+
+### QBricks handles
+
+Connecting to systems of record and creating governed data contracts in the Open Data Contract Standard (ODCS) format
+
+Cleaning, validation and ODCS enforcement
+
+Data products, lineage and agentic metadata
+
+Local, low-cost compute
+
+### Databricks handles
+
+Lakehouse hosting and cataloguing at scale
+
+Interactive BI and SQL warehousing (DBSQL)
+
+Large-scale engineering and streaming
+
+Machine learning and generative AI (Mosaic AI)
+
+----- section -----
+
+Why it helps
+
+## Databricks works best on data that is already checked.
+
+Databricks is built to host, analyse and serve coherent data at scale. It works best when the data that reaches it is already clean, consistent and agreed. In most organisations, getting it there takes months of pipelines built by hand. QBricks takes on that part.
+
+----- section how-it-works -----
+
+How it works
+
+## From your systems of record to Databricks, in four steps.
+
+The first three steps are the same wherever the data is going. The rules in step two are ones you agree in advance, written down as a data contract. Only the last step changes with the platform.
+
+1
+
+### Connect
+
+QBricks connects to your systems of record, such as core banking and payments, and streams changes as they land.
+
+2
+
+### Check
+
+Every record is checked against rules you agreed in advance. Anything that fails is stopped and shown to a person.
+
+3
+
+### Build
+
+QBricks builds the pipelines automatically from those rules, not by hand, and produces data products: clean, approved data sets.
+
+4
+
+### Deliver to Databricks
+
+Each data product is published as open Delta and Iceberg tables and registered in Unity Catalog, the Databricks governance catalog, through its open APIs. It can also be delivered to your own database.
+
+----- section -----
+
+In more detail
+
+## Where the work runs, who governs what, and what format the data is in.
+
+### Where the work runs
+
+The pipeline work runs on EOS: one machine in place of a cluster, and it can run on compute you already own. The engine runs as a container inside your environment, and data never leaves your tenancy. Your Databricks compute stays free for what it is for: analytics, ML and AI.
+
+### Governance, end to end
+
+QBricks checks quality and meaning as data is created: contracts are enforced as the pipelines run, and data products are registered in Unity Catalog. Databricks governs access as data is consumed. The data is trusted by the time it lands, and controlled once it is there.
+
+### Open by default
+
+Delta and Iceberg are open table formats, so your data stays portable: readable by Databricks today and by anything else tomorrow.
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

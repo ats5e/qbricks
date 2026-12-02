@@ -1,0 +1,45 @@
+Route /resources/insights/data-contracts-explained/
+[Browser tab title] Data Contracts explained: governance that actually scales | QBricks
+[Meta description] Policies describe how data should behave. Data contracts make it behave that way, machine-readable agreements, enforced automatically on every record, at…
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Resources/Insight
+
+Insight · Data contracts
+
+# Data Contracts explained: governance that actually scales
+
+Policies describe how data should behave. Data contracts make it behave that way, machine-readable agreements, enforced automatically on every record, at the point of ingestion. It is the difference between governance as documentation and governance as engineering.
+
+----- section -----
+
+## What a data contract is
+
+A data contract is a versioned, machine-readable specification of a dataset: its schema, semantics, quality thresholds, ownership and service levels. Under the Open Data Contract Standard (ODCS), contracts are portable artefacts, reviewable like code, enforceable by machines, and meaningful to the business.
+
+Because the contract is executable, validation is not a periodic audit but a property of the pipeline: every record is compared to its contract before it lands, and exceptions are routed to a human for decision.
+
+## Why contracts scale where policies don't
+
+Manual governance scales with people; contract enforcement scales with compute. Once a contract exists, it costs the same to enforce on the millionth record as the first. Ownership becomes explicit, quality becomes measurable, and lineage is generated as a by-product of execution rather than reconstructed afterwards.
+
+Contracts also create a shared, fully auditable language between business and technology: the business agrees what the data means and when it is good enough; engineering encodes it once; auditors read the evidence directly.
+
+## From contracts to data products
+
+Contracts are the unit of governance; data products are the unit of consumption. A data product bundles governed, contract-validated data with its lineage, documentation and quality guarantees, discoverable in the catalog, versioned like software, and reusable by every downstream team. This is how governance stops slowing delivery and starts accelerating it.
+
+The takeaway
+
+Governance as documentation fails at scale. Governance as an enforced contract compounds.
+
+Browse all resources 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

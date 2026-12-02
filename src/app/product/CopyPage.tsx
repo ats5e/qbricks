@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { brand } from "@/components/ui/QBricksText";
+import { CTA, SECONDARY_CTA } from "@/lib/story";
 
 export type CopySection = {
   id: string;
@@ -24,6 +25,9 @@ export type CopyPageContent = {
 
 /* Shared layout for the product sub-pages written by David (Machine learning, Agents):
    a hero, the intro, then one section per item in his copy, as on /solutions/data-products. */
+
+// Places both pages in the story (STRATEGY.md section 7).
+const PLACING = "Something you can run on the data QBricks delivers, alongside the models and agent platforms you already use.";
 export function CopyPage({ content }: { content: CopyPageContent }) {
   return (
     <main className="min-h-screen bg-white">
@@ -41,13 +45,22 @@ export function CopyPage({ content }: { content: CopyPageContent }) {
           </p>
           <h1 className="h-display mx-auto max-w-5xl font-black tracking-tight text-q-ink">{brand(content.headline)}</h1>
           <p className="mx-auto mt-8 max-w-3xl text-xl leading-relaxed text-q-gray-700 [text-wrap:balance] md:text-2xl">{brand(content.subhead)}</p>
+          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link href={CTA.href} className="btn-primary group">
+              {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link href={SECONDARY_CTA.href} className="btn-secondary">
+              {SECONDARY_CTA.label}
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Intro */}
       <section className="border-b border-black/5 bg-white section-y-sm">
         <div className="container-x">
-          <p className="mx-auto max-w-4xl text-lg leading-relaxed text-q-gray-700 md:text-xl">{brand(content.intro)}</p>
+          <p className="mx-auto max-w-4xl font-semibold leading-relaxed text-q-ink">{brand(PLACING)}</p>
+          <p className="mx-auto mt-4 max-w-4xl text-lg leading-relaxed text-q-gray-700 md:text-xl">{brand(content.intro)}</p>
         </div>
       </section>
 

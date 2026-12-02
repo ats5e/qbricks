@@ -15,13 +15,12 @@ const content: CapabilityContent = {
   keptFor:
     "Quantexa's compute stays free for what it is for: resolution, networks and scoring.",
   fits: {
-    title: "Built to work with Quantexa, not around it.",
     qbricksHandles: [
-      "Connecting to systems of record and creating governed data contracts in the Open Data Contract Standard (ODCS) format",
-      "Cleaning, validation and ODCS enforcement",
-      "Data products, lineage and agentic metadata",
+      "Connecting to your systems of record",
+      "Checking every record against its data contract",
+      "Building the pipelines and the data products",
       "Field mapping to the Quantexa data model",
-      "Local, low-cost compute",
+      "Running that work on low-cost compute",
     ],
     partnerHandles: [
       "Entity resolution at contextual scale",
@@ -30,7 +29,7 @@ const content: CapabilityContent = {
       "Investigations and case work",
     ],
     complementary:
-      "Where Quantexa resolves entities, builds networks and supports decisions, QBricks prepares and governs the data it works from, so the two are complementary, never competing.",
+      "Where Quantexa resolves entities, builds networks and supports decisions, QBricks prepares and governs the data it works from.",
   },
   cards: [
     {
@@ -45,7 +44,7 @@ const content: CapabilityContent = {
 };
 
 export const metadata = pageMeta({
-  title: "QBricks with Quantexa",
+  title: "QBricks works with Quantexa",
   description: capabilityIntro(content),
   path: "/resources/qbricks-quantexa",
   absolute: true,

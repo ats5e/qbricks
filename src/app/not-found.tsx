@@ -22,16 +22,16 @@ export default function NotFound() {
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            href="/"
+            href={CTA.href}
             className="btn-primary"
           >
-            Back to the homepage <ArrowRight className="h-4 w-4" />
+            {CTA.label} <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
-            href={CTA.href}
+            href="/"
             className="btn-secondary"
           >
-            {CTA.label}
+            Back to the homepage
           </Link>
         </div>
       </div>

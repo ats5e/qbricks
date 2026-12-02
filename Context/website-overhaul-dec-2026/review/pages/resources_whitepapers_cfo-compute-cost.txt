@@ -1,0 +1,69 @@
+Route /resources/whitepapers/cfo-compute-cost/
+[Browser tab title] The CFO is waking up to the cost of compute | QBricks
+[Meta description] Cloud data platforms were sold on elasticity: pay only for what you use. The CFO is now discovering what "what you use" actually means, a variable cost…
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Resources/White paper
+
+# The CFO is waking up to the cost of compute.
+
+Cloud data platforms were sold on elasticity: pay only for what you use. The CFO is now discovering what "what you use" actually means, a variable cost that grows with every pipeline, every reload and every new AI initiative, with no natural ceiling. When the unit cost of serving the business rises faster than revenue, the business model itself is at risk.
+
+Download the white paper[button] Request a demo 
+
+No ceiling
+
+on variable compute spend that nobody signed off
+
+1000s
+
+of ungoverned notebooks, each billing by the second
+
+Fixed cost
+
+for heavy ingestion on infrastructure you own
+
+----- section -----
+
+## Four strategies to cap it, and how QBricks delivers each
+
+01
+
+### Pay for change, not for volume
+
+QBricks streams incremental change from the system of record. Compute scales with what actually changed today, not with the size of tables you already hold. The nightly full reload, the largest single line on most compute bills, disappears.
+
+02
+
+### Reject bad data before it costs anything
+
+Every record is validated against an ODCS data contract at ingestion, with a human in the loop for exceptions. Defects are stopped at the door instead of being reprocessed through Bronze, Silver and Gold at your expense.
+
+03
+
+### Replace notebooks with one governed factory
+
+Automated ingestion replaces thousands of hand-built pipelines, and the engineering armies that maintain them. One auditable process, one place to measure cost, ingested once and reused by everyone.
+
+04
+
+### Put compute where it's cheapest
+
+QBricks runs natively on Databricks, Microsoft Fabric and Snowflake, with local compute options for heavy ingestion work. Validation can run on infrastructure you own at fixed cost, so premium platform compute is reserved for the analytics that earn revenue.
+
+## Change the shape of the cost curve
+
+The driver is rarely the analytics the business consumes. It is the machinery behind it: hand-built pipelines that reload entire tables nightly, bad data reprocessed three layers deep, thousands of ungoverned notebooks and duplicate copies of the same source. The financial outcome of governed ingestion is a change in the shape of the cost curve, not just its level: a governed, predictable process whose cost tracks business change, auditable line by line, instead of an open-ended variable spend that compounds with every new use case.
+
+“Make compute a controlled cost, not a variable one.”
+
+Download the white paperBrowse all resources 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

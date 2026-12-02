@@ -1,0 +1,43 @@
+Route /resources/insights/lakehouse-data-swamp/
+[Browser tab title] The lakehouse data swamp: how migration quietly breaks governance | QBricks
+[Meta description] Lakehouse migrations are sold as modernisation. Two years in, many organisations find terabytes of raw extracts, thousands of notebooks and a governance…
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Resources/Insight
+
+Insight · Lakehouse governance
+
+# The lakehouse data swamp: how migration quietly breaks governance
+
+Lakehouse migrations are sold as modernisation. Two years in, many organisations find terabytes of raw extracts, thousands of notebooks and a governance posture worse than the estate they left behind. The swamp was not inevitable, it was imported.
+
+----- section -----
+
+## How the swamp forms
+
+The medallion pattern makes it easy to land data first and govern it later: raw extracts arrive in Bronze faster than anyone can define ownership, quality thresholds or lineage. Every team ingests its own copy of the sources it couldn't find or couldn't trust, and each copy carries its own pipeline, schedule and cost.
+
+Migration deadlines make it worse. Moving fast means lifting ungoverned processes as they are, so the new platform inherits the old estate's problems, now billed by the second.
+
+## Why remediation programmes don't drain it
+
+Cleaning a swamp downstream is remediation without prevention: the same ungoverned ingestion that filled it keeps running every night. Regulators are unimpressed too, BCBS 239, DORA and GDPR ask for lineage and quality evidence at the point of creation, not a cleanup story after the fact.
+
+## Prevention: govern the door, not the lake
+
+The alternative is contract-first ingestion. Schema, semantics, quality thresholds and ownership are agreed as ODCS data contracts before data lands, enforced record by record at ingestion, and registered in the catalog with full lineage. The swamp never forms because nothing enters ungoverned, and incremental streaming replaces the nightly reloads that made it expensive.
+
+The takeaway
+
+A lakehouse is only as good as the data that reaches it, govern the door, not the lake.
+
+Browse all resources 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

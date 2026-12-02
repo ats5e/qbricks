@@ -13,11 +13,12 @@ const fadeUp = {
   viewport: { once: true, margin: "-90px" },
 } as const;
 
+// Dec 2026 review: David's figures are unchanged. Labels now say they are modelled, not a client result.
 const headlineStats = [
-  { value: "−88", unit: "%", label: "Energy per year, same pipeline" },
-  { value: "9", unit: "×", label: "Smaller provisioned compute" },
+  { value: "−88", unit: "%", label: "Energy per year in our modelled example, same pipeline" },
+  { value: "9", unit: "×", label: "Smaller provisioned compute in our modelled example" },
   { value: "40", unit: "%", label: "Of the data-centre estate is pipeline compute (our working assumption), the layer QBricks addresses" },
-  { value: "−96", unit: "%", label: "Annual platform cost, same workload" },
+  { value: "−96", unit: "%", label: "Annual platform cost in our modelled example, same workload" },
 ];
 
 const workedExample = [
@@ -32,17 +33,17 @@ const scaleCards = [
   {
     value: "10 to 42",
     unit: "GW",
-    text: "Off the 2030 global demand curve, depending on adoption, up to a fifth of forecast capacity.",
+    text: "In our model: off the 2030 global demand curve, depending on adoption, up to a fifth of forecast capacity.",
   },
   {
     value: "420",
     unit: "sites",
-    text: "100 MW data centres that never need to be built in the full-potential case, 105 even in a cautious forecast.",
+    text: "In our model: 100 MW data centres that would not need to be built in the full-potential case, 105 in a cautious forecast.",
   },
   {
     value: "~115",
     unit: "Mt CO₂",
-    text: "Avoided per year in that case, more than Belgium’s annual emissions, plus ~260 TWh of electricity and ~130 bn litres of cooling water.",
+    text: "Modelled as avoided per year in that case, more than Belgium’s annual emissions, plus ~260 TWh of electricity and ~130 bn litres of cooling water.",
   },
 ];
 
@@ -110,6 +111,9 @@ export function Sustainability() {
               </motion.div>
             ))}
           </div>
+          <p className="mt-8 max-w-3xl text-sm leading-relaxed text-q-gray-600">
+            Modelled figures from the illustrative worked example below. They are not measured and not a client result.
+          </p>
         </div>
       </section>
 
@@ -122,7 +126,7 @@ export function Sustainability() {
             One pipeline, restated as a carbon overview
           </motion.h2>
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-5 max-w-3xl text-lg leading-relaxed text-q-gray-700">
-            A bank’s FCRM pipeline, 3 runs a day, 1,095 runs a year, on a single <QBricksText /> node versus a provisioned cloud warehouse.
+            An illustrative example, not a client result: a financial crime risk management (FCRM) pipeline, 3 runs a day, 1,095 runs a year, modelled on one <QBricksText /> machine against a cloud warehouse we assume is provisioned at about 280 vCPU-equivalent.
           </motion.p>
 
           <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.12 }} className="premium-card mt-12 overflow-x-auto" tabIndex={0} role="region" aria-label="Annual energy, cost and emissions comparison">
@@ -130,8 +134,8 @@ export function Sustainability() {
               <thead>
                 <tr className="border-b border-black/10">
                   <th className="px-6 py-5 text-sm font-bold text-q-gray-500">Dimension</th>
-                  <th className="px-6 py-5 text-sm font-bold text-q-brand-deep"><QBricksText /> · single node</th>
-                  <th className="px-6 py-5 text-sm font-bold text-q-gray-500">Cloud warehouse, on-demand</th>
+                  <th className="px-6 py-5 text-sm font-bold text-q-brand-deep"><QBricksText /> · one machine (modelled)</th>
+                  <th className="px-6 py-5 text-sm font-bold text-q-gray-500">Cloud warehouse, provisioned (assumed)</th>
                   <th className="px-6 py-5 text-sm font-bold text-q-gray-500">Delta</th>
                 </tr>
               </thead>
@@ -149,7 +153,7 @@ export function Sustainability() {
           </motion.div>
 
           <motion.p {...fadeUp} transition={{ duration: 0.6, delay: 0.16 }} className="mt-8 max-w-4xl text-[15px] leading-relaxed text-q-gray-700">
-            6.6 tCO₂e a year is roughly 1.4 passenger cars, for <em className="not-italic font-black text-q-ink">one</em> pipeline. A typical tier-2 bank runs ~300 of them: ~5.3 GWh and ~2,000 tCO₂e avoided every year.
+            In this model, 6.6 tCO₂e a year is roughly 1.4 passenger cars, for <em className="not-italic font-black text-q-ink">one</em> pipeline. Scaled to ~300 such pipelines, our assumption for a typical tier-2 bank, the same model gives ~5.3 GWh and ~2,000 tCO₂e avoided a year. Modelled, not measured.
           </motion.p>
         </div>
       </section>
@@ -159,14 +163,14 @@ export function Sustainability() {
 
         <div className="container-x relative z-10">
           <motion.h2 {...fadeUp} className="max-w-3xl text-[clamp(2rem,4vw,3.1rem)] font-black leading-[1.05] tracking-tight text-q-ink">
-            The quiet 40% of the data centre
+            The quiet 40% of the data centre, on our assumption
           </motion.h2>
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-5 max-w-3xl text-lg leading-relaxed text-q-gray-700">
-            Data preparation and pipelines (ETL, clusters, orchestration, warehouse transforms) account for roughly 40% of today’s data-centre compute estate. That is our impact model’s working assumption, not an external figure, and we stress-test it at 20 to 30%. Our estimate is up to 85% less compute per job moved to EOS, the engine inside <QBricksText />. At scale, that is capacity that never has to be built.
+            Data preparation and pipelines (ETL, clusters, orchestration, warehouse transforms) account for roughly 40% of today’s data-centre compute estate. That is our impact model’s working assumption, not an external figure, and we stress-test it at 20 to 30%. Our estimate is up to 85% less compute per job moved to EOS, the engine inside <QBricksText />. At scale, in our model, that is capacity that would not have to be built.
           </motion.p>
           <p className="mt-5">
             <Link href="/eos#benchmarks" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">
-              Read the EOS benchmarks <ArrowRight className="h-4 w-4" />
+              Read the benchmarks <ArrowRight className="h-4 w-4" />
             </Link>
           </p>
 

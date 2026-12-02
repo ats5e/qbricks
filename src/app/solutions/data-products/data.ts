@@ -30,7 +30,7 @@ export const useCases: UseCaseArea[] = [
     products: [
       { name: "Critical data element register", text: "The owner, threshold and approved definition of every critical data element, linked to the report line it feeds." },
       { name: "Reporting input set", text: "The mandatory attributes for COREP and FINREP, frozen at the reference date, so a resubmission starts from the original snapshot." },
-      { name: "Incident classification", text: "Each ICT incident scored against the DORA classification criteria within minutes, with major incidents flagged and a timestamp kept." },
+      { name: "Incident classification", text: "Each ICT incident scored against the DORA classification criteria, with major incidents flagged and a timestamp kept." },
     ],
   },
   {
@@ -39,7 +39,7 @@ export const useCases: UseCaseArea[] = [
     title: "AML transaction monitoring",
     scope: "Builds directly on the KYC data products",
     value: "Cost reduction",
-    oneLiner: "Cuts false positives, often by 30 to 60 percent, and analyst effort; enables perpetual KYC.",
+    oneLiner: "Aims to cut false positives and analyst effort; enables perpetual KYC.",
     support:
       "The monitored transaction set is published as a contracted data product, with every exclusion registered, so your scenarios see the full population. Resolved parties, behaviour baselines and alert features sit alongside it for your scoring and case tools, and threshold changes, test samples and dispositions are kept as model-risk evidence.",
     related: [

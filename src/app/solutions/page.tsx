@@ -9,7 +9,7 @@ import { CTA, SECONDARY_CTA } from "@/lib/story";
 export const metadata = pageMeta({
   title: "Use cases",
   description:
-    "What banks can use QBricks for: perpetual KYC and AMLR, AML, KYC, fraud and financial crime, master data and credit risk, with sample data products for each.",
+    "What banks can use QBricks for: perpetual KYC and AMLR, AML, KYC, fraud and financial crime, master data and credit risk, with sample data products for five areas of banking.",
   path: "/solutions",
 });
 
@@ -25,7 +25,10 @@ export default function UseCasesPage() {
             What banks can use <QBricksText /> for.
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-xl leading-relaxed text-q-gray-700">
-            The same four steps (connect, check, build, deliver), pointed at the data behind each of these jobs.
+            <QBricksText /> is a streaming data management platform. It turns the data in your systems of record, such as core banking and payments, into data products for your AI teams, in hours, not months of waiting on pipelines. Below is the work a bank can point it at.
+          </p>
+          <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-q-gray-600">
+            Three terms recur on this page. A data product is a clean, approved data set that carries its rules, quality score and history. A data contract is the rules for that data, agreed in advance and written down. Lineage is a record of where each figure came from.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link href={CTA.href} className="btn-primary group">
@@ -46,11 +49,11 @@ export default function UseCasesPage() {
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
               <p className="eyebrow mb-3">Data products</p>
-              <h2 className="h-section">What gets built for each use case.</h2>
+              <h2 className="h-section">The data products behind the use cases.</h2>
             </div>
             <div className="lg:pt-8">
               <p className="text-lg leading-relaxed text-q-gray-700">
-                Each use case runs on data products. A data product is a clean, approved data set that carries its rules, quality score and history. One level deeper, we set out sample data products for risk data and regulatory reporting, AML transaction monitoring, credit risk, Customer 360 and reference data.
+                Each use case runs on data products. We set out sample data products for five areas of banking: risk data and regulatory reporting, AML transaction monitoring, credit risk, Customer 360 (one joined-up view of each customer) and reference data.
               </p>
               <p className="mt-6">
                 <Link href="/solutions/data-products" className={textLink}>

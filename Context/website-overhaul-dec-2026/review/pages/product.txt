@@ -1,0 +1,190 @@
+Route /product/
+[Browser tab title] How it works | QBricks
+[Meta description] How QBricks works, in four steps: connect to your systems of record, check every record against agreed rules, build the pipelines automatically and deliver governed data products for AI.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+How it works
+
+# How QBricks works.
+
+QBricks is a streaming data management platform. It turns the data in your systems of record into governed data products for AI, in hours, not months, on far less compute.
+[button] Request a demo 
+
+----- section four-steps -----
+
+The four steps
+
+## From your systems of record to your AI teams.
+
+A data product is a clean, approved data set that carries its rules, quality score and history. With QBricks, a new one reaches your AI team in hours, not months of waiting on pipelines. That is what the hours measure: the time to a new data product, in place of the wait for pipelines built by hand. Streaming is how changes arrive after that: as they land, in place of a nightly batch.
+
+In
+
+Your systems of record
+
+Core banking, payments, cards, CRM.
+
+QBricks
+
+Runs on EOS, the engine inside
+
+1
+
+### Connect
+
+QBricks connects to your systems of record, such as core banking and payments, and streams changes as they land.
+
+2
+
+### Check
+
+Every record is checked against rules you agreed in advance. Anything that fails is stopped and shown to a person.
+
+3
+
+### Build
+
+QBricks builds the pipelines automatically from those rules, not by hand, and produces data products: clean, approved data sets.
+
+4
+
+### Deliver
+
+The data arrives where your teams already work, ready for models, agents and reports.
+
+Your data platform
+
+Your data scientists
+
+Your models and agents
+
+----- section connect -----
+
+Step 1 · Connect
+
+## It starts with the systems you already record your data in.
+
+QBricks connects to your systems of record, such as core banking and payments, and streams changes as they land.
+
+Exactly what streams, and from where:
+
+What streams
+
+Change. After the first load, QBricks moves only what has changed, not the whole table again each night. It takes the place of the nightly full reload.
+
+Two ways in
+
+Directly from the system of record, with nothing in between, or from a governed database you already land data in. Either way, every record is processed and governed in the same way.
+
+----- section check -----
+
+Step 2 · Check
+
+## Rules agreed first. Every record checked against them.
+
+Every record is checked against rules you agreed in advance. Anything that fails is stopped and shown to a person.
+
+Who agrees the rules, what happens when a record fails, and what Risk and Audit can see:
+
+Who agrees the rules
+
+You do, up front, before any data lands. The rules are written down as a data contract in the Open Data Contract Standard (ODCS), an open standard. A contract sets out the structure of the data, the quality thresholds it must meet and who owns it.
+
+When a record fails
+
+It is stopped on the way in, before it lands, and shown to a person. Bad data is rejected before it uses any compute further down the line.
+
+What Risk and Audit can see
+
+Before-and-after files keep every accepted and rejected record, with the rule that decided it. Every transformation and exception can be tracked and viewed by Risk, Compliance and Internal Audit.
+
+----- section build -----
+
+Step 3 · Build
+
+## Pipelines built from the rules, not by hand.
+
+QBricks builds the pipelines automatically from those rules, not by hand, and produces data products: clean, approved data sets.
+
+How the pipelines are built, what a data product carries, and what agents may change:
+
+The ETL layer
+
+This is the ETL layer, the pipelines that move and shape your data. QBricks generates them from the data contracts and runs them on EOS, the engine inside QBricks.
+
+Built from metadata
+
+Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines. Each data product carries its contract, its quality score and its lineage: the record of where the data came from and what was done to it.
+
+What agents inside QBricks may change
+
+Nothing on their own. Agents help with the metadata work: they propose improvements to metadata and quality rules, while isolated from your data. A person approves every change.
+
+----- section deliver -----
+
+Step 4 · Deliver
+
+## Delivered to where your teams already work.
+
+The data arrives where your teams already work, ready for models, agents and reports.
+
+Three ways the data arrives:
+
+Into your data platform
+
+As tables in open formats (Delta and Iceberg), so they stay portable, in Databricks, Microsoft Fabric or Snowflake. They are registered in your governance catalog, the place your organisation lists and controls its data, such as Unity Catalog on Databricks.
+
+Into your own database
+
+Data products can be delivered to your own database instead, including one on your own premises.
+
+Straight to your data scientists
+
+Through the QBricks Python SDK. Data science teams connect with a few lines of Python and pull data products directly, with no waiting on engineering for each new data set.
+
+----- section where-it-runs -----
+
+Where it runs
+
+## Inside your environment, alongside what you run.
+
+The engine runs as a container inside your environment, and data never leaves your tenancy. Works with Databricks, Microsoft Fabric, Snowflake or your own database. The pipeline work you choose moves to EOS, and everything else stays where it is.
+
+On EOS, that pipeline work runs on one machine in place of a cluster: up to 85% less compute per job moved to EOS (our estimate).
+
+See how it fits each platform Read about EOS 
+
+----- section on-the-data -----
+
+After delivery
+
+## What you can run on the data.
+
+Machine learning and agents are two things you can run on the data QBricks delivers, alongside the models and agent platforms you already use. These are not the agents in step 3. Those sit inside QBricks and only help with metadata, with a person approving every change. The agents here are yours, working on data that has already been checked.
+
+Machine learning
+
+### Machine learning where your governed data already lives
+
+Use our models, build your own in SQL, or take the data to the models you already trust.
+
+Read about machine learning 
+
+Agents
+
+### Agents that work on governed data, not around it
+
+Build agents of your own on the data QBricks delivers, or connect the agent platforms you already use. The page also introduces the crew of agents inside QBricks.
+
+Read about agents 
+
+Watch the 10 reasons video 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

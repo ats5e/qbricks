@@ -16,12 +16,11 @@ const content: CapabilityContent = {
   keptFor:
     "Your Fabric capacity stays free for what it is for: Power BI, Real-Time Intelligence and Copilot.",
   fits: {
-    title: "Built to work with Fabric, not around it.",
     qbricksHandles: [
-      "Connecting to systems of record and creating governed data contracts in the Open Data Contract Standard (ODCS) format",
-      "Cleaning, validation and ODCS enforcement",
-      "Data products, lineage and agentic metadata",
-      "Local, low-cost compute",
+      "Connecting to your systems of record",
+      "Checking every record against its data contract",
+      "Building the pipelines and the data products",
+      "Running that work on low-cost compute",
     ],
     partnerHandles: [
       "OneLake storage, shortcuts and mirroring",
@@ -30,7 +29,7 @@ const content: CapabilityContent = {
       "Copilot and AI experiences",
     ],
     complementary:
-      "Where Fabric stores, serves and analyses, QBricks prepares and governs what it works from, so the two are complementary, never competing.",
+      "Where Fabric stores, serves and analyses, QBricks prepares and governs what it works from.",
   },
   cards: [
     {
@@ -45,7 +44,7 @@ const content: CapabilityContent = {
 };
 
 export const metadata = pageMeta({
-  title: "QBricks with Microsoft Fabric",
+  title: "QBricks works with Microsoft Fabric",
   description: capabilityIntro(content),
   path: "/resources/qbricks-fabric",
   absolute: true,

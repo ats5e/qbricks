@@ -1,0 +1,1017 @@
+{
+ "fixes": [
+  {
+   "group": "home-company",
+   "applied": [
+    "src/app/page.tsx: EOS block intro now says three figures come from our own test runs and the fourth (85%) is our estimate",
+    "src/app/page.tsx: pillar 2 scoped to pipeline work: \"The compute bill for that pipeline work becomes one committed line item. These figures are compute only: the QBricks fee is separate.\"",
+    "src/app/page.tsx: benchmarks footnote now says these are batch tests of engine speed, do not measure delivery time at a client, and that \"in hours, not months\" is our stated aim, not a measured result",
+    "src/app/page.tsx: use case lines framed as aims (intro sentence adds \"The aim in each case is listed here.\"; field renamed outcome to aim to match UseCases.tsx); the six lines are unchanged",
+    "src/app/page.tsx: pillar 3 explains its terms in plain words: \"its rules (the data contract), its quality score and its history (lineage)\"",
+    "src/app/page.tsx: one caption line above the logo row, \"Platforms and tools QBricks works with.\" (word mark), so the logos do not read as customers or partners",
+    "src/app/about/page.tsx: H1 \"The people behind QBricks.\" changed to \"Who is behind QBricks.\" (the page names no people)",
+    "src/app/about/page.tsx: opening line no longer repeats the hours and compute claims; it now mirrors the new hero wording (takes the data in your core systems, such as core banking and payments, checks it, delivers governed data products)",
+    "src/app/about/page.tsx: eyebrow \"Our mission\" changed to \"Why we built it\"; paragraph carries the full phrase \"in hours, not months of waiting on pipelines\" once, and \"We built QBricks for banks and financial institutions\" softened to \"Today we focus on banks and financial institutions.\"",
+    "src/app/about/page.tsx: Infinium section no longer says the same thing three times: eyebrow \"The company\", heading \"A product of Infinium.\" (matches the footer), body reworded so it does not repeat the heading; facts unchanged",
+    "src/app/resources/page.tsx: FAQ \"Does it replace\" answer: Databricks-only list replaced with \"Your platform keeps doing what it does today: hosting and cataloguing your data, serving BI and analytics, and running your machine learning and AI\", plus \"Each platform page lists who does what.\"",
+    "src/app/resources/page.tsx: FAQ \"How fast is it?\": added \"and not comparable to published TPC results\"; the hours line is now worded as a stated aim, not a measured result",
+    "src/app/resources/page.tsx: FAQ data contract answer uses the plain /product wording (the structure of the data, the quality thresholds it must meet and who owns it); link label \"See the sample data products\"",
+    "src/app/resources/page.tsx: hero intro no longer repeats the one-line definition (it is in the FAQ) or \"model the saving on your own numbers\" (it is the calculator heading); points new readers to the questions",
+    "src/app/resources/page.tsx: featured white paper is now \"Shift the system of record right.\" (data products, the lead message) and the regulation paper moves to the end of the list; ordering is done in the page, data.ts untouched",
+    "src/app/resources/page.tsx: featured excerpt is cut on a word boundary with clip() (was cut mid-word: \"ten secon\u2026\")",
+    "src/app/resources/page.tsx: calculator card names the four cost lines (remediation team, pipeline building, build compute, ongoing compute)",
+    "src/app/resources/page.tsx: platform section naming aligned: jump link \"How it fits your platform\", card title \"QBricks works with {platform}\", card link \"Read how it fits {platform}\" (was \"See who does what\" six times)",
+    "src/app/resources/page.tsx: red glow shadow under the play button replaced with a neutral shadow",
+    "src/app/resources/insights/data.ts: display title \"Why 95% of AI use cases fail...\" changed to \"Why 95% of generative AI pilots show no measurable return, and what organisations can do about it\" (slug kept); also flows to the article H1, tab title and JSON-LD",
+    "src/app/resources/insights/data.ts: \"Data Contracts explained\" set to sentence case: \"Data contracts explained: governance that actually scales\"",
+    "src/components/layout/Navbar.tsx: mobile menu button uses CTA.href in place of a hardcoded /contact",
+    "src/components/layout/Footer.tsx: \"Request a demo\" link now comes from CTA in src/lib/story.ts",
+    "src/app/not-found.tsx: \"Request a demo\" is now the primary button and \"Back to the homepage\" the secondary, matching every other page",
+    "Type check: npx tsc --noEmit shows no errors in src. The only errors are duplicate iCloud copies inside .next/types (\"cache-life.d 2.ts\", \"routes.d 2.ts\"), not source files"
+   ],
+   "not_applied": [
+    "Home pillar 2 \"The QBricks fee is separate\" (fact check suggested replacing it with the gain share sentence): kept, because STRATEGY pillar 2 says the card states the figures are compute only and that the fee is separate, and the gain share sentence already sits in the EOS block on the same page. I added \"These figures are compute only\" in front of it.",
+    "Home \"Your platform keeps\" list (\"Large-scale engineering and streaming\", \"generative AI\"): left as is. STRATEGY section 6 keeps this list, including \"and streaming\", as the general pattern, and /integrations (not my file) carries the same list. Readers still see a clash with \"streaming data management platform\"; see needed_from_david.",
+    "Home four-figure EOS row (rules reviewer asked for a person to confirm it is wanted): kept, STRATEGY section 4 specifies the block with four figures.",
+    "\"Perpetual KYC and AMLR\": AMLR is not expanded. The label is shared with /solutions (UseCases.tsx, not my file) and the footer, so it should change in all three together. \"AMLRReviews\" in the cold reads is an artefact of the text extraction, not a typo on the page.",
+    "src/lib/story.ts: no change. ONE_LINE, STEPS, CTA and CLOSING match STRATEGY; the duplicated step sentences are a /product issue.",
+    "White paper titles and category labels in src/app/resources/whitepapers/data.ts (\"stuck at the Bronze layer when implementing Databricks\", the Microsoft Fabric title, the Spark title, Title Case categories, en dashes in bodies): out of scope by instruction, file not edited.",
+    "Insight body text (\"stalls\" twice, lowercase \"catalog\", \"human in the loop\"): article contents are out of scope per STRATEGY section 7; only the two display titles were changed.",
+    "src/components/resources/PosterVideo.tsx red glow shadow and the hero-why.webp rename for the 404 background: not my files (component and public asset).",
+    "Contact page: no findings; fact check was clean. \"One real data job\" comes from CLOSING.line, which is fixed wording in STRATEGY section 8.",
+    "White paper and insight templates, VideoResourcePage, layout.tsx, seo.ts, HowItWorks, ClosingCta: reviewed, already on the story, no change needed.",
+    "Resources: video card length and the ten reasons were not added (no confirmed running time for the live film); only the first white paper carries an excerpt (existing card pattern, adding excerpts to all eleven would restructure the grid).",
+    "Cold-read asks for price, customers, net saving, security certifications, streaming latency, connector list: no source exists, so nothing was added."
+   ],
+   "needed_from_david": [
+    "Two partner-critical white paper titles shown on the Resources hub: \"Are you stuck at the Bronze layer when implementing Databricks?\" and \"The challenges when implementing Microsoft Fabric, and the hidden cost of compute.\" Both name a partner as the problem and the first uses \"stuck\". They mirror the PDFs, so a retitle must be made in the PDF and data.ts together. Reviewer suggestions: \"Are you stuck at the Bronze layer of your lakehouse?\" / \"Getting past the Bronze layer...\" and \"The hidden cost of compute when capacity is bought in steps.\"",
+    "Third white paper title names Spark: \"QBricks: a hedge to the cost of rising memory, Spark and compute.\" Keep, or \"a hedge to the rising cost of memory and compute\"?",
+    "\"One committed line item\": committed to whom (cloud provider or QBricks), for how long, and at what level? All four cold readers read it as a commitment the customer makes, not a saving.",
+    "Commercial model: fee and gain share. Readers want the net saving after the QBricks fee. The site says only that the fee is separate and that savings are subject to the gain share.",
+    "\"In hours, not months\": the site now calls it a stated aim, not a measured result. What starts and stops the clock, and is there any measured client timing?",
+    "Streaming: QBricks is called a streaming platform while the homepage and /integrations say the customer's platform keeps \"large-scale engineering and streaming\". Which streaming stays on the platform? No streaming latency or throughput figure exists.",
+    "About page: confirm \"Today we focus on banks and financial institutions\" (the one-pager names no sector) and \"Why we built it\" in place of a mission. The only sourced mission is the old one (\"To fix the layer the market skips...\"). Is there a mission line he wants?",
+    "About page: readers ask who they would contract with (QBricks or Infinium), who the people are, how large and established Infinium is, and whether buying QBricks means buying consulting. No team, founders or size are in any source.",
+    "Logo row (Cloudera, Oracle, Alteryx, Quantexa): now captioned \"Platforms and tools QBricks works with\". Confirm no formal partnership should be stated for any of them.",
+    "AMLR: confirm the expansion to use on first mention (EU Anti-Money Laundering Regulation) so it can be spelled out on /solutions, the homepage and the footer together.",
+    "Use case aims (fewer false positives, faster onboarding, lower cost): now framed as aims. Any measured result or reference customer would let them be stated as outcomes.",
+    "10 reasons video: running time of the live film, and whether its voice-over still says \"no more pipelines\" (PRODUCT-TRUTH D17).",
+    "Customers, references, security certifications, support terms, supported source systems and the terms of the one-job test: still absent from every source; every cold reader asked for them."
+   ],
+   "claims_removed": [
+    "Insight title claim \"95% of AI use cases fail\": replaced with what the MIT NANDA report cited in the article says (around 95% of generative AI pilots showed no measurable return).",
+    "Home: \"Your compute bill becomes one committed line item\" (whole bill): narrowed to the compute bill for pipeline work.",
+    "Home: the implication that all four EOS figures are measured: the 85% is now labelled an estimate in the intro as well as on the card.",
+    "Home: the six use case lines presented as bare outcomes: now framed as aims.",
+    "Home and Resources: \"in hours, not months\" as an implied measured fact beside the benchmarks: now stated as an aim, not a measured result. Resources FAQ no longer says a data product \"is ready\" in hours.",
+    "Resources FAQ: \"Your platform keeps ... large-scale engineering and streaming ... generative AI\" applied to every platform (sourced for Databricks only): replaced with the general wording.",
+    "About: \"We built QBricks for banks and financial institutions\" (unsourced design intent): replaced with \"Today we focus on banks and financial institutions.\"",
+    "About: \"Our mission\" label on a line that is not the sourced mission, and \"The people behind QBricks\" heading on a page that names no people."
+   ]
+  },
+  {
+   "group": "product",
+   "applied": [
+    "src/app/product/page.tsx: removed the step summary paragraph from the top of each of the four step sections (it stays once, in the four-step picture); each section now opens with its depth line and the detail list",
+    "src/app/product/page.tsx: four-steps H2 changed from \"From your systems of record to your AI teams.\" to \"What happens at each step.\" (no longer repeats the home heading or the H1)",
+    "src/app/product/page.tsx: intro paragraph rewritten. \"That is what the hours measure\" replaced with \"The hours in our claim are the time to a new data product for your AI team, in place of months of waiting on pipelines. That is our stated aim, not a measured result at a client.\" The slogan \"in hours, not months\" now appears once (hero), with one explanation carrying the full \"months of waiting on pipelines\" wording",
+    "src/app/product/page.tsx: \"not by hand\" / \"built by hand\" cut from the intro paragraph and the Build heading (now \"Pipelines generated from the rules you agreed.\"). What remains on the page: one \"not by hand\" in the shared step picture (story.ts, not my file) and one \"hand-built pipelines\" in David's \"built from metadata\" line",
+    "src/app/product/page.tsx: step 3 agents card. \"isolated from your data\" changed to \"isolated from the data lake\" (the source wording); unsourced \"Nothing on their own.\" removed; title changed to \"The agents inside QBricks\" and the card now opens \"QBricks has agents built in.\" so they no longer appear from nowhere",
+    "src/app/product/page.tsx: After delivery paragraph. \"only help with metadata\" replaced with \"help with the work of keeping data governed, such as metadata and quality rules\"; the defensive \"These are not the agents in step 3\" reordered so the reader's own agents come first; repeated \"a person approving every change\" cut (it stays once, in step 3)",
+    "src/app/product/page.tsx: data product definition aligned. \"carries its contract, its quality score and its lineage\" now reads \"carries its rules, as a data contract, its quality score and its history, known as lineage\", so it matches \"rules, quality score and history\" above",
+    "src/app/product/page.tsx: \"governance catalog\" changed to \"governance catalogue\" (product name Unity Catalog unchanged)",
+    "src/app/product/page.tsx: step 1 \"Two ways in\": cut \"with nothing in between\" (persona found it alarming and at odds with QBricks itself sitting in between)",
+    "src/app/product/page.tsx: Agents card text. Site-map narration \"The page also introduces the crew of agents inside QBricks.\" replaced with \"...connect the agent platforms you already use, or put the agents built into QBricks to work.\"",
+    "src/app/product/page.tsx: video link label changed from \"Watch the 10 reasons video\" to \"Watch the video: 10 reasons why QBricks\" (word mark), so it says what the ten reasons are for",
+    "src/app/product/CopyPage.tsx: hero of the Machine learning and Agents pages now carries the primary \"Request a demo\" button and the secondary \"See how it works\", from CTA and SECONDARY_CTA in src/lib/story.ts, same markup as /solutions",
+    "src/app/product/CopyPage.tsx: added the strategy's placing line above the intro on both pages: \"Something you can run on the data QBricks delivers, alongside the models and agent platforms you already use.\"",
+    "src/app/product/machine-learning/page.tsx: \"EOS, the QBricks SQL engine\" changed to \"EOS, the engine inside QBricks\"",
+    "src/app/product/machine-learning/page.tsx: \"stall long before the model\" changed to \"slow down long before the model\"",
+    "src/app/product/machine-learning/page.tsx: \"so the time to test and iterate falls significantly\" changed to \"so they test and iterate in hours, not months of waiting on pipelines\"; \"ODCS contracts\" changed to \"data contracts\"",
+    "src/app/product/machine-learning/page.tsx: \"contract-governed data\" changed to \"governed data\" (subhead, SQL section, meta description); \"contract-checked, quality-assured data products\" changed to \"governed data products\"",
+    "src/app/product/agents/page.tsx: intro sentence changed to \"QBricks gives agents governed data products: each carries its data contract, quality score and lineage, and a person approves wherever a decision matters.\" (removes \"governed foundation\", unexpanded ODCS, \"dataset\", \"human in the loop\")",
+    "src/app/product/agents/page.tsx: \"on the same governed foundation, controls and audit trail\" changed to \"on the same governed data products, controls and audit trail\"",
+    "src/app/product/agents/page.tsx: \"QBricks is the governed layer between your systems of record and the agents that speak for you.\" changed to \"QBricks turns the data in your systems of record into governed data products, so the agents that speak for you answer from data that has already been checked.\"",
+    "src/app/product/agents/page.tsx: meta description rewritten in plain words, no module names: \"Agents you can run on the data QBricks delivers: build your own, connect the agent platforms you already use, or put the crew of agents inside QBricks to work.\"",
+    "src/app/product/machine-learning/page.tsx and agents/page.tsx: code comment no longer says \"verbatim\"; it now records that wording was changed only for glossary breaches",
+    "Type check: npx tsc --noEmit shows no errors in src. The only errors are duplicate-definition errors from stray iCloud copies in the build cache (.next/types/cache-life.d 2.ts and routes.d 2.ts), which I did not touch"
+   ],
+   "not_applied": [
+    "Agents page heading \"Meet Stanley, and the crew that runs your data governance\" (consistency must-fix, contradiction with /product): left as David wrote it. The reviewer's replacement (\"helps with your metadata work\") would narrow what the crew does, which the fact check called an invented limit. I fixed the /product side instead, so /product no longer says the agents \"only help with metadata\" or change \"nothing on their own\". The remaining gap (\"runs your data governance\" against \"a person approves every change\") is listed for David",
+    "Agents page: \"Agentic Crew\", \"Stanley\" and \"agentic platforms\" kept in the visible copy. They are David's names and substance; only the meta description was changed",
+    "Agents page: \"a human\" / \"human decision\" in the crew section left; the glossary only bars \"human-in-the-loop\" as a noun, which is fixed in the intro",
+    "Machine learning page: \"pull the data\" and \"no notebook hand-off\" left. Both are in depth copy, describe the old way of working, and /product itself says data scientists \"pull data products\"",
+    "/product: \"Use our models\" on the Machine learning card (persona: widens the product scope). It is David's subhead, quoted as the card text; left and listed for David",
+    "/product: the glossary asides the CDO persona found pitched too low (ETL layer, metadata, governance catalogue, lineage). STRATEGY.md section 5 requires each to be explained on first use, so they stay",
+    "/product: EOS \"introduced three times, explained zero times\". No source in STRATEGY.md says more than \"the engine inside QBricks\" for top-layer copy, and architecture detail is reserved for /eos. The \"Read about EOS\" link stays. Not expanded to avoid inventing facts",
+    "/product: \"Bad data is rejected before it uses any compute further down the line\" left; the fact check traced it to source and \"further down the line\" already scopes it",
+    "/product: Where it runs paragraph (tenancy line, Works with line, 85% estimate) left as fixed wording; the consistency reviewer marked it no change needed if deliberate, and STRATEGY.md requires these lines on /product",
+    "/product: section headings for Check and Deliver still echo the picture (\"Rules agreed first. Every record checked against them.\", \"Delivered to where your teams already work.\"). With the summary paragraph gone each idea now appears twice, not three times; rewriting all headings was more change than the brief allows",
+    "/product: persona questions with no sourced answer (change capture method, which core banking systems, load on the source, who sees a failed record and what happens next, retention and format of before-and-after files, what the quality score is made of, access control on the Python SDK, which databases, who operates it, price). Nothing added; listed for David",
+    "\"not by hand\" in the Build step sentence and \"Runs on EOS, the engine inside\" in the picture: these live in src/lib/story.ts and src/components/sections/HowItWorks.tsx, which are not my files",
+    "Persona tension that \"streaming\" leads the category while the benefit is pipeline generation: this is the agreed one sentence in STRATEGY.md, which wins"
+   ],
+   "needed_from_david": [
+    "Agents page: does the built-in crew \"run your data governance\", or does it propose and a person approves every change? /product now says the agents inside QBricks help with the work of keeping data governed, such as metadata and quality rules, and that a person approves every change to metadata and quality rules. Exactly what the agents may change on their own is still unknown (STRATEGY section 9, item 10)",
+    "\"In hours, not months\": /product now calls it \"our stated aim, not a measured result at a client\". What starts and stops the clock, and is agreeing the data contract inside the hours?",
+    "Machine learning page: \"the time to test and iterate falls significantly\" was replaced with the agreed phrase \"in hours, not months of waiting on pipelines\". Confirm he is happy with that on his page",
+    "Machine learning page: graph neural networks, prediction sets and \"Production models\" have no source other than his copy of 25 Oct 2026. Confirm they are shipped",
+    "Agents page: the QBricks API, \"does much of that work from day one\" and Wonderful as a named example agent platform each rest on his copy alone. Confirm, and confirm Wonderful is happy to be named",
+    "Agents page: keep the module names \"Agentic Crew\" and \"Stanley\" in visible copy? They are no longer in the meta description",
+    "\"Use our models\": /product is otherwise a data management story. Is he content for the Machine learning card to say QBricks has its own models?",
+    "How change is captured from a system of record (method, supported systems, load on the source) and what \"a governed database you already land data in\" means in practice",
+    "What happens when a record fails: who sees it, where, and whether the rest of the data product still publishes",
+    "Before-and-after files: where they are kept, in what format, for how long, under whose access control",
+    "What the quality score is made of",
+    "Access control, masking and personal data on the Python SDK route to data scientists",
+    "What \"isolated from the data lake\" means for the agents: what they can and cannot see",
+    "What EOS is in one plain sentence fit for /product, and what one machine means for resilience and volume ceiling",
+    "Does existing pipeline work move to EOS, or are only new data products built on it? /product says both (\"builds the pipelines\" and \"the pipeline work you choose moves to EOS\")"
+   ],
+   "claims_removed": [
+    "/product: \"Nothing on their own.\" (what agents inside QBricks may change): an absolute with no source",
+    "/product: agents \"only help with metadata\": an invented limit, contradicted by the agents page",
+    "/product: agents \"isolated from your data\": softened to the source wording \"isolated from the data lake\"",
+    "/product: \"That is what the hours measure\": implied a measurement that does not exist; now \"our stated aim, not a measured result at a client\"",
+    "/product: \"with nothing in between\" (direct route from the system of record)",
+    "/product/machine-learning: \"the time to test and iterate falls significantly\": unsourced; replaced with the stated phrase \"in hours, not months of waiting on pipelines\"",
+    "/product/machine-learning: \"contract-checked, quality-assured data products\": replaced with \"governed data products\"",
+    "/product/agents: \"a human in the loop wherever a decision matters\" reworded to \"a person approves wherever a decision matters\" (same claim, glossary wording); meta description no longer mentions the QBricks API"
+   ]
+  },
+  {
+   "group": "eos-cost",
+   "applied": [
+    "src/components/interactive/EosEngine.tsx: hero tiles relabelled without changing figures. Ingestion tile now ends 'single run on nine cloud machines'; pipeline tile says 'full 22-query TPC-H-derived suite* \u00b7 one machine'; query tile says '1.81\u00d7 Spark's estimated speed \u00b7 all 99 TPC-DS-derived queries at 1 TB*'.",
+    "src/components/interactive/EosEngine.tsx: replaced 'Benchmarked against recognised industry standards \u00b7 Results available on request' with 'Our own test runs on workloads derived from TPC-H and TPC-DS. Not independently audited.' Added 'Our own test runs.' to the asterisk footnote.",
+    "src/components/interactive/EosEngine.tsx: added one plain paragraph under the Benchmarked heading carrying the existing disclaimer (derived workloads, not audited, not comparable to published TPC results) plus the note that ingestion and pipeline figures come from two separate runs (nine machines against one machine) and are batch tests of engine speed, not delivery time at a client. No animation added.",
+    "src/components/interactive/EosEngine.tsx: benchmark card 01 text now gives the hardware basis ('single 12.08 TB run of 86.6 BN records on nine cloud machines (576 vCPU), 29 Sept 2026'); its first tile label reads 'Raw CSV, one run, nine machines'.",
+    "src/components/interactive/EosEngine.tsx: benchmark cards 02 and 03 tags, titles and text now say 'TPC-H-derived' and 'TPC-DS-derived'; card 02 says it ran on one machine; card 03 title and tile say 'Spark's estimated speed' and the text adds 'The Spark time is an estimate, not a measured run.' All numbers (1.81\u00d7, 0.55\u00d7, 81%, 9.5%, 266.7 s) kept.",
+    "src/components/interactive/EosEngine.tsx: \u221285% tile now shows a small 'up to' before the figure and the label 'Compute per migrated workload (our estimate)'; the 'With EOS' row reads 'up to \u221285%' with the same label.",
+    "src/components/interactive/EosEngine.tsx: card 08 text now '86.6 BN records ingested in a single 12 TB run on nine cloud machines, with all 8 tables validated'; card 09 text says 'TPC-H-derived suite, on one machine'. Headings left as David wrote them.",
+    "src/components/interactive/EosEngine.tsx: 'One committed line item, forecastable to the euro.' replaced with 'One committed line item for pipeline compute.' (STRATEGY retires the phrase and limits the line item to pipeline compute).",
+    "src/components/interactive/EosEngine.tsx: 'A new era in Data Management.' set to sentence case.",
+    "src/components/interactive/EosEngine.tsx: added the sitewide buttons (Request a demo, See how it works, from src/lib/story.ts) under the hero tagline, in the same pattern as other pages.",
+    "src/components/interactive/IngestFlow.tsx: ODCS expanded on first use ('Open Data Contract Standard (ODCS) data contract').",
+    "src/components/interactive/IngestFlow.tsx: note under the graphic now gives the pipeline basis ('22 queries derived from TPC-H SF100, on one machine (32 vCPU, 64 GiB)') and says the ingestion and pipeline figures come from two separate test runs, are batch tests of engine speed, not one end-to-end run, not streaming results, not delivery time at a client, and not independently audited.",
+    "src/components/interactive/Sustainability.tsx: the \u221288%, 9\u00d7 and \u221296% tiles are labelled 'in our modelled example'; one plain line added under the tiles: 'Modelled figures from the illustrative worked example below. They are not measured and not a client result.' All four tiles and every table row kept.",
+    "src/components/interactive/Sustainability.tsx: worked example intro now opens 'An illustrative example, not a client result', expands FCRM, says 'one machine' and states the assumed warehouse size (about 280 vCPU-equivalent, already in the table). Column headings now 'one machine (modelled)' and 'Cloud warehouse, provisioned (assumed)', which removes the provisioned / on-demand contradiction.",
+    "src/components/interactive/Sustainability.tsx: tier-2 bank sentence reworded to 'Scaled to ~300 such pipelines, our assumption for a typical tier-2 bank, the same model gives ~5.3 GWh and ~2,000 tCO\u2082e avoided a year. Modelled, not measured.' Passenger car line prefixed 'In this model'. Numbers unchanged.",
+    "src/components/interactive/Sustainability.tsx: scale cards prefixed 'In our model:' / 'Modelled as avoided', and 'never need to be built' softened to 'would not need to be built'. Heading now 'The quiet 40% of the data centre, on our assumption'. Closing sentence of that paragraph says 'in our model'. Link label changed to 'Read the benchmarks'.",
+    "src/app/resources/cost-calculator/Calculator.tsx: added 'Example inputs, not results. Replace them with your own.' directly above the total; slider relabelled 'Share of compute removed (our estimate: up to 85% per job moved to EOS)'.",
+    "src/app/resources/cost-calculator/page.tsx: link label 'Go to the calculator' changed to 'Open the calculator'.",
+    "Type check: npx tsc --noEmit reports no errors in src. The only errors are duplicate-identifier clashes from iCloud copies inside .next/types (files named '... 2.ts'), which exist independently of these edits."
+   ],
+   "not_applied": [
+    "/eos '\u221290% cost per workload vs managed Spark' tile (must-fix: remove): left as instructed. Number and wording unchanged; listed for David.",
+    "/eos '60M \u00d7 15M rows in less than a second' (must-fix: remove): left as instructed; listed for David.",
+    "/eos 'Every Spark billing unit comes with a fixed 16 GB of DRAM' and 'Memory prices are rising fast': left as instructed; listed for David.",
+    "/eos 'Best-in-class ingestion' and 'Best-in-class pipeline builds' headings: left as instructed; listed for David.",
+    "/eos named Spark comparison ('No Spark', 'Today with Spark', 'vs managed Spark', 'that managed Spark can't take', 1.81\u00d7): left. STRATEGY section 4 and item 9.11 make this David's decision. Only 'estimated' was added.",
+    "/eos dropping '(0.55\u00d7), 81% faster' so the ratio is stated once: left, because it would remove David's numbers.",
+    "/eos '71 TB an hour' against 71.2 in the graphic, and '12 TB' against 12.08 TB in card 08: left, because the instruction was not to change any number. Listed for David.",
+    "/eos glossary slips on David's copy ('EOS powers QBricks', 'in minutes' as hero line and H2, 'One right-sized VM node', 'Source systems hand over CSV', 'human in the loop', the heading 'SQL prompts replace hand-built pipelines. Single node.', the eyebrow 'The distributed tax'): left. STRATEGY section 4 says anything beyond the placing line, call to action and metadata on this page is listed for David, not changed.",
+    "/eos 'predictable low latency with a fraction of the memory footprint' and 'pull governed data products in seconds' (minor, no measurement behind either): left for the same reason; listed for David.",
+    "/eos filler flagged by the architect persona ('next generation of SQL engines', 'at lightning speed', 'State-of-the-art compression', 'Insulate your organisation...') and the repeated figures across cards 08 and 09: left, David's copy.",
+    "/eos persona questions with no sourced answer (what 'streaming' means, output format, failover and concurrency on one machine, what 'validated' checks, whether contract checking is inside the 50.6 s, what a 'SQL prompt' is, what the gain share is): nothing to fix in copy without inventing facts; listed for David.",
+    "IngestFlow animated graphic (stage captions such as 'Extracting 12.08 TB of CSV from source', the 866 M rows tile, the aria-label): left. The note beneath it now says the two figures are from separate runs.",
+    "/sustainability \u221296% tile and the 'Annual platform cost $7,300 / $196,224 / \u221296%' row (must-fix: remove): left as instructed, labelled as modelled; listed for David.",
+    "/sustainability Belgium comparison, 'up to a fifth of forecast capacity' and '1.4 passenger cars' (should-fix: remove unless sourced): numbers left as instructed, wording marked as modelled; listed for David.",
+    "Hero button sets differing page to page (consistency, minor): /sustainability and the calculator were not given a secondary button because the finding asks for one sitewide rule first, which is a cross-file decision. /eos now has both.",
+    "/resources/10-reasons-why: no change. Page text was found clean. The video itself could not be checked from text.",
+    "src/app/eos/page.tsx, src/app/sustainability/page.tsx, src/app/resources/cost-calculator/CostLines.tsx: no change needed; metadata and copy were found correctly labelled.",
+    "Calculator opening defaults (30 FTE to 1, 40 weeks to 8, 85%, \u20ac300,000 to \u20ac30,000): kept, with the 'Example inputs, not results' line added, which is the option the task chose over zeroing the total."
+   ],
+   "needed_from_david": [
+    "/eos '\u221290% cost per workload vs managed Spark': no basis in any source. Needed: the workload, the managed Spark price and configuration it was compared with, whether it is measured or estimated, and how it squares with 'cost savings are subject to the gain share and aren't shown here'. It is also a named comparison.",
+    "/eos '60M \u00d7 15M rows joined in less than a second': no hardware, data set, join type, date or run record exists. Needed: the run details so they can go in the basis footnote.",
+    "/eos 'Every Spark billing unit comes with a fixed 16 GB of DRAM': the only backing is one paper line about one vendor's unit (1 DPU = 4 vCPU + 16 GB). Needed: which vendor's billing unit is meant and a source, plus a source for 'memory prices are rising fast'.",
+    "/eos 'Best-in-class ingestion' and 'Best-in-class pipeline builds': no measured comparison with any other engine exists (the only comparison is with an estimated Spark time). Needed: a measured comparison, or agreement to plainer headings such as 'Ingestion at scale' and 'Fast pipeline builds'.",
+    "/eos Spark comparison: keep 'No Spark', 'Today with Spark' and '1.81\u00d7 Spark's estimated speed', or numbers only, given his no-named-comparisons rule? Also needed for the estimate: Spark version, managed or open source, hardware on both sides of the TPC-DS run, and how the \u2248483.6 s was estimated. No hardware is stated for the 266.7 s run.",
+    "/eos up to 85% less compute: what baseline is the estimate against?",
+    "/eos rounding: '71 TB an hour' on the benchmark card against 71.2 in the graphic, and '12 TB' in card 08 against 12.08 TB. Confirm we may use 71.2 and 12.08 throughout.",
+    "/eos pipeline build run: the note under the graphic used to say 'September 2026', but no source dates this run. Needed: the date of the 14.5 s run.",
+    "/eos '8/8 tables validated': validated how (row counts, checksums or the per-record contract check)? Is contract checking included in the 50.6 s per TB, and what format and store was written to?",
+    "/eos wording for his sign-off under STRATEGY section 4: 'EOS powers QBricks' (duplicates the placing line), 'in minutes' as hero line and H2 (site says 'in hours, not months'), 'One right-sized VM node' (glossary: one machine), 'Source systems hand over CSV' (glossary: systems of record), 'human in the loop', the heading 'SQL prompts replace hand-built pipelines. Single node.' (what is a SQL prompt?), 'predictable low latency with a fraction of the memory footprint' and 'pull governed data products in seconds' (no measurement for either).",
+    "/eos: is CSV the only ingest path or just the benchmark format? What does 'streaming' cover (no latency or change-capture figure exists)? What is the output format (Delta, Iceberg, Vortex)? What does '(for pipelines)' exclude, and what happens on failover with one machine?",
+    "/eos and calculator: what the gain share is. We replaced 'forecastable to the euro' with 'One committed line item for pipeline compute.'; confirm.",
+    "/sustainability \u221296% annual platform cost: how $7,300 was derived (the same VM at $1.286/hr for 8,760 h is about $11,265 a year, \u2248 $31 a day on /eos) and the price basis for the warehouse's $196,224. It is also a cost saving percentage, which the strategy says not to show.",
+    "/sustainability 'a typical tier-2 bank runs ~300' pipelines: no source; still awaiting his confirmation from October (may have been 100). Now worded as our assumption.",
+    "/sustainability worked example: why this pipeline needs a warehouse of \u2248 560 slots / \u2248 280 vCPU-equivalent (this assumption drives the 9\u00d7 and \u221288%). Confirm FCRM means financial crime risk management, which is how it is now expanded.",
+    "/sustainability outside comparisons with no named source: 'more than Belgium's annual emissions', 'up to a fifth of forecast capacity' (which 2030 demand forecast?), and '6.6 tCO\u2082e a year is roughly 1.4 passenger cars'. Needed: a source for each, or agreement to drop them.",
+    "/resources/10-reasons-why: someone needs to watch the video against the glossary before launch. The September voice-over is recorded as saying 'no more pipelines', which contradicts the page.",
+    "Cost calculator: a source for the opening example inputs (30 FTE to 1, 40 person-weeks to 8, \u20ac300,000 to \u20ac30,000), or agreement to open with a \u20ac0 total."
+   ],
+   "claims_removed": [
+    "/eos: 'forecastable to the euro' (no price is published; phrase retired by STRATEGY).",
+    "/eos: 'Benchmarked against recognised industry standards' and 'Results available on request' (no independent validation exists; the second is a retired action with no link).",
+    "/eos: '86.6 BN records validated' (the basis says 8 of 8 tables validated; now 'ingested ... with all 8 tables validated').",
+    "/eos: unqualified 'TPC-H suite' and 'TPC-DS queries' in benchmark tags, titles and cards (now 'derived'), and unqualified '1.81\u00d7 Spark's speed' (now 'estimated').",
+    "/eos: flat '\u221285%' (now 'up to \u221285%', our estimate).",
+    "/eos ingest graphic note: 'September 2026' as the date of the 14.5 s pipeline build run (no source dates that run).",
+    "/sustainability: 'A bank's FCRM pipeline' (implied a real client; now an illustrative example, not a client result).",
+    "/sustainability: 'A typical tier-2 bank runs ~300 of them ... avoided every year' as a statement of fact (now our assumption, modelled, not measured).",
+    "/sustainability: 'data centres that never need to be built' and 'capacity that never has to be built' stated as outcomes (now 'in our model ... would not')."
+   ]
+  },
+  {
+   "group": "usecases-integrations",
+   "applied": [
+    "src/app/solutions/page.tsx: hero now opens with the one sentence (streaming data management platform; systems of record such as core banking and payments; data products for AI teams; in hours, not months of waiting on pipelines) in place of 'The same four steps...'",
+    "src/app/solutions/page.tsx: added a second hero paragraph defining data product, data contract (rules agreed in advance and written down) and lineage (a record of where each figure came from) before first use",
+    "src/app/solutions/page.tsx: bottom section heading changed to 'The data products behind the use cases.'; removed the late repeated data product definition and the 'One level deeper' filler; says the samples cover five areas of banking; Customer 360 explained in a bracket",
+    "src/app/solutions/page.tsx: meta description no longer claims sample data products 'for each' use case (says five areas of banking)",
+    "src/components/interactive/UseCases.tsx: six cards reworded so they no longer repeat 'checks X against its data contract and keeps its lineage'; each now says something different (streamed changes; check before it lands; brought together from each system of record; how records connect; metadata and links; accepted and rejected records with the rule that decided)",
+    "src/components/interactive/UseCases.tsx: removed 'in the Open Data Contract Standard (ODCS)' from the pKYC card (depth-only term)",
+    "src/components/interactive/UseCases.tsx: removed the Quantexa sentence from the KYC and Fraud cards; one 'QBricks works with Quantexa for entity resolution' line, with entity resolution explained, now sits on the Master data card only",
+    "src/components/interactive/UseCases.tsx: pKYC card says 'The engine runs as a container (a self-contained package of software) inside your own environment, and your data does not leave it' in place of 'tenancy'; container condition kept as STRATEGY requires",
+    "src/components/interactive/UseCases.tsx: label 'Perpetual KYC (pKYC) and AMLR' changed to 'Perpetual KYC and AMLR' (matches homepage and footer); KYC spelled out; 'event-driven' replaced with 'triggered by events, not the calendar'; 'ungoverned' replaced with 'unchecked'; master data defined; fraud card given a concrete example (which company owns which)",
+    "src/components/interactive/UseCases.tsx: card link label 'See the data products' changed to 'See the sample data products' to match the bottom link",
+    "src/app/solutions/data-products/data.ts: 'Cuts false positives, often by 30 to 60 percent, and analyst effort' changed to 'Aims to cut false positives and analyst effort'",
+    "src/app/solutions/data-products/data.ts: removed 'within minutes' from the DORA incident classification product",
+    "src/app/solutions/data-products/page.tsx: 'the five places banks get the most' changed to 'five places a bank can get the most'; eyebrow 'The Top 5' changed to 'The top five'; closing sentence changed to 'The same resolved party and reference data sit under several use cases'; hero gains the secondary 'See how it works' button",
+    "src/app/integrations/page.tsx: hero now says where QBricks sits (runs alongside your platform, inside your own environment; your platform keeps doing what it does today); hero gains the secondary button; meta description and tab title updated ('Works with Databricks, Microsoft Fabric and Snowflake')",
+    "src/app/integrations/page.tsx: who-does-what paragraph rewritten to remove the repeat of the heading and to say plainly that you choose which pipeline work moves, it runs on EOS on one machine in place of a cluster, and nothing else moves; added the labelled estimate (up to 85% less compute per job moved to EOS, our estimate, yours to test) and a 'Read the benchmarks' text link to /eos#benchmarks so 'low-cost compute' has a basis",
+    "src/app/integrations/page.tsx: 'open formats, which any platform can read' changed to 'open, portable formats, such as Delta and Iceberg'; one line added explaining the cards (the three platforms named at the top and your own database, plus Cloudera and two tools that read the data, Alteryx and Quantexa)",
+    "src/app/integrations/page.tsx: 'catalog' changed to 'catalogue' as a common noun; Cloudera card no longer says Polaris is 'the open catalog Cloudera has adopted' (now 'an open catalogue'); repeated 'open' dropped from the Databricks, Snowflake and Cloudera cards; entity resolution explained on the Quantexa card",
+    "src/components/resources/CapabilityOverview.tsx: speed claim fixed to 'in hours, not months of waiting on pipelines' (six heroes and six meta descriptions)",
+    "src/components/resources/CapabilityOverview.tsx: list headings 'QBricks handles' / '{platform} handles' changed to 'QBricks takes on' / '{platform} keeps'; section heading is now 'What QBricks takes on, and what stays with {platform}.' for all six pages (title field removed from the type); closing block now carries the secondary button",
+    "src/app/resources/qbricks-{databricks,fabric,snowflake,cloudera,alteryx,quantexa}/page.tsx: 'QBricks takes on' list now uses the home and /integrations wording verbatim (Quantexa keeps its extra 'Field mapping to the Quantexa data model'); removed 'agentic metadata', 'ODCS enforcement', 'Local' compute",
+    "src/app/resources/qbricks-*/page.tsx: removed 'Built to work with X, not around it' titles and ', so the two are complementary, never competing'; tab titles changed to 'QBricks works with {platform}' to match the H1",
+    "src/app/resources/qbricks-databricks/page.tsx: 'governance catalog' changed to 'governance catalogue'; 'ML' spelled out as 'machine learning'",
+    "src/app/resources/qbricks-snowflake/page.tsx: 'open catalog standard' changed to 'open catalogue standard'",
+    "src/app/resources/qbricks-cloudera/page.tsx: 'Apache Polaris, the open catalog Cloudera has adopted' changed to 'Apache Polaris, an open catalogue'",
+    "src/app/resources/qbricks-alteryx/page.tsx: 'governs the enterprise source the workflow starts from' changed to 'prepares and governs what they work from'",
+    "Type check: npx tsc --noEmit reports no errors in src (the only errors are duplicate iCloud copies under .next/types, such as 'routes.d 2.ts', which are not source files)"
+   ],
+   "not_applied": [
+    "/solutions/data-products H1 'Five use cases. One data foundation.', H2 'Five use cases, crucial for...', eyebrow 'One foundation', and the terms 'contracted data products' / 'foundation data products': left as they are. STRATEGY says this page is kept as approved by David (14 Oct 2026), so STRATEGY wins over the consistency finding. Listed for David.",
+    "/solutions/data-products 'Shared foundation: use cases 1, 2 and 5' versus 'the reference layer under use cases 1 and 3': David-approved lines left; only the closing sentence was softened. Listed for David.",
+    "/solutions/data-products 'client data is resolved by our partner, Quantexa' (Customer 360): kept, it is the one sourced place and PRODUCT-TRUTH D8 says keep it where it is. Whether 'our partner' can stand against the homepage 'no partnership is claimed' rule is for David.",
+    "/solutions card order (pKYC and AMLR first, so the page opens on a regulation date): not reordered, because the homepage list and footer use the same order and are not my files. Listed for David.",
+    "/solutions aims ('Fewer false positives...', 'audit trail' three times): left unchanged because the code comment says they must match the homepage list, which another agent owns.",
+    "/solutions persona asks for numbers, customer names, growth story, and 'cheaper by how much' on the pKYC card: no source has any of these, so nothing was added.",
+    "/solutions 'See the sample data products' link on only three cards: left. No sample data products exist for fraud, and the KYC and pKYC cards have no dedicated sample set, so adding links would overstate.",
+    "/solutions three overlapping headings (pKYC and AMLR, AML, KYC) and the /solutions URL versus 'Use cases' title: left; STRATEGY keeps the cards and the URL.",
+    "/solutions closing offer about the compute bill arriving out of nowhere: the closing block is shared (ClosingCta, story.ts) and not my file.",
+    "/integrations 'Your platform keeps: Large-scale engineering and streaming': kept. STRATEGY section 6 gives this list, including 'and streaming', as the agreed general pattern. The boundary with 'QBricks builds the pipelines' is an open question for David (PRODUCT-TRUTH D9).",
+    "/integrations 'Nothing to rip out.' headline: kept, it is the one-pager's own line and STRATEGY's standing reassurance. The copy under it now says plainly that the pipeline work you choose does move.",
+    "/integrations architect questions (CDC method, source list, who writes contracts, how a table carries rules, Unity Catalog registration mechanics, Iceberg limits in Snowflake, container orchestration, telemetry, air gap): not answered, no source. Listed for David.",
+    "/integrations Alteryx card ('lands in the stores your workflows already read'): left as sourced from the live page; the new intro line now calls Alteryx and Quantexa tools that read the data, not platforms.",
+    "/integrations duplicated eyebrow and heading pairs, and 'Request a demo' appearing three times: left; this is the site-wide page pattern.",
+    "Snowflake 'reads natively' and 'the open catalogue standard it originated': left as on the live page; only the spelling was fixed.",
+    "Platform pages 'From your systems of record to {platform}, in four steps.' heading: kept, the review says the platform variant can stay.",
+    "'data never leaves your tenancy' on /integrations and the platform pages: kept in the STRATEGY wording, since those pages are read by architects; plain wording was used on /solutions only.",
+    "Findings about /eos, /sustainability, home, /product, /resources, /about, the calculator and public/ orphan files: not my files."
+   ],
+   "needed_from_david": [
+    "Source and basis for 'cuts false positives, often by 30 to 60 percent' (AML transaction monitoring). Removed until a named basis exists.",
+    "Any latency figure for DORA incident classification ('within minutes' removed) and for streamed change in general.",
+    "Quantexa: is 'our partner' confirmed? It remains on the Customer 360 data products; /solutions now says 'works with Quantexa' on the Master data card only. Does a bank need a Quantexa licence for these use cases?",
+    "Cloudera: is Apache Polaris the catalogue Cloudera has adopted, and is the Polaris registration a tested integration? The claim about Cloudera's choice was removed.",
+    "Partner status for all seven logos: tested integration, certification, version support, or 'we write a format you can read'?",
+    "How QBricks connects to systems of record (method, such as log-based change capture or batch pulls) and the list of supported source systems and formats.",
+    "Where the line sits between 'QBricks builds the pipelines' and 'your platform keeps large-scale engineering and streaming': what scale or kind of work stays on the platform?",
+    "What moving a pipeline to EOS involves: who re-implements the existing job, and how long it takes.",
+    "Who writes data contracts, what happens to a failing record in detail (reject, hold, flag), and how a delivered table carries its rules, quality score and history.",
+    "Unity Catalog mechanics: external or managed tables, who writes the commits, Delta and Iceberg both or a choice. Same for Iceberg in Snowflake (catalogue integration, read-only limits).",
+    "Container details for a bank: what orchestrates it, whether it calls home for licensing or telemetry, whether it can run air-gapped. Is 'data never leaves your tenancy' confirmed beyond the one published paper?",
+    "Terms of the test offer: where the job runs, on whose compute, on what data, and how 'before' is measured.",
+    "Baseline for 'low-cost compute' and the up to 85% estimate (relative to what, on what hardware).",
+    "/solutions/data-products wording he approved in October: H1 'Five use cases. One data foundation.' uses 'use cases' for a different set than the six on /solutions and uses 'foundation'; 'contracted data products' and 'foundation data products' are alternate names for data products. Keep or align?",
+    "/solutions/data-products: which use cases share the foundation, '1, 2 and 5' or '1 and 3'? The page says both.",
+    "Card order on /solutions: the first card is pKYC and AMLR, which opens the page on a regulation deadline. Move AML or KYC first (homepage and footer would follow)?",
+    "Any measured outcome or customer evidence for the use case aims (fewer false positives, faster onboarding, lower cost) and whether there is a revenue story beyond cross-sell.",
+    "Does the AMLR use case matter to banks outside the EU, and should the page say so?",
+    "Is Oracle a delivery target only, or also a source? The page presents it only as an example of 'your own database'."
+   ],
+   "claims_removed": [
+    "'often by 30 to 60 percent' (false positive reduction, AML transaction monitoring, data.ts): no basis; now 'Aims to cut false positives and analyst effort'.",
+    "'within minutes' (DORA incident classification, data.ts): latency promise with no source.",
+    "'Entities are resolved by our partner, Quantexa.' on the Fraud card: no source for that use case.",
+    "'Client data is resolved by our partner, Quantexa.' on the KYC card: sourced only for Customer 360; replaced by one 'works with Quantexa' line on the Master data card.",
+    "'open formats, which any platform can read' (/integrations): absolute with no source; now 'open, portable formats, such as Delta and Iceberg'.",
+    "'Apache Polaris, the open catalog Cloudera has adopted' (/integrations and the Cloudera page): unconfirmed statement about a third party's product decision; now 'an open catalogue'.",
+    "'the five places banks get the most from governed data' (/solutions/data-products): asserted banks already get value; now 'five places a bank can get the most'.",
+    "'A resolved party and the reference data sit under every use case' (/solutions/data-products): contradicted by the page's own lists; now 'under several use cases'.",
+    "'with sample data products for each' (/solutions meta description): no samples exist for fraud; now 'for five areas of banking'.",
+    "'so the two are complementary, never competing' and 'Built to work with X, not around it' (six platform pages): repeated assertion, removed.",
+    "'agentic metadata', 'Cleaning, validation and ODCS enforcement' and 'Local, low-cost compute' in the platform page lists: replaced with the agreed home wording."
+   ]
+  }
+ ],
+ "rendered": [
+  {
+   "width": 1440,
+   "summary": "Reviewed all 115 slices at 1440px: every slice of every main page, all six platform pages, three insight articles and three whitepaper articles (shared templates). No horizontal overflow, no clipped or overlapping text, no upper-case letter-spaced labels and no old headline text inside graphics.\n\nTwo must-fix items:\n- **Home hero:** the right half is blank in the capture. The brick-built Q did not render in still mode; this may be a headless-capture artefact, so check it in a real browser with reduced motion on.\n- **Resources featured whitepaper:** the excerpt is cut mid-word (\"ten secon\u2026\").\n\nThemes among the should-fix items:\n- **Imagery:** several whitepaper and insight images sit on grey backgrounds (Fabric is dark grey), against the red-glass-on-white rule.\n- **Cost calculator:** the neutral sliders look inverted, with a dark track to the right of the thumb.\n- **Whitepaper grid:** a single orphan card sits alone in the last row.\n- **Use-case cards:** \"The aim\" blocks sit at different heights within a row.\n- **Hyphen breaks:** \"hand-/built\" (EOS h2), \"TPC-/H\" (EOS hero), \"push-/down\" (Snowflake), \"model-/risk\" and \"financial-/crime\".\n- **Brand rule:** red glow on the video play button, pink wash on the EOS \"With EOS\" card, green badges in the EOS diagram.\n- **Word mark:** undersized in the Integrations headings.\n\nThe rest are minor consistency points: trailing full stops on headings, one versus two closing buttons, hero logo sizes, the insight article column and the footer Infinium logo, which looks blurred at small size.\n\nImage files are in /private/tmp/claude-501/-Users-jackhenrydonaldson-Documents-Alliance-TS-QBricks-qbricks-next/72754808-4a00-4347-bbdd-bb6d5da4f100/scratchpad/shots/1440/. Source paths in the fixes are relative to /Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src.",
+   "pages_clean": [
+    "/about (about-01, about-02)",
+    "/privacy (privacy-01, privacy-02)",
+    "/contact (contact-01, contact-02) apart from the minor unequal card heights",
+    "/sustainability (sustainability-01 to -03) apart from minor heading full-stop consistency",
+    "/solutions/data-products (01 to 05) apart from one minor hyphen break",
+    "/product (product-01 to -05) apart from minor consistency notes",
+    "/resources/qbricks-databricks, -quantexa, -cloudera, -alteryx (layout clean; only shared-template minor notes)",
+    "Whitepaper article template layout (realtime-regulation, memory-compute-hedge) apart from image background on some papers",
+    "Footer and header on every page (aside from the Infinium logo blur noted)"
+   ],
+   "findings": [
+    {
+     "route": "/",
+     "image": "home-01.jpg",
+     "problem": "The right half of the hero (x 720 to 1440, about 650px tall) is completely blank. The brick-built Q (QBrickHero, positioned left-[46%]) did not render in still/reduced-motion mode, so the hero reads as a text column beside a huge empty gap. It may be a headless WebGL capture artefact, but reduced-motion visitors would see the same if the still frame fails.",
+     "severity": "must-fix",
+     "suggested_fix": "Check in a real browser with prefers-reduced-motion on. In components/interactive/Hero.tsx, render a static <Image> poster of the brick Q behind or in place of <QBrickHero still> when still is true (and as the dynamic() loading fallback), so the right half is never empty."
+    },
+    {
+     "route": "/resources",
+     "image": "resources-01.jpg",
+     "problem": "The featured whitepaper card excerpt is cut in the middle of a word: \"...attaches hard clocks to data: ten secon\u2026\". It looks broken.",
+     "severity": "must-fix",
+     "suggested_fix": "Do not cut by character count. Use a short hand-written summary field for the featured card, or apply line-clamp-5 to the full paragraph so the cut falls on a line end, or trim to the last full sentence."
+    },
+    {
+     "route": "/resources",
+     "image": "resources-02.jpg",
+     "problem": "The whitepaper grid ends with a single orphan card (\"Shift the system of record right.\") centred alone in a fourth row (also visible at the top of resources-03.jpg). It looks unfinished.",
+     "severity": "should-fix",
+     "suggested_fix": "With 1 featured + 10 cards, either promote a second paper to a featured two-up row so 9 remain (3x3), or switch the grid to lg:grid-cols-2 xl:grid-cols-4 with 8 + 2 featured. Adding the two new agents papers gives 12 cards, which fills 3 columns exactly."
+    },
+    {
+     "route": "/resources",
+     "image": "resources-02.jpg",
+     "problem": "Card images have inconsistent backgrounds. Row 1 is on pure white, but rows 2 and 3 sit on grey gradients, and the Microsoft Fabric image is a dark grey vignette. This breaks the white-only, red-glass-on-white look and makes the grid patchy. The same images appear as article heroes (resources_whitepapers_fabric-compute-01.jpg, resources_insights_why-ai-use-cases-fail-01.jpg, resources_insights_aml-kyc-data-problems-first-01.jpg) and on insight cards in resources-04.jpg.",
+     "severity": "should-fix",
+     "suggested_fix": "Re-render or re-grade the grey-background images (wp fabric-compute, ai-compute-numbers, ai-environmental-cost, cfo-compute-cost, stuck-at-bronze; insights why-ai-use-cases-fail, aml-kyc) onto white (#fff to #fafafa) to match the others. Fabric is the worst offender."
+    },
+    {
+     "route": "/resources/cost-calculator",
+     "image": "resources_cost-calculator-02.jpg",
+     "problem": "The neutral sliders (Loaded cost per FTE, Contractor day rate, Annual maintenance avoided, Runs per year, Cost per run) look inverted: a grey thumb and fill on the left, with a heavy near-black track to the right of the thumb. The ink and red sliders have a light track. Chrome auto-darkens the track when the accent colour is light (accent-q-gray-400).",
+     "severity": "should-fix",
+     "suggested_fix": "In app/resources/cost-calculator/Calculator.tsx, replace accent-q-gray-400 with a darker accent (e.g. accent-q-gray-600 or accent-q-ink), or style the track explicitly ([&::-webkit-slider-runnable-track]:bg-q-gray-200 plus appearance-none), so all sliders share the light track."
+    },
+    {
+     "route": "/resources/cost-calculator",
+     "image": "resources_cost-calculator-02.jpg",
+     "problem": "Number formatting is inconsistent: \"\u20ac1000\" has no thousands separator while its neighbours show \"\u20ac120,000\" and \"\u20ac220,000\". The total reads \"\u20ac 7.2 m / year\" with stray spaces.",
+     "severity": "minor",
+     "suggested_fix": "Run the day rate through the same toLocaleString formatter. Render the total as \"\u20ac7.2m / year\"."
+    },
+    {
+     "route": "/solutions",
+     "image": "solutions-01.jpg",
+     "problem": "In the use-case card rows, the \"The aim\" divider and text sit at different heights. In row 1, AML's divider is at y=1192 with a \"See the data products\" link below, while Perpetual KYC and KYC are at y=1232 with no link. Row 2 has the same offset (solutions-02.jpg: Fraud vs Master data and Credit risk). AML and KYC also have about 200px of dead space mid-card because the pKYC card is much longer.",
+     "severity": "should-fix",
+     "suggested_fix": "Make each card a flex column with the aim block mt-auto, and reserve a fixed-height link slot in every card (render an empty min-h-6 div when there is no link), or give every card a link. Consider shortening the pKYC body or letting it span two columns to reduce the dead space."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-03.jpg",
+     "problem": "The section heading breaks on a hyphen: \"SQL prompts replace hand-\" / \"built pipelines. Single node.\"",
+     "severity": "should-fix",
+     "suggested_fix": "Use a non-breaking hyphen (hand&#8209;built) or wrap \"hand-built\" in <span className=\"whitespace-nowrap\">, so the line breaks before \"hand-built\"."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-01.jpg",
+     "problem": "In the hero stat card \"Complex pipeline builds\", the text breaks inside the benchmark name: \"866M records \u00b7 full 22-query TPC-\" / \"H suite*\".",
+     "severity": "should-fix",
+     "suggested_fix": "Use non-breaking hyphens in TPC&#8209;H and TPC&#8209;DS across the EOS page (whitespace-nowrap spans also work)."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-01.jpg",
+     "problem": "The hero closes with the bold line \"From system of record to data product, available for consumption via a Python SDK, in minutes.\" The very next section heading is \"From system of record to data product in minutes.\" The same headline appears twice in one viewport and reads as a duplicate.",
+     "severity": "minor",
+     "suggested_fix": "Drop the bold line from the hero, or reword the Benchmarked section h2."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-03.jpg",
+     "problem": "The \"With EOS\" comparison card uses a pink wash background with pink-tinted rows and a pink inner callout. This goes against the white-only, no-pink-wash brand rule and is the only tinted card on the site.",
+     "severity": "should-fix",
+     "suggested_fix": "Use the standard card (bg-q-gray-50 or white with border-q-brand/40) and keep red only for the border and the values (\"removed\", \"-85%\"). Make the callout white with a red border."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-02.jpg",
+     "problem": "The ingest-to-data-product diagram contains monospaced text (the Python SDK snippet \"import qbricks / dp = qbricks.product(...)\") and off-brand green elements (\"Published\" badge, \"Attached \u2713\", \"\u25cf Published\", \"\u25cf Ready in Python\" in eos-03.jpg). Also, the \"Ingestion, per TB of CSV\" label sits about 15px under the CRM & onboarding box, tighter than every other gap in the diagram.",
+     "severity": "minor",
+     "suggested_fix": "If the no-mono rule applies to code too, set the snippet in the body font. Recolour the status badges to ink or red. Add about 16px of top margin above the \"Ingestion, per TB of CSV\" row."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-02.jpg",
+     "problem": "The mini stat cells in the three benchmark cards are cramped (about 108px wide). Labels wrap to three lines in some cells (\"Queries, fixed by spec\", \"Gain from table statistics\") and one or two in others, so the row looks uneven.",
+     "severity": "minor",
+     "suggested_fix": "Shorten the labels (\"Fixed queries\", \"From table stats\"), or reduce cell padding to px-3 so each fits two lines."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-04.jpg",
+     "problem": "The centred footnote under the \"Why EOS is different\" grid is four lines of very small, light grey text (about 12px, gray-500) on white. It is hard to read comfortably. The same applies to \"Benchmarked against recognised industry standards \u00b7 Results available on request\" in eos-01.jpg.",
+     "severity": "minor",
+     "suggested_fix": "Raise to text-[13px] or text-sm with text-q-gray-600 and left-align it to the container, like the footnote on the home page."
+    },
+    {
+     "route": "/integrations",
+     "image": "integrations-01.jpg",
+     "problem": "The QBricks word mark inside the two section headings (\"What QBricks takes on, and what stays where it is.\" and \"How QBricks hands data to the platform you run.\") renders at roughly half the heading size (about 26px against a 48px heading). It looks like a small inline label dropped into the headline. In the hero lead it is also noticeably smaller than the surrounding 24px text. Other headings (home \"EOS, the engine inside QBricks.\", /product h1) show the mark at full heading size.",
+     "severity": "should-fix",
+     "suggested_fix": "Check the computed font-size of the QBricksText span in app/integrations/page.tsx h2.h-section. Something is overriding the inherited size (possibly a text-* class on a wrapper or the Quicksand class order). Force inheritance with text-[1em] on the outer span in components/ui/QBricksText.tsx."
+    },
+    {
+     "route": "/resources and /resources/10-reasons-why",
+     "image": "resources-03.jpg",
+     "problem": "The video play button has a red glow (shadow-[0_12px_40px_rgba(232,32,15,0.35)]), visible as a pink halo around the button. The brand rule is no pink or red glows. On the resources card, the play button (x\u2248477) also sits over empty white to the left of the cubes instead of being centred in the poster. The larger poster in resources_10-reasons-why-01.jpg looks soft at 1126px wide.",
+     "severity": "should-fix",
+     "suggested_fix": "In components/resources/PosterVideo.tsx, replace the coloured shadow with shadow-lg shadow-black/15 or none. Centre the poster subject (object-center) or use a poster where the cubes are centred behind the button. Export the poster at 2x (at least 2300px wide)."
+    },
+    {
+     "route": "/resources/qbricks-snowflake",
+     "image": "resources_qbricks-snowflake-02.jpg",
+     "problem": "In the four-step row, the \"Deliver to Snowflake\" card runs to nine lines, so the three other cards have about 110px of empty space at the bottom. It also breaks \"SQL push-\" / \"down\" on a hyphen.",
+     "severity": "should-fix",
+     "suggested_fix": "Trim the step 4 copy to about six lines (move the SQL push-down sentence into the \"Open by default\" card below) and use push&#8209;down."
+    },
+    {
+     "route": "/resources/qbricks-fabric (and other platform pages)",
+     "image": "resources_qbricks-fabric-01.jpg",
+     "problem": "Partner logos in the platform-page hero render at very different sizes. Microsoft Fabric is tiny (about 127px wide with roughly 12px text), against Databricks and Cloudera at about 175px. The same imbalance appears in the home logo strip (home-03.jpg), the integrations cards (integrations-02.jpg) and the resources platform cards (resources-04.jpg).",
+     "severity": "minor",
+     "suggested_fix": "Set logo sizes per logo by optical height (e.g. Fabric h-9 or h-10 where the others are h-7), or use a tighter-cropped Fabric SVG."
+    },
+    {
+     "route": "/resources/insights/*",
+     "image": "resources_insights_poor-data-quality-credit-models-01.jpg",
+     "problem": "The article body is a left-aligned column about 770px wide, leaving the right 450px of the container empty for the full length of the article (also in resources_insights_aml-kyc-data-problems-first-01.jpg and why-ai-use-cases-fail-01.jpg). The page looks lopsided next to the two-column hero. The \"The takeaway\" label is tiny (about 11px).",
+     "severity": "minor",
+     "suggested_fix": "Centre the article column (mx-auto max-w-3xl) or add a sticky right rail (related resources or demo CTA) in a lg:grid-cols-[1fr_20rem] layout. Raise \"The takeaway\" to the standard .eyebrow size."
+    },
+    {
+     "route": "/resources/insights/aml-kyc-data-problems-first",
+     "image": "resources_insights_aml-kyc-data-problems-first-02.jpg",
+     "problem": "The takeaway heading breaks on a hyphen: \"...and every financial-\" / \"crime outcome built on it improves.\"",
+     "severity": "minor",
+     "suggested_fix": "Use a non-breaking hyphen in financial&#8209;crime."
+    },
+    {
+     "route": "/solutions/data-products",
+     "image": "solutions_data-products-02.jpg",
+     "problem": "The \"Tuning evidence pack\" card text breaks \"model-\" / \"risk evidence.\" on a hyphen.",
+     "severity": "minor",
+     "suggested_fix": "Use model&#8209;risk."
+    },
+    {
+     "route": "/",
+     "image": "home-02.jpg",
+     "problem": "In the \"A compute bill you can forecast\" card, the last sentence wraps as \"The QBricks fee\" / \"is separate.\" with room left on the line. In home-01.jpg, the \"In / Your systems of record\" card centres its content vertically while the matching \"Deliver\" card on the right is top-aligned, so the two end cards do not line up.",
+     "severity": "minor",
+     "suggested_fix": "Remove text-wrap balance or pretty from that paragraph, or shorten it. Top-align the \"In\" card content (justify-start with the same pt as Deliver) in components/sections/HowItWorks.tsx."
+    },
+    {
+     "route": "all pages (footer) and /",
+     "image": "home-03.jpg",
+     "problem": "The Infinium logo shows a blurred blue cube smeared over the \"fi\" letters at footer and lockup size (also home-04.jpg and every footer). At 80 to 90px wide it reads as a rendering glitch or blue glow rather than a mark. It is acceptable at the larger size in about-01.jpg.",
+     "severity": "minor",
+     "suggested_fix": "Use a flat or mono Infinium logo variant at small sizes, or export a crisp 2x PNG or SVG without the soft glow for the footer and lockup."
+    },
+    {
+     "route": "/product/agents, /product/machine-learning, article pages",
+     "image": "product_agents-01.jpg",
+     "problem": "Headline punctuation is inconsistent. Most of the site ends headings with a full stop, but these do not: the Agents and Machine learning h1s and most of their h2s (product_machine-learning-01.jpg and -02.jpg mix both), the 10 reasons h1, the insight h1s and h2s, whitepaper section h2s, two sustainability h2s (sustainability-01.jpg and -02.jpg) and \"Model the saving on your own numbers\" on the resources card (resources-03.jpg, where the calculator page itself has the full stop).",
+     "severity": "minor",
+     "suggested_fix": "Add the trailing full stop to these headings to match the house style."
+    },
+    {
+     "route": "/product/agents and /product/machine-learning",
+     "image": "product_agents-02.jpg",
+     "problem": "The cross-link (\"Read about machine learning\" / \"Read about agents\") sits alone in its own full-width bordered strip between the last section and the CTA (also product_machine-learning-02.jpg). It reads as an orphaned row.",
+     "severity": "minor",
+     "suggested_fix": "Move the link inside the last content section (under the right-hand paragraph) and remove the extra bordered band."
+    },
+    {
+     "route": "several",
+     "image": "product-05.jpg",
+     "problem": "The closing CTA is inconsistent. Some pages show two buttons (Request a demo + See how it works), others only one (product-05.jpg, resources_cost-calculator-03.jpg, sustainability-02.jpg, platform pages such as resources_qbricks-databricks-03.jpg, whitepaper and insight pages). On /product, hiding \"See how it works\" is logical, but elsewhere it looks arbitrary.",
+     "severity": "minor",
+     "suggested_fix": "Pass secondary to <ClosingCta> on every page except /product, or drop it everywhere."
+    },
+    {
+     "route": "/contact",
+     "image": "contact-01.jpg",
+     "problem": "The two cards are unequal heights: \"Our offices\" ends at y=873 and the form card at y=1104, leaving a 230px gap under the left card.",
+     "severity": "minor",
+     "suggested_fix": "Give the grid items-stretch and the offices card h-full, or keep it as is and add the response-time or \"what happens next\" copy to fill the left card."
+    },
+    {
+     "route": "/sustainability",
+     "image": "sustainability-01.jpg",
+     "problem": "The hero eyebrow is a bordered pill with a leaf icon, while every other page uses the plain red text eyebrow.",
+     "severity": "minor",
+     "suggested_fix": "Replace it with the standard <p className=\"eyebrow\">Sustainability</p>."
+    }
+   ]
+  },
+  {
+   "width": 1280,
+   "findings": [
+    {
+     "route": "/",
+     "image": "home-01.jpg",
+     "problem": "Hero right half is completely blank. Source (src/components/interactive/Hero.tsx) puts the brick-built Q (QBrickHero, dynamic, ssr:false) in a motion.div with initial={{opacity:0,x:36}} at left-[46%]; in the still/reduced-motion capture nothing is painted, so the hero reads as a half-empty page. May be a headless WebGL capture artefact, but it is exactly what a reduced-motion user or a failed WebGL context would see.",
+     "severity": "must-fix",
+     "suggested_fix": "Confirm in a real browser with prefers-reduced-motion on. Render a static fallback image (poster of the brick Q) behind the canvas, and when `still` is true set initial={false} / opacity 1 so the wrapper is never left at opacity 0."
+    },
+    {
+     "route": "/resources/cost-calculator",
+     "image": "resources_cost-calculator-02.jpg",
+     "problem": "Sliders look inverted/broken: every slider using accent-q-gray-400 (Loaded cost per FTE, Contractor day rate, Annual maintenance avoided, Runs per year, Cost per run) shows a pale grey filled part and a heavy near-black UNFILLED track, while the ink and red sliders show a coloured fill on a light track. Chrome flips the track to dark when the accent colour is light.",
+     "severity": "must-fix",
+     "suggested_fix": "In src/app/resources/cost-calculator/Calculator.tsx change accent-q-gray-400 to accent-q-ink (or a mid grey dark enough, e.g. accent-q-gray-600) on calc-3, 6, 7, 8, 9, or style the range track explicitly in globals.css."
+    },
+    {
+     "route": "/resources",
+     "image": "resources-01.jpg",
+     "problem": "Featured white paper excerpt is cut mid-word: '...attaches hard clocks to data: ten secon\u2026'.",
+     "severity": "must-fix",
+     "suggested_fix": "Drop the character-count slice; use a written one-or-two sentence summary, or CSS line-clamp-4 on the full paragraph so it ends on a word."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-01.jpg",
+     "problem": "Hero stat card 2: 'full 22-query TPC-' breaks to 'H suite*' on the next line, splitting TPC-H at its hyphen.",
+     "severity": "should-fix",
+     "suggested_fix": "Use a non-breaking hyphen (TPC\u2011H) or wrap 'TPC-H' in a whitespace-nowrap span. Same for TPC-DS."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-03.jpg",
+     "problem": "Section heading breaks on a hyphen: 'SQL prompts replace hand-' / 'built pipelines. Single node.'",
+     "severity": "should-fix",
+     "suggested_fix": "Make 'hand-built' nowrap (non-breaking hyphen) or add text-balance / widen max-w on the h2 so it breaks after 'replace'."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-03.jpg",
+     "problem": "'With EOS' comparison card has a pink wash background, pink row fills and a pink callout box; this is the pink tint the brand rules exclude (the 'Today with Spark' card beside it is neutral grey).",
+     "severity": "should-fix",
+     "suggested_fix": "Use white or bg-q-gray-50 for the card and rows, keep only the red border and red value text as the accent."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-02.jpg",
+     "problem": "Ingest diagram: labels in the six stat tiles ('Ingestion time', 'Sustained throughput', 'Timed ingest compute'...) and the footnotes inside the cards are about 10px and light grey, hard to read; the 'Ingestion, per TB of CSV' label sits almost touching the CRM & onboarding card above it.",
+     "severity": "should-fix",
+     "suggested_fix": "Raise tile label size to at least text-xs (12px) with text-q-gray-600, and add mt-6 above the 'Ingestion, per TB of CSV' / 'SQL pipeline build' row."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-02.jpg",
+     "problem": "Benchmark cards are equalised in height, so card 1 (Ingestion) has a large empty band between its paragraph and the red bar while card 3 is full.",
+     "severity": "minor",
+     "suggested_fix": "Fine if the bars are meant to align; otherwise trim the copy in cards 2 and 3 to match."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-01.jpg",
+     "problem": "The line 'From system of record to data product ... in minutes.' appears twice in one screen: as the bold strap at the bottom of the hero and again as the next section's h2.",
+     "severity": "minor",
+     "suggested_fix": "Remove the hero strap or reword the section heading."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-04.jpg",
+     "problem": "Centred footnote under the nine cards is four lines of very small pale grey text; its last line starts with a stranded 'run \u00b7'.",
+     "severity": "minor",
+     "suggested_fix": "Left-align it like the other footnotes, text-q-gray-600, max-w-4xl."
+    },
+    {
+     "route": "/solutions",
+     "image": "solutions-01.jpg",
+     "problem": "Use case cards in a row do not line up at the bottom: only some cards have a 'See the data products' link (AML, Master data, Credit risk), so 'The aim' rule and text sit about 40px higher in those than in their neighbours (Perpetual KYC, KYC, Fraud). AML and KYC also have a large empty gap mid-card because the first card is much longer. Same in solutions-02.jpg.",
+     "severity": "should-fix",
+     "suggested_fix": "Give the aim block a fixed structure: flex-col card, mt-auto on the aim wrapper, and reserve the link row in every card (min-h on the link slot, or add a link to all six)."
+    },
+    {
+     "route": "/solutions",
+     "image": "solutions-01.jpg",
+     "problem": "First paragraph in each use case card is a pale grey on the grey card background, noticeably fainter than the paragraph below it.",
+     "severity": "minor",
+     "suggested_fix": "Use text-q-gray-600/700 for the problem statement."
+    },
+    {
+     "route": "/solutions/data-products",
+     "image": "solutions_data-products-04.jpg",
+     "problem": "'Build the data products once' card: the fade over the brick image shows visible hard-edged rectangles (stepped lighter boxes around the middle of the card) rather than a smooth fade. There is also a faint lighter rectangle just above the footer rule under the CTA.",
+     "severity": "should-fix",
+     "suggested_fix": "Replace stacked overlay divs with a single mask-image: linear-gradient(to right, transparent, black 45%) on the image, or one bg-gradient-to-r from-q-gray-50 overlay."
+    },
+    {
+     "route": "/resources/qbricks-snowflake",
+     "image": "resources_qbricks-snowflake-02.jpg",
+     "problem": "Four-step row: the Deliver card has nine lines of copy, so cards 1 to 3 are stretched with their bottom half empty; 'SQL push-' / 'down' also breaks on the hyphen. On all six platform pages the Deliver card is wider than the other three (about 325px vs 240px) and its 'to Snowflake' suffix is pale grey.",
+     "severity": "should-fix",
+     "suggested_fix": "Shorten the Snowflake deliver copy to about five lines (move the push-down sentence to the 'Open by default' card, which is half empty), and make 'push-down' nowrap."
+    },
+    {
+     "route": "/resources/cost-calculator",
+     "image": "resources_cost-calculator-01.jpg",
+     "problem": "'The four cost lines' heading and intro start at the page's left edge, but the accordion below is inset in a narrower centred column, so heading and content do not share a left edge.",
+     "severity": "should-fix",
+     "suggested_fix": "Put the heading inside the same max-w-4xl mx-auto wrapper as the accordion, or let the accordion span the container."
+    },
+    {
+     "route": "/resources/cost-calculator",
+     "image": "resources_cost-calculator-02.jpg",
+     "problem": "Number formatting is inconsistent: '\u20ac1000' has no thousands separator beside '\u20ac120,000'; the total reads '\u20ac 7.2 m / year' with a space after the euro sign while the lines above read '\u20ac6,380,000'.",
+     "severity": "minor",
+     "suggested_fix": "Format every value through the same Intl.NumberFormat helper; '\u20ac7.2m a year'."
+    },
+    {
+     "route": "/product/agents",
+     "image": "product_agents-02.jpg",
+     "problem": "A single text link ('Read about machine learning') sits alone in its own full-width ruled band between the last section and the CTA; it looks like a leftover. Same on /product/machine-learning ('Read about agents', product_machine-learning-02.jpg).",
+     "severity": "should-fix",
+     "suggested_fix": "Move the link into the last content section (under the left column copy) and delete the separate band."
+    },
+    {
+     "route": "/product/agents",
+     "image": "product_agents-01.jpg",
+     "problem": "Heading punctuation is inconsistent with the rest of the site: the h1 and two of three h2s have no full stop ('Agents that work on governed data, not around it', 'Meet Stanley...', 'Governed data for every agent you run') while 'Your processes. Your agents. Our guardrails.' has. Same mix on /product/machine-learning, and on /sustainability the two section headings and /privacy h1 have none.",
+     "severity": "minor",
+     "suggested_fix": "Add the closing full stop to match the other pages."
+    },
+    {
+     "route": "/product",
+     "image": "product-04.jpg",
+     "problem": "Stranded single word: 'A person approves every' / 'change.' in the 'What agents inside QBricks may change' row.",
+     "severity": "minor",
+     "suggested_fix": "Add text-pretty to the dd, or a non-breaking space before 'change'."
+    },
+    {
+     "route": "/product",
+     "image": "product-05.jpg",
+     "problem": "Two cards side by side: the left title wraps to two lines and the right to one, so the body copy starts at different heights (links do align).",
+     "severity": "minor",
+     "suggested_fix": "Remove the max-width on the left title so both sit on one line, or give the titles min-h for two lines."
+    },
+    {
+     "route": "/resources",
+     "image": "resources-02.jpg",
+     "problem": "White paper thumbnails are not consistently white: about half sit on a grey gradient backdrop (AI economics, ESG, CFO, Fabric) and one on a warm off-white (memory pricing), next to pure white ones. The last card (Shift right) is stranded alone, centred, on its own row. The same grey-backdrop images appear as hero images on the white paper and insight pages (resources_whitepapers_ai-compute-numbers-01.jpg, resources_insights_why-ai-use-cases-fail-01.jpg).",
+     "severity": "should-fix",
+     "suggested_fix": "Re-export the grey ones on white (red-glass-on-white), and either make the grid 9 + featured or let the last row left-align."
+    },
+    {
+     "route": "/resources",
+     "image": "resources-03.jpg",
+     "problem": "Play button has a soft red glow around it (also on /resources/10-reasons-why, resources_10-reasons-why-01.jpg, where the video frame also carries a very heavy grey drop shadow). Calculator promo heading has no full stop while the calculator page's own h1 has.",
+     "severity": "minor",
+     "suggested_fix": "Replace the coloured shadow with shadow-md in neutral, lighten the frame shadow."
+    },
+    {
+     "route": "/resources",
+     "image": "resources-05.jpg",
+     "problem": "FAQ section ends about 30px above the section rule, while every other section has roughly 95px of bottom padding.",
+     "severity": "minor",
+     "suggested_fix": "Give the FAQ section the standard section-y bottom padding."
+    },
+    {
+     "route": "/contact",
+     "image": "contact-01.jpg",
+     "problem": "'Our offices' card is about 440px tall beside a 670px form card, leaving a large blank area under it; both cards are also inset further from the page edge than content on every other page.",
+     "severity": "minor",
+     "suggested_fix": "items-stretch on the grid with h-full on the offices card, or accept top alignment but use the standard container width."
+    },
+    {
+     "route": "/resources/insights/aml-kyc-data-problems-first",
+     "image": "resources_insights_aml-kyc-data-problems-first-02.jpg",
+     "problem": "Takeaway heading breaks on a hyphen: 'financial-' / 'crime outcome'. Article body and takeaway box stop at about 800px, leaving the right 35% of the page empty for the whole article (same on /privacy).",
+     "severity": "minor",
+     "suggested_fix": "Non-breaking hyphen in 'financial-crime'; consider centring the article column (mx-auto max-w-3xl)."
+    },
+    {
+     "route": "/sustainability",
+     "image": "sustainability-01.jpg",
+     "problem": "Eyebrow is a grey pill with an icon here (and a pink pill on insight pages) whereas every other page uses the plain red text eyebrow.",
+     "severity": "minor",
+     "suggested_fix": "Use the standard eyebrow class."
+    },
+    {
+     "route": "/ (all pages)",
+     "image": "home-03.jpg",
+     "problem": "Closing CTA is inconsistent: two buttons on home, EOS, integrations, solutions, resources, agents, ML, data products; one button on product, cost calculator, platform pages, insights, white papers, sustainability. Header pill is also inset further than the page content edge on every page.",
+     "severity": "minor",
+     "suggested_fix": "Fine where the secondary would link to the current page (/product); elsewhere pass `secondary` to ClosingCta for consistency."
+    }
+   ],
+   "pages_clean": [
+    "/about (about-01, about-02)",
+    "/integrations (integrations-01 to 03)",
+    "/privacy (privacy-01, 02; only the missing h1 full stop and the left-weighted column noted)",
+    "/product steps 1 to 4 tables (product-01 to 03)",
+    "/resources/qbricks-databricks",
+    "/resources/qbricks-fabric",
+    "/resources/qbricks-cloudera",
+    "/resources/qbricks-alteryx",
+    "/resources/qbricks-quantexa (these five share only the wider Deliver card noted under Snowflake)",
+    "/resources/whitepapers/realtime-regulation and /resources/whitepapers/ai-compute-numbers layout (template clean apart from grey image backdrop on some)",
+    "/resources/insights/why-ai-use-cases-fail layout (template clean apart from grey image backdrop)",
+    "/resources insights grid, platform grid and FAQ (resources-04)",
+    "/solutions/data-products list and five sections (solutions_data-products-01 to 03)",
+    "/sustainability table and stat cards (sustainability-01, 02)",
+    "Footer on every page"
+   ],
+   "summary": "Looked at all 113 slices in /private/tmp/claude-501/-Users-jackhenrydonaldson-Documents-Alliance-TS-QBricks-qbricks-next/72754808-4a00-4347-bbdd-bb6d5da4f100/scratchpad/shots/1280/ except the remaining 10 white paper and 4 insight articles (two of each template viewed, as instructed). No file was edited.\n\nOverall the site is consistent: no horizontal overflow, no overlapping or clipped text, no monospaced or upper-case letter-spaced labels, no old headline text inside graphics, no blurred or stretched images, and no cut-off tables.\n\nThree things need fixing first:\n- **Home hero** (home-01.jpg): the right half is blank. The brick Q wrapper starts at opacity 0 and nothing was painted in the frozen capture; this may be a headless WebGL artefact, so check it in a real browser with reduced motion on.\n- **Cost calculator sliders** (resources_cost-calculator-02.jpg): five sliders render with a near-black unfilled track because they use `accent-q-gray-400`; they look inverted beside the ink and red ones.\n- **Resources featured white paper** (resources-01.jpg): the excerpt is cut mid-word (\"ten secon\u2026\").\n\nShould-fix items:\n- EOS: hyphen breaks in \"TPC-/H\" and \"hand-/built\", the pink-washed \"With EOS\" card, and roughly 10px labels in the ingest diagram.\n- Use cases: \"The aim\" blocks sit at different heights across a row because only some cards have a link.\n- Data products: the fade on the \"Build the data products once\" card shows hard-edged steps.\n- Snowflake page: the Deliver step card is far longer than the other three, leaving them half empty.\n- Cost calculator: the \"four cost lines\" heading does not share a left edge with the accordion below it.\n- Agents and Machine learning: a lone cross-link sits in its own ruled band before the CTA.\n- Resources: about half the white paper thumbnails sit on grey rather than white, and the last card is stranded on its own row.\n\nThe rest are minor: heading full stops missing on a few pages, one stranded word on /product, number formatting in the calculator, a red glow on the play button, unequal contact cards, and one-button versus two-button closing CTAs."
+  },
+  {
+   "width": 1024,
+   "findings": [
+    {
+     "route": "/resources/whitepapers/[slug] (all white paper pages; seen on ai-compute-numbers and realtime-regulation)",
+     "image": "resources_whitepapers_ai-compute-numbers-01.jpg, resources_whitepapers_realtime-regulation-01.jpg",
+     "problem": "Both hero buttons wrap onto two lines inside their pills at 1024px: 'Download the white / paper' and 'Request a / demo'. The secondary button's arrow is pushed far right with a gap. Looks broken.",
+     "severity": "must-fix",
+     "suggested_fix": "In src/app/resources/whitepapers/[slug]/page.tsx the button row is `flex flex-col gap-3 sm:flex-row` inside a 1.05fr column, so both flex children shrink. Add `sm:flex-wrap` to the row and `shrink-0 whitespace-nowrap` to DownloadButton and to the btn-secondary Link (or add whitespace-nowrap to .btn-secondary globally)."
+    },
+    {
+     "route": "/",
+     "image": "home-01.jpg",
+     "problem": "Hero right half (from about x=470 to 1024, full hero height) is completely empty: the brick field in the `absolute inset-y-0 left-[46%] hidden lg:block` layer did not render at all, leaving the headline sitting beside a large blank area. It may be a capture artefact (framer-motion initial opacity 0 / WebGL under reduced motion), but the reduced-motion path is supposed to show one still frame, so it needs checking in a real browser at 1024px with reduced motion on.",
+     "severity": "must-fix",
+     "suggested_fix": "In src/components/interactive/Hero.tsx make the reduced-motion/automated branch render the still frame with no opacity-0 initial state (e.g. `initial={false}` when reduced), and give the layer a static fallback image so it is never blank."
+    },
+    {
+     "route": "/resources",
+     "image": "resources-01.jpg",
+     "problem": "Featured white paper excerpt is cut mid-word: '...attaches hard clocks to data: ten secon\u2026'. Reads as unfinished.",
+     "severity": "must-fix",
+     "suggested_fix": "src/app/resources/page.tsx line 233 uses `clip(featured.standfirst, 220)`. Make clip() cut at the last word/sentence boundary before the limit, or drop the character clip and use `line-clamp-5` so the browser ellipsis falls on a word."
+    },
+    {
+     "route": "/resources/qbricks-* (all six platform pages)",
+     "image": "resources_qbricks-databricks-02.jpg, resources_qbricks-fabric-02.jpg, resources_qbricks-snowflake-02.jpg, resources_qbricks-quantexa-02.jpg, resources_qbricks-cloudera-02.jpg, resources_qbricks-alteryx-02.jpg",
+     "problem": "The four-step row is cramped at 1024px: steps 1-3 are about 180px wide so the copy runs 7 to 9 very short lines, with a single stranded word 'person.' ending the Check card and 'products:' alone on a line in Build. On Snowflake the Deliver card is so long that cards 1-3 have a large empty lower half; on Cloudera the Deliver card is half empty instead.",
+     "severity": "should-fix",
+     "suggested_fix": "In CapabilityOverview.tsx use a 2x2 grid until xl (`grid sm:grid-cols-2 xl:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1.3fr]`, hide the arrows below xl), or reuse the home/product layout (three steps in one bordered box, Deliver as a full-width row beneath). Add `text-pretty` to the card paragraphs."
+    },
+    {
+     "route": "/solutions",
+     "image": "solutions-01.jpg, solutions-02.jpg",
+     "problem": "Use-case cards in a row are misaligned at the bottom: cards with a 'See the data products' link (AML, Master data, Credit risk) have their 'The aim' rule and text about 40px higher than neighbours without the link (Perpetual KYC, KYC, Fraud). The pKYC card is also far longer than AML and KYC, leaving about 250px of empty space inside those two cards.",
+     "severity": "should-fix",
+     "suggested_fix": "In src/components/interactive/UseCases.tsx reserve the link row in every card (render an empty `min-h-6` slot when there is no link) or move the link above the divider so 'The aim' is always pinned with `mt-auto` at the same offset. Consider trimming the pKYC body or letting that card span two columns at lg."
+    },
+    {
+     "route": "/resources/cost-calculator",
+     "image": "resources_cost-calculator-02.jpg",
+     "problem": "Slider pairs are misaligned where one label wraps: 'Annual maintenance avoided' wraps to two lines so its slider sits about 20px lower than 'Contractor day rate' beside it; same for 'Run + maintain today' against 'With QBricks' in card 04.",
+     "severity": "should-fix",
+     "suggested_fix": "Give the label row a fixed two-line height (`min-h-[2.5rem] items-start`) or make each control `grid grid-rows-[auto_auto]` with `items-end` on the pair, or shorten the labels ('Maintenance avoided', 'Run and maintain')."
+    },
+    {
+     "route": "/resources",
+     "image": "resources-05.jpg",
+     "problem": "In the 'How it fits your platform' tiles the Cloudera logo is far larger than the others: it fills almost the full tile width (about 262px of a 302px tile) while Databricks, Snowflake, Quantexa and Alteryx sit at 105 to 195px. Microsoft Fabric is the smallest. Also 'QBricks with Microsoft Fabric' wraps to two lines so that card's description starts one line lower than its neighbours.",
+     "severity": "should-fix",
+     "suggested_fix": "Give each logo an explicit optical size as on the home page logo strip (e.g. Cloudera `h-5 max-w-[9rem]`, Fabric `h-9`), `object-contain`. Reserve two lines for the card title (`min-h-[3.25rem]`) or use subgrid rows."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-04.jpg",
+     "problem": "The 'With EOS' comparison card has a pink gradient wash and a pink-filled inner callout ('Insulate your organisation from rising compute costs...'). The brand rule is white-only with no pink washes; the neighbouring Spark card is neutral grey.",
+     "severity": "should-fix",
+     "suggested_fix": "Replace the pink backgrounds with white or `bg-black/[0.035]` and keep only the thin red border (`border-q-brand/30`) to mark the EOS side."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-03.jpg",
+     "problem": "The ingest-to-data-product diagram is hard to read at 1024px: most labels render at roughly 7 to 9px ('Changes managed with materialised views once ingested', stat captions, product spec rows), in light grey. The SDK card also uses a monospaced code snippet (import qbricks ...), the only monospace on the site.",
+     "severity": "should-fix",
+     "suggested_fix": "Give the diagram a min-width with horizontal scroll inside its card, or stack it in two rows below xl so the text stays at 12px or more; darken the captions to text-q-gray-600. If monospace is not allowed even for code, set the snippet in the body font."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-01.jpg, eos-03.jpg",
+     "problem": "Awkward hyphen breaks: stat caption breaks as '866M records \u00b7 full 22-query TPC- / H suite*'; the h2 breaks as 'SQL prompts replace hand- / built pipelines. Single node.'",
+     "severity": "should-fix",
+     "suggested_fix": "Use non-breaking hyphens (U+2011) in 'TPC\u2011H', 'TPC\u2011DS' and 'hand\u2011built', or wrap them in `whitespace-nowrap`; add `text-balance` to the h2."
+    },
+    {
+     "route": "/product/agents and /product/machine-learning",
+     "image": "product_agents-01.jpg, product_machine-learning-01.jpg",
+     "problem": "The intro paragraph under the hero image is indented to x=64 while every other block on the page (eyebrows, headings, columns) starts at x=32, so the left edge jumps. Both h1s also have no full stop, unlike every other page h1 ('How QBricks works.', 'Nothing to rip out.').",
+     "severity": "should-fix",
+     "suggested_fix": "Remove the extra horizontal padding on the intro wrapper (drop `px-8`/`max-w-*` mx-auto inside container-x, or use the same two-column eyebrow/heading pattern as the sections below). Add the full stop to the two h1s."
+    },
+    {
+     "route": "/resources/cost-calculator",
+     "image": "resources_cost-calculator-01.jpg",
+     "problem": "The 'four cost lines' accordion is inset 32px on both sides (x=64 to 960) while its section heading and the calculator below use the full container (x=32 to 992). Inconsistent left edge within one section.",
+     "severity": "minor",
+     "suggested_fix": "Remove the horizontal padding/max-width on the accordion wrapper so it aligns with the container."
+    },
+    {
+     "route": "/resources and white paper / insight heroes",
+     "image": "resources-02.jpg, resources-03.jpg, resources_whitepapers_ai-compute-numbers-01.jpg, resources_insights_why-ai-use-cases-fail-01.jpg",
+     "problem": "Card and hero images are not consistently on white: several have mid-grey studio backdrops (AI numbers, ESG, CFO, and especially the Microsoft Fabric white paper image, which has a dark grey vignette top-left) next to cards with pure white backgrounds. On a white-only site the grey tiles look like a different set. The Fabric image subject is also cropped off the right edge.",
+     "severity": "minor",
+     "suggested_fix": "Re-export the grey-backdrop images on white (or level them so the background reaches #fff), and set `object-position` for the Fabric image so the tray is not cut."
+    },
+    {
+     "route": "/product",
+     "image": "product-03.jpg, product-04.jpg, product-02.jpg",
+     "problem": "Stranded single words: 'QBricks.' alone on the last line of the 'The ETL layer' cell and of the Agents card ('...the crew of agents inside / QBricks.'); 'a person.' alone on the last line of the Step 2 lead paragraph.",
+     "severity": "minor",
+     "suggested_fix": "Add `text-pretty` to these paragraphs, or bind the last two words with a non-breaking space ('inside QBricks', 'to a person')."
+    },
+    {
+     "route": "/, /about, /privacy, /solutions/data-products, /resources/insights/aml-kyc-data-problems-first, /product/machine-learning",
+     "image": "home-04.jpg, about-01.jpg, privacy-01.jpg, solutions_data-products-04.jpg, resources_insights_aml-kyc-data-problems-first-01.jpg, product_machine-learning-01.jpg",
+     "problem": "Short stranded last lines in paragraphs: 'to accelerate.' (home Infinium band and about), 'a video.' (privacy), 'the day.' (data products 05), 'confidence out.' (insight), 'answer is.' (ML section 01).",
+     "severity": "minor",
+     "suggested_fix": "Apply `text-pretty` to body paragraphs globally (e.g. `p { text-wrap: pretty }` in globals.css)."
+    },
+    {
+     "route": "site-wide closing CTA",
+     "image": "product-05.jpg, resources_qbricks-databricks-03.jpg, sustainability-02.jpg, resources_insights_aml-kyc-data-problems-first-02.jpg, resources_whitepapers_ai-compute-numbers-02.jpg",
+     "problem": "The 'Test it on your own data.' closing band shows two buttons (Request a demo + See how it works) on most pages but only one on platform pages, sustainability, insights and white papers. Fine on /product (it would link to itself), but elsewhere it reads as inconsistent.",
+     "severity": "minor",
+     "suggested_fix": "Pass `secondary` to ClosingCta on CapabilityOverview, sustainability, insight and white paper templates."
+    },
+    {
+     "route": "/sustainability, /product/agents, /product/machine-learning",
+     "image": "sustainability-01.jpg, product_agents-01.jpg, product_machine-learning-01.jpg",
+     "problem": "Section headings without a closing full stop where the rest of the site uses one: 'One pipeline, restated as a carbon overview', 'The quiet 40% of the data centre', 'Meet Stanley, and the crew that runs your data governance', 'Production models, one SQL statement away', 'If you can write a query, you can build a model'. Sustainability is also the only top-level page whose hero has no brick image band.",
+     "severity": "minor",
+     "suggested_fix": "Add the full stops for consistency; optionally add a hero band image to /sustainability to match /product, /integrations and /about."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-04.jpg, eos-01.jpg",
+     "problem": "Manual line breaks leave ragged card copy at this width (card 04: 'No JVM and / no pauses mean predictable / low latency with a fraction of the'; card 07: 'hand-built pipeline and no wait / on engineering.'). In the hero eyebrow the QBricks word mark is visibly smaller than the surrounding 'EOS is the engine inside' text.",
+     "severity": "minor",
+     "suggested_fix": "Remove hard-coded non-breaking spaces/line breaks in those card texts and use `text-pretty`; size the eyebrow word mark with `text-[1em]`."
+    }
+   ],
+   "pages_clean": [
+    "/about (about-01, about-02) apart from one short last line",
+    "/contact (contact-01, contact-02)",
+    "/privacy (privacy-01, privacy-02) apart from one short last line",
+    "/integrations (integrations-01 to -03)",
+    "/resources/10-reasons-why (both slices)",
+    "/resources/insights/* template (aml-kyc-data-problems-first and why-ai-use-cases-fail checked) apart from grey image backdrops and one short last line",
+    "/solutions/data-products (01 to 05) apart from one short last line",
+    "/sustainability (01 to 03) apart from heading punctuation",
+    "Header and footer on every page",
+    "No horizontal overflow, clipped text, overlapping elements, upper-case letter-spaced labels or old headline text inside graphics seen on any page"
+   ],
+   "summary": "Reviewed the 1024px screenshots in /private/tmp/claude-501/-Users-jackhenrydonaldson-Documents-Alliance-TS-QBricks-qbricks-next/72754808-4a00-4347-bbdd-bb6d5da4f100/scratchpad/shots/1024/. I opened every slice for every page except the white paper and insight templates, where I checked two of each (ai-compute-numbers and realtime-regulation; aml-kyc-data-problems-first and why-ai-use-cases-fail), as allowed.\n\nThree must-fix items:\n1. White paper hero buttons wrap to two lines inside their pills on every white paper page (\"Download the white / paper\", \"Request a / demo\").\n2. The home hero's right half is blank in home-01.jpg. This may be a capture artefact of the animated brick field under reduced motion, so check it in a real browser before changing anything.\n3. The featured white paper excerpt on /resources is cut mid-word (\"ten secon\u2026\"), caused by `clip(featured.standfirst, 220)` in src/app/resources/page.tsx.\n\nMain should-fix items:\n- The four-step row on all six platform pages is cramped, with very narrow cards and a stranded \"person.\".\n- /solutions cards have \"The aim\" blocks at different heights and large empty gaps in the AML and KYC cards.\n- Cost calculator sliders sit at different heights where a label wraps.\n- The Cloudera logo is oversized in the /resources platform tiles.\n- /eos has a pink wash on the \"With EOS\" card, a diagram with roughly 7 to 9px text plus a monospaced code snippet, and bad hyphen breaks (\"TPC- / H\", \"hand- / built\").\n- The intro paragraph on the Agents and Machine learning pages is indented 32px further than the rest of the page.\n\nThe rest are minor: stranded last lines (a global `text-wrap: pretty` would clear most), grey-backdrop images among white ones, inconsistent closing CTA buttons, and missing full stops on some headings.\n\nNo horizontal overflow, clipped or overlapping text, upper-case letter-spaced labels, or old headline text inside graphics were found. The only glow is the Infinium logo's own blue mark."
+  },
+  {
+   "width": 390,
+   "findings": [
+    {
+     "route": "/",
+     "image": "home-01.jpg",
+     "problem": "Roughly 450px of blank white space between the hero small print ('Or test it on your own data...') and the 'How it works' section. The mobile hero graphic container (the brick-built Q, components/interactive/Hero.tsx line 82: 'relative mt-10 h-[46svh] min-h-72 max-h-[26rem] w-full lg:hidden') rendered completely empty in the capture. This may be the WebGL canvas not painting in the headless/reduced-motion capture, but if the still frame fails on a real phone the page shows the same hole.",
+     "severity": "must-fix",
+     "suggested_fix": "Verify on a real phone with reduced motion on. Give the container a static fallback (a pre-rendered webp of the finished Q as a background-image or <Image> under the canvas) so it is never blank; if the Q is not wanted on mobile, drop the container and the section's min-h-[84vh] below lg (use 'lg:min-h-[86vh]' only)."
+    },
+    {
+     "route": "/sustainability",
+     "image": "sustainability-02.jpg",
+     "problem": "Comparison table is cut off at the right edge: only 'Dimension' and the QBricks column are visible, the third (cloud warehouse) column is clipped mid-letter with no hint that it scrolls. The table is min-w-[640px] inside overflow-x-auto, so on a 390px phone the comparison (the whole point of the table) is hidden.",
+     "severity": "must-fix",
+     "suggested_fix": "In components/interactive/Sustainability.tsx line 133, drop min-w-[640px] below sm ('w-full sm:min-w-[640px]') and tighten cell padding / text-sm so three columns fit in 358px, or stack each row as a small card on mobile. At minimum add a 'Swipe across to compare' hint like the EOS flow has."
+    },
+    {
+     "route": "/resources/cost-calculator",
+     "image": "resources_cost-calculator-02.jpg",
+     "problem": "Sliders are styled three different ways and the grey ones look inverted/broken: 'Loaded cost per FTE', 'Contractor day rate', 'Annual maintenance avoided' (and 'Runs per year', 'Cost per run' in resources_cost-calculator-03.jpg) show a pale grey filled part with a heavy near-black unfilled track, so the empty side reads as the value. This is Chrome choosing a dark track because accent-q-gray-400 is a light accent colour.",
+     "severity": "should-fix",
+     "suggested_fix": "In app/resources/cost-calculator/Calculator.tsx replace 'accent-q-gray-400' with 'accent-q-ink' (or a grey dark enough to keep the light track, e.g. accent-q-gray-600) on calc-3, 6, 7, 8, 9; or add 'color-scheme: light' plus a custom track style so all sliders share one look."
+    },
+    {
+     "route": "/resources",
+     "image": "resources-02.jpg",
+     "problem": "Featured white paper standfirst is cut mid-word: '...attaches hard clocks to data: ten secon\u2026'. clip(featured.standfirst, 220) truncates by character count.",
+     "severity": "should-fix",
+     "suggested_fix": "In app/resources/page.tsx make clip() cut at the last full word or sentence before the limit, or drop clip and use 'line-clamp-5' on the paragraph (line 233)."
+    },
+    {
+     "route": "/resources/insights/data-contracts-explained",
+     "image": "resources_insights_data-contracts-explained-02.jpg",
+     "problem": "Takeaway box breaks badly: 'scale. Governance as an / enforced / contract compounds.' The single word 'enforced' sits alone on its own line because a non-breaking pair pushes 'contract compounds.' down.",
+     "severity": "should-fix",
+     "suggested_fix": "On the takeaway paragraph (app/resources/insights/[slug]/page.tsx line 84) add 'text-balance' and remove the forced nbsp in that string, or drop to 'text-xl' below sm so the lines fill."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-04.jpg",
+     "problem": "The ingest-to-data-product flow diagram is a fixed-width canvas that is swiped sideways; at 390px its labels are about 6 to 7px tall (source system sub-labels, stat captions such as 'Ingestion time', 'Sustained throughput') and unreadable, and the right-hand content is clipped mid-text ('Changes managed wit...', '12.08 T', '866'). Also visible at the bottom of eos-03.jpg.",
+     "severity": "should-fix",
+     "suggested_fix": "In components/interactive/IngestFlow.tsx give the mobile layout a larger scale (min-width so the smallest label is at least 11px) or render a stacked vertical version below md; keep the 'Swipe across' hint and add a right-edge fade so the clip looks intentional."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-02.jpg",
+     "problem": "Benchmark card headers are inconsistent: card 01 and 03 have the pill ('CSV at scale', 'TPC-DS 1 TB') on the same row as the label, card 02 ('02 \u00b7 Complex pipeline builds') wraps its pill 'TPC-H SF100' onto a second row. Body copy also breaks as '...data at 71 / TB an hour', leaving the unit separated from its number.",
+     "severity": "minor",
+     "suggested_fix": "Shorten the label on mobile or set the header row to 'flex-wrap gap-2' with the pill always below on <sm for all three cards; put a non-breaking space in '71&nbsp;TB an hour'."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-04.jpg",
+     "problem": "Heading 'SQL prompts replace hand- / built pipelines. Single node.' breaks on the hyphen of 'hand-built' and runs to the very edge of the viewport.",
+     "severity": "minor",
+     "suggested_fix": "Use a non-breaking hyphen (&#8209;) in 'hand\u2011built' so the heading balances as 'SQL prompts replace / hand-built pipelines. / Single node.'"
+    },
+    {
+     "route": "/eos",
+     "image": "eos-05.jpg",
+     "problem": "In the 'Today with Spark' panel the right-hand 'coordination tax' labels are light grey on a grey row and are faint; the same slot in the 'With EOS' panel is bold dark/red. Reads unevenly between the two like-for-like panels.",
+     "severity": "minor",
+     "suggested_fix": "Raise the label to text-q-gray-600 (or font-medium) in components/interactive/EosEngine.tsx."
+    },
+    {
+     "route": "/eos",
+     "image": "eos-07.jpg",
+     "problem": "Benchmark footnote is a 12-line centred block of small grey text; centred small print of that length is hard to read, and every other footnote on the site (eos-01.jpg, home-04.jpg, sustainability-03.jpg) is left-aligned.",
+     "severity": "minor",
+     "suggested_fix": "Make it 'text-left' below md."
+    },
+    {
+     "route": "/",
+     "image": "home-06.jpg",
+     "problem": "The Infinium lockup in the 'Infinium' section shows the cube sitting to the right of the wordmark with a gap, while the footer on every page and the About page header (about-01.jpg) use the lockup with the cube behind the letters. Two versions of the same mark on one page. In the footer at 21px the blue cube and its glow also sit over the 'fi' and make those letters muddy.",
+     "severity": "should-fix",
+     "suggested_fix": "Use <InfiniumLockup> (components/ui/InfiniumLockup.tsx) in the home section too. For the footer, either size it up ('text-[26px]') or reduce the cube overlay opacity so the letters stay crisp."
+    },
+    {
+     "route": "/product/agents",
+     "image": "product_agents-01.jpg",
+     "problem": "Headings on the Agents and Machine learning pages have no closing full stop ('Agents that work on governed data, not around it', 'Meet Stanley, and the crew that runs your data governance', 'Production models, one SQL statement away', 'If you can write a query, you can build a model') while every other page heading on the site ends with one, and neighbouring headings on the same pages do ('Your processes. Your agents. Our guardrails.', 'Your models. Governed data.'). These two heroes also have no 'Request a demo' button, unlike every other product page hero. Same on product_machine-learning-01.jpg and -02.jpg; also '10 reasons why QBricks' (resources_10-reasons-why-01.jpg) and the sustainability H2s (sustainability-01.jpg, -02.jpg).",
+     "severity": "minor",
+     "suggested_fix": "Add the full stop to those headings and add the standard primary button under the two hero paragraphs."
+    },
+    {
+     "route": "/product/machine-learning",
+     "image": "product_machine-learning-02.jpg",
+     "problem": "Under each numbered section the summary paragraph is smaller and greyer (about 16px) than the body paragraph that follows it (about 18px), so the hierarchy reads upside down; the lead looks like a caption. Same pattern on product_agents-01.jpg and -02.jpg.",
+     "severity": "minor",
+     "suggested_fix": "Swap the sizes: lead at 'text-lg text-q-ink', body at 'text-base text-q-gray-600', matching the partner pages (resources_qbricks-databricks-01.jpg)."
+    },
+    {
+     "route": "/resources/whitepapers/memory-compute-hedge",
+     "image": "resources_whitepapers_memory-compute-hedge-03.jpg",
+     "problem": "'The hedge' card is a single unbroken paragraph of about 32 lines at 390px, a wall of text inside a narrow padded card. The same card on ai-compute-numbers (resources_whitepapers_ai-compute-numbers-03.jpg) is about 21 lines and also heavy.",
+     "severity": "minor",
+     "suggested_fix": "Split the solution copy into two or three paragraphs in the white paper data, and reduce the card padding to p-6 below sm to widen the measure."
+    },
+    {
+     "route": "/solutions",
+     "image": "solutions-01.jpg",
+     "problem": "The first (problem) paragraph in each use-case card is light grey on the grey card background and is noticeably fainter than the paragraph below it; comfortable on white, weak on the tinted card. Visible in every card through solutions-02.jpg and solutions-03.jpg.",
+     "severity": "minor",
+     "suggested_fix": "Use text-q-gray-600 (or darker) for that paragraph in components/interactive/UseCases.tsx."
+    },
+    {
+     "route": "/about",
+     "image": "about-01.jpg",
+     "problem": "The hero brick image strip starts about 14px under the 'Request a demo' button, so the button looks as if it is sitting on the image. Same on integrations-01.jpg (12px under the button), product-01.jpg and resources-01.jpg (strip directly under the filter pills), whereas /solutions and /sustainability have generous space under the button.",
+     "severity": "minor",
+     "suggested_fix": "Add 'mt-10' (or pt-10) to the hero image wrapper on mobile so like heroes share the same gap."
+    },
+    {
+     "route": "/resources/qbricks-databricks",
+     "image": "resources_qbricks-databricks-04.jpg",
+     "problem": "Short stranded last lines in cards: 'time it lands, and controlled once it / is there.' Also 'they land.' alone on the last line of the Connect step card on every partner page (resources_qbricks-databricks-02.jpg, resources_qbricks-quantexa-03.jpg) and on home-02.jpg, 'in place.' on product_machine-learning-02.jpg, 'and SFDR.' on solutions_data-products-02.jpg, 'was promised.' on resources_whitepapers_ai-compute-numbers-02.jpg. These come from forced non-breaking pairs that still leave a two-word last line in a narrow card.",
+     "severity": "minor",
+     "suggested_fix": "text-wrap: pretty is already on; widen the non-breaking run to the last three words in those strings, or remove the forced nbsp and let 'pretty' handle it."
+    },
+    {
+     "route": "/integrations",
+     "image": "integrations-01.jpg",
+     "problem": "List row 'Checking every record against its data contract' fills the full width to the last pixel of the 16px gutter; on a 375px phone it will wrap to one stranded word. Same row on home-05.jpg. Footer link 'Perpetual KYC and AMLR' is equally tight against the right gutter on every page.",
+     "severity": "minor",
+     "suggested_fix": "Allow the wrap deliberately with 'text-balance' on those list items, or shorten to 'Checking every record against its contract'."
+    }
+   ],
+   "pages_clean": [
+    "/contact (contact-01, -02)",
+    "/privacy (privacy-01 to -03)",
+    "/product (product-01 to -07), apart from the shared tight hero image gap",
+    "/solutions/data-products (solutions_data-products-01 to -07), apart from one stranded 'and SFDR.'",
+    "/resources/10-reasons-why (apart from missing heading full stop)",
+    "/resources/qbricks-fabric, /resources/qbricks-snowflake, /resources/qbricks-cloudera, /resources/qbricks-alteryx, /resources/qbricks-quantexa (shared template; only the minor stranded 'they land.' line)",
+    "/resources/whitepapers/ai-compute-numbers (template clean; only long solution paragraph)",
+    "/resources/insights/why-ai-use-cases-fail (template clean)",
+    "Footer and closing CTA band on all pages (consistent everywhere)"
+   ],
+   "summary": "Reviewed the 390px captures in /private/tmp/claude-501/-Users-jackhenrydonaldson-Documents-Alliance-TS-QBricks-qbricks-next/72754808-4a00-4347-bbdd-bb6d5da4f100/scratchpad/shots/390/. I opened about 115 of the 168 slices: every slice of home, about, contact, eos, integrations, product, agents, machine learning, cost calculator, solutions, data products and sustainability; resources 01 to 09; all of the Databricks and Quantexa partner pages and slices 01 to 03 of Fabric and Snowflake, 01 and 03 of Cloudera and Alteryx; two white papers (ai-compute-numbers, memory-compute-hedge) and two insights (why-ai-use-cases-fail, data-contracts-explained). Not opened: footer-only tail slices and the remaining 11 white papers and 4 insights, which share the template.\n\nOverall the mobile site is in good shape: no horizontal page overflow, no overlapping elements, no blurred or stretched images, no monospaced or upper-case letter-spaced labels, no pink glow washes, no old headline text inside graphics, and buttons do not wrap. Card stacks are single-column so there are no row alignment problems.\n\nTwo must-fix items: (1) the home hero has a roughly 450px blank area where the mobile brick-Q graphic should be (home-01.jpg); it may be a WebGL capture artefact but there is no static fallback, so check on a real phone; (2) the sustainability comparison table is clipped at the right with the comparison column hidden and no scroll hint (sustainability-02.jpg).\n\nShould-fix: the cost calculator's grey sliders render with an inverted-looking dark track (accent-q-gray-400); the featured white paper excerpt on /resources is cut mid-word ('ten secon\u2026'); the insight takeaway on data-contracts-explained leaves 'enforced' alone on a line; the EOS ingest flow diagram has unreadably small labels and clipped content at phone width; the home page shows a different Infinium lockup from the footer and About page.\n\nThe rest are minor polish: missing full stops and missing hero button on the Agents and Machine learning pages, inverted lead/body text sizes there, hyphen break in an EOS heading, a centred 12-line footnote on EOS, faint grey text on grey cards (/solutions, EOS Spark panel), tight gap between hero button and image strip on about/integrations/product/resources, and a handful of two-word stranded last lines caused by forced non-breaking pairs.\n\nSource read (not edited) under /Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src: components/interactive/Hero.tsx, components/interactive/Sustainability.tsx, app/resources/cost-calculator/Calculator.tsx, app/resources/page.tsx, app/resources/insights/[slug]/page.tsx, components/ui/InfiniumLockup.tsx."
+  }
+ ]
+}

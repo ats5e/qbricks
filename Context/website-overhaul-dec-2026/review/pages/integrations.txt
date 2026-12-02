@@ -1,0 +1,97 @@
+Route /integrations/
+[Browser tab title] Integrations | QBricks
+[Meta description] Nothing to rip out. QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database. See what QBricks takes on, what stays on your platform and how the data is handed over.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Integrations
+
+# Nothing to rip out.
+
+QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database.
+
+[button] Request a demo 
+
+----- section who-does-what -----
+
+Who does what
+
+## What QBricks takes on, and what stays where it is.
+
+The pipeline work you choose moves to EOS, the engine inside QBricks, and everything else stays where it is. The engine runs as a container inside your environment, and data never leaves your tenancy.
+
+### QBricks takes on
+
+Connecting to your systems of record
+
+Checking every record against its data contract
+
+Building the pipelines and the data products
+
+Running that work on low-cost compute
+
+### Your platform keeps
+
+Hosting and cataloguing your data
+
+BI and analytics
+
+Large-scale engineering and streaming
+
+Machine learning and generative AI
+
+----- section platforms -----
+
+Platform by platform
+
+## How QBricks hands data to the platform you run.
+
+QBricks delivers data products: clean, approved data sets that carry their rules, quality score and history. They arrive in open formats, which any platform can read, so your data stays portable. Each platform has its own page with the detail.
+
+[Image: Databricks]
+
+Data products arrive as open Delta and Iceberg tables, registered in Unity Catalog, the Databricks governance catalog.
+
+Read how it fits Databricks 
+
+[Image: Microsoft Fabric]
+
+Data products land as open Delta Parquet in OneLake, where Fabric stores its data, ready for Power BI and Copilot.
+
+Read how it fits Microsoft Fabric 
+
+[Image: Snowflake]
+
+Data products arrive as open Apache Iceberg tables, which Snowflake reads natively.
+
+Read how it fits Snowflake 
+
+[Image: Cloudera]
+
+Data products arrive as open Apache Iceberg tables and can be registered through Apache Polaris, the open catalog Cloudera has adopted.
+
+Read how it fits Cloudera 
+
+[Image: Alteryx]
+
+Data products land in the stores your Alteryx workflows already read: warehouse tables, databases or files.
+
+Read how it fits Alteryx 
+
+[Image: Quantexa]
+
+Data products arrive already mapped, field by field, to the Quantexa data model, ready for entity resolution.
+
+Read how it fits Quantexa 
+
+[Image: Oracle]
+
+Your own database. QBricks also delivers data products to a database you run yourself, such as an on-premise Oracle database.
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo [button] See how it works

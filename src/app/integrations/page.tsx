@@ -4,12 +4,12 @@ import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText } from "@/components/ui/QBricksText";
 import { pageMeta } from "@/lib/seo";
-import { CTA } from "@/lib/story";
+import { CTA, SECONDARY_CTA } from "@/lib/story";
 
 export const metadata = pageMeta({
-  title: "Integrations",
+  title: "Works with Databricks, Microsoft Fabric and Snowflake",
   description:
-    "Nothing to rip out. QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database. See what QBricks takes on, what stays on your platform and how the data is handed over.",
+    "Nothing to rip out. QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database. It runs alongside your platform, inside your own environment. See who does what.",
   path: "/integrations",
 });
 
@@ -35,7 +35,7 @@ const platforms = [
     href: "/resources/qbricks-databricks",
     logo: "/assets/partners/Databricks-dark.png",
     logoClass: "h-7 max-w-[10rem]",
-    text: "Data products arrive as open Delta and Iceberg tables, registered in Unity Catalog, the Databricks governance catalog.",
+    text: "Data products arrive as Delta and Iceberg tables, registered in Unity Catalog, the Databricks governance catalogue.",
   },
   {
     name: "Microsoft Fabric",
@@ -49,14 +49,14 @@ const platforms = [
     href: "/resources/qbricks-snowflake",
     logo: "/assets/partners/Snowflake.png",
     logoClass: "h-8 max-w-[10rem]",
-    text: "Data products arrive as open Apache Iceberg tables, which Snowflake reads natively.",
+    text: "Data products arrive as Apache Iceberg tables, which Snowflake reads natively.",
   },
   {
     name: "Cloudera",
     href: "/resources/qbricks-cloudera",
     logo: "/assets/partners/Cloudera_logo.webp",
     logoClass: "h-6 max-w-[10rem]",
-    text: "Data products arrive as open Apache Iceberg tables and can be registered through Apache Polaris, the open catalog Cloudera has adopted.",
+    text: "Data products are delivered as Apache Iceberg tables and can be registered through Apache Polaris, an open catalogue.",
   },
   {
     name: "Alteryx",
@@ -70,7 +70,7 @@ const platforms = [
     href: "/resources/qbricks-quantexa",
     logo: "/assets/partners/Quantexa-dark.png",
     logoClass: "h-7 max-w-[10rem]",
-    text: "Data products arrive already mapped, field by field, to the Quantexa data model, ready for entity resolution.",
+    text: "Data products are delivered already mapped, field by field, to the Quantexa data model, ready for entity resolution: working out which records refer to the same person or company.",
   },
 ];
 
@@ -89,11 +89,14 @@ export default function IntegrationsPage() {
           <p className="eyebrow mb-6">Integrations</p>
           <h1 className="h-display mx-auto max-w-5xl">Nothing to rip out.</h1>
           <p className="mx-auto mt-8 max-w-3xl text-xl leading-relaxed text-q-gray-700 md:text-2xl">
-            <QBricksText /> works with Databricks, Microsoft Fabric, Snowflake or your own database.
+            <QBricksText /> works with Databricks, Microsoft Fabric, Snowflake or your own database. It runs alongside your platform, inside your own environment, and your platform keeps doing what it does today.
           </p>
-          <div className="mt-9 flex justify-center">
+          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link href={CTA.href} className="btn-primary group">
               {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link href={SECONDARY_CTA.href} className="btn-secondary">
+              {SECONDARY_CTA.label}
             </Link>
           </div>
         </div>
@@ -109,7 +112,15 @@ export default function IntegrationsPage() {
                 What <QBricksText /> takes on, and what stays where it is.
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                The pipeline work you choose moves to EOS, the engine inside <QBricksText />, and everything else stays where it is. The engine runs as a container inside your environment, and data never leaves your tenancy.
+                You choose which pipeline work moves. It then runs on EOS, the engine inside <QBricksText />, on one machine in place of a cluster. Nothing else moves. The engine runs as a container inside your environment, and data never leaves your tenancy.
+              </p>
+              <p className="mt-4 leading-relaxed text-q-gray-600">
+                We estimate up to 85% less compute for each job you move to EOS. That is our estimate, and yours to test.
+              </p>
+              <p className="mt-6">
+                <Link href="/eos#benchmarks" className={textLink}>
+                  Read the benchmarks <ArrowRight className="h-4 w-4" />
+                </Link>
               </p>
             </div>
             <div className="grid gap-8 sm:grid-cols-2 lg:pt-10">
@@ -151,7 +162,7 @@ export default function IntegrationsPage() {
               </h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              <QBricksText /> delivers data products: clean, approved data sets that carry their rules, quality score and history. They arrive in open formats, which any platform can read, so your data stays portable. Each platform has its own page with the detail.
+              <QBricksText /> delivers data products: clean, approved data sets that carry their rules, quality score and history. They arrive in open, portable formats, such as Delta and Iceberg. The cards below cover the three platforms named at the top of this page and your own database, plus Cloudera and two tools that read the data, Alteryx and Quantexa. Each has its own page with the detail.
             </p>
           </div>
 
