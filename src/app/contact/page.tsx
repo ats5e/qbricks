@@ -4,11 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { Mail, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
-import { QBricksText } from "@/components/ui/QBricksText";
+import { CLOSING, CTA } from "@/lib/story";
 
 // Hosted form-backend endpoint (Formspree). The endpoint is a public URL (it
 // lives in the plain-HTML form action), so it's safe to keep here. An env var
-// can override it — but only if it's a valid absolute URL; anything malformed
+// can override it, but only if it's a valid absolute URL; anything malformed
 // (empty string, a bare form id, whitespace) falls back to the known-good URL
 // so a misconfigured env var can never break the form in production.
 const DEFAULT_ENDPOINT = "https://formspree.io/f/xykrzyrr";
@@ -31,7 +31,7 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData.company_website) return; // honeypot tripped — silently drop
+    if (formData.company_website) return; // honeypot tripped: silently drop
 
     if (!FORM_ENDPOINT) {
       // Fallback so the button still works if the endpoint isn't configured yet.
@@ -75,10 +75,10 @@ export default function ContactPage() {
       <div className="container-x page-hero relative z-10">
         <div className="mb-16 text-center md:mb-24">
           <h1 className="h-display font-black tracking-tight text-q-ink">
-            Evaluate <QBricksText /> on your workload.
+            {CTA.label}.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-xl leading-relaxed text-q-gray-700">
-            Bring us a representative workload. We will show you where <QBricksText /> helps, where it does not, and what adoption would require.
+            {CLOSING.line} The demo is the first conversation about that job.
           </p>
         </div>
 
@@ -88,15 +88,15 @@ export default function ContactPage() {
           <div className="flex flex-col gap-8">
             <div className="premium-card relative overflow-hidden p-8 md:p-10">
               
-              <h2 className="mb-8 text-2xl font-black text-q-ink">Our Offices</h2>
+              <h2 className="mb-8 text-2xl font-black text-q-ink">Our offices</h2>
               
               <div className="mb-10 grid gap-7 text-q-gray-700">
                 <div className="flex items-start gap-4">
-                  <div className="mt-0.5 shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-ember shadow-[0_0_10px_rgba(232,32,15,0.1)]">
+                  <div className="mt-0.5 shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-ember">
                     <MapPin className="h-4 w-4" />
                   </div>
                   <div className="flex flex-col gap-1.5 leading-relaxed">
-                    <h3 className="text-lg font-bold text-q-ink mb-1">Amsterdam Office</h3>
+                    <h3 className="text-lg font-bold text-q-ink mb-1">Amsterdam office</h3>
                     <p className="text-sm text-q-gray-700">
                       <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-q-ink">Infinium Consulting BV</a>
                     </p>
@@ -106,11 +106,11 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="mt-0.5 shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-ember shadow-[0_0_10px_rgba(232,32,15,0.1)]">
+                  <div className="mt-0.5 shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-ember">
                     <MapPin className="h-4 w-4" />
                   </div>
                   <div className="flex flex-col gap-1.5 leading-relaxed">
-                    <h3 className="text-lg font-bold text-q-ink mb-1">Dubai Office</h3>
+                    <h3 className="text-lg font-bold text-q-ink mb-1">Dubai office</h3>
                     <p className="text-sm text-q-gray-700">Level 02, Innovation One</p>
                     <p className="text-sm text-q-gray-700">Dubai International Financial Centre, UAE</p>
                   </div>
@@ -119,7 +119,7 @@ export default function ContactPage() {
 
               <div className="flex flex-col gap-5 text-q-gray-700">
                 <div className="flex items-center gap-4">
-                  <div className="shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-ember shadow-[0_0_10px_rgba(232,32,15,0.1)]">
+                  <div className="shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-ember">
                     <Mail className="h-4 w-4" />
                   </div>
                   <a href="mailto:sales@infinium.consulting" className="text-sm font-medium transition-colors hover:text-q-ink">
@@ -132,7 +132,7 @@ export default function ContactPage() {
 
           {/* Right Column: Contact Form */}
           <div className="premium-card p-8 md:p-10">
-            <h2 className="mb-8 text-2xl font-black text-q-ink">Send us a message</h2>
+            <h2 className="mb-8 text-2xl font-black text-q-ink">Tell us about your data job</h2>
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
               <div className="grid gap-6 md:grid-cols-2">
                 <div className="flex flex-col gap-2">
@@ -172,7 +172,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-sm font-bold text-q-gray-700">Tell us about your workload</label>
+                <label htmlFor="message" className="text-sm font-bold text-q-gray-700">The job you would like us to run</label>
                 <textarea
                   id="message"
                   required
@@ -183,7 +183,7 @@ export default function ContactPage() {
                 />
               </div>
 
-              {/* Honeypot — hidden from users, catches bots */}
+              {/* Honeypot: hidden from users, catches bots */}
               <div className="absolute left-[-9999px]" aria-hidden="true">
                 <label htmlFor="company_website">Company website</label>
                 <input
@@ -209,14 +209,14 @@ export default function ContactPage() {
                 disabled={status === "submitting"}
                 className="btn-primary group mt-2 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {status === "submitting" ? "Sending…" : "Send message"}
+                {status === "submitting" ? "Sending…" : CTA.label}
                 <Send className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </button>
 
               {status === "success" && (
                 <p role="status" className="flex items-center gap-2 text-sm font-bold text-q-ink">
                   <CheckCircle2 className="h-5 w-5 shrink-0 text-q-brand-deep" />
-                  Thanks — your message is on its way. We&apos;ll be in touch shortly.
+                  Thank you. Your request is on its way. We&apos;ll be in touch shortly.
                 </p>
               )}
               {status === "error" && (

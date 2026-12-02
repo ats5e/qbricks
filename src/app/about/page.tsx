@@ -1,17 +1,21 @@
-import { ArrowRight, Building2, Globe2, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { InfiniumLockup } from "@/components/ui/InfiniumLockup";
 import { Logo } from "@/components/ui/Logo";
 import { QBricksText } from "@/components/ui/QBricksText";
 import { pageMeta } from "@/lib/seo";
+import { CTA } from "@/lib/story";
 
 export const metadata = pageMeta({
   title: "About",
   description:
-    "QBricks is developed and owned by Infinium Consulting B.V., part of Infinium.",
+    "QBricks is a streaming data management platform, developed and owned by Infinium Consulting B.V., based in Amsterdam.",
   path: "/about",
 });
+
+const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
 
 export default function AboutPage() {
   return (
@@ -28,60 +32,65 @@ export default function AboutPage() {
             <InfiniumLockup className="text-[26px]" />
           </div>
           <h1 className="h-display mx-auto max-w-5xl font-black tracking-tight text-q-ink">
-            The platform behind trustworthy AI.
+            The people behind <QBricksText />.
           </h1>
-
-        </div>
-      </section>
-
-      <section className="bg-white pb-20 pt-12 lg:pb-32 lg:pt-16">
-        <div className="container-x">
-          <div className="grid gap-6 lg:grid-cols-3">
-            <div className="premium-card p-7">
-              <Building2 className="mb-6 h-8 w-8 text-q-brand-ember" />
-              <h2 className="text-2xl font-black text-q-ink">Our mission</h2>
-              <p className="mt-4 leading-relaxed text-q-gray-600">To fix the layer the market skips: the governed data management foundation that makes AI, analytics and regulatory reporting trustworthy.</p>
-            </div>
-            <div className="premium-card p-7">
-              <ShieldCheck className="mb-6 h-8 w-8 text-q-brand-ember" />
-              <h2 className="text-2xl font-black text-q-ink">Built for regulated data</h2>
-              <p className="mt-4 leading-relaxed text-q-gray-600"><QBricksText /> is an AI-enabled data management platform built for secure, governed enterprise data and auditable delivery.</p>
-            </div>
-            <div className="premium-card p-7">
-              <Globe2 className="mb-6 h-8 w-8 text-q-brand-ember" />
-              <h2 className="text-2xl font-black text-q-ink">Built for every organisation</h2>
-              <p className="mt-4 leading-relaxed text-q-gray-600">Designed for the realities of data-driven organisations: AI ambition, governance and trust in every data decision.</p>
-            </div>
-          </div>
-
-          <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl border border-black/10 bg-white p-7 md:flex-row md:items-center md:p-8">
-            <div>
-              <InfiniumLockup className="mb-4 text-[26px]" />
-              <p className="eyebrow mb-2">Part of Infinium</p>
-              <p className="max-w-2xl leading-relaxed text-q-gray-600">
-                <QBricksText /> is developed and owned by Infinium Consulting B.V., based in Amsterdam. Infinium delivers the data, AI and transformation programmes that <QBricksText /> was built to accelerate.
-              </p>
-            </div>
-            <a
-              href="https://infinium-technology.com/"
-              target="_blank" rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-black/10 bg-black/[0.055] px-6 py-3 text-sm font-bold text-q-ink transition-all hover:-translate-y-0.5 hover:border-black/20 hover:bg-black/[0.08]"
-            >
-              Visit Infinium <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-
-          <div className="premium-card mx-auto mt-10 max-w-4xl p-8 text-center md:p-12">
-            <h2 className="h-section font-black tracking-tight text-q-ink">
-              See <QBricksText /> on your own data.
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-q-gray-600">Tell us your platform and priority use case, AML, KYC, fraud, MDM or risk, and we will tailor the demo.</p>
-            <Link href="/contact" className="btn-primary mt-8">
-              Contact Us <ArrowRight className="h-5 w-5" />
+          <p className="mx-auto mt-6 max-w-3xl text-xl leading-relaxed text-q-gray-700">
+            <QBricksText /> is a streaming data management platform: it turns the data in your systems of record into governed data products for AI, in hours, not months, on far less compute.
+          </p>
+          <div className="mt-9 flex justify-center">
+            <Link href={CTA.href} className="btn-primary group">
+              {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
       </section>
+
+      {/* Why we built it */}
+      <section className="section-y-sm bg-white">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="eyebrow mb-3">Our mission</p>
+              <h2 className="h-section">The right data, fast, to accelerate AI adoption.</h2>
+            </div>
+            <div className="lg:pt-8">
+              <p className="text-lg leading-relaxed text-q-gray-700">
+                In most organisations the right data takes months to reach the people building models. We built <QBricksText /> for banks and financial institutions to remove that wait: governed data, ready for your AI teams in hours, not months of waiting on pipelines, on far less compute.
+              </p>
+              <p className="mt-6">
+                <Link href="/solutions" className={textLink}>
+                  See the use cases <ArrowRight className="h-4 w-4" />
+                </Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Who is behind it */}
+      <section className="section-y-sm border-t border-black/5 bg-white">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <InfiniumLockup className="mb-6 text-[26px]" />
+              <p className="eyebrow mb-3">Part of Infinium</p>
+              <h2 className="h-section">Developed and owned by Infinium.</h2>
+            </div>
+            <div className="lg:pt-8">
+              <p className="text-lg leading-relaxed text-q-gray-700">
+                <QBricksText /> is developed and owned by Infinium Consulting B.V., based in Amsterdam. Infinium delivers the data, AI and transformation programmes that <QBricksText /> was built to accelerate.
+              </p>
+              <p className="mt-6">
+                <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className={textLink}>
+                  Visit Infinium <ArrowRight className="h-4 w-4" />
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ClosingCta secondary />
     </main>
   );
 }

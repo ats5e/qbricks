@@ -1,9 +1,9 @@
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Contact",
+  title: "Request a demo",
   description:
-    "Talk to the QBricks team. Bring a representative workload and we will show you where QBricks helps, where it does not, and what adoption would require.",
+    "Request a demo of QBricks. Give us one real data job. We will run it and show you the compute bill before and after.",
   path: "/contact",
 });
 

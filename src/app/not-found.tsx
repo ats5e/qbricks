@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { CTA } from "@/lib/story";
 
 export const metadata = {
   title: "Page not found",
@@ -27,10 +28,10 @@ export default function NotFound() {
             Back to the homepage <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
-            href="/contact"
+            href={CTA.href}
             className="btn-secondary"
           >
-            Contact us
+            {CTA.label}
           </Link>
         </div>
       </div>
