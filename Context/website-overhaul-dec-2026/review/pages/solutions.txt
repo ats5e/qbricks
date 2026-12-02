@@ -1,0 +1,101 @@
+Route /solutions/
+[Browser tab title] Use cases | QBricks
+[Meta description] What banks can use QBricks for: perpetual KYC and AMLR, AML, KYC, fraud and financial crime, master data and credit risk, with sample data products for five areas of banking.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Use cases
+
+# What banks can use QBricks for.
+
+QBricks is a streaming data management platform. It turns the data in your systems of record, such as core banking and payments, into data products for your AI teams, in hours, not months of waiting on pipelines. Below is the work a bank can point it at.
+
+Three terms recur on this page. A data product is a clean, approved data set that carries its rules, quality score and history. A data contract is the rules for that data, agreed in advance and written down. Lineage is a record of where each figure came from.
+
+[button] Request a demo [button] See how it works 
+
+----- section use-cases -----
+
+## Perpetual KYC and AMLR
+
+The EU AML Regulation (AMLR) applies from 10 July 2027. Know your customer (KYC) checks become continuous: reviews are triggered by events, not the calendar, and must update the customer record. Supervisors will ask for the data behind every decision.
+
+QBricks streams every owner, sanctions and transaction change as it lands, in place of a nightly batch. Each change is checked against rules you agree in advance, written down as a data contract, and only the customers affected are recomputed. The engine runs as a container (a self-contained package of software) inside your own environment, and your data does not leave it.
+
+The aim
+
+Reviews triggered by risk, not the calendar, on current, traceable data.
+
+## AML
+
+Alerts and investigations are only as good as the data feeding them. Poor matching and unchecked data drive false positives.
+
+Every record is checked against its data contract before it lands, and QBricks keeps its lineage: a record of where each figure came from. Your monitoring tools work on data you can show to the regulator.
+
+The aim
+
+Fewer false positives, defensible investigations and lower cost.
+
+See the sample data products 
+
+## KYC
+
+Customer data is fragmented across systems, so keeping KYC current is costly and prone to error.
+
+QBricks brings customer data from each system of record together into data products, checked against the same agreed rules on the way in. Each one carries its history, so a reviewer can see where a customer's details came from.
+
+The aim
+
+Faster onboarding, a reliable single view and a clean audit trail.
+
+## Fraud and financial crime
+
+Fraud signals sit in separate systems. Weak links between them mean missed patterns and inflated false positives.
+
+QBricks shows how records in separate systems connect: the hierarchy, links and relationships across your data, such as which company owns which, with the lineage behind each one.
+
+The aim
+
+Stronger detection, fewer false positives and a clear audit trail.
+
+## Master data
+
+Master data is the core record every system shares, such as customers and legal entities. Traditional master data management (MDM) is brittle and loses the business context needed for customer intelligence.
+
+QBricks holds the metadata (the description of your data and the rules it must meet) with the hierarchy, links and lineage behind each record, so each customer record keeps what it is linked to. QBricks works with Quantexa for entity resolution: working out which records refer to the same person or company.
+
+The aim
+
+Customer intelligence and cross-sell built on a single view you can trust.
+
+See the sample data products 
+
+## Credit risk
+
+Credit risk depends on accurate, well-understood data with a clear record of where it came from. Regulators expect to see the working.
+
+QBricks keeps every accepted and rejected record with the rule that decided it, so risk teams can show where each figure in a model or report came from.
+
+The aim
+
+Defensible risk models and reporting, with the audit trail built in.
+
+See the sample data products 
+
+----- section -----
+
+Data products
+
+## The data products behind the use cases.
+
+Each use case runs on data products. We set out sample data products for five areas of banking: risk data and regulatory reporting, AML transaction monitoring, credit risk, Customer 360 (one joined-up view of each customer) and reference data.
+
+See the sample data products 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo [button] See how it works

@@ -1,0 +1,69 @@
+Route /resources/whitepapers/ai-compute-numbers/
+[Browser tab title] Why the numbers on the AI revolution don't add up | QBricks
+[Meta description] The sharpest skepticism about AI economics is now coming from inside the world's largest institutions. J.P. Morgan analysts have modelled the AI…
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Resources/White paper 
+
+# Why the numbers on the AI revolution don't add up.
+
+The sharpest skepticism about AI economics is now coming from inside the world's largest institutions. J.P. Morgan analysts have modelled the AI infrastructure buildout and concluded that earning a 10% return on it would require roughly $650 billion of annual revenue, in perpetuity. The institutions writing the largest cheques are asking the hardest question: where does the return come from?
+
+Download the white paper [button] Request a demo 
+
+$650B
+
+annual revenue required for a 10% return on the AI buildout
+
+$400B+
+
+hyperscaler capex in 2025, heading toward $700B
+
+100×
+
+the compute reasoning models can need over single-shot inference
+
+----- section -----
+
+## Why the maths breaks
+
+01
+
+### Compute demand compounds, revenue doesn't
+
+Reasoning models can need over 100× the compute of single-shot inference, and one agentic workflow can trigger dozens of calls. Falling unit prices drive heavier usage, total spend keeps rising even as each query gets cheaper.
+
+02
+
+### The spend is variable, the value is not
+
+Compute bills scale with every pipeline, reload and experiment. Business value arrives in a handful of proven use cases. When cost grows linearly and value doesn't, the gap widens with adoption, the opposite of what the board was promised.
+
+03
+
+### Most compute feeds preparation, not intelligence
+
+Years of platform and pipeline work precede any AI value. In most enterprises the majority of "AI spend" is really data ingestion, cleaning and reprocessing, billed by the second.
+
+04
+
+### Bad data multiplies the bill
+
+Every ungoverned dataset consumed by a model is compute spent twice: once ingesting it, again correcting what it produced. AI built on untrusted data doesn't just fail to return, it actively compounds the cost of failure.
+
+## Making the numbers add up: fix the denominator
+
+You cannot control what hyperscalers spend, but you can control your own equation. The return on AI is value divided by the cost of trusted data, and that denominator is where QBricks works. Automated, streaming ingestion moves only incremental change, ending the full reloads that dominate compute bills. Every record is validated against an ODCS data contract before it lands, registered in the governance catalog, auditable before and after, with a human in the loop. And because QBricks runs natively on Databricks, Microsoft Fabric and Snowflake with local compute options, heavy ingestion work can run at fixed cost on infrastructure you own.
+
+“The problem is not the AI solution you are trying to implement. It is the quality of your data.”
+
+Download the white paper Browse all resources 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

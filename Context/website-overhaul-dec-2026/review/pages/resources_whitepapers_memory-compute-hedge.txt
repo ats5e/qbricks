@@ -1,0 +1,69 @@
+Route /resources/whitepapers/memory-compute-hedge/
+[Browser tab title] QBricks: a hedge to the cost of rising memory, Spark and compute | QBricks
+[Meta description] Server DRAM has become the scarcest input in the AI build-out, and every Spark billing unit carries a fixed parcel of it. Contract prices for server DRAM…
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Resources/White paper 
+
+# QBricks: a hedge to the cost of rising memory, Spark and compute.
+
+Server DRAM has become the scarcest input in the AI build-out, and every Spark billing unit carries a fixed parcel of it. Contract prices for server DRAM roughly doubled in Q1 2026 and are still rising every quarter. When DRAM reprices, Spark reprices. This paper traces the price shock, the supply and geopolitical factors behind it, the capital chasing it, and how QBricks routes lakehouse workloads onto a Spark-free engine to cut the exposure by roughly 80 percent.
+
+Download the white paper [button] Request a demo 
+
++93–98%
+
+conventional DRAM contract price rise in a single quarter, Q1 2026, a record
+
+7×
+
+modelled server-DRAM index at the 2027 peak vs September 2025
+
+−80%
+
+QBricks compute index at the same point: 140 vs 700 for memory-indexed Spark
+
+----- section -----
+
+## Why the memory squeeze lands on your lakehouse bill
+
+01
+
+### The billing unit is memory
+
+1 DPU = 4 vCPU + 16 GB memory. Databricks DBUs and Dataproc profiles are built the same way: every unit of Spark compute you buy carries a fixed parcel of DRAM, so the DRAM spike is a direct input cost. Server makers and cloud providers began passing it through in late 2025.
+
+02
+
+### Supply is slow
+
+A DRAM fab takes two to three years to build, qualify and ramp. New capacity lands in 2027–28, but every HBM bit consumes three to four times the wafer area of conventional DRAM, so much of it never reaches the commodity pool.
+
+03
+
+### Demand is contracted
+
+Hyperscalers have guided to roughly $700–800 billion of 2026 capital expenditure, most of it AI infrastructure, and have locked up 2027 memory output under multi-year agreements. Everyone else absorbs the increase.
+
+04
+
+### The chain is fragile
+
+One EUV lithography supplier, around 90% of the most advanced logic made in Taiwan and two-thirds of DRAM made in South Korea. Diversification does not close the gap before 2028–29.
+
+## The hedge: data lands in the lakehouse, QBricks runs the workload
+
+The exposure comes from the shape of the engine, not from the data. Spark parallelises across many executors, each holding a slice of the dataset in RAM, billed per executor-hour. EOS, the SQL engine that powers QBricks, inverts that trade. A hardened fork of Apache DataFusion with Arrow-native streaming and the Vortex columnar format, built in Rust, it runs the pipeline estate on one right-sized VM, with no Spark and low compute. Your lakehouse, whether Databricks, Microsoft Fabric, Snowflake or Oracle, remains the governed landing zone on Iceberg or Delta tables. In a typical estate QBricks routes roughly 70 percent of workloads to EOS, up to 90 percent in the upside case. It returns governed data products to the landing zone, while large joins, streaming and ML stay on Spark. Every record is still checked against an ODCS data contract, with a human in the loop and before-and-after files for audit. The commercial model is gain-share: QBricks is paid from audited savings, so the hedge funds itself.
+
+“For the window that matters, the cheapest memory is the memory you stop buying.”
+
+Download the white paper Browse all resources 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

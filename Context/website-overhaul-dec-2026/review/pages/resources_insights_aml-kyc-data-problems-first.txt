@@ -1,0 +1,45 @@
+Route /resources/insights/aml-kyc-data-problems-first/
+[Browser tab title] AML and KYC are data problems first | QBricks
+[Meta description] Financial-crime programmes are judged on outcomes, match rates, false positives, alerts you can defend to a regulator. But every one of those outcomes…
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Resources/Insight 
+
+Insight · Financial crime
+
+# AML and KYC are data problems first
+
+Financial-crime programmes are judged on outcomes, match rates, false positives, alerts you can defend to a regulator. But every one of those outcomes inherits the quality of the data beneath it. Before AML and KYC are analytics problems, they are data problems.
+
+----- section -----
+
+## Where investigations actually fail
+
+Entity resolution is only as good as the records it receives. Fragmented customer data across core banking, payments and onboarding systems, inconsistent identifiers, stale watchlist copies and undocumented semantics all surface downstream as missed matches and false positives, at the most expensive point to fix, inside a live investigation.
+
+Regulators see it the same way: a suspicious-activity decision built on data with no lineage is a finding waiting to happen, however good the model that produced it.
+
+## The data foundation financial crime needs
+
+Effective AML and KYC start with governed, entity-ready data products: sources fused and validated against ODCS contracts at ingestion, delivered field-mapped to the decision platform's data model, with full lineage from system of record to alert. Quality in, confidence out.
+
+Streaming matters as much as quality. Financial crime moves daily; nightly batch reloads mean screening yesterday's world. Incremental, governed ingestion keeps the decision platform current in hours, not cycles.
+
+## The payoff
+
+Institutions that fix the data layer first report the outcomes the programme is actually measured on: higher match rates, fewer false positives, faster investigations and audit evidence generated as a by-product of the pipeline. The models did not change, the data underneath them did.
+
+The takeaway
+
+Fix the data foundation first, and every financial-crime outcome built on it improves.
+
+Browse all resources 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

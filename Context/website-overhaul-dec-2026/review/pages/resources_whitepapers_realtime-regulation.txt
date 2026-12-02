@@ -1,0 +1,69 @@
+Route /resources/whitepapers/realtime-regulation/
+[Browser tab title] Regulators feel the need, the need for speed | QBricks
+[Meta description] For two decades, financial institutions have run on batch data. That model is now incompatible with the law. Legislation that has taken effect since…
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Resources/White paper 
+
+# Regulators feel the need, the need for speed.
+
+For two decades, financial institutions have run on batch data. That model is now incompatible with the law. Legislation that has taken effect since January 2025 or applies by 2028 attaches hard clocks to data: ten seconds to clear a euro payment, four hours to notify a major ICT incident, one business day to settle a trade, and continuous customer screening whenever a sanctions list changes. This paper maps the legislation, extracts the data requirements it creates, and sets out the architecture that satisfies them.
+
+Download the white paper [button] Request a demo 
+
+10s
+
+to execute a euro instant credit transfer, around the clock
+
+4h
+
+for a DORA major-incident initial notification
+
+2 Dec 2027
+
+AI Act high-risk obligations apply, weeks after T+1 and months after AMLR
+
+----- section -----
+
+## What the legislation actually requires of data
+
+01
+
+### Decide on arrival
+
+Seconds under the Instant Payments Regulation and Singapore's Shared Responsibility Framework, hours under DORA, same day under T+1. Data must be usable the moment it is created, not after the next load.
+
+02
+
+### Every change, once
+
+Sanctions deltas, customer updates and transactions are streams of change. Full reloads are too slow and destroy the audit trail.
+
+03
+
+### Rules before records
+
+AMLR, BCBS 239, the ECB Guide and AI Act Article 10 expect documented definitions, provenance and quality thresholds applied at ingestion, not reconciled later.
+
+04
+
+### Lineage and a human in the loop
+
+Five to seven years of retention, before-and-after state and a traceable path from source event to STR or risk report. Automated decisions are permitted only with safeguards, override and documented review.
+
+## The architecture that satisfies the clock
+
+QBricks was designed from these requirements rather than retrofitted to them. It is a streaming data management platform that moves data from systems of record into a governed lakehouse incrementally, change by change, and compares every record against a pre-agreed governance framework before it lands. Streaming ingestion answers the IPR, SRF and DORA latency requirements. ODCS data contracts, enforced at ingestion in Unity Catalog or the equivalent on Fabric and Snowflake, answer AMLR's documented risk methodology and BCBS 239. Before-and-after files keep every accepted and rejected record with the rule that decided it, so a supervisor's request can be traced to source without reconstruction. Agents improve metadata and quality rules while isolated from the data lake, and a person approves every change. Each new regulatory obligation becomes a change to a contract, not a new engineering project.
+
+“Each new regulation should be a rule to add, not a platform to build.”
+
+Download the white paper Browse all resources 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

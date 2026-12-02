@@ -1,0 +1,222 @@
+Route /solutions/data-products/
+[Browser tab title] Data products for financial services | QBricks
+[Meta description] The depth behind the QBricks use cases: sample data products for risk data and regulatory reporting, AML transaction monitoring, credit risk, Customer 360 and reference data.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Use cases : sample data products for financial services
+
+# Five use cases. One data foundation.
+
+From regulatory reporting to revenue, these are five places a bank can get the most from governed data. QBricks builds the data products once, and every engine, model and report reuses them.
+
+[button] Request a demo [button] See how it works 
+
+----- section -----
+
+The top five
+
+## Five use cases, crucial for the running of a financial organisation.
+
+01
+
+### Risk data and regulatory reporting
+
+BCBS 239 · COREP and FINREP · FRTB · DORA
+
+One golden source of exposures feeds every report, reducing the risk of capital add-ons and fines.
+Regulatory 
+
+02
+
+### AML transaction monitoring
+
+Builds directly on the KYC data products
+
+Aims to cut false positives and analyst effort; enables perpetual KYC.
+Cost reduction 
+
+03
+
+### Credit risk and lending decisions
+
+Early warning · IFRS 9 ECL · origination
+
+Lower losses, sharper provisioning, faster time to decision and better capital efficiency.
+Loss and capital 
+
+04
+
+### Customer 360 and next best action
+
+Cross-sell · churn · pricing · lifetime value
+
+The main revenue lever: cross-sell, retention and pricing, with the uplift of every action measured.
+Revenue 
+
+05
+
+### Reference and market data
+
+Security master · pricing · LEI hierarchies
+
+Lower data licence spend and fewer trade breaks; the reference layer under use cases 1 and 3.
+Cost and operations 
+
+Shared foundation: use cases 1, 2 and 5 reuse the same entity resolution, lineage and data quality controls. On the watch list: ESG data for CSRD and SFDR.
+
+----- section risk-data -----
+
+01 · Regulatory
+
+## Risk data and regulatory reporting
+
+BCBS 239 · COREP and FINREP · FRTB · DORA
+
+How QBricks supports it
+
+Counterparty, exposure, ledger, collateral, reference and market data are built once as contracted data products and reused by every return, from COREP to AnaCredit. Every load is checked against its contract and reconciled to the general ledger before a return is signed, and each reference date is frozen, so any figure traces to its sources: the evidence BCBS 239 asks for. The same products carry the inputs for FRTB from 1 January 2027 and for the output floor, which reaches 72.5% in 2030. Your reporting platform and risk engines stay as they are.
+
+Sample data products
+
+### Critical data element register
+
+The owner, threshold and approved definition of every critical data element, linked to the report line it feeds.
+
+### Reporting input set
+
+The mandatory attributes for COREP and FINREP, frozen at the reference date, so a resubmission starts from the original snapshot.
+
+### Incident classification
+
+Each ICT incident scored against the DORA classification criteria, with major incidents flagged and a timestamp kept.
+
+----- section aml -----
+
+02 · Cost reduction
+
+## AML transaction monitoring
+
+Builds directly on the KYC data products
+
+On the use cases page: AML · KYC · Perpetual KYC and AMLR 
+
+How QBricks supports it
+
+The monitored transaction set is published as a contracted data product, with every exclusion registered, so your scenarios see the full population. Resolved parties, behaviour baselines and alert features sit alongside it for your scoring and case tools, and threshold changes, test samples and dispositions are kept as model-risk evidence.
+
+Sample data products
+
+### Monitored transaction set
+
+The full population your scenarios run against, with every exclusion held in an exclusion register.
+
+### Alert feature vector
+
+The features behind each alert's triage score, held with the alert so the score can be explained.
+
+### Tuning evidence pack
+
+Thresholds, below-the-line test samples and outcomes kept together as model-risk evidence.
+
+----- section credit-risk -----
+
+03 · Loss and capital
+
+## Credit risk and lending decisions
+
+Early warning · IFRS 9 ECL · origination
+
+On the use cases page: Credit risk 
+
+How QBricks supports it
+
+Obligor, facility, collateral, arrears, financials and macro data are built once as contracted data products, checked on every load and reused from origination through early warning, IFRS 9 and IRB. Your decision, rating and ECL engines keep their methods, and any credit decision, stage allocation or PD estimate can be rebuilt as it stood on the day, from the same inputs, rules and model versions.
+
+Sample data products
+
+### Affordability assessment
+
+Buffer and stress rate applied per policy version, with a result that can be reproduced.
+
+### Obligor signal panel
+
+Early-warning signals for every obligor, with versioned thresholds and missing sources flagged.
+
+### Stage allocation
+
+The trigger behind each IFRS 9 stage recorded, with backstops applied and overrides justified.
+
+----- section customer-360 -----
+
+04 · Revenue
+
+## Customer 360 and next best action
+
+Cross-sell · churn · pricing · lifetime value
+
+On the use cases page: Master data 
+
+How QBricks supports it
+
+One resolved customer (client data is resolved by our partner, Quantexa), with households, holdings, interactions and consent, is built as contracted data products that your CRM, marketing and decisioning platforms read. Consent, objections, suppressions and suitability are tested before any offer is ranked, and control groups and an action log measure the incremental value of each action.
+
+Sample data products
+
+### Customer golden record
+
+One resolved customer per person or business (client data is resolved by our partner, Quantexa), with the survivorship rule recorded for every attribute.
+
+### Permitted-use flag
+
+Whether the bank may act for a given purpose, derived from consent and objections, with the rule version on every row.
+
+### Propensity score
+
+A score per customer and product, with model id and version, computed only where permitted use is true.
+
+----- section reference-data -----
+
+05 · Cost and operations
+
+## Reference and market data
+
+Security master · pricing · LEI hierarchies
+
+On the use cases page: Master data 
+
+How QBricks supports it
+
+Instruments, legal entities, prices, calendars, client static and vendor licences are mastered once as foundation data products. Each vendor file and registry extract is checked against its contract on arrival, before it reaches a golden copy, and every product is versioned point in time, so a mark or a report can be replayed with the reference data of the day.
+
+Sample data products
+
+### Instrument golden copy
+
+One record per instrument, with ISIN, CFI classification, currency and maturity checked on arrival.
+
+### End-of-day price
+
+One price per instrument per day, with the snapshot time inside the cut and stale prices flagged.
+
+### Entity hierarchy
+
+Parent and child links for every legal entity, with one ultimate parent, no cycles and GLEIF reporting exceptions carried.
+
+----- section -----
+
+One foundation
+
+## Build the data products once.Every use case reuses them.
+
+The same resolved party and reference data sit under several use cases, so the second one starts from products that already exist. QBricks contracts, reconciles, versions and proves them; your engines, platforms and models stay where they are.
+
+See the use cases 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo [button] See how it works

@@ -1,0 +1,233 @@
+Route /resources/
+[Browser tab title] Resources | QBricks
+[Meta description] White papers, insights, a video and a cost calculator from QBricks, plus plain answers on data products, data contracts and EOS, the engine inside QBricks.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Resources
+
+# White papers, insights and plain answers.
+
+Everything we have published on QBricks. Read the papers, watch the video or open the cost calculator. New to QBricks? The questions at the foot of the page explain what it is and what each term means.
+
+[button] Request a demo 
+
+White papers Video Insights How it fits your platform Questions Cost calculator 
+
+----- section -----
+
+## White papers
+
+Data Product Strategy
+
+### Shift the system of record right.
+
+Your operational systems were never built to answer questions. Stop treating them as where truth lives. Every analytical, AI and regulatory workload in your enterprise re-extracts and re-interprets the same source…
+Read and download 
+
+Compute Economics / Query at Scale
+
+### Why querying enterprise data at scale should not cost a fortune.
+Read and download 
+
+Compute Economics / Compute Futures
+
+### Compute is becoming a commodity. Hedge it like one.
+Read and download 
+
+Compute Economics / Memory Pricing
+
+### QBricks: a hedge to the cost of rising memory, Spark and compute.
+Read and download 
+
+AI Economics / Enterprise Data
+
+### Why the numbers on the AI revolution don't add up.
+Read and download 
+
+ESG / Sustainable Data Platforms
+
+### The environmental cost of AI is an ESG problem.
+Read and download 
+
+Banking / Data Engineering
+
+### Are you stuck at the Bronze layer when implementing Databricks?
+Read and download 
+
+Finance / Data Platform Economics
+
+### The CFO is waking up to the cost of compute.
+Read and download 
+
+Microsoft Fabric / Data Platforms
+
+### The challenges when implementing Microsoft Fabric, and the hidden cost of compute.
+Read and download 
+
+Platform Architecture / Compute Economics
+
+### A new paradigm in data management.
+Read and download 
+
+Regulation / Real-Time Data
+
+### Regulators feel the need, the need for speed.
+Read and download 
+
+Illustrative cost calculator
+
+## Model the saving on your own numbers
+
+Four cost lines an organisation carries to keep data fit for use: the remediation team, pipeline building, build compute and ongoing compute. Put your own figures in each. The result is a gross saving: it leaves out the QBricks fee.
+Open the calculator 
+
+----- section -----
+
+## Video
+
+### 10 reasons why QBricks
+
+Ten reasons to use QBricks to get governed data to your AI teams, in one short video.
+
+----- section -----
+
+## Insights
+
+AI readiness
+
+### Why 95% of generative AI pilots show no measurable return, and what organisations can do about it
+Read the insight 
+
+Lakehouse governance
+
+### The lakehouse data swamp: how migration quietly breaks governance
+Read the insight 
+
+Data contracts
+
+### Data contracts explained: governance that actually scales
+Read the insight 
+
+Financial crime
+
+### AML and KYC are data problems first
+Read the insight 
+
+Credit risk
+
+### Poor data quality is quietly breaking your credit models
+Read the insight 
+
+Regulatory capital
+
+### RWA is only as defensible as the data beneath it
+Read the insight 
+
+----- section -----
+
+## How it fits your platform
+
+[Image: Databricks]
+
+### QBricks works with Databricks
+
+Governed data products delivered into Databricks and registered in Unity Catalog.
+Read how it fits Databricks 
+
+[Image: Microsoft Fabric]
+
+### QBricks works with Microsoft Fabric
+
+Governed data products landed in OneLake as Delta tables, ready for Power BI.
+Read how it fits Microsoft Fabric 
+
+[Image: Snowflake]
+
+### QBricks works with Snowflake
+
+Governed data products delivered to Snowflake as open Iceberg tables.
+Read how it fits Snowflake 
+
+[Image: Quantexa]
+
+### QBricks works with Quantexa
+
+Data products mapped field by field to the Quantexa data model.
+Read how it fits Quantexa 
+
+[Image: Cloudera]
+
+### QBricks works with Cloudera
+
+Governed data products delivered to your Cloudera platform.
+Read how it fits Cloudera 
+
+[Image: Alteryx]
+
+### QBricks works with Alteryx
+
+Governed data landed in the stores your Alteryx workflows already read.
+Read how it fits Alteryx 
+
+----- section -----
+
+## Questions, in plain words
+
+What is QBricks?
+
+QBricks is a streaming data management platform: it turns the data in your systems of record into governed data products for AI, in hours, not months, on far less compute.
+
+It connects to your systems of record, such as core banking and payments, streams changes as they land, and checks every record against rules you agreed in advance. It then builds the pipelines automatically from those rules, not by hand, and delivers the data to the platform you already run.
+
+See how it works 
+
+What is a data product?
+
+A data product is a clean, approved data set that carries its rules, quality score and history with it. It is what QBricks delivers to your AI teams.
+
+Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines.
+
+See the sample data products 
+
+What is a data contract?
+
+A data contract is the set of rules you agree in advance for a data set, written down: the structure of the data, the quality thresholds it must meet and who owns it.
+
+Every record is checked against its data contract before it lands. Anything that fails is stopped and shown to a person. The contracts are written in the Open Data Contract Standard (ODCS).
+
+What is EOS?
+
+EOS is the engine inside QBricks. It does the work: it takes the data in, builds the pipelines and runs the queries.
+
+Pipeline work runs on one machine in place of a cluster. We put the saving at up to 85% less compute per job moved to EOS (our estimate).
+
+Read about EOS 
+
+Does it replace Databricks, Microsoft Fabric or Snowflake?
+
+No. QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database.
+
+QBricks takes on connecting to your systems of record, checking every record against its data contract, and building the pipelines and the data products on low-cost compute. Your platform keeps doing what it does today: hosting and cataloguing your data, serving BI and analytics, and running your machine learning and AI. The pipeline work you choose moves to EOS, and everything else stays where it is. Each platform page lists who does what.
+
+See how it fits each platform 
+
+Where does it run?
+
+The engine runs as a container inside your environment, and data never leaves your tenancy. The container inherits the host platform's identity, encryption and access controls.
+
+How fast is it?
+
+Our aim is a new governed data product, ready for your AI team in hours, not months of waiting on pipelines. That is a stated aim, not a measured result.
+
+What we have measured is the speed of the engine. In our own test runs, not independently audited and not comparable to published TPC results, EOS took in 1 TB of raw CSV data every 50.6 seconds (a single run of 12.08 TB on nine cloud machines, 29 Sept 2026) and built complex data sets across 866 million records in 14.5 seconds on one machine (22 queries derived from TPC-H). These are batch tests of engine speed, not delivery time at a client.
+
+Read the benchmarks 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo [button] See how it works

@@ -1,0 +1,69 @@
+Route /resources/whitepapers/ai-environmental-cost/
+[Browser tab title] The environmental cost of AI is an ESG problem | QBricks
+[Meta description] Every AI initiative now carries an environmental line item. Data centres already consume a measurable share of global electricity, and the AI buildout is…
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Resources/White paper 
+
+# The environmental cost of AI is an ESG problem.
+
+Every AI initiative now carries an environmental line item. Data centres already consume a measurable share of global electricity, and the AI buildout is driving that demand sharply upward. For enterprises with net-zero commitments and CSRD-grade reporting obligations, Scope 2 and 3 emissions from cloud compute are no longer a footnote, they are a disclosure.
+
+Download the white paper [button] Request a demo 
+
+Scope 2+3
+
+cloud compute emissions are now disclosure-grade
+
+0
+
+new information produced by a nightly full reload
+
+Per-source
+
+attributable, auditable footprint per contract
+
+----- section -----
+
+## How QBricks cuts the footprint
+
+01
+
+### Process only what changed
+
+QBricks streams incremental change from the system of record. The nightly full reload, the largest recurring waste of energy in most data estates, is eliminated, so compute (and its emissions) scales with business change, not data volume.
+
+02
+
+### Stop waste at the door
+
+Every record is validated against an ODCS data contract at ingestion. Bad data is rejected before it consumes downstream compute, no energy spent processing, storing and correcting records that were never fit for use.
+
+03
+
+### Ingest once, reuse everywhere
+
+One automated, governed ingestion process replaces thousands of notebooks and duplicate pipelines. Trusted data, registered in the catalog with full lineage, is found and reused, not re-ingested by every team that needs it.
+
+04
+
+### Measurable, auditable, reportable
+
+Because ingestion runs as one auditable process, compute consumption is attributable per source and per contract. That gives ESG teams a defensible number for the data platform's footprint, and evidence it is falling.
+
+## The same discipline that cuts the bill cuts the carbon
+
+The environmental debate focuses on model training, but in the enterprise the quieter drain is the data machinery underneath: nightly pipelines that reload entire tables, defective records processed through Bronze, Silver and Gold, duplicate copies ingested by teams who couldn't find the first one. Governed, incremental ingestion is not a trade-off between AI ambition and sustainability commitments, it is the mechanism that lets both stand in the same annual report.
+
+“The greenest compute is the compute you never spend.”
+
+Download the white paper Browse all resources 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

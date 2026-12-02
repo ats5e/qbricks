@@ -1,0 +1,40 @@
+Route /contact/
+[Browser tab title] Request a demo | QBricks
+[Meta description] Request a demo of QBricks. Give us one real data job. We will run it and show you the compute bill before and after.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+# Request a demo.
+
+Give us one real data job. We will run it and show you the compute bill before and after. The demo is the first conversation about that job.
+
+## Our offices
+
+### Amsterdam office
+
+Infinium Consulting BV 
+
+Edge Olympic, Fred. Roeskestraat 115
+
+Amsterdam, The Netherlands
+
+### Dubai office
+
+Level 02, Innovation One
+
+Dubai International Financial Centre, UAE
+
+sales@infinium.consulting 
+
+## Tell us about your data job
+
+Full name
+
+Company
+
+Work email
+
+The job you would like us to run
+
+Company website
+
+We use these details only to reply to your enquiry and follow up on it. The form is delivered through Formspree. See our privacy notice .
+Request a demo

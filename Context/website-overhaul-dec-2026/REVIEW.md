@@ -1,0 +1,190 @@
+# Website overhaul, December 2026: review
+
+Branch `site-overhaul-dec-2026`, cut from `main` at 37bfcdb. Committed locally in logical groups. Not pushed, merged or deployed.
+
+Supporting files, all in this folder: `STRATEGY.md` (the agreed story), `PRODUCT-TRUTH.md` (every claim with its source), `BASELINE-COLD-READ.md` (the old homepage scores), `discovery/` (raw findings and builder reports) and `review/` (the full output of both review rounds, plus the rendered text of every page as reviewed).
+
+## 1. The one sentence
+
+> QBricks is a streaming data management platform: it turns the data in your systems of record into governed data products for AI, in hours, not months, on far less compute.
+
+Headline, from David's one-pager: "Accelerate AI adoption with streaming data."
+
+## 2. Sitemap, old to new
+
+One page removed. Every other URL is unchanged.
+
+| Old URL | New | Note |
+|---|---|---|
+| `/` | `/` | Rebuilt |
+| `/product` | `/product` | Now "How it works" in the navigation |
+| `/product/machine-learning` | same | |
+| `/product/agents` | same | |
+| `/eos` | same | Kept in the top navigation |
+| `/solutions` | same | Now "Use cases" in the navigation |
+| `/solutions/data-products` | same | |
+| `/why-qbricks` | **removed, 301 to `/product`** | Redirect in `deploy/siteground.htaccess` and `next.config.ts`; removed from sitemap, navigation, footer and all links |
+| `/integrations` | same | |
+| `/sustainability` | same | |
+| `/resources` | same | |
+| `/resources/cost-calculator` | same | |
+| `/resources/10-reasons-why` | same | |
+| `/resources/qbricks-databricks`, `-snowflake`, `-fabric`, `-cloudera`, `-alteryx`, `-quantexa` | same | |
+| `/resources/whitepapers/[slug]`, `/resources/insights/[slug]` | same | Templates only; article text untouched |
+| `/about`, `/contact`, `/privacy` | same | Privacy text untouched |
+
+Navigation: How it works · EOS · Use cases · Resources · About · Request a demo.
+
+## 3. Homepage first screen, before and after
+
+**Before**
+
+> Significantly reduce your compute costs.
+> QBricks combines a high-performance SQL engine with the tools to manage, govern and provide AI ready data.
+> Powered by EOS, designed to reduce unnecessary decoding, data movement and join processing.
+> [Evaluate your workload] [Explore the benchmarks]
+
+**After**
+
+> Accelerate AI adoption with streaming data.
+> QBricks is a streaming data management platform. It takes the data in your core systems, such as core banking and payments, checks it, and delivers it to your AI teams as governed data products, in hours, not months, on far less compute.
+> For banks and financial institutions. It runs alongside Databricks, Microsoft Fabric, Snowflake or your own database. Nothing to rip out.
+> [Request a demo] [See how it works]
+> Or test it on your own data: give us one real data job and we will show you the compute bill before and after.
+
+### What each persona said QBricks is, after the first screen only
+
+Fresh agents each time, given only the homepage text. Full answers are in `BASELINE-COLD-READ.md` and `review/round-2.json`.
+
+| Persona | Before | After | Clarity before | Clarity after |
+|---|---|---|---|---|
+| Bank CEO or COO | "Some sort of database software that is supposed to lower IT computing costs and help with AI data, probably something for my technology people rather than me." | "Software for banks that takes information out of our main banking systems, checks it, and hands it to our AI people faster and more cheaply than we do it today." | 2 | 3 |
+| CFO | "Some sort of database software that says it will cut my data processing bill by an unstated amount." | "Software that sits next to the data platform a bank already has, pulls data out of core banking and payments, checks it, and hands it to the AI teams faster and supposedly using much less paid-for computing power." | 2 | 3 |
+| Chief data officer | "A SQL engine with some governance tooling attached that claims to cut my compute bill, though I cannot tell whether it replaces or sits on top of what I already run." | "A streaming data pipeline layer that pulls data out of a bank's core systems, validates it and hands it to AI teams as governed data sets, sitting beside the lakehouse I already have and claiming to do so on much less compute." | 2 | 4 |
+| Enterprise data architect | "Some sort of SQL query engine with governance tooling attached … I cannot tell what it runs on, what it replaces, or what EOS is." | "A streaming data pipeline and data-quality layer for banks that pulls changes from core systems, validates them, and lands them as governed data sets beside your existing lakehouse or warehouse, claiming to do it faster and on much less compute." | 2 | 3 |
+
+**Pass test:** all four state what QBricks is in one sentence that matches the strategy after the first screen alone, and all four name a next step. Passed. Before, the CEO's next step was "close the tab"; now the CEO and CFO would forward it and take up the one-job test, and the CDO and architect would click "See how it works".
+
+**What the scores still say.** Nobody scored 5. The remaining complaints are the same from every reader and none can be fixed with copy: no customer names, no price or net saving after the fee, "hours, not months" is an aim and not a measured result, and the terms "streaming" and "compute" still read as jargon to the CEO. See section 6.
+
+One persona per main page, second round: `/product` 4 (CDO), `/eos` 3 (architect), `/solutions` 3 (CEO, was 2), `/integrations` 3 (architect), `/resources` 3 (CFO), `/about` 3 (CEO, was 2).
+
+## 4. Page by page
+
+- **Homepage.** Rebuilt as one story in eight sections: first screen, how it works in four steps (Connect, Check, Build, Deliver), three pillars, EOS figures with their basis, nothing to rip out, use cases, Infinium, closing offer. The MIT paragraph, the three industry stat tiles and the before/after band are gone: they were about the market, not about QBricks.
+- **`/product` (How it works).** Rewritten around the same four steps, one section each, then where it runs and what you can do on the data. Six animated components removed. Technical depth sits here, one click below the homepage.
+- **`/product/machine-learning`, `/product/agents`.** David's substance and figures kept. Glossary fixes only (EOS is "the engine inside QBricks", not "SQL engine" or "layer"), plus the sourced line that a person approves every change the agents propose.
+- **`/eos`.** David's numbers and tables untouched. Added a line placing EOS inside QBricks, the shared closing block, and honest labels that match his own footnotes: "up to −85% (our estimate)", "estimated" on the Spark comparison, "derived" on the TPC workloads, nine machines beside the 50.6 s figure, and a note that the ingestion and pipeline figures come from two separate runs. Pink wash removed from the "With EOS" card.
+- **`/sustainability`.** Numbers untouched. The example is now labelled as illustrative and modelled, not a client result. Table stacks into cards on a phone (it was cut off).
+- **`/solutions` (Use cases).** Opens by saying what QBricks is, defines data product, data contract and lineage once, six cards each with "the aim". Card for ESG is now "Credit risk". Cards line up across a row.
+- **`/solutions/data-products`.** Two unsupported phrases removed (section 7). Otherwise David's October wording.
+- **`/integrations`.** Rewritten as "Nothing to rip out": what QBricks takes on, what your platform keeps, how data is handed over, then the platform cards. Diagrams and spotlights removed.
+- **Six platform pages.** One shared template, titled "QBricks with <platform>": the same four steps, with only step four changing per platform. Repeated "complementary, never competing" lines removed.
+- **`/resources`.** Hub reordered to lead with the data products paper. Adds a short questions section (what it is, does it replace my platform, how fast, what is a data contract) with structured data.
+- **Cost calculator.** Labelled "Example inputs, not results" above the total; says the result leaves out the QBricks fee. Slider styling and alignment fixed.
+- **`/resources/10-reasons-why`, white paper and insight templates.** Metadata, buttons and closing block aligned to the one call to action. Article text untouched.
+- **`/about`.** Says who is behind QBricks (Infinium) without repeating the pitch three times. "Our mission" became "Why we built it" because the line is not the sourced mission.
+- **`/contact`, 404.** Copy only. Form and backend untouched.
+- **Shared.** `src/lib/story.ts` holds the call to action, closing block, four steps and the one-line description, so they cannot drift. New navigation and footer. New share card (`public/og-image.png`) with the new headline.
+
+## 5. Decisions taken without asking, and why
+
+1. **Worked in a separate git worktree** (`../qbricks-next-site-overhaul`) so the main checkout stayed on `main` with Jack's uncommitted white paper work untouched. Nothing of his is in these commits.
+2. **Headline is David's one-pager line, unchanged.** It was already his words for the 3 November message.
+3. **"For banks and financial institutions" on the first screen.** Every use case and paper is about banking, and all four baseline readers could not tell who it was for. His one-pager names no sector, so this is listed for him.
+4. **First screen says "core systems, such as core banking and payments"** where the glossary term is "systems of record". The CEO persona did not know the term; the glossary term is used from the next section on.
+5. **EOS stays in the top navigation** with its own homepage block, as supporting proof under the lead message.
+6. **`/why-qbricks` removed.** It repeated the homepage and `/product`. Redirected in both places.
+7. **Navigation labels:** "How it works" and "Use cases" in place of "Product" and "Solutions". URLs unchanged.
+8. **One call to action, "Request a demo",** with one secondary, "See how it works". 22 wordings existed before. "Evaluate your workload" became the plain offer in the closing block.
+9. **David's figures on `/eos` and `/sustainability` kept even where the fact check found no basis** (−90%, the 60M × 15M join, 16 GB per billing unit, "best-in-class", −96%, 300 pipelines, the Belgium comparison). The brief says keep his numbers intact; the reviewers said remove. They are kept, labelled no more strongly than their footnotes allow, and listed in section 6 for him to decide.
+10. **"In hours, not months" is now called a stated aim** wherever it sits near the benchmarks, because no measured client timing exists.
+11. **Use case lines framed as aims, not outcomes.** No customer evidence exists.
+12. **Homepage MIT paragraph and industry stat tiles removed.** Restraint, and they were about someone else.
+13. **Lint configuration changed.** `npm run lint` failed on `main` with about 4,000 problems because it linted build output and asset folders. Those folders are now ignored and the three real errors in source were fixed.
+14. **White paper titles and bodies not edited.** They mirror the PDFs, which are out of scope, and Jack has uncommitted changes to that file.
+15. **Unused animation CSS left in `globals.css`.** Nothing renders it. Removing it is safe but touches a large shared file; left as a tidy-up.
+
+## 6. Needed from David
+
+The site is written without each of these. Grouped; the full lists are in `STRATEGY.md` section 9 and `review/fix-round-1.json`.
+
+**Asked for by every reader, absent from every source**
+1. Customers, case studies or references. None exist in any source.
+2. Price and commercial model. The site says only that the fee is separate and savings are subject to the gain share. Readers cannot work out a net saving.
+3. "In hours, not months": what starts and stops the clock, and any measured client timing.
+4. Streaming evidence: every benchmark is a batch test. No latency or freshness figure exists.
+5. Terms of the one-job test: where it runs, on what data, how long, at what cost.
+6. Security certifications, support terms, supported source systems and how change is captured.
+7. Who the customer contracts with (QBricks or Infinium), and anything about the team.
+
+**His own figures that the fact check could not source (kept, his decision)**
+8. `/eos` "−90% cost per workload vs managed Spark": no basis anywhere, and it is a cost percentage beside a note that cost savings are not shown.
+9. `/eos` "60M × 15M rows in less than a second": no hardware, data set or date.
+10. `/eos` "Every Spark billing unit comes with a fixed 16 GB of DRAM": one vendor's unit in one paper line.
+11. `/eos` "Best-in-class ingestion" and "Best-in-class pipeline builds": no measured comparison exists.
+12. `/eos` Spark comparison ("No Spark", "1.81× Spark's estimated speed"): a named comparison on his own page, against an estimated Spark time. Keep, or numbers only?
+13. `/eos` "From system of record to data product in minutes": the page now notes this adds up separate engine timings.
+14. `/eos` rounding: 71 against 71.2 TB an hour, 12 against 12.08 TB. May we use the precise figures throughout?
+15. `/sustainability` −96% annual platform cost: $7,300 does not match the same machine at about $31 a day on `/eos`.
+16. `/sustainability` "a typical tier-2 bank runs ~300 pipelines", the Belgium comparison, "a fifth of forecast capacity" and "1.4 passenger cars": no source for any.
+17. Baseline for "up to 85% less compute": relative to what, on what hardware.
+
+**Wording to confirm**
+18. "For banks and financial institutions" on the first screen.
+19. "One committed line item": committed to whom? Readers took it as a commitment they make.
+20. Agents page: does the crew "run your data governance", or propose while a person approves? Both are now on the page.
+21. Machine learning page: are graph neural networks, prediction sets and production models shipped? Is Wonderful content to be named on the agents page?
+22. Partner status for the seven logos (now captioned "Platforms and tools QBricks works with"), and whether "our partner, Quantexa" is confirmed.
+23. Three white paper titles on the hub name a partner as the problem, and one uses "stuck": the Databricks Bronze layer paper, the Microsoft Fabric paper and the Spark hedge paper. Retitling means changing the PDFs.
+24. `/solutions/data-products`: the page says both "use cases 1, 2 and 5" and "1 and 3" share the foundation.
+25. AMLR spelled out on first use; card order on `/solutions` (it opens on a regulation deadline).
+26. The 10 reasons video: its voice-over is recorded as saying "no more pipelines", which the site no longer says.
+27. Cost calculator opening inputs (30 people to 1, €300,000 to €30,000): a source, or open at zero.
+28. A stable link to the MIT report.
+
+## 7. Claims removed for lack of a source
+
+- "Cuts false positives, often by 30 to 60 percent" (data products). Now "aims to cut".
+- "Within minutes" for DORA incident classification. A latency promise with no source.
+- "Our partner, Quantexa" on the KYC and Fraud cards. Sourced for one use case only; now one "works with" line.
+- "Apache Polaris, the open catalog Cloudera has adopted". A statement about someone else's product decision.
+- "Open formats, which any platform can read". Now "open, portable formats, such as Delta and Iceberg".
+- "Forecastable to the euro". No price is published.
+- "Benchmarked against recognised industry standards" and "Results available on request". No independent validation exists.
+- "86.6 BN records validated". The basis says eight of eight tables validated; now "ingested".
+- Flat "−85%". Now "up to −85%, our estimate", as his footnote says.
+- "A bank's FCRM pipeline". Implied a client; now an illustrative example.
+- "Why 95% of AI use cases fail" (insight title). Now the wording of the report it cites.
+- "Your compute bill becomes one committed line item". Narrowed to the compute bill for pipeline work.
+- Agents "only help with metadata" and "isolated from your data". Now the source wording.
+- "We built QBricks for banks". Now "Today we focus on banks and financial institutions."
+- "Complementary, never competing" on six platform pages, and "the five places banks get the most" as an asserted fact.
+- From the old site: "no cloud requirement", "small engineering team", the $650B, 100x and 2x industry tiles.
+
+## 8. What was checked, and the results
+
+About 60 agent runs across discovery (11), strategy review (5), build (6), review round one (16), fixes (7), rendered check (4) and review round two (12).
+
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit` | Pass |
+| `npm run lint` | Pass: 0 errors, 2 warnings, both in old helper scripts at the repository root (`fix_newlines.mjs`, `fix_use_client.mjs`) |
+| `STATIC_EXPORT=1 npm run build` | Pass, `.htaccess` emitted |
+| Internal links and anchors | 1,439 checked in the export, 0 broken |
+| Redirect for `/why-qbricks` | Present in `.htaccess` and `next.config.ts`; absent from sitemap and all links. Not tested on a live server |
+| Cold read retest | Pass on all four personas (section 3) |
+| Fact check | Round one: 9 must-fix, about 30 should-fix. Round two: all fixed or kept by decision 9; six wording items found and fixed |
+| Consistency | One story, one call to action, glossary held. Round two clean apart from items fixed |
+| Rules | No dashes, no plain-text QBricks, no "A.I.", no DAVE, no new scroll animation in main pages. Round two: no must-fix or should-fix |
+| Rendered check | Every route at 1440, 1280, 1024 and 390: no overflow, no blurred or broken images, no console errors except the Vercel analytics script, which does not exist on a local server. Reviewers looked at every screenshot; their findings were fixed and the main pages re-captured at 1440, 1024 and 390 |
+
+### Still open
+
+1. **Two unlinked files are served from `public/` on `main` today and on this branch:** `public/assets/qbricks-gainshare-calculator_6.html` (an internal gain share negotiation calculator) and `public/assets/Website graphics /_ds/` (design system files). Nothing links to them, but they are reachable by URL. Not moved, because they predate this work. Worth removing from `public/`.
+2. **White paper thumbnails are not all on white.** About half sit on grey gradients. Needs the images re-exported.
+3. **The EOS ingest diagram scrolls sideways below 1280px** so its labels stay readable. A stacked version would mean rebuilding the graphic.
+4. **Snowflake page:** the Deliver card is longer than its three neighbours at wide widths.
+5. **The fixes after the second rendered capture** (a few sentences and the secondary button on four closing blocks) were checked by build and link check, not by a third full screenshot sweep.
+6. **White paper article text** still contains five en dashes and the word "stuck" in one title. Out of scope with the PDFs.
+7. **Preview config.** A hook stops this session editing `.claude/launch.json` in the main checkout, so no preview entry was added for the worktree. To run it: `cd ../qbricks-next-site-overhaul && npm run dev`.

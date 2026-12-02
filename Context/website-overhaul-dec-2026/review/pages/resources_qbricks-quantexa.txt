@@ -1,0 +1,115 @@
+Route /resources/qbricks-quantexa/
+[Browser tab title] QBricks works with Quantexa
+[Meta description] QBricks turns the data in your systems of record into governed data products and delivers them to Quantexa already mapped to its data model, in hours, not months of waiting on pipelines.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Integrations 
+
+[Image: Quantexa]
+
+# QBricks works with Quantexa.
+
+QBricks turns the data in your systems of record into governed data products and delivers them to Quantexa already mapped to its data model, in hours, not months of waiting on pipelines.
+
+A data product is a clean, approved data set that carries its rules, quality score and history. Nothing is ripped out: Quantexa keeps doing what it does today.
+
+[button] Request a demo [button] See how it works 
+
+----- section who-does-what -----
+
+Who does what
+
+## What QBricks takes on, and what stays with Quantexa.
+
+QBricks does not replace any part of Quantexa. The pipeline work you choose moves to EOS, the engine inside QBricks, and everything else stays where it is.
+
+Where Quantexa resolves entities, builds networks and supports decisions, QBricks prepares and governs the data it works from.
+
+### QBricks takes on
+
+Connecting to your systems of record
+
+Checking every record against its data contract
+
+Building the pipelines and the data products
+
+Field mapping to the Quantexa data model
+
+Running that work on low-cost compute
+
+### Quantexa keeps
+
+Entity resolution at contextual scale
+
+Network generation and graph analytics
+
+Scoring, alerts and decisioning
+
+Investigations and case work
+
+----- section -----
+
+Why it helps
+
+## Quantexa works best on data that is already checked.
+
+Quantexa is built to resolve entities, build networks and reveal context at scale. It works best when the data that reaches it is already clean, consistent and agreed. In most organisations, getting it there takes months of pipelines built by hand. QBricks takes on that part.
+
+----- section how-it-works -----
+
+How it works
+
+## From your systems of record to Quantexa, in four steps.
+
+The first three steps are the same wherever the data is going. The rules in step two are ones you agree in advance, written down as a data contract. Only the last step changes with the platform.
+
+1
+
+### Connect
+
+QBricks connects to your systems of record, such as core banking and payments, and streams changes as they land.
+
+2
+
+### Check
+
+Every record is checked against rules you agreed in advance. Anything that fails is stopped and shown to a person.
+
+3
+
+### Build
+
+QBricks builds the pipelines automatically from those rules, not by hand, and produces data products: clean, approved data sets.
+
+4
+
+### Deliver to Quantexa
+
+Each data product is delivered field-mapped to the Quantexa data model, with full lineage. Sources arrive ready for entity resolution (working out which records refer to the same person or company), not as a mapping project.
+
+----- section -----
+
+In more detail
+
+## Where the work runs, who governs what, and what format the data is in.
+
+### Where the work runs
+
+The pipeline work runs on EOS: one machine in place of a cluster, and it can run on compute you already own. The engine runs as a container inside your environment, and data never leaves your tenancy. Quantexa's compute stays free for what it is for: resolution, networks and scoring.
+
+### Quality in, confidence out
+
+QBricks checks quality and meaning as data is created. Quantexa turns it into context, networks and decisions. Match rates and false positives depend on clean, consistent, well-mapped inputs.
+
+### Open by default
+
+Data products are delivered in open formats with full lineage: consumed by Quantexa today and readable by anything else tomorrow. Your data stays portable, and stays yours.
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo [button] See how it works

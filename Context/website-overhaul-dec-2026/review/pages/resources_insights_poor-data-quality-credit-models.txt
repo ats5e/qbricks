@@ -1,0 +1,47 @@
+Route /resources/insights/poor-data-quality-credit-models/
+[Browser tab title] Poor data quality is quietly breaking your credit models | QBricks
+[Meta description] A PD, LGD or EAD model is a precise instrument fed by imprecise data. Banks invest heavily in model methodology and validation, then feed those models…
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Resources/Insight 
+
+Insight · Credit risk
+
+# Poor data quality is quietly breaking your credit models
+
+A PD, LGD or EAD model is a precise instrument fed by imprecise data. Banks invest heavily in model methodology and validation, then feed those models exposures, collateral and behavioural histories assembled by hand from inconsistent sources. The result is models that are technically sound and practically unreliable, and the gap rarely shows up until a downturn.
+
+----- section -----
+
+## The defect is upstream of the model
+
+Credit models inherit every flaw in their inputs. Missing or stale collateral valuations, duplicated exposures across systems, inconsistent counterparty identifiers and undocumented field semantics all pass silently into staging, and out again as a risk parameter someone will rely on.
+
+Because the data is assembled per model, per run, by different teams, the same borrower can carry different exposures in two models at once. The methodology is peer-reviewed; the data feeding it is not.
+
+## Why remediation never catches up
+
+The usual fix is more reconciliation: analysts cleaning extracts before each model run, exceptions chased by email, adjustments recorded in spreadsheets no auditor can follow. It scales with people, not with data, so the backlog grows with the portfolio.
+
+Regulators have noticed. IFRS 9 staging, PD/LGD/EAD estimation and stress testing all now demand demonstrable data quality and lineage. A provision built on data with no traceable origin is a finding waiting to happen, however defensible the model.
+
+## Governed inputs, reproducible outputs
+
+The banks that trust their credit models fix the inputs first: core banking, collateral, payments and reference data fused and validated against Open Data Contract Standard (ODCS) contracts at ingestion, delivered as governed, versioned data products with full lineage from system of record to model input.
+
+The payoff is reproducibility. The same model, run twice, produces the same figures, because the data underneath is versioned, contract-enforced and traceable. Model risk stops hiding in the data, and validation finally has something stable to validate against.
+
+The takeaway
+
+A credit model is only as trustworthy as the data it is estimated on. Govern the inputs, and the model you already built starts to earn its confidence interval.
+
+Browse all resources 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo

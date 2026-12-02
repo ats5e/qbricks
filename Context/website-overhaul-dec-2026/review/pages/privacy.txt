@@ -1,0 +1,45 @@
+Route /privacy/
+[Browser tab title] Privacy notice | QBricks
+[Meta description] How Infinium Consulting B.V. handles personal data collected through qbricks.ai: the contact form, analytics and embedded video.
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+----- section -----
+
+Privacy
+
+# Privacy notice
+
+What personal data qbricks.ai collects, why, and what you can ask us to do with it.
+
+----- section -----
+
+## Who we are
+
+qbricks.ai is run by Infinium Consulting B.V., Edge Olympic, Fred. Roeskestraat 115, Amsterdam, the Netherlands. We are the controller of the personal data described here.
+
+## What we collect through the contact form
+
+When you send us a message we collect your full name, company, work email address and anything you choose to tell us about your workload.
+
+We use it to reply to your enquiry, arrange a demo or evaluation, and follow up on it. We rely on our legitimate interest in responding to business enquiries, and on taking steps at your request before entering into a contract.
+
+The form is delivered to us through Formspree, which processes the submission on our behalf. Please do not include sensitive personal data in your message.
+
+## Analytics
+
+We use Vercel Web Analytics to count page views and see which pages are useful. It does not use cookies and does not identify individual visitors; data is aggregated.
+
+## Embedded video
+
+Videos are hosted by Mux. The player only loads, and only connects to Mux, when you choose to play a video.
+
+## How long we keep it
+
+We keep enquiry data for as long as we need it to deal with your enquiry and any relationship that follows, and then delete it.
+
+## Your rights
+
+You can ask us for access to, correction or deletion of your personal data, ask us to restrict or stop using it, or ask for a copy to take elsewhere. Email sales@infinium.consulting and we will respond within one month.
+
+You can also complain to the Dutch data protection authority, the Autoriteit Persoonsgegevens.
+
+Last updated October 2026.
