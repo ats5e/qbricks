@@ -1,170 +1,245 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Agentic } from "@/components/interactive/Agentic";
-import { FeaturesBento } from "@/components/interactive/FeaturesBento";
-import { MigrationGraphic, RoutingGraphic } from "@/components/interactive/flowGraphics";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HowItWorks } from "@/components/sections/HowItWorks";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
 import { pageMeta } from "@/lib/seo";
+import { CTA, STEPS, WORKS_WITH } from "@/lib/story";
 
 export const metadata = pageMeta({
-  title: "Product",
+  title: "How it works",
   description:
-    "AI-enabled metadata management built for governed enterprise data, Data Contracts, Data Products and auditable deployment.",
+    "How QBricks works, in four steps: connect to your systems of record, check every record against agreed rules, build the pipelines automatically and deliver governed data products for AI.",
   path: "/product",
 });
 
-const flow = [
-  ["Define", "Express data quality and ETL logic as owned, versioned Data Contracts."],
-  ["Compose", "Assemble contracts into discoverable Data Products the business can trust."],
-  ["Deploy", "Use a single file to deploy infrastructure and workloads in hours."],
-  ["Automate", "Agents handle metadata work while humans stay in control."],
-  ["Audit", "Track every decision, exception and lineage event end to end."],
+// Depth for each step, in plain words. Wording and sources follow
+// Context/website-overhaul-dec-2026/STRATEGY.md section 3; nothing here goes further than its source.
+// The top-layer sentence of each step comes from STEPS in src/lib/story.ts.
+const depth = [
+  {
+    heading: "It starts with the systems you already record your data in.",
+    intro: "Exactly what streams, and from where:",
+    points: [
+      {
+        title: "What streams",
+        text: "Change. After the first load, QBricks moves only what has changed, not the whole table again each night. It takes the place of the nightly full reload.",
+      },
+      {
+        title: "Two ways in",
+        text: "Directly from the system of record, with nothing in between, or from a governed database you already land data in. Either way, every record is processed and governed in the same way.",
+      },
+    ],
+  },
+  {
+    heading: "Rules agreed first. Every record checked against them.",
+    intro: "Who agrees the rules, what happens when a record fails, and what Risk and Audit can see:",
+    points: [
+      {
+        title: "Who agrees the rules",
+        text: "You do, up front, before any data lands. The rules are written down as a data contract in the Open Data Contract Standard (ODCS), an open standard. A contract sets out the structure of the data, the quality thresholds it must meet and who owns it.",
+      },
+      {
+        title: "When a record fails",
+        text: "It is stopped on the way in, before it lands, and shown to a person. Bad data is rejected before it uses any compute further down the line.",
+      },
+      {
+        title: "What Risk and Audit can see",
+        text: "Before-and-after files keep every accepted and rejected record, with the rule that decided it. Every transformation and exception can be tracked and viewed by Risk, Compliance and Internal Audit.",
+      },
+    ],
+  },
+  {
+    heading: "Pipelines built from the rules, not by hand.",
+    intro: "How the pipelines are built, what a data product carries, and what agents may change:",
+    points: [
+      {
+        title: "The ETL layer",
+        text: "This is the ETL layer, the pipelines that move and shape your data. QBricks generates them from the data contracts and runs them on EOS, the engine inside QBricks.",
+      },
+      {
+        title: "Built from metadata",
+        text: "Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines. Each data product carries its contract, its quality score and its lineage: the record of where the data came from and what was done to it.",
+      },
+      {
+        title: "What agents inside QBricks may change",
+        text: "Nothing on their own. Agents help with the metadata work: they propose improvements to metadata and quality rules, while isolated from your data. A person approves every change.",
+      },
+    ],
+  },
+  {
+    heading: "Delivered to where your teams already work.",
+    intro: "Three ways the data arrives:",
+    points: [
+      {
+        title: "Into your data platform",
+        text: "As tables in open formats (Delta and Iceberg), so they stay portable, in Databricks, Microsoft Fabric or Snowflake. They are registered in your governance catalog, the place your organisation lists and controls its data, such as Unity Catalog on Databricks.",
+      },
+      {
+        title: "Into your own database",
+        text: "Data products can be delivered to your own database instead, including one on your own premises.",
+      },
+      {
+        title: "Straight to your data scientists",
+        text: "Through the QBricks Python SDK. Data science teams connect with a few lines of Python and pull data products directly, with no waiting on engineering for each new data set.",
+      },
+    ],
+  },
 ];
 
-const more = [
+// Card titles are the headlines of the two sub-pages, as written by David (25 Oct 2026).
+const onTheData = [
   {
     label: "Machine learning",
     href: "/product/machine-learning",
     title: "Machine learning where your governed data already lives",
     text: "Use our models, build your own in SQL, or take the data to the models you already trust.",
+    link: "Read about machine learning",
   },
   {
     label: "Agents",
     href: "/product/agents",
     title: "Agents that work on governed data, not around it",
-    text: "Put the QBricks Agentic Crew to work, build agents of your own, or connect the agentic platforms you already use.",
+    text: "Build agents of your own on the data QBricks delivers, or connect the agent platforms you already use. The page also introduces the crew of agents inside QBricks.",
+    link: "Read about agents",
   },
 ];
 
+const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
+
 export default function ProductPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white selection:bg-q-brand/30 selection:text-q-ink">
+      {/* Hero: what it is, in one sentence, and what to do next */}
       <section className="relative overflow-hidden border-b border-black/5 page-hero pb-[22vw]">
         <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-[19vw]" aria-hidden="true">
           <Image src="/assets/brand/hero-product.webp" alt="" fill priority className="object-cover object-bottom" sizes="100vw" />
         </div>
 
-        <div className="container-x relative z-10">
-          <div className="mx-auto max-w-5xl text-center">
-            <p className="eyebrow mb-6">The platform</p>
-            <h1 className="h-display font-black tracking-tight text-q-ink">
-              The platform that governs data at the source.
-            </h1>
-            <p className="mx-auto mt-14 max-w-4xl text-lg leading-relaxed text-q-gray-700">
-              <QBricksText /> brings high-performance SQL execution and data management into one platform. The EOS engine avoids unnecessary work so difficult queries finish sooner; local compute gets more useful analytics from your infrastructure; and the Open Data Contract Standard is enforced on every record, with agentic metadata management and full lineage, so you can govern the data behind every answer. Works with Databricks, Microsoft Fabric, Snowflake or your own on-premise database via SQL push-down, delivered in open formats that stay fully portable.
+        <div className="container-x relative z-10 text-center">
+          <p className="eyebrow mb-6">How it works</p>
+          <h1 className="h-display mx-auto max-w-5xl font-black tracking-tight text-q-ink">
+            How <QBricksText /> works.
+          </h1>
+          <p className="mx-auto mt-8 max-w-3xl text-xl leading-relaxed text-q-gray-700 [text-wrap:balance] md:text-2xl">
+            <QBricksText /> is a streaming data management platform. It turns the data in your systems of record into governed data products for AI, in hours, not months, on far less compute.
+          </p>
+          <Link href={CTA.href} className="btn-primary group mt-10">
+            {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+      </section>
+
+      {/* The picture: what actually happens */}
+      <section id="four-steps" className="section-y-sm border-b border-black/5 bg-white">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="eyebrow mb-3">The four steps</p>
+              <h2 className="h-section">From your systems of record to your AI teams.</h2>
+            </div>
+            <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
+              A data product is a clean, approved data set that carries its rules, quality score and history. With <QBricksText />, a new one reaches your AI team in hours, not months of waiting on pipelines. That is what the hours measure: the time to a new data product, in place of the wait for pipelines built by hand. Streaming is how changes arrive after that: as they land, in place of a nightly batch.
             </p>
-            <Link href="/contact" className="btn-primary mt-10">
-              Evaluate your workload <ArrowRight className="h-5 w-5" />
+          </div>
+          <div className="mt-12">
+            <HowItWorks />
+          </div>
+        </div>
+      </section>
+
+      {/* One section per step: the plain sentence first, then the depth */}
+      {depth.map((step, index) => (
+        <section key={STEPS[index].name} id={STEPS[index].name.toLowerCase()} className="section-y-sm scroll-mt-24 border-b border-black/5 bg-white">
+          <div className="container-x">
+            <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+              <div>
+                <p className="eyebrow mb-3">
+                  Step {index + 1} · {STEPS[index].name}
+                </p>
+                <h2 className="h-sub">{step.heading}</h2>
+              </div>
+              <div className="lg:pt-1">
+                <p className="text-lg leading-relaxed text-q-gray-700">{brand(STEPS[index].text)}</p>
+                <p className="mt-8 font-semibold leading-relaxed text-q-ink">{step.intro}</p>
+                <dl className="mt-4 divide-y divide-black/10 border-y border-black/10">
+                  {step.points.map((point) => (
+                    <div key={point.title} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[11rem_minmax(0,1fr)]">
+                      <dt className="font-black leading-snug tracking-tight text-q-ink">{brand(point.title)}</dt>
+                      <dd className="text-[15px] leading-relaxed text-q-gray-600">{brand(point.text)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+      ))}
+
+      {/* Where it runs: does it replace what I run, and where does my data go */}
+      <section id="where-it-runs" className="section-y-sm scroll-mt-24 border-b border-black/5 bg-white">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="eyebrow mb-3">Where it runs</p>
+              <h2 className="h-section">Inside your environment, alongside what you run.</h2>
+            </div>
+            <div className="lg:pt-8">
+              <p className="text-lg leading-relaxed text-q-gray-700">
+                The engine runs as a container inside your environment, and data never leaves your tenancy. {brand(WORKS_WITH)} The pipeline work you choose moves to EOS, and everything else stays where it is.
+              </p>
+              <p className="mt-5 text-lg leading-relaxed text-q-gray-700">
+                On EOS, that pipeline work runs on one machine in place of a cluster: up to 85% less compute per job moved to EOS (our estimate).
+              </p>
+              <p className="mt-7 flex flex-col gap-3 sm:flex-row sm:gap-8">
+                <Link href="/integrations" className={textLink}>
+                  See how it fits each platform <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href="/eos" className={textLink}>
+                  Read about EOS <ArrowRight className="h-4 w-4" />
+                </Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What you can run on the data */}
+      <section id="on-the-data" className="section-y-sm scroll-mt-24 bg-white">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="eyebrow mb-3">After delivery</p>
+              <h2 className="h-section">What you can run on the data.</h2>
+            </div>
+            <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
+              Machine learning and agents are two things you can run on the data <QBricksText /> delivers, alongside the models and agent platforms you already use. These are not the agents in step 3. Those sit inside <QBricksText /> and only help with metadata, with a person approving every change. The agents here are yours, working on data that has already been checked.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {onTheData.map((item) => (
+              <article key={item.href} className="premium-card flex flex-col p-7 md:p-8">
+                <p className="text-sm font-semibold text-q-gray-500">{item.label}</p>
+                <h3 className="mt-3 text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">{item.title}</h3>
+                <p className="mt-4 leading-relaxed text-q-gray-700">{brand(item.text)}</p>
+                <p className="mt-auto pt-6">
+                  <Link href={item.href} className={textLink}>
+                    {item.link} <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-10">
+            <Link href="/resources/10-reasons-why" className={textLink}>
+              Watch the 10 reasons video <ArrowRight className="h-4 w-4" />
             </Link>
-          </div>
+          </p>
         </div>
       </section>
 
-      <FeaturesBento />
-
-      <section className="border-b border-black/5 bg-white section-y-sm">
-        <div className="container-x">
-          <div className="mx-auto mb-12 max-w-6xl text-center">
-            <p className="eyebrow mb-4">How it works</p>
-            <h2 className="h-section font-black tracking-tight text-q-ink">
-              <span className="lg:whitespace-nowrap">Five steps from</span>
-              <br className="hidden lg:block" />
-              <span className="lg:whitespace-nowrap"> contract to audit trail.</span>
-            </h2>
-          </div>
-          <div className="grid gap-4 md:grid-cols-5">
-            {flow.map(([title, text], index) => (
-              <div key={title} className="premium-card p-5">
-                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl border border-q-brand/25 bg-q-brand/[0.12] text-lg font-black text-q-brand-ember">{index + 1}</div>
-                <h3 className="text-xl font-black text-q-ink">{brand(title)}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-q-gray-600">{brand(text)}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-
-      <Agentic />
-
-      <section className="border-y border-black/5 bg-white section-y-sm">
-        <div className="container-x space-y-20">
-          <div>
-            <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-              <div>
-                <p className="eyebrow mb-3">Workload routing</p>
-                <h2 className="h-sub">Data lands in the lakehouse. <QBricksText /> runs the workload.</h2>
-              </div>
-              <p className="leading-relaxed text-q-gray-700 lg:pt-1">
-                Your lakehouse stays the governed landing zone. <QBricksText /> routes each workload to the EOS engine on one right-sized node, then returns governed data products to the landing zone for downstream consumption and to data scientists through the Python SDK.
-              </p>
-            </div>
-            <div className="mt-8 rounded-[1.6rem] border border-black/10 bg-black/[0.02] p-2 shadow-[0_40px_120px_rgba(0,0,0,0.165)] sm:p-3">
-              <RoutingGraphic />
-            </div>
-          </div>
-          <div>
-            <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-              <div>
-                <p className="eyebrow mb-3">Database to lakehouse migration</p>
-                <h2 className="h-sub">Tables become contract-enforced data products on the way across.</h2>
-              </div>
-              <p className="leading-relaxed text-q-gray-700 lg:pt-1">
-                Profile and ingest incrementally, generate the Open Data Contract Standard contract, validate with a human in the loop and publish in open formats. A migration that once took 12 to 18 months becomes a matter of hours to days.
-              </p>
-            </div>
-            <div className="mt-8 rounded-[1.6rem] border border-black/10 bg-black/[0.02] p-2 shadow-[0_40px_120px_rgba(0,0,0,0.165)] sm:p-3">
-              <MigrationGraphic />
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-      <section className="border-b border-black/5 bg-white section-y-sm">
-        <div className="container-x">
-          <p className="eyebrow mb-3">On the platform</p>
-          <h2 className="h-sub">Models and agents on governed data.</h2>
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {more.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="group flex flex-col rounded-3xl border border-black/10 bg-black/[0.035] p-6 transition-colors hover:border-q-brand/40 md:p-8"
-              >
-                <p className="text-sm font-bold text-q-gray-500">{item.label}</p>
-                <h3 className="mt-3 text-xl font-black leading-tight text-q-ink md:text-2xl">{brand(item.title)}</h3>
-                <p className="mt-3 leading-relaxed text-q-gray-600">{brand(item.text)}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep">
-                  Read more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-y bg-white">
-        <div className="container-x">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="h-section">
-              See <QBricksText /> on your own&nbsp;workload<span className="text-q-brand-ember">.</span>
-            </h2>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-q-gray-700">
-              Bring us a representative workload. We will show you where <QBricksText /> helps, where it does not, and what adoption would take.
-            </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link href="/contact" className="btn-primary">
-                Request a demo <ArrowRight className="h-5 w-5" />
-              </Link>
-              <Link href="/solutions" className="btn-secondary">
-                Explore use cases <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ClosingCta />
     </main>
   );
 }

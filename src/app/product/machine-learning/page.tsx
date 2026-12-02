@@ -8,7 +8,7 @@ export const metadata = pageMeta({
   path: "/product/machine-learning",
 });
 
-// Copy verbatim from David's "QBricks Website Copy – Machine Learning" (25 Oct 2026).
+// Copy verbatim from David's "QBricks Website Copy: Machine Learning" (25 Oct 2026).
 const content: CopyPageContent = {
   crumb: "Machine learning",
   image: "/assets/brand/hero-ml.webp",
@@ -46,7 +46,7 @@ const content: CopyPageContent = {
         "Most institutions have years invested in their own models: credit scorecards, fraud engines, pricing and risk models that have passed validation and earned trust. QBricks does not ask you to replace them. The QBricks Python SDK gives your data science teams direct, governed access to QBricks data, so every model starts from data that has already been approved and is ready for use.",
     },
   ],
-  next: { label: "Explore Agents", href: "/product/agents" },
+  next: { label: "Read about agents", href: "/product/agents" },
 };
 
 export default function MachineLearningPage() {

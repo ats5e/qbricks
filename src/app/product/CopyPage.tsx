@@ -1,7 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { QBricksText, brand } from "@/components/ui/QBricksText";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { brand } from "@/components/ui/QBricksText";
 
 export type CopySection = {
   id: string;
@@ -34,7 +35,7 @@ export function CopyPage({ content }: { content: CopyPageContent }) {
         <div className="container-x relative z-10 text-center">
           <p className="eyebrow mb-6">
             <Link href="/product" className="hover:underline">
-              Product
+              How it works
             </Link>{" "}
             · {content.crumb}
           </p>
@@ -68,24 +69,19 @@ export function CopyPage({ content }: { content: CopyPageContent }) {
         </section>
       ))}
 
-      {/* Close */}
-      <section className="section-y bg-white">
+      {/* Next: the sibling page, as a plain text link */}
+      <section className="bg-white py-10">
         <div className="container-x">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="h-section">
-              See <QBricksText /> on your own&nbsp;data<span className="text-q-brand-ember">.</span>
-            </h2>
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link href="/contact" className="btn-primary">
-                Request a demo <ArrowRight className="h-5 w-5" />
-              </Link>
-              <Link href={content.next.href} className="btn-secondary">
-                {content.next.label} <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
+          <Link
+            href={content.next.href}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline"
+          >
+            {content.next.label} <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
+
+      <ClosingCta secondary />
     </main>
   );
 }
