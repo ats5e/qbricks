@@ -44,7 +44,7 @@ export function VideoResourcePage({
 
       <section className="section-y-sm bg-white pt-0">
         <div className="container-x">
-          <div className="premium-card mx-auto max-w-6xl p-2 shadow-[0_35px_100px_rgba(0,0,0,0.195)] md:p-3">
+          <div className="premium-card mx-auto max-w-6xl p-2 shadow-[0_35px_100px_rgba(0,0,0,0.08)] md:p-3">
             <div className="aspect-video overflow-hidden rounded-3xl bg-white">
               <PosterVideo
                 playerSrc={playerSrc}

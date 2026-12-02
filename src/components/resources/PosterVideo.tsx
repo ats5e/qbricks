@@ -30,7 +30,7 @@ export function PosterVideo({
           className="object-cover transition duration-700 group-hover:scale-[1.02]"
         />
         <span className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-q-brand text-white shadow-[0_12px_40px_rgba(232,32,15,0.35)] transition-transform duration-300 group-hover:scale-105">
+          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-q-brand text-white shadow-[0_12px_40px_rgba(0,0,0,0.18)] transition-transform duration-300 group-hover:scale-105">
             <Play className="ml-1 h-8 w-8 fill-current" />
           </span>
         </span>

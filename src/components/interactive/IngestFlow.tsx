@@ -48,7 +48,7 @@ const LOOP = 22400;
 const R = { ingestS: 50.56, rowsB: 7.168, tph: 71.2, cost: 0.48, landTB: 12.08, pipeS: 14.5, pipeRowsM: 866 };
 
 const css = `
-.qf{--ink:#0b0b0c;--muted:#66666f;--line:#e4e4e7;--soft:#f4f4f5;--bg:#f7f7f8;--red:${RED};--bar:#e8200f;--red-soft:#fdeceb;--good:#1a8a4a}
+.qf{--ink:#0b0b0c;--muted:#52525b;--line:#e4e4e7;--soft:#f4f4f5;--bg:#f7f7f8;--red:${RED};--bar:#e8200f;--red-soft:#fdeceb;--good:#1a8a4a}
 .qf svg text{font-family:inherit}
 .qf .t-label{font-weight:600;font-size:13px;fill:var(--ink)}
 .qf .t-eyebrow{font-weight:600;font-size:12px;fill:var(--red)}
@@ -56,16 +56,16 @@ const css = `
 .qf .t-big{font-weight:700;font-size:18px;fill:var(--ink)}
 .qf .t-sub{font-size:12px;fill:var(--muted)}
 .qf [data-k="cline"] .t-sub{fill:var(--ink)}
-.qf .t-small{font-size:11px;fill:var(--muted)}
-.qf .t-red{font-size:11px;fill:var(--red)}
+.qf .t-small{font-size:12px;fill:var(--muted)}
+.qf .t-red{font-size:12px;fill:var(--red)}
 .qf .t-num{font-weight:800;font-size:20px;fill:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .qf .t-val{font-size:12px;font-weight:600;fill:var(--ink);font-variant-numeric:tabular-nums}
-.qf .t-meta{font-size:11px;fill:var(--muted);font-variant-numeric:tabular-nums}
-.qf .t-code{font:400 11px ui-monospace,"SF Mono",Menlo,Consolas,monospace;fill:var(--ink)}
-.qf .t-unit{font-size:11px;font-weight:600;fill:var(--red)}
-.qf .t-pill{font-size:11px;font-weight:500;fill:var(--ink)}
+.qf .t-meta{font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.qf .t-code{font-size:12px;font-weight:500;fill:var(--ink)}
+.qf .t-unit{font-size:12px;font-weight:600;fill:var(--red)}
+.qf .t-pill{font-size:12px;font-weight:500;fill:var(--ink)}
 .qf .t-ok{fill:var(--good)}
-.qf .t-badge{font-weight:700;font-size:11px;fill:#fff}
+.qf .t-badge{font-weight:700;font-size:12px;fill:#fff}
 .qf .node{fill:#fff;stroke:var(--line);stroke-width:1.2;transition:stroke .4s}
 .qf .node.on{stroke:var(--red);stroke-width:1.6}
 .qf .pill{fill:var(--soft);stroke:var(--line);transition:fill .4s,stroke .4s}
@@ -390,11 +390,12 @@ export function IngestFlow() {
             </div>
           </div>
 
-          <p className="mt-5 text-sm text-q-gray-500 md:hidden">Swipe across to follow the flow.</p>
-          <div className="mt-3 overflow-x-auto rounded-[2rem] md:mt-5 border border-black/[0.08] bg-q-panel">
+          <p className="mt-5 text-sm text-q-gray-600 xl:hidden">Swipe across to follow the flow.</p>
+          <div className="relative mt-3 xl:mt-5">
+          <div className="overflow-x-auto rounded-[2rem] border border-black/[0.08] bg-q-panel">
             <svg
               viewBox="0 0 1280 630"
-              className="block h-auto w-full min-w-[780px]"
+              className="block h-auto w-full min-w-[1180px]"
               role="img"
               aria-label="Animated flow: five systems of record hand over CSV; QBricks ingests one terabyte in 50.6 seconds at 71.2 TB per hour for 0.48 euros of compute, then builds a SQL pipeline in 14.5 seconds producing 866 million rows; the pipeline carries an ODCS data contract and the resulting data product an ODPS specification, and is published back to the lakehouse and to data scientists through the QBricks Python SDK."
             >
@@ -458,7 +459,7 @@ export function IngestFlow() {
               <use href="#qf-i-rows" className="ic" x="497" y="221" width="22" height="22" />
               <text className="t-num" x="536" y="222" data-k="landTB" style={{ fontSize: 15 }}>0.00 TB</text>
               <text className="t-red" x="536" y="239" data-k="landT">in 0 min 00 s</text>
-              <text className="t-small" x="536" y="256">CSV · 86.6 B rows</text>
+              <text className="t-small" x="536" y="256" style={{ fontSize: 11 }}>CSV · 86.6 B rows</text>
               <text className="t-small" x="560" y="290" textAnchor="middle">Changes managed with materialised</text>
               <text className="t-small" x="560" y="305" textAnchor="middle">views once ingested</text>
 
@@ -491,7 +492,7 @@ export function IngestFlow() {
               <text className="t-eyebrow" x="720" y="290" data-k="hPipe" style={{ fill: "var(--muted)" }}>2 · SQL pipeline build</text>
               <text className="t-meta" x="980" y="290" textAnchor="end" data-k="qPst">queued</text>
               <rect className="pill" data-k="pOdcs" x="866" y="279" width="42" height="16" rx="5" />
-              <text className="t-pill" x="887" y="290.5" textAnchor="middle" style={{ fontSize: 10 }}>ODCS</text>
+              <text className="t-pill" x="887" y="290.5" textAnchor="middle" style={{ fontSize: 11 }}>ODCS</text>
               <rect className="track" x="720" y="302" width="260" height="6" rx="3" />
               <rect className="prog" data-k="pBar" x="720" y="302" width="0" height="6" rx="3" />
               <text className="t-small" x="720" y="324">Build time</text>
@@ -553,19 +554,19 @@ export function IngestFlow() {
               <text className="t-small" x="1076" y="590">No hand-built pipeline</text>
 
               {/* measured tiles */}
-              <text className="t-label" x="40" y="478">Ingestion, per TB of CSV</text>
-              <text className="t-label" x="438" y="478">SQL pipeline build</text>
+              <text className="t-label" x="40" y="486">Ingestion, per TB of CSV</text>
+              <text className="t-label" x="438" y="486">SQL pipeline build</text>
               {TILES.map(([num, u, l1, l2, stage, icon], i) => {
                 const x = 40 + i * 96 + (i >= 4 ? 14 : 0);
                 return (
                   <g key={l1 + l2} data-k="tile" data-stage={stage}>
-                    <rect className="tile" x={x} y="488" width="88" height="116" rx="10" />
-                    <rect className="icbg" x={x + 10} y="497" width="28" height="28" rx="8" />
-                    <use href={`#qf-i-${icon}`} className="tic" x={x + 15} y="502" width="18" height="18" />
-                    <text className="t-num" x={x + 12} y="547">{num}</text>
-                    <text className="t-unit" x={x + 12} y="563">{u}</text>
-                    <text className="t-small" x={x + 12} y="581">{l1}</text>
-                    <text className="t-small" x={x + 12} y="595">{l2}</text>
+                    <rect className="tile" x={x} y="498" width="88" height="106" rx="10" />
+                    <rect className="icbg" x={x + 10} y="505" width="28" height="28" rx="8" />
+                    <use href={`#qf-i-${icon}`} className="tic" x={x + 15} y="510" width="18" height="18" />
+                    <text className="t-num" x={x + 12} y="553">{num}</text>
+                    <text className="t-unit" x={x + 12} y="568">{u}</text>
+                    <text className="t-small" x={x + 12} y="583">{l1}</text>
+                    <text className="t-small" x={x + 12} y="596">{l2}</text>
                   </g>
                 );
               })}
@@ -573,8 +574,10 @@ export function IngestFlow() {
               <g data-k="particles" />
             </svg>
           </div>
+          <div aria-hidden className="pointer-events-none absolute inset-y-px right-px w-12 rounded-r-[2rem] bg-gradient-to-l from-q-panel to-transparent xl:hidden" />
+          </div>
 
-          <p className="mt-5 max-w-5xl text-xs leading-relaxed text-q-gray-500">
+          <p className="mt-5 max-w-5xl text-xs leading-relaxed text-q-gray-600">
             Ingest figures from a single measured run on 29 September 2026: TPC-H-derived SF10000 CSV (12.08 TB, 86.6 billion rows), nine
             workers, 576 vCPUs, Azure West Europe. Compute cost covers the timed ingestion window only. SQL pipeline build: 14.5 s for 866
             million rows, 22 queries derived from TPC-H SF100, on one machine (32 vCPU, 64 GiB). The ingestion and pipeline build figures

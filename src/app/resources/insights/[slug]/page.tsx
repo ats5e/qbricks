@@ -80,8 +80,8 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
             ))}
 
             <div className="relative overflow-hidden rounded-[2rem] border border-q-brand/25 bg-white p-8 md:p-10">
-              <p className="text-xs text-q-brand-deep font-medium">The takeaway</p>
-              <p className="mt-3 text-2xl font-black leading-snug tracking-tight text-q-ink md:text-3xl">{brand(insight.takeaway)}</p>
+              <p className="eyebrow">The takeaway</p>
+              <p className="mt-3 text-balance text-2xl font-black leading-snug tracking-tight text-q-ink md:text-3xl">{brand(insight.takeaway)}</p>
             </div>
 
             <p>

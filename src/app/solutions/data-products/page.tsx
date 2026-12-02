@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,6 +14,17 @@ export const metadata = pageMeta({
     "The depth behind the QBricks use cases: sample data products for risk data and regulatory reporting, AML transaction monitoring, credit risk, Customer 360 and reference data.",
   path: "/solutions/data-products",
 });
+
+/** Stops a line break at the hyphen in one term; the characters are unchanged. */
+function keepTogether(text: string, term: string) {
+  if (!text.includes(term)) return brand(text);
+  return text.split(term).map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && <span className="whitespace-nowrap">{term}</span>}
+      {brand(part)}
+    </Fragment>
+  ));
+}
 
 export default function DataProductsPage() {
   return (
@@ -119,7 +131,7 @@ export default function DataProductsPage() {
                     className="rounded-3xl border border-black/10 bg-black/[0.035] p-5 md:grid md:p-6 md:[grid-row:span_2] md:[grid-template-rows:subgrid]"
                   >
                     <h3 className="text-lg font-black leading-tight text-q-ink md:text-xl">{brand(product.name)}</h3>
-                    <p className="mt-2 leading-relaxed text-q-gray-600 md:mt-3">{brand(product.text)}</p>
+                    <p className="mt-2 leading-relaxed text-q-gray-600 md:mt-3">{keepTogether(product.text, "model-risk")}</p>
                   </div>
                 ))}
               </div>
@@ -133,8 +145,14 @@ export default function DataProductsPage() {
         <div className="container-x">
           <div className="premium-card relative overflow-hidden p-8 md:p-12 lg:p-16">
             <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 lg:block" aria-hidden="true">
-              <Image src="/assets/brand/section-features.webp" alt="" fill className="object-cover object-right-top" sizes="(min-width: 1024px) 60vw, 1px" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#f7f7f8] via-[#f7f7f8]/70 to-transparent" />
+              {/* One smooth fade: the image is masked, and multiplied so its white matches the card. */}
+              <Image
+                src="/assets/brand/section-features.webp"
+                alt=""
+                fill
+                className="object-cover object-right-top mix-blend-multiply [mask-image:linear-gradient(to_right,transparent,black_55%)]"
+                sizes="(min-width: 1024px) 60vw, 1px"
+              />
             </div>
             <div className="relative z-10 max-w-xl">
               <p className="eyebrow mb-3">One foundation</p>

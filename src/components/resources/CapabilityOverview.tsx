@@ -42,11 +42,22 @@ export function capabilityIntro(content: Pick<CapabilityContent, "delivers">) {
   return `QBricks turns the data in your systems of record into governed data products and ${content.delivers}, in hours, not months of waiting on pipelines.`;
 }
 
+/** Stops a line break at the hyphen in one term; the characters are unchanged. */
+function keepTogether(text: string, term: string) {
+  if (!text.includes(term)) return brand(text);
+  return text.split(term).map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && <span className="whitespace-nowrap">{term}</span>}
+      {brand(part)}
+    </Fragment>
+  ));
+}
+
 function StepArrow() {
   return (
-    <li className="flex items-center justify-center text-q-gray-400" aria-hidden="true">
-      <ArrowDown className="h-5 w-5 lg:hidden" />
-      <ArrowRight className="hidden h-5 w-5 lg:block" />
+    <li className="flex items-center justify-center text-q-gray-400 sm:hidden xl:flex" aria-hidden="true">
+      <ArrowDown className="h-5 w-5 xl:hidden" />
+      <ArrowRight className="hidden h-5 w-5 xl:block" />
     </li>
   );
 }
@@ -162,7 +173,7 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
             </p>
           </div>
 
-          <ol className="mt-12 grid gap-4 lg:grid-cols-[minmax(0,1fr)_1.5rem_minmax(0,1fr)_1.5rem_minmax(0,1fr)_1.5rem_minmax(0,1.35fr)] lg:items-stretch">
+          <ol className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_1.5rem_minmax(0,1fr)_1.5rem_minmax(0,1fr)_1.5rem_minmax(0,1.35fr)] xl:items-stretch">
             {STEPS.map((step, index) => {
               const last = index === STEPS.length - 1;
               return (
@@ -174,7 +185,7 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
                       {step.name}
                       {last && <span className="font-bold text-q-gray-600"> to {short}</span>}
                     </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-q-gray-600">{brand(last ? content.deliver : step.text)}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-q-gray-600">{last ? keepTogether(content.deliver, "push-down") : brand(step.text)}</p>
                   </li>
                 </Fragment>
               );

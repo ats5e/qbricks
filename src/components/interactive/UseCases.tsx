@@ -66,13 +66,20 @@ export function UseCases() {
   return (
     <section id="use-cases" className="section-y-sm bg-white">
       <div className="container-x">
+        {/* From md up each card spans three shared rows (title, copy, aim), so "The aim" rule sits at the same height across a row. */}
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {cases.map((useCase) => (
-            <article key={useCase.id} id={useCase.id} className="premium-card flex scroll-mt-28 flex-col p-7 md:p-8">
+            <article
+              key={useCase.id}
+              id={useCase.id}
+              className="premium-card flex scroll-mt-28 flex-col p-7 md:grid md:gap-y-0 md:p-8 md:[grid-row:span_3] md:[grid-template-rows:subgrid]"
+            >
               <h2 className="text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">{useCase.label}</h2>
-              <p className="mt-4 leading-relaxed text-q-gray-600">{useCase.pain}</p>
-              <p className="mt-4 leading-relaxed text-q-ink">{brand(useCase.help)}</p>
-              <div className="mt-auto pt-6">
+              <div>
+                <p className="mt-4 leading-relaxed text-q-gray-700">{useCase.pain}</p>
+                <p className="mt-4 leading-relaxed text-q-ink">{brand(useCase.help)}</p>
+              </div>
+              <div className="mt-auto pt-6 md:mt-0">
                 <div className="border-t border-black/10 pt-5">
                   <p className="text-sm font-bold text-q-brand-deep">The aim</p>
                   <p className="mt-1.5 font-bold leading-snug text-q-ink">{useCase.aim}</p>

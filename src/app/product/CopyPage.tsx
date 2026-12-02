@@ -59,14 +59,21 @@ export function CopyPage({ content }: { content: CopyPageContent }) {
       {/* Intro */}
       <section className="border-b border-black/5 bg-white section-y-sm">
         <div className="container-x">
-          <p className="mx-auto max-w-4xl font-semibold leading-relaxed text-q-ink">{brand(PLACING)}</p>
-          <p className="mx-auto mt-4 max-w-4xl text-lg leading-relaxed text-q-gray-700 md:text-xl">{brand(content.intro)}</p>
+          {/* Same two columns as the sections below, so the left edge does not jump. */}
+          <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <p className="font-semibold leading-relaxed text-q-ink lg:text-lg">{brand(PLACING)}</p>
+            <p className="text-lg leading-relaxed text-q-gray-700">{brand(content.intro)}</p>
+          </div>
         </div>
       </section>
 
       {/* One section per item */}
       {content.sections.map((section, index) => (
-        <section key={section.id} id={section.id} className="scroll-mt-28 border-b border-black/5 bg-white section-y-sm">
+        <section
+          key={section.id}
+          id={section.id}
+          className={`scroll-mt-28 bg-white section-y-sm ${index === content.sections.length - 1 ? "" : "border-b border-black/5"}`}
+        >
           <div className="container-x">
             <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
               <div>
@@ -76,23 +83,24 @@ export function CopyPage({ content }: { content: CopyPageContent }) {
                 <h2 className="h-sub">{brand(section.headline)}</h2>
                 <p className="mt-5 leading-relaxed text-q-gray-600">{brand(section.subhead)}</p>
               </div>
-              <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-1">{brand(section.intro)}</p>
+              <div className="lg:pt-1">
+                <p className="text-lg leading-relaxed text-q-gray-700">{brand(section.intro)}</p>
+                {/* Next: the sibling page, as a plain text link under the last section's copy */}
+                {index === content.sections.length - 1 && (
+                  <p className="mt-6">
+                    <Link
+                      href={content.next.href}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline"
+                    >
+                      {content.next.label} <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </p>
+                )}
+              </div>
             </div>
           </div>
         </section>
       ))}
-
-      {/* Next: the sibling page, as a plain text link */}
-      <section className="bg-white py-10">
-        <div className="container-x">
-          <Link
-            href={content.next.href}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline"
-          >
-            {content.next.label} <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
 
       <ClosingCta secondary />
     </main>

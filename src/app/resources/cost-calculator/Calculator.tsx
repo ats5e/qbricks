@@ -112,23 +112,23 @@ function CalculatorBody() {
               <span className="text-sm text-q-gray-500 font-medium">01</span> Remediation
             </h3>
             <div className="grid gap-6 sm:grid-cols-2">
-              <div>
-                <label htmlFor="calc-1" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
+              <div className="flex flex-col justify-between">
+                <label htmlFor="calc-1" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
                   FTE today <span>{brand(fteToday)}</span>
                 </label>
                 <input id="calc-1" type="range" min="1" max="50" value={fteToday} onChange={e => setFteToday(Number(e.target.value))} className="w-full accent-q-ink" />
               </div>
-              <div>
-                <label htmlFor="calc-2" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
+              <div className="flex flex-col justify-between">
+                <label htmlFor="calc-2" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
                   <span>FTE with <QBricksText /></span> <span>{brand(fteWith)}</span>
                 </label>
                 <input id="calc-2" type="range" min="0" max="10" value={fteWith} onChange={e => setFteWith(Number(e.target.value))} className="w-full accent-q-brand" />
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="calc-3" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
+                <label htmlFor="calc-3" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
                   Loaded cost per FTE <span>€{loadedCost.toLocaleString()}</span>
                 </label>
-                <input id="calc-3" type="range" min="50000" max="300000" step="5000" value={loadedCost} onChange={e => setLoadedCost(Number(e.target.value))} className="w-full accent-q-gray-400" />
+                <input id="calc-3" type="range" min="50000" max="300000" step="5000" value={loadedCost} onChange={e => setLoadedCost(Number(e.target.value))} className="w-full accent-q-gray-600" />
               </div>
             </div>
           </div>
@@ -139,29 +139,29 @@ function CalculatorBody() {
               <span className="text-sm text-q-gray-500 font-medium">02</span> Pipeline build and engineering
             </h3>
             <div className="grid gap-6 sm:grid-cols-2">
-              <div>
-                <label htmlFor="calc-4" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
+              <div className="flex flex-col justify-between">
+                <label htmlFor="calc-4" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
                   Person-weeks today <span>{brand(weeksToday)}</span>
                 </label>
                 <input id="calc-4" type="range" min="4" max="100" value={weeksToday} onChange={e => setWeeksToday(Number(e.target.value))} className="w-full accent-q-ink" />
               </div>
-              <div>
-                <label htmlFor="calc-5" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
+              <div className="flex flex-col justify-between">
+                <label htmlFor="calc-5" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
                   <span>Person-weeks with <QBricksText /></span> <span>{brand(weeksWith)}</span>
                 </label>
                 <input id="calc-5" type="range" min="1" max="20" value={weeksWith} onChange={e => setWeeksWith(Number(e.target.value))} className="w-full accent-q-brand" />
               </div>
-              <div>
-                <label htmlFor="calc-6" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
+              <div className="flex flex-col justify-between">
+                <label htmlFor="calc-6" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
                   Contractor day rate <span>€{dayRate}</span>
                 </label>
-                <input id="calc-6" type="range" min="300" max="2000" step="50" value={dayRate} onChange={e => setDayRate(Number(e.target.value))} className="w-full accent-q-gray-400" />
+                <input id="calc-6" type="range" min="300" max="2000" step="50" value={dayRate} onChange={e => setDayRate(Number(e.target.value))} className="w-full accent-q-gray-600" />
               </div>
-              <div>
-                <label htmlFor="calc-7" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
+              <div className="flex flex-col justify-between">
+                <label htmlFor="calc-7" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
                   Annual maintenance avoided <span>€{maintenanceAvoided.toLocaleString()}</span>
                 </label>
-                <input id="calc-7" type="range" min="0" max="300000" step="10000" value={maintenanceAvoided} onChange={e => setMaintenanceAvoided(Number(e.target.value))} className="w-full accent-q-gray-400" />
+                <input id="calc-7" type="range" min="0" max="300000" step="10000" value={maintenanceAvoided} onChange={e => setMaintenanceAvoided(Number(e.target.value))} className="w-full accent-q-gray-600" />
               </div>
             </div>
           </div>
@@ -172,20 +172,20 @@ function CalculatorBody() {
               <span className="text-sm text-q-gray-500 font-medium">03</span> Build and processing compute
             </h3>
             <div className="grid gap-6 sm:grid-cols-2">
-              <div>
-                <label htmlFor="calc-8" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
+              <div className="flex flex-col justify-between">
+                <label htmlFor="calc-8" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
                   Runs per year <span>{brand(runs)}</span>
                 </label>
-                <input id="calc-8" type="range" min="10" max="2000" step="10" value={runs} onChange={e => setRuns(Number(e.target.value))} className="w-full accent-q-gray-400" />
+                <input id="calc-8" type="range" min="10" max="2000" step="10" value={runs} onChange={e => setRuns(Number(e.target.value))} className="w-full accent-q-gray-600" />
               </div>
-              <div>
-                <label htmlFor="calc-9" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
+              <div className="flex flex-col justify-between">
+                <label htmlFor="calc-9" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
                   Cost per run <span>€{costPerRun}</span>
                 </label>
-                <input id="calc-9" type="range" min="100" max="5000" step="50" value={costPerRun} onChange={e => setCostPerRun(Number(e.target.value))} className="w-full accent-q-gray-400" />
+                <input id="calc-9" type="range" min="100" max="5000" step="50" value={costPerRun} onChange={e => setCostPerRun(Number(e.target.value))} className="w-full accent-q-gray-600" />
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="calc-10" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
+                <label htmlFor="calc-10" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
                   <span>Share of compute removed (our estimate: up to 85% per job moved to EOS)</span> <span>{shareRemoved}%</span>
                 </label>
                 <input id="calc-10" type="range" min="0" max="100" value={shareRemoved} onChange={e => setShareRemoved(Number(e.target.value))} className="w-full accent-q-brand" />
@@ -199,14 +199,14 @@ function CalculatorBody() {
               <span className="text-sm text-q-gray-500 font-medium">04</span> Ongoing compute and maintenance
             </h3>
             <div className="grid gap-6 sm:grid-cols-2">
-              <div>
-                <label htmlFor="calc-11" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
+              <div className="flex flex-col justify-between">
+                <label htmlFor="calc-11" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
                   Run + maintain today <span>€{runMaintainToday.toLocaleString()}</span>
                 </label>
                 <input id="calc-11" type="range" min="10000" max="500000" step="5000" value={runMaintainToday} onChange={e => setRunMaintainToday(Number(e.target.value))} className="w-full accent-q-ink" />
               </div>
-              <div>
-                <label htmlFor="calc-12" className="mb-2 flex justify-between text-sm font-bold text-q-gray-600">
+              <div className="flex flex-col justify-between">
+                <label htmlFor="calc-12" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
                   <span>With <QBricksText /></span> <span>€{runMaintainWith.toLocaleString()}</span>
                 </label>
                 <input id="calc-12" type="range" min="10000" max="250000" step="5000" value={runMaintainWith} onChange={e => setRunMaintainWith(Number(e.target.value))} className="w-full accent-q-brand" />

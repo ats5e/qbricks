@@ -13,7 +13,7 @@ export const metadata = pageMeta({
 const content: CopyPageContent = {
   crumb: "Agents",
   image: "/assets/brand/hero-agents.webp",
-  headline: "Agents that work on governed data, not around it",
+  headline: "Agents that work on governed data, not around it.",
   subhead:
     "Put the QBricks Agentic Crew to work, build agents of your own, or connect your governed data to the agentic platforms you already use.",
   intro:
@@ -22,7 +22,7 @@ const content: CopyPageContent = {
     {
       id: "crew",
       label: "The Agentic Crew, led by Stanley",
-      headline: "Meet Stanley, and the crew that runs your data governance",
+      headline: "Meet Stanley, and the crew that runs your data governance.",
       subhead:
         "A team of AI agents built into QBricks that does the repetitive, specialist work of keeping data governed, so your people can focus on the decisions.",
       intro:
@@ -40,7 +40,7 @@ const content: CopyPageContent = {
     {
       id: "connect",
       label: "Connect your agent platform",
-      headline: "Governed data for every agent you run",
+      headline: "Governed data for every agent you run.",
       subhead:
         "Your customer-facing and operational agents may live on another platform. The QBricks API gives them data that has already passed its contract.",
       intro:

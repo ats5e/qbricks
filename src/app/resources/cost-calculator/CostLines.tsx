@@ -41,7 +41,7 @@ const costLines = [
 
 export default function CostLines() {
   return (
-    <div className="mx-auto max-w-4xl divide-y divide-black/[0.08] border-y border-black/[0.08]">
+    <div className="divide-y divide-black/[0.08] border-y border-black/[0.08]">
       {costLines.map((line, index) => (
         <details key={line.id} open={index === 0} className="group [&_summary::-webkit-details-marker]:hidden">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-q-brand-ember">

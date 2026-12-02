@@ -129,7 +129,7 @@ export function Sustainability() {
             An illustrative example, not a client result: a financial crime risk management (FCRM) pipeline, 3 runs a day, 1,095 runs a year, modelled on one <QBricksText /> machine against a cloud warehouse we assume is provisioned at about 280 vCPU-equivalent.
           </motion.p>
 
-          <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.12 }} className="premium-card mt-12 overflow-x-auto" tabIndex={0} role="region" aria-label="Annual energy, cost and emissions comparison">
+          <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.12 }} className="premium-card mt-12 hidden overflow-x-auto md:block" tabIndex={0} role="region" aria-label="Annual energy, cost and emissions comparison">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-black/10">
@@ -150,6 +150,28 @@ export function Sustainability() {
                 ))}
               </tbody>
             </table>
+          </motion.div>
+
+          {/* Phones: the same rows stacked, so every column is visible without sideways scrolling. */}
+          <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.12 }} className="mt-10 grid gap-4 md:hidden">
+            {workedExample.map((row) => (
+              <div key={row.dimension} className="premium-card p-5">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="text-base font-bold text-q-ink">{brand(row.dimension)}</h3>
+                  <p className="shrink-0 text-base font-black text-q-brand-deep">{brand(row.delta)}</p>
+                </div>
+                <dl className="mt-4 space-y-3 text-[15px]">
+                  <div>
+                    <dt className="text-sm font-bold text-q-brand-deep"><QBricksText /> · one machine (modelled)</dt>
+                    <dd className="mt-0.5 text-q-gray-700">{brand(row.qbricks)}</dd>
+                  </div>
+                  <div className="border-t border-black/[0.07] pt-3">
+                    <dt className="text-sm font-bold text-q-gray-600">Cloud warehouse, provisioned (assumed)</dt>
+                    <dd className="mt-0.5 text-q-gray-600">{brand(row.warehouse)}</dd>
+                  </div>
+                </dl>
+              </div>
+            ))}
           </motion.div>
 
           <motion.p {...fadeUp} transition={{ duration: 0.6, delay: 0.16 }} className="mt-8 max-w-4xl text-[15px] leading-relaxed text-q-gray-700">

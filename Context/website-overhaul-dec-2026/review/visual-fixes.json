@@ -1,0 +1,149 @@
+{
+  "summary": "Fix the rendered-check findings by file group",
+  "agentCount": 3,
+  "logs": [],
+  "result": [
+    {
+      "group": "eos-calc",
+      "applied": [
+        "Calculator (src/app/resources/cost-calculator/Calculator.tsx): the five grey sliders (calc-3, 6, 7, 8, 9) now use accent-q-gray-600 in place of accent-q-gray-400, so Chrome keeps the light track and they no longer look inverted (must-fix at 1280, should-fix at 1440 and 390).",
+        "Calculator: each paired slider control is now a flex column with the slider pinned to the bottom, so sliders in a pair line up when one label wraps (1024 finding: 'Annual maintenance avoided' vs 'Contractor day rate', 'Run + maintain today' vs 'With QBricks'). Added gap-4 between label text and value.",
+        "Cost lines accordion (src/app/resources/cost-calculator/CostLines.tsx): removed mx-auto max-w-4xl so the accordion spans the container and shares the left edge with the 'The four cost lines' heading and the calculator below.",
+        "EOS hyphen breaks (src/components/interactive/EosEngine.tsx): added a small nb() helper that wraps TPC-H, TPC-DS (with '-derived') and hand-built in whitespace-nowrap spans, with no character changes. Applied to hero stat details, benchmark tags, titles and text, the feature card text, the two hero footnotes, the Benchmarked intro paragraph and the basis footnote. The h2 'SQL prompts replace hand-built pipelines. Single node.' has hand-built wrapped directly.",
+        "EOS 'With EOS' card: pink wash removed. Card is now bg-white with the thin red border (border-q-brand/40); the inner callout is bg-white with a red border. Red value text unchanged.",
+        "Ingest diagram (src/components/interactive/IngestFlow.tsx): monospace removed from the SDK snippet (now body font, 12px, weight 500). Small labels, meta, units, pills and badge text raised from 11px to 12px; ODCS pill text 10px to 11px; muted grey darkened from #66666f to #52525b. One label ('CSV · 86.6 B rows' in the rounded lake node) kept at 11px because 12px would touch the box edge.",
+        "Ingest diagram scale: SVG min-width raised from 780px to 1180px, so the smallest label renders at about 11px or more at every width. Below 1280px the diagram scrolls sideways inside its card; the 'Swipe across to follow the flow.' hint now shows below xl (was phone only) and a neutral right-edge fade (panel grey, no colour) marks the scroll.",
+        "Ingest diagram spacing: 'Ingestion, per TB of CSV' and 'SQL pipeline build' labels moved down 8px and the six tiles shortened to start 10px lower (same bottom edge), giving a clear gap under the CRM & onboarding box.",
+        "Ingest diagram footnote under the card darkened from text-q-gray-500 to text-q-gray-600.",
+        "Sustainability table at 390px (src/components/interactive/Sustainability.tsx, must-fix): below md the comparison now renders as stacked cards, one per row, showing the dimension, the delta, the QBricks value and the cloud warehouse value with the same column labels, so nothing is clipped. The table is unchanged from md up. No figures or wording changed.",
+        "npx tsc --noEmit passes. Not checked in a browser (no dev server or build allowed in this step), so the new sizes and the 1024px scroll are unverified visually."
+      ],
+      "not_applied": [
+        "Minor findings on my files were left alone as out of scope (only must-fix and should-fix were requested): calculator number formatting ('€1000', '€ 7.2 m / year'), green status badges in the ingest diagram, duplicate 'From system of record to data product' line in the EOS hero, cramped benchmark stat cell labels, centred small EOS footnotes, faint 'coordination tax' labels in the Spark panel, benchmark pill wrapping at 390px, sustainability eyebrow pill and missing heading full stops.",
+        "Ingest diagram at 1024px: I chose horizontal scroll with a visible hint over a stacked two-row redesign of the SVG. A stacked version would be a rebuild of the diagram, beyond a small CSS/markup change.",
+        "The hero stat detail for the Query card already contains non-breaking hyphen characters (U+2011) in the source data; I left those characters as they were."
+      ]
+    },
+    {
+      "group": "usecases-platforms",
+      "applied": [
+        "src/components/interactive/UseCases.tsx (/solutions, all widths): from md up each use case card now spans three shared subgrid rows (title, copy, aim), the same pattern as the sample data product cards, so 'The aim' rule and text sit at the same height across a row whether or not the card has a 'See the sample data products' link. Phone layout unchanged.",
+        "src/components/interactive/UseCases.tsx: the first (problem) paragraph in each card darkened from text-q-gray-600 to text-q-gray-700 so it is no longer faint on the tinted card.",
+        "src/app/solutions/data-products/page.tsx ('Build the data products once' card): removed the gradient overlay div over the brick image. The image now carries one mask (linear-gradient to right, transparent to black at 55%) and mix-blend-multiply, so its white background matches the card grey and there is a single smooth fade. Image file not touched.",
+        "src/app/solutions/data-products/page.tsx: 'model-risk' in the sample data product cards is wrapped in whitespace-nowrap (small keepTogether helper, characters unchanged).",
+        "src/components/resources/CapabilityOverview.tsx (six platform pages): the four-step row is now one column on phones, 2 x 2 from sm to below xl, and the single row with arrows only from xl. Arrows are hidden in the 2 x 2 layout. Fixes the cramped 180px cards at 1024.",
+        "src/components/resources/CapabilityOverview.tsx: 'push-down' in the Deliver card (Snowflake) is wrapped in whitespace-nowrap via a keepTogether helper; copy characters unchanged.",
+        "src/app/product/CopyPage.tsx (/product/agents and /product/machine-learning): the lone 'Read about machine learning' / 'Read about agents' link band is removed; the link now sits under the right-hand paragraph of the last content section. The last section no longer has its own bottom rule, since the closing CTA already draws one.",
+        "src/app/product/CopyPage.tsx: the intro block now uses the same two-column grid as the sections below (placing sentence left, intro right) in place of a centred max-w-4xl block, so its left edge lines up with every other block on the page.",
+        "src/app/product/agents/page.tsx and src/app/product/machine-learning/page.tsx: closing full stop added to the two h1s and the four h2s that lacked one (house style; no other wording changed).",
+        "npx tsc --noEmit passes. Nothing was rendered after the edits (no dev server or build allowed), so the subgrid alignment, the masked image and the 2 x 2 step grid are unverified in a browser."
+      ],
+      "not_applied": [
+        "/integrations word mark at half size inside the two h2 headings: no code change, because I could not find an override and the evidence points to a screenshot artefact. Checked against the existing export (.next-export, same markup as the screenshots): no CSS rule targets the word mark, and its computed font-size is 48.96px (equal to the h2) with a 172px wide box, steady for 8 seconds after load, with scripts on, at 900 and 1600 tall viewports and after scrolling. Plain viewport screenshots show it full size. The half-size mark appeared only in some captureBeyondViewport screenshots (the mode the sweep script uses), intermittently, while the measured layout stayed full size. To measure this I served the existing export read-only with python http.server on 127.0.0.1 for a few seconds per run (stopped afterwards); no dev server or build was run. Worth one look in a real browser. If hardening is still wanted, the place is src/components/ui/QBricksText.tsx (for example text-[1em] on the outer span), which is not in my file list.",
+        "Snowflake 'Deliver' card length at xl and above (nine lines against five in the other three cards): the reviewers' fix is to move the push-down sentence into another card, which is a copy change outside this brief. Below xl the 2 x 2 grid reduces the imbalance; at 1280 and wider it remains.",
+        "pKYC card much longer than AML and KYC, leaving empty space mid-card in that row: needs the pKYC copy trimmed or a different card layout; left as is (copy unchanged). The empty space now sits above an aligned 'The aim' rule.",
+        "Faint lighter rectangle just above the footer rule under the closing CTA (seen on solutions_data-products-04.jpg at 1280): it is in the shared ClosingCta or Footer, not in my files. Pixel sampling of the nearby card fade showed the stepped boxes there were mostly JPEG banding of a 247 to 254 gradient, so this one may be the same artefact.",
+        "Minor findings in my files left alone: partner logo optical sizes on platform page heroes, the pale 'to Snowflake' suffix in the Deliver title, lead versus body paragraph sizes in the Agents and Machine learning sections, stranded last words on /product, the two-card title heights on /product, the tight hero image gap on phones, and the 'Checking every record against its data contract' row on /integrations at 375px."
+      ]
+    },
+    {
+      "group": "resources-home",
+      "applied": [
+        "src/app/resources/whitepapers/[slug]/page.tsx: hero buttons no longer wrap inside their pills at 1024. Added shrink-0 and whitespace-nowrap to the download button and the secondary button, and sm:flex-wrap to the row so the row wraps instead.",
+        "src/app/resources/page.tsx: orphan last card in the white paper grid removed at three columns (xl). The count now fits the grid: with 3n+1 cards (the current 10) the first four go two-up (rows of 2, 2, 3, 3); with 3n+2 the first two go two-up; a multiple of three is unchanged. The md two-column layout is unchanged. Not checked in a browser (no dev server or build allowed).",
+        "src/app/resources/page.tsx: platform tile logos set by optical size per logo, as on the homepage logo row (Databricks h-7, Fabric h-10, Snowflake h-9, Quantexa h-7, Cloudera 22px high, Alteryx h-9, all capped at 75% of tile width). Cloudera drops from about 262px wide to about 180px.",
+        "src/app/resources/page.tsx: platform tile titles reserve two lines between sm and xl, so the description under 'works with Microsoft Fabric' starts level with its neighbours.",
+        "src/components/resources/PosterVideo.tsx: red glow under the play button replaced with a neutral shadow (rgba(0,0,0,0.18)), matching the play button on the /resources video card.",
+        "src/components/resources/VideoResourcePage.tsx: heavy grey drop shadow on the video frame lightened from 0.195 to 0.08 opacity, in line with other cards.",
+        "src/app/resources/insights/[slug]/page.tsx: takeaway paragraph now uses text-balance, so 'enforced' is no longer stranded at 390. The 'The takeaway' label uses the standard eyebrow style in place of 11 to 12px text.",
+        "Confirmed, no change needed: the featured excerpt on /resources. clip() in src/lib/seo.ts now cuts at the last word boundary and strips trailing punctuation, so it cannot end mid-word.",
+        "Confirmed, no change needed: src/app/page.tsx already uses InfiniumLockup (src/components/ui/InfiniumLockup.tsx) in the Infinium strip, the same component as the footer and about page.",
+        "npx tsc --noEmit passes."
+      ],
+      "not_applied": [
+        "Grey or dark backdrops on white paper and insight images (fabric-compute, ai-compute-numbers, ai-environmental-cost, cfo-compute-cost, stuck-at-bronze, why-ai-use-cases-fail, aml-kyc): needs the images re-exported on white. Image files were out of scope.",
+        "Video poster: play button sits over empty white beside the cubes, and the poster looks soft at 1126px wide. Needs a new poster with the subject centred, exported at 2x. The code already uses object-cover centred.",
+        "Homepage hero blank right half: left alone as instructed (headless WebGL capture artefact, Hero.tsx not mine).",
+        "Hyphen break 'financial-' / 'crime' in the AML insight takeaway (minor): the string lives in src/app/resources/insights/data.ts, which is not one of my files. text-balance on the takeaway may move the break, but it is not guaranteed.",
+        "Insight article column left-aligned with empty right 35% (minor): not changed, it is a layout decision rather than a defect.",
+        "FAQ section bottom padding on /resources and one versus two closing buttons (both minor): not changed.",
+        "Homepage minor wraps ('The QBricks fee / is separate.', 'to accelerate.'): not changed. The first string is card copy governed by global text-wrap, the second is a global paragraph rule in globals.css, not my file.",
+        "Infinium cube looking muddy over the 'fi' at small sizes (minor): lives in src/components/ui/InfiniumLockup.tsx and the footer, not my files.",
+        "Platform pages (four-step row, Snowflake 'push-down', hero logo sizes) and cost calculator findings: files not in my list.",
+        "White paper 'The hedge' card wall of text at 390 (minor): needs the solution copy split into paragraphs in whitepapers/data.ts, not my file."
+      ]
+    }
+  ],
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Visual fix"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "visual:eos-calc",
+      "phaseIndex": 1,
+      "phaseTitle": "Visual fix",
+      "agentId": "ae98618d3d0a2a3ab",
+      "model": "claude-fable-5-2",
+      "state": "done",
+      "startedAt": 1796215415776,
+      "queuedAt": 1796215414606,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are fixing visual defects on the QBricks website in the git worktree /Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul (Next.js, Tailwind 3.4). Work ONLY in that folder and edit ONLY the files listed as yours: other agents edit other files in parallel. No git add/commit/stash/reset/checkout, no dev server, no build; you may run `npx tsc --noEmit`. The full list…",
+      "promptFramed": true,
+      "lastProgressAt": 1796215551663,
+      "tokens": 129829,
+      "toolCalls": 15,
+      "durationMs": 135886,
+      "resultPreview": "{\"applied\":[\"Calculator (src/app/resources/cost-calculator/Calculator.tsx): the five grey sliders (calc-3, 6, 7, 8, 9) now use accent-q-gray-600 in place of accent-q-gray-400, so Chrome keeps the light track and they no longer look inverted (must-fix at 1280, should-fix at 1440 and 390).\",\"Calculator: each paired slider control is now a flex column with the slider pinned to the bottom, so sliders …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "visual:usecases-platforms",
+      "phaseIndex": 1,
+      "phaseTitle": "Visual fix",
+      "agentId": "a444fbc3b92def576",
+      "model": "claude-fable-5-2",
+      "state": "done",
+      "startedAt": 1796215415777,
+      "queuedAt": 1796215414607,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are fixing visual defects on the QBricks website in the git worktree /Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul (Next.js, Tailwind 3.4). Work ONLY in that folder and edit ONLY the files listed as yours: other agents edit other files in parallel. No git add/commit/stash/reset/checkout, no dev server, no build; you may run `npx tsc --noEmit`. The full list…",
+      "promptFramed": true,
+      "lastProgressAt": 1796215888487,
+      "tokens": 171297,
+      "toolCalls": 44,
+      "durationMs": 470801,
+      "resultPreview": "{\"applied\":[\"src/components/interactive/UseCases.tsx (/solutions, all widths): from md up each use case card now spans three shared subgrid rows (title, copy, aim), the same pattern as the sample data product cards, so 'The aim' rule and text sit at the same height across a row whether or not the card has a 'See the sample data products' link. Phone layout unchanged.\",\"src/components/interactive/U…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "visual:resources-home",
+      "phaseIndex": 1,
+      "phaseTitle": "Visual fix",
+      "agentId": "a88b74149f29c00b7",
+      "model": "claude-fable-5-2",
+      "state": "done",
+      "startedAt": 1796215415777,
+      "queuedAt": 1796215414607,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are fixing visual defects on the QBricks website in the git worktree /Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul (Next.js, Tailwind 3.4). Work ONLY in that folder and edit ONLY the files listed as yours: other agents edit other files in parallel. No git add/commit/stash/reset/checkout, no dev server, no build; you may run `npx tsc --noEmit`. The full list…",
+      "promptFramed": true,
+      "lastProgressAt": 1796215506808,
+      "tokens": 118224,
+      "toolCalls": 7,
+      "durationMs": 89119,
+      "resultPreview": "{\"applied\":[\"src/app/resources/whitepapers/[slug]/page.tsx: hero buttons no longer wrap inside their pills at 1024. Added shrink-0 and whitespace-nowrap to the download button and the secondary button, and sm:flex-wrap to the row so the row wraps instead.\",\"src/app/resources/page.tsx: orphan last card in the white paper grid removed at three columns (xl). The count now fits the grid: with 3n+1 car…"
+    }
+  ],
+  "totalTokens": 419350,
+  "totalToolCalls": 66
+}

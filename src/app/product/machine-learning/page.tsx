@@ -13,7 +13,7 @@ export const metadata = pageMeta({
 const content: CopyPageContent = {
   crumb: "Machine learning",
   image: "/assets/brand/hero-ml.webp",
-  headline: "Machine learning where your governed data already lives",
+  headline: "Machine learning where your governed data already lives.",
   subhead:
     "Train, score and explain models on governed data, without moving it to another platform. Use our models, build your own in SQL, or take the data to the models you already trust.",
   intro:
@@ -22,7 +22,7 @@ const content: CopyPageContent = {
     {
       id: "models",
       label: "Models out of the box",
-      headline: "Production models, one SQL statement away",
+      headline: "Production models, one SQL statement away.",
       subhead:
         "Classification, regression and graph neural networks built into QBricks. Train and score where your data lives, with prediction sets that tell you how confident each answer is.",
       intro:
@@ -31,7 +31,7 @@ const content: CopyPageContent = {
     {
       id: "sql",
       label: "Build your own model with SQL",
-      headline: "If you can write a query, you can build a model",
+      headline: "If you can write a query, you can build a model.",
       subhead:
         "Turn any governed query into a trained model. No Python environment, no data extracts, no hand-off between analyst and data scientist.",
       intro:

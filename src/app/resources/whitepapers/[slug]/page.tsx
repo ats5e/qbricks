@@ -29,7 +29,7 @@ function DownloadButton({ href, large = false }: { href: string; large?: boolean
     <a
       href={href}
       download
-      className={`group inline-flex items-center justify-center gap-2 rounded-full bg-q-brand font-black text-white transition-all hover:-translate-y-0.5 hover:bg-q-brand-ember ${large ? "px-8 py-4 text-base" : "px-7 py-3.5 text-sm"}`}
+      className={`group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-q-brand font-black text-white transition-all hover:-translate-y-0.5 hover:bg-q-brand-ember ${large ? "px-8 py-4 text-base" : "px-7 py-3.5 text-sm"}`}
     >
       <Download className={`transition-transform group-hover:translate-y-0.5 ${large ? "h-5 w-5" : "h-4 w-4"}`} />
       Download the white paper
@@ -70,9 +70,9 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ slu
                 {brand(paper.title)}
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-relaxed text-q-gray-700">{brand(paper.standfirst)}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <DownloadButton href={paper.pdf} />
-                <Link href={CTA.href} className="btn-secondary">
+                <Link href={CTA.href} className="btn-secondary shrink-0 whitespace-nowrap">
                   {CTA.label} <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

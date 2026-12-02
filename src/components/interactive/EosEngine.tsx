@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -101,6 +102,17 @@ const features = [
 const basis =
   "Ingestion: 12.08 TB TPC-H-derived CSV (SF10000), 86.6 BN records in 610.8s on nine Azure D64ds_v5 workers (576 vCPU), so 50.6s and €0.48 timed compute per TB; 8/8 tables validated; single run, 29 Sept 2026 · Pipeline builds: TPC-H SF100 (~866M rows total, lineitem ~600M), 22 queries, single Azure D32als_v6 (32 vCPU / 64 GiB), pay-as-you-go ≈ $31/day at the $1.286/hr US baseline · Query: 99 TPC-DS-derived statements at 1 TB, EOS with table statistics, best of two runs, 266.7s; the Spark time (≈483.6s) is an estimate, not a measured run · Compute reduction: QBricks engineering estimate, up to 85% · Cost savings are subject to the QBricks gain share and aren't shown here.";
 
+// Keeps benchmark names and "hand-built" on one line, so a line never breaks at their hyphen.
+function nb(text: string) {
+  return text.split(/(TPC-(?:H|DS)(?:-derived)?|hand-built)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="whitespace-nowrap">{part}</span>
+    ) : (
+      <Fragment key={i}>{brand(part)}</Fragment>
+    ),
+  );
+}
+
 export function EosEngine() {
   return (
     <main className="min-h-screen bg-white">
@@ -147,17 +159,17 @@ export function EosEngine() {
                   {brand(stat.value)}
                   <span className="text-q-brand-ember">{brand(stat.unit)}</span>
                 </p>
-                <p className="mt-3 text-[15px] leading-relaxed text-q-gray-600">{brand(stat.detail)}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-q-gray-600">{nb(stat.detail)}</p>
               </a>
             ))}
           </motion.div>
 
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.18 }} className="mx-auto mt-4 max-w-5xl text-left text-xs leading-relaxed text-q-gray-500">
-            * Workloads derived from the TPC-H and TPC-DS benchmarks. Our own test runs. Results are not audited and are not comparable to published TPC-H or TPC-DS results.
+            {nb("* Workloads derived from the TPC-H and TPC-DS benchmarks. Our own test runs. Results are not audited and are not comparable to published TPC-H or TPC-DS results.")}
           </motion.p>
 
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.2 }} className="mt-5 text-sm text-q-gray-500">
-            Our own test runs on workloads derived from TPC-H and TPC-DS. Not independently audited.
+            {nb("Our own test runs on workloads derived from TPC-H and TPC-DS. Not independently audited.")}
           </motion.p>
 
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.24 }} className="mx-auto mt-10 max-w-2xl text-xl font-black leading-snug tracking-tight text-q-ink">
@@ -178,7 +190,7 @@ export function EosEngine() {
             A new era in data management.
           </motion.p>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-q-gray-600">
-            Our own test runs on workloads derived from the TPC-H and TPC-DS benchmarks. Results are not audited and are not comparable to published TPC-H or TPC-DS results. The ingestion and pipeline figures come from two separate runs on different data sizes and hardware: ingestion on nine cloud machines, pipeline builds on one machine. They are batch tests of engine speed, not delivery time at a client.
+            {nb("Our own test runs on workloads derived from the TPC-H and TPC-DS benchmarks. Results are not audited and are not comparable to published TPC-H or TPC-DS results. The ingestion and pipeline figures come from two separate runs on different data sizes and hardware: ingestion on nine cloud machines, pipeline builds on one machine. They are batch tests of engine speed, not delivery time at a client.")}
           </p>
 
           <div className="mt-12 grid gap-5 xl:grid-cols-3">
@@ -191,13 +203,13 @@ export function EosEngine() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="text-sm font-bold text-q-gray-600">{brand(b.kicker)}</span>
-                  <span className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-q-gray-700">{brand(b.tag)}</span>
+                  <span className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-q-gray-700">{nb(b.tag)}</span>
                 </div>
                 <h3 className="mt-7 text-[clamp(1.6rem,2.6vw,2.2rem)] xl:text-[1.7rem] font-black leading-[1.1] tracking-tight text-q-ink">
-                  {brand(b.title)}
+                  {nb(b.title)}
                   <span className="text-q-brand-ember">.</span>
                 </h3>
-                <p className="mt-4 leading-relaxed text-q-gray-600 xl:self-start">{brand(b.text)}</p>
+                <p className="mt-4 leading-relaxed text-q-gray-600 xl:self-start">{nb(b.text)}</p>
 
                 <div className="mt-auto pt-9">
                   <div className="h-1.5 overflow-hidden rounded-full bg-black/[0.08]">
@@ -236,7 +248,7 @@ export function EosEngine() {
         <div className="container-x">
           <motion.p {...fadeUp} className="eyebrow mb-5">The distributed tax</motion.p>
           <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="h-section max-w-4xl [text-wrap:balance]">
-            SQL prompts replace hand-built pipelines. Single node<span className="text-q-brand-ember">.</span>
+            SQL prompts replace <span className="whitespace-nowrap">hand-built</span> pipelines. Single node<span className="text-q-brand-ember">.</span>
           </motion.h2>
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-5 max-w-3xl text-lg leading-relaxed text-q-gray-700 lg:max-w-5xl">
             <span className="block text-balance">
@@ -280,7 +292,7 @@ export function EosEngine() {
               </p>
             </motion.div>
 
-            <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }} className="rounded-3xl border border-q-brand/40 bg-q-brand/[0.05] p-8">
+            <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }} className="rounded-3xl border border-q-brand/40 bg-white p-8">
               <p className="text-lg font-black text-q-ink">With EOS</p>
               <p className="mt-1 text-sm text-q-gray-500">One right-sized VM node</p>
               <div className="mt-6 flex flex-col gap-2">
@@ -290,7 +302,7 @@ export function EosEngine() {
                     <span className={`shrink-0 text-right text-sm font-bold ${row.accent ? "text-q-brand-dark" : "text-q-gray-700"}`}>{brand(row.tag)}</span>
                   </div>
                 ))}
-                <div className="rounded-xl border border-q-brand/45 bg-q-brand/[0.08] px-4 py-4 text-[15px] leading-relaxed text-q-ink">
+                <div className="rounded-xl border border-q-brand/45 bg-white px-4 py-4 text-[15px] leading-relaxed text-q-ink">
                   Insulate your organisation from rising compute costs, memory shortages and environmental and geopolitical impact.
                 </div>
               </div>
@@ -317,12 +329,12 @@ export function EosEngine() {
               >
                 <p className="text-sm font-black text-q-brand-deep">{brand(item.n)}</p>
                 <h3 className="mt-4 text-lg font-black tracking-tight text-q-ink">{brand(item.t)}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-q-gray-600">{brand(item.d)}</p>
+                <p className="mt-3 text-sm leading-relaxed text-q-gray-600">{nb(item.d)}</p>
               </motion.div>
             ))}
           </div>
 
-          <p className="mx-auto mt-16 max-w-5xl text-center text-xs leading-relaxed text-q-gray-500">{brand(basis)}</p>
+          <p className="mx-auto mt-16 max-w-5xl text-center text-xs leading-relaxed text-q-gray-500">{nb(basis)}</p>
         </div>
       </section>
 

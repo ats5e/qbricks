@@ -16,40 +16,47 @@ export const metadata = pageMeta({
 });
 
 // One card per platform page under /resources/qbricks-*.
+// logoCls sets each logo by optical size, as on the homepage logo row (wide marks shorter, compact marks taller).
 const platformPages = [
   {
     partner: "Databricks",
     logo: "/assets/partners/Databricks-dark.png",
+    logoCls: "h-7",
     href: "/resources/qbricks-databricks",
     text: "Governed data products delivered into Databricks and registered in Unity Catalog.",
   },
   {
     partner: "Microsoft Fabric",
     logo: "/assets/partners/Fabric-dark.png",
+    logoCls: "h-10",
     href: "/resources/qbricks-fabric",
     text: "Governed data products landed in OneLake as Delta tables, ready for Power BI.",
   },
   {
     partner: "Snowflake",
     logo: "/assets/partners/Snowflake.png",
+    logoCls: "h-9",
     href: "/resources/qbricks-snowflake",
     text: "Governed data products delivered to Snowflake as open Iceberg tables.",
   },
   {
     partner: "Quantexa",
     logo: "/assets/partners/Quantexa-dark.png",
+    logoCls: "h-7",
     href: "/resources/qbricks-quantexa",
     text: "Data products mapped field by field to the Quantexa data model.",
   },
   {
     partner: "Cloudera",
     logo: "/assets/partners/Cloudera_logo.webp",
+    logoCls: "h-[1.375rem]",
     href: "/resources/qbricks-cloudera",
     text: "Governed data products delivered to your Cloudera platform.",
   },
   {
     partner: "Alteryx",
     logo: "/assets/partners/Alteryx.png",
+    logoCls: "h-9",
     href: "/resources/qbricks-alteryx",
     text: "Governed data landed in the stores your Alteryx workflows already read.",
   },
@@ -181,6 +188,9 @@ export default function ResourcesPage() {
   const rest = whitepapers.filter((paper) => paper !== featured);
   const papers = [...rest.filter((paper) => paper.slug !== "realtime-regulation"), ...rest.filter((paper) => paper.slug === "realtime-regulation")];
 
+  // At three columns, 3n+1 cards put four two-up (2 + 2, then threes) and 3n+2 cards put two two-up.
+  const twoUp = ["", "xl:[&>*:nth-child(-n+4)]:col-span-3", "xl:[&>*:nth-child(-n+2)]:col-span-3"][papers.length % 3];
+
   return (
     <main className="min-h-screen bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
@@ -236,8 +246,8 @@ export default function ResourcesPage() {
               </span>
             </div>
           </Link>
-          {/* Half-width columns so an odd last card sits centred instead of stranded on the left */}
-          <div className="grid gap-6 md:grid-cols-4 md:[&>*]:col-span-2 md:max-xl:[&>*:last-child:nth-child(odd)]:col-start-2 xl:grid-cols-6 xl:[&>*:last-child:nth-child(3n+1)]:col-start-3 xl:[&>*:nth-last-child(2):nth-child(3n+1)]:col-start-2">
+          {/* Two columns from md (an odd last card sits centred). Three from xl: when the count does not divide by three, the first cards go two-up so no row ends with a stranded card. */}
+          <div className={`grid gap-6 md:grid-cols-4 md:[&>*]:col-span-2 md:max-xl:[&>*:last-child:nth-child(odd)]:col-start-2 xl:grid-cols-6 ${twoUp}`}>
             {papers.map((paper) => (
               <StoryCard key={paper.slug} href={`/resources/whitepapers/${paper.slug}`} image={whitepaperImage(paper.slug)} kicker={paper.category} title={paper.title} cta="Read and download" />
             ))}
@@ -301,10 +311,10 @@ export default function ResourcesPage() {
             {platformPages.map((item) => (
               <Link key={item.partner} href={item.href} className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_70px_rgba(0,0,0,0.08)]">
                 <div className="flex h-32 items-center justify-center border-b border-black/[0.06] bg-q-panel">
-                  <Image src={item.logo} alt={item.partner} width={320} height={40} className="h-8 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
+                  <Image src={item.logo} alt={item.partner} width={320} height={40} className={`w-auto max-w-[75%] object-contain transition-transform duration-500 group-hover:scale-105 ${item.logoCls}`} />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-lg font-black leading-snug text-q-ink">
+                  <h3 className="text-lg font-black leading-snug text-q-ink sm:max-xl:min-h-[2.75em]">
                     <QBricksText /> works with {item.partner}
                   </h3>
                   <p className="mt-2.5 flex-1 text-[15px] leading-relaxed text-q-gray-600">{item.text}</p>
