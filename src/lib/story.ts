@@ -15,9 +15,12 @@ export const CLOSING = {
 
 /** What QBricks is, for metadata and structured data (plain text, no word mark). */
 export const ONE_LINE =
-  "QBricks is a streaming data management platform. It turns the data in your systems of record into governed data products, ready for your AI teams in hours, not months, on far less compute.";
+  "QBricks significantly reduces the cost of compute. It is a streaming data management platform that gets the data in your systems of record ready for AI on one machine in place of a cluster, at a capped, fixed compute cost.";
 
-export const WORKS_WITH = "Works with Databricks, Microsoft Fabric, Snowflake or your own database.";
+/** The headline, the same in the hero, tab title and share card. */
+export const HEADLINE = "Significantly reduce your compute costs";
+
+export const WORKS_WITH = "Works with Microsoft Fabric, Snowflake or your own database.";
 
 /** How it works: four steps, named the same way on every page. */
 export const STEPS = [

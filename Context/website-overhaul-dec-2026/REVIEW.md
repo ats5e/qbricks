@@ -188,3 +188,15 @@ About 60 agent runs across discovery (11), strategy review (5), build (6), revie
 5. **The fixes after the second rendered capture** (a few sentences and the secondary button on four closing blocks) were checked by build and link check, not by a third full screenshot sweep.
 6. **White paper article text** still contains five en dashes and the word "stuck" in one title. Out of scope with the PDFs.
 7. **Preview config.** A hook stops this session editing `.claude/launch.json` in the main checkout, so no preview entry was added for the worktree. To run it: `cd ../qbricks-next-site-overhaul && npm run dev`.
+
+## 9. Changes after David's meeting, 7 December 2026
+
+Detail is in `STRATEGY.md` section 11.
+
+- **Databricks off the site.** Removed: homepage logo, `/resources/qbricks-databricks` (301 to `/integrations` in both redirect files, out of the sitemap), the platform cards on `/integrations` and `/resources`, the named platform lists in page copy and metadata, and the pill in the EOS ingest graphic. Left as asked: white paper and insight articles, including the white paper card on the resources hub whose title names Databricks.
+- **Compute leads.** Headline back to "Significantly reduce your compute costs." Homepage, tab title, share card, footer line and the top of `/product`, `/solutions`, `/integrations`, `/about` and the resources questions now lead with capped, fixed compute, then speed as an aim.
+- **Simpler first landing.** Homepage cut to hero, the cost in three points, how it works, nothing to rip out, use cases, Infinium and the closing offer. The four-figure EOS block and the two lists moved off the homepage.
+- **Imagery and motion.** Two brand images on the homepage and a gentle fade as sections scroll in.
+- **Cold read, two fresh readers on the new homepage.** CEO: "Something that prepares our data for AI on one computer instead of many, so the processing bill is smaller and fixed." First screen 3 of 5, whole page 3.5, "short and easy to skim". CFO: first screen 3.5, whole page 3. After their reads the 85% estimate moved onto the first screen, the nine-machine test figure came off the homepage, and the gain share card now says the fee is separate from the capped compute cost.
+- **What the CFO still cannot work out:** the gain share percentage, who measures the saving and against what, and whether the $31 a day is paid to the cloud provider. None of this is in any source. Needed from David before the model can be stated more firmly.
+- **Checks:** tsc pass, lint 0 errors, static export pass with `.htaccess`, 1,403 internal links with none broken. Screens checked by eye on desktop and phone for the homepage only; the full four-width screenshot sweep was not rerun.

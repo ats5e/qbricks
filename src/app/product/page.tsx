@@ -10,7 +10,7 @@ import { CTA, STEPS, WORKS_WITH } from "@/lib/story";
 export const metadata = pageMeta({
   title: "How it works",
   description:
-    "How QBricks works, in four steps: connect to your systems of record, check every record against agreed rules, build the pipelines automatically and deliver governed data products for AI.",
+    "How QBricks gets your data ready for AI at a lower, capped and fixed compute cost, in four steps: connect to your core systems, check every record, build the pipelines automatically and deliver the data.",
   path: "/product",
 });
 
@@ -75,7 +75,7 @@ const depth = [
     points: [
       {
         title: "Into your data platform",
-        text: "As tables in open formats (Delta and Iceberg), so they stay portable, in Databricks, Microsoft Fabric or Snowflake. They are registered in your governance catalogue, the place your organisation lists and controls its data, such as Unity Catalog on Databricks.",
+        text: "As tables in open formats (Delta and Iceberg), so they stay portable, in Microsoft Fabric or Snowflake. They are registered in your governance catalogue, the place your organisation lists and controls its data.",
       },
       {
         title: "Into your own database",
@@ -124,11 +124,16 @@ export default function ProductPage() {
             How <QBricksText /> works.
           </h1>
           <p className="mx-auto mt-8 max-w-3xl text-xl leading-relaxed text-q-gray-700 [text-wrap:balance] md:text-2xl">
-            <QBricksText /> is a streaming data management platform. It turns the data in your systems of record into governed data products for AI, in hours, not months, on far less compute.
+            <QBricksText /> gets the data in your core systems, such as core banking and payments, ready for AI. It does the work on one machine in place of a cluster, which keeps the cost of compute, the processing power you pay for, capped, fixed and far lower. Our aim: data ready in hours, not months.
           </p>
           <Link href={CTA.href} className="btn-primary group mt-10">
             {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </Link>
+          <p className="mt-6">
+            <Link href="/eos" className={textLink}>
+              See the test results <ArrowRight className="h-4 w-4" />
+            </Link>
+          </p>
         </div>
       </section>
 

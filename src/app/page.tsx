@@ -6,78 +6,36 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { InfiniumLockup } from "@/components/ui/InfiniumLockup";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
+import { Reveal } from "@/components/ui/Reveal";
 import { pageMeta } from "@/lib/seo";
 import { ONE_LINE } from "@/lib/story";
 
 export const metadata = pageMeta({
-  title: "QBricks | Accelerate AI adoption with streaming data",
+  title: "QBricks | Significantly reduce your compute costs",
   description: ONE_LINE,
   path: "/",
   absolute: true,
 });
 
-// The one-pager's own benefit headings (collateral/qbricks-one-pager.html, 3 Nov 2026).
-const pillars = [
+// Compute is the lead (David, 7 Dec 2026): capped, fixed compute with a gain share.
+// Every figure is as on /eos (src/components/interactive/EosEngine.tsx) and keeps its basis beside it.
+const costPoints = [
   {
-    title: "AI projects that keep moving",
-    text: "Your data science teams test and iterate on governed data in hours, not months of waiting on pipelines. Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines. QBricks builds the ETL layer, the pipelines that move and shape your data, for you.",
+    title: "Far less compute",
+    text: "We estimate up to 85% less compute on each job you move to QBricks. That is our estimate, and yours to test on your own data.",
   },
   {
-    title: "A compute bill you can forecast",
-    text: "The same pipeline work runs on one machine in place of a cluster. We estimate up to 85% less compute, the processing power you pay for, on each job you move to EOS. The compute bill for that pipeline work becomes one committed line item. These figures are compute only: the QBricks fee is separate.",
+    title: "Capped and fixed",
+    text: "The work runs on one machine in place of a cluster of many, at about $31 a day in compute. The compute bill for that work becomes one committed line item, not a bill that grows with every run.",
+  },
+  {
+    title: "A gain share",
+    text: "The compute cost is the part that is capped and fixed. Our own fee is separate: a gain share, which is a share of what you save. The figures on this site are compute only, before that share.",
     link: { label: "Open the calculator", href: "/resources/cost-calculator" },
   },
-  {
-    title: "Governed from the start",
-    text: "Governed means every record is checked and every decision is recorded. Each data product carries its rules (the data contract), its quality score and its history (lineage), so models and agents work on approved data, and Risk, Compliance and Internal Audit can see what happened to it.",
-  },
-];
-
-// EOS figures exactly as on /eos (src/components/interactive/EosEngine.tsx); each keeps its basis beside it.
-const eosFigures = [
-  {
-    value: "50.6",
-    unit: "s",
-    label: "to take in 1 TB of raw CSV data, at €0.48 of compute",
-    basis: "Single run on nine cloud machines, 29 Sept 2026. 12.08 TB in total.",
-  },
-  {
-    value: "14.5",
-    unit: "s",
-    label: "to build complex data sets across 866M records",
-    basis: "22 queries derived from TPC-H, on one machine (32 vCPU, 64 GiB).",
-  },
-  {
-    value: "266.7",
-    unit: "s",
-    label: "to run 99 queries across 1 TB of data",
-    basis: "Queries derived from TPC-DS, with table statistics. Best of two runs.",
-  },
-  {
-    prefix: "up to",
-    value: "85",
-    unit: "%",
-    label: "less compute per job moved to EOS",
-    basis: "Our estimate, yours to test.",
-  },
-];
-
-// Division of labour as on the platform pages (src/app/resources/qbricks-databricks/page.tsx).
-const takesOn = [
-  "Connecting to your systems of record",
-  "Checking every record against its data contract",
-  "Building the pipelines and the data products",
-  "Running that work on low-cost compute",
-];
-const stays = [
-  "Hosting and cataloguing your data",
-  "BI and analytics",
-  "Large-scale engineering and streaming",
-  "Machine learning and generative AI",
 ];
 
 const logos = [
-  { name: "Databricks", src: "/assets/partners/Databricks-dark.png", cls: "h-6 max-w-[8rem]" },
   { name: "Microsoft Fabric", src: "/assets/partners/Fabric-dark.png", cls: "h-8 max-w-[9.5rem]" },
   { name: "Snowflake", src: "/assets/partners/Snowflake.png", cls: "h-7 max-w-[8rem]" },
   { name: "Cloudera", src: "/assets/partners/Cloudera_logo.webp", cls: "h-5 max-w-[8rem]" },
@@ -103,21 +61,63 @@ export default function Home() {
     <main className="min-h-screen bg-white selection:bg-q-brand/30 selection:text-q-ink">
       <Hero />
 
+      {/* The cost: the lead message, in three plain points */}
+      <section id="cost" className="section-y-sm border-t border-black/5 bg-white">
+        <div className="container-x">
+          <p className="eyebrow mb-3">The cost</p>
+          <h2 className="h-section max-w-3xl">A compute bill you can forecast.</h2>
+          <Reveal className="relative mt-10 aspect-[21/9] max-h-[440px] w-full overflow-hidden rounded-3xl border border-black/[0.06] bg-white">
+            <Image
+              src="/assets/brand/eos-bar.webp"
+              alt="Many small red glass cubes gathering into one large block"
+              fill
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              className="object-cover object-center"
+            />
+          </Reveal>
+          <div className="mt-8 grid gap-5 lg:grid-cols-3">
+            {costPoints.map((point, i) => (
+              <Reveal key={point.title} delay={i * 0.08} className="flex">
+              <article className="premium-card flex w-full flex-col p-7 md:p-8">
+                <h3 className="text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">{point.title}</h3>
+                <p className="mt-4 leading-relaxed text-q-gray-700">{brand(point.text)}</p>
+                {point.link && (
+                  <p className="mt-auto pt-6">
+                    <Link href={point.link.href} className={textLink}>
+                      {point.link.label} <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </p>
+                )}
+              </article>
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-2xl text-sm leading-relaxed text-q-gray-600">
+              These figures come from our own estimates and tests. They are not independently audited, so test them on your own data.
+            </p>
+            <Link href="/eos" className={`${textLink} shrink-0`}>
+              See the test results <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* How it works: what actually happens */}
       <section id="how-it-works" className="section-y-sm border-t border-black/5 bg-white">
         <div className="container-x">
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
               <p className="eyebrow mb-3">How it works</p>
-              <h2 className="h-section">From your systems of record to your AI teams, in four steps.</h2>
+              <h2 className="h-section">From your core systems to your AI teams, in four steps.</h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              In most organisations the right data takes months to reach the people building models. Data scientists wait for pipelines to be built by hand, find what is missing, and wait again. <QBricksText /> removes the wait.
+              <QBricksText /> takes the data in your core systems, checks it, and delivers it ready to use. Every record is checked and every decision is recorded, so Risk, Compliance and Internal Audit can see what happened to it.
             </p>
           </div>
-          <div className="mt-12">
+          <Reveal className="mt-12">
             <HowItWorks />
-          </div>
+          </Reveal>
           <p className="mt-8">
             <Link href="/product" className={textLink}>
               See each step in detail <ArrowRight className="h-4 w-4" />
@@ -126,117 +126,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What you get */}
-      <section id="what-you-get" className="section-y-sm border-t border-black/5 bg-white">
-        <div className="container-x">
-          <p className="eyebrow mb-3">What you get</p>
-          <h2 className="h-section max-w-3xl">The right data, fast, at lower cost.</h2>
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
-            {pillars.map((pillar) => (
-              <article key={pillar.title} className="premium-card flex flex-col p-7 md:p-8">
-                <h3 className="text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">{pillar.title}</h3>
-                <p className="mt-4 leading-relaxed text-q-gray-700">{brand(pillar.text)}</p>
-                {pillar.link && (
-                  <p className="mt-auto pt-6">
-                    <Link href={pillar.link.href} className={textLink}>
-                      {pillar.link.label} <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </p>
-                )}
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* EOS: how sure is that */}
-      <section id="eos" className="section-y-sm border-t border-black/5 bg-white">
+      {/* Nothing to rip out */}
+      <section id="works-with" className="section-y-sm border-t border-black/5 bg-white">
         <div className="container-x">
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
-              <p className="eyebrow mb-3">The engine</p>
-              <h2 className="h-section">
-                EOS, the engine inside <QBricksText />.
-              </h2>
-            </div>
-            <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              EOS does the work: it takes the data in, builds the pipelines and runs the queries. Three of these figures come from our own test runs, each with the conditions it was measured under. The fourth is our estimate.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[auto_auto_auto]">
-            {eosFigures.map((figure) => (
-              <div
-                key={figure.label}
-                className="premium-card grid gap-y-3 p-6 lg:gap-0 lg:[grid-row:span_3] lg:[grid-template-rows:subgrid]"
-              >
-                <p className="flex items-baseline gap-2 text-[2.6rem] font-black leading-none tracking-tight text-q-ink">
-                  {figure.prefix && <span className="text-base font-bold tracking-normal text-q-gray-600">{figure.prefix}</span>}
-                  <span>
-                    {figure.value}
-                    <span className="text-q-brand-ember">{figure.unit}</span>
-                  </span>
-                </p>
-                <p className="font-bold leading-snug text-q-ink lg:pt-4">{figure.label}</p>
-                <p className="text-sm leading-relaxed text-q-gray-600 lg:pt-3">{figure.basis}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-2xl text-sm leading-relaxed text-q-gray-600">
-              These are our own batch tests of engine speed. They do not measure delivery time at a client: &ldquo;in hours, not months&rdquo; is our stated aim, not a measured result. Not independently audited, and not comparable to published TPC results. Figures are compute only. Cost savings are subject to the <QBricksText /> gain share and are not shown here.
-            </p>
-            <Link href="/eos#benchmarks" className={`${textLink} shrink-0`}>
-              Read the benchmarks <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Nothing to rip out: does it replace what I run, and where does it run */}
-      <section id="works-with" className="section-y-sm border-t border-black/5 bg-white">
-        <div className="container-x">
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <div>
               <p className="eyebrow mb-3">Works with what you run</p>
               <h2 className="h-section">Nothing to rip out.</h2>
-              <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                <QBricksText /> works with Databricks, Microsoft Fabric, Snowflake or your own database. The pipeline work you choose moves to EOS, and everything else stays where it is. The engine runs as a container inside your environment, and data never leaves your tenancy.
+            </div>
+            <div className="lg:pt-8">
+              <p className="text-lg leading-relaxed text-q-gray-700">
+                <QBricksText /> runs alongside the data platform you already have, inside your own environment. Your data does not leave it. You choose which work to move, and everything else stays where it is.
               </p>
               <p className="mt-6">
                 <Link href="/integrations" className={textLink}>
-                  See how it fits each platform <ArrowRight className="h-4 w-4" />
+                  See how it fits your platform <ArrowRight className="h-4 w-4" />
                 </Link>
               </p>
             </div>
-            <div className="grid gap-8 sm:grid-cols-2 lg:pt-10">
-              <div>
-                <h3 className="border-b border-black/10 pb-3 font-black text-q-ink">
-                  <QBricksText /> takes on
-                </h3>
-                <ul className="divide-y divide-black/[0.08]">
-                  {takesOn.map((item) => (
-                    <li key={item} className="py-3 leading-snug text-q-gray-700">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="border-b border-black/10 pb-3 font-black text-q-ink">Your platform keeps</h3>
-                <ul className="divide-y divide-black/[0.08]">
-                  {stays.map((item) => (
-                    <li key={item} className="py-3 leading-snug text-q-gray-700">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
           </div>
 
-          <p className="mt-14 text-center text-sm text-q-gray-600">
+          <Reveal className="relative mt-12 aspect-[21/7] min-h-[150px] w-full overflow-hidden">
+            <Image
+              src="/assets/brand/hero-integrations.webp"
+              alt="A row of red glass bricks joining a clear glass wall to a red one"
+              fill
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              className="object-cover object-bottom"
+            />
+          </Reveal>
+
+          <p className="mt-10 text-center text-sm text-q-gray-600">
             Platforms and tools <QBricksText /> works with.
           </p>
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-6 lg:flex-nowrap lg:justify-between lg:gap-x-6">
@@ -257,7 +177,7 @@ export default function Home() {
               <p className="eyebrow mb-3">Use cases</p>
               <h2 className="h-section">What banks can use it for.</h2>
               <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                The same four steps, pointed at the data behind the work a bank has to get right. The aim in each case is listed here.
+                The same four steps, pointed at the work a bank has to get right. The aim in each case is listed here.
               </p>
               <p className="mt-6">
                 <Link href="/solutions" className={textLink}>
@@ -265,6 +185,7 @@ export default function Home() {
                 </Link>
               </p>
             </div>
+            <Reveal>
             <ul className="divide-y divide-black/10 border-y border-black/10 lg:mt-1">
               {useCases.map((uc) => (
                 <li key={uc.id}>
@@ -279,6 +200,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            </Reveal>
           </div>
         </div>
       </section>

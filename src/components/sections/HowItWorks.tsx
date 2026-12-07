@@ -37,7 +37,7 @@ export function HowItWorks() {
       {/* In */}
       <div className="flex flex-col justify-center rounded-3xl border border-black/10 bg-white p-6">
         <p className="text-sm font-semibold text-q-gray-500">In</p>
-        <p className="mt-2 text-lg font-black leading-snug tracking-tight text-q-ink">Your systems of record</p>
+        <p className="mt-2 text-lg font-black leading-snug tracking-tight text-q-ink">Your core systems</p>
         <p className="mt-2 text-sm leading-relaxed text-q-gray-600">Core banking, payments, cards, CRM.</p>
       </div>
 

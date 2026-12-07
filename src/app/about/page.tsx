@@ -11,7 +11,7 @@ import { CTA } from "@/lib/story";
 export const metadata = pageMeta({
   title: "About",
   description:
-    "QBricks is a streaming data management platform, developed and owned by Infinium Consulting B.V., based in Amsterdam.",
+    "QBricks gets bank data ready for AI at a lower, capped and fixed compute cost. It is developed and owned by Infinium Consulting B.V., based in Amsterdam.",
   path: "/about",
 });
 
@@ -35,7 +35,7 @@ export default function AboutPage() {
             Who is behind <QBricksText />.
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-xl leading-relaxed text-q-gray-700">
-            <QBricksText /> is a streaming data management platform. It takes the data in your core systems, such as core banking and payments, checks it, and delivers it to your AI teams as governed data products.
+            <QBricksText /> gets the data in your core systems, such as core banking and payments, ready for AI. It keeps the cost of compute, the processing power you pay for, capped, fixed and far lower. It is developed and owned by Infinium, based in Amsterdam.
           </p>
           <div className="mt-9 flex justify-center">
             <Link href={CTA.href} className="btn-primary group">
@@ -55,11 +55,11 @@ export default function AboutPage() {
             </div>
             <div className="lg:pt-8">
               <p className="text-lg leading-relaxed text-q-gray-700">
-                In most organisations the right data takes months to reach the people building models. Data scientists wait for pipelines to be built by hand, find what is missing, and wait again. We built <QBricksText /> to remove that wait: governed data, ready in hours, not months of waiting on pipelines, on far less compute. Today we focus on banks and financial institutions.
+                In most organisations the right data takes months to reach the people building models. Data scientists wait for pipelines to be built by hand, find what is missing, and wait again. We built <QBricksText /> to change that. It does the work on one machine in place of a cluster, so the compute cost is capped, fixed and far lower. Our aim is checked, approved data, ready in hours, not months of waiting on pipelines. Today we focus on banks and financial institutions.
               </p>
               <p className="mt-6">
-                <Link href="/solutions" className={textLink}>
-                  See the use cases <ArrowRight className="h-4 w-4" />
+                <Link href="/product" className={textLink}>
+                  See how it works <ArrowRight className="h-4 w-4" />
                 </Link>
               </p>
             </div>

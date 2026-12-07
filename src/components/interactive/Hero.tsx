@@ -52,15 +52,15 @@ export function Hero() {
           {/* CSS entrance, so the headline paints before hydration (faster LCP on phones). */}
           <div className="hero-in">
             <h1 className="h-display">
-              Accelerate AI adoption with <span className="text-q-brand-ember">streaming data.</span>
+              Significantly reduce your <span className="text-q-brand-ember">compute costs.</span>
             </h1>
 
             <p className="mt-7 max-w-xl text-xl leading-relaxed text-q-gray-700">
-              <QBricksText /> is a streaming data management platform. It takes the data in your core systems, such as core banking and payments, checks it, and delivers it to your AI teams as governed data products, in hours, not months, on far less compute.
+              Compute is the processing power you pay for every time data is moved, checked or queried. <QBricksText /> gets your data ready for AI on one machine in place of a cluster of many, so that cost is capped, fixed and far lower.
             </p>
 
             <p className="mt-4 max-w-xl text-base leading-relaxed text-q-gray-600">
-              For banks and financial institutions. It runs alongside Databricks, Microsoft Fabric, Snowflake or your own database. Nothing to rip out.
+              For banks and financial institutions. It runs alongside the data platform you already have. Nothing to rip out.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 whitespace-nowrap sm:flex-row sm:flex-wrap">
@@ -74,7 +74,7 @@ export function Hero() {
             </div>
 
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-q-gray-600">
-              Or test it on your own data: give us one real data job and we will show you the compute bill before and after.
+              We estimate up to 85% less compute on each job you move. Test it on your own data: give us one real data job and we will show you the compute bill before and after.
             </p>
           </div>
 

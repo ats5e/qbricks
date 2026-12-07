@@ -1,0 +1,155 @@
+[Browser tab title] QBricks | Significantly reduce your compute costs
+[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+===== FIRST SCREEN =====
+
+# Significantly reduce your compute costs.
+
+Compute is the processing power you pay for every time data is moved, checked or queried. QBricks gets your data ready for AI on one machine in place of a cluster, so that cost is capped, fixed and far lower.
+
+For banks and financial institutions. It runs alongside the data platform you already have. Nothing to rip out.
+
+[button] Request a demo [button] See how it works 
+
+Test it on your own data: give us one real data job and we will show you the compute bill before and after.
+
+[Picture: a large letter Q built from red glass bricks]
+
+===== END OF FIRST SCREEN =====
+
+----- section cost -----
+
+The cost
+
+## A compute bill you can forecast.
+
+[Image: Many small red glass cubes gathering into one large block]
+
+### Far less compute
+
+We estimate up to 85% less compute on each job you move to QBricks. That is our estimate, and yours to test on your own data.
+
+### Capped and fixed
+
+The work runs on one machine in place of a cluster, at about $31 a day. The compute bill for that work becomes one committed line item, not a bill that grows with every run.
+
+### A gain share
+
+QBricks is paid through a gain share: a share of what you save. The figures on this site are compute only and are shown before that share.
+
+Open the calculator 
+
+In our own test run, taking in 1 TB of raw data used €0.48 of compute (a single run on nine cloud machines, 29 Sept 2026). Our own tests, not independently audited.
+See the test results 
+
+----- section how-it-works -----
+
+How it works
+
+## From your core systems to your AI teams, in four steps.
+
+QBricks takes the data in your core systems, checks it, and delivers it ready to use. Every record is checked and every decision is recorded, so Risk, Compliance and Internal Audit can see what happened to it.
+
+In
+
+Your systems of record
+
+Core banking, payments, cards, CRM.
+
+QBricks
+
+Runs on EOS, the engine inside
+
+1
+
+### Connect
+
+QBricks connects to your systems of record, such as core banking and payments, and streams changes as they land.
+
+2
+
+### Check
+
+Every record is checked against rules you agreed in advance. Anything that fails is stopped and shown to a person.
+
+3
+
+### Build
+
+QBricks builds the pipelines automatically from those rules, not by hand, and produces data products: clean, approved data sets.
+
+4
+
+### Deliver
+
+The data arrives where your teams already work, ready for models, agents and reports.
+
+Your data platform
+
+Your data scientists
+
+Your models and agents
+
+See each step in detail 
+
+----- section works-with -----
+
+Works with what you run
+
+## Nothing to rip out.
+
+QBricks runs alongside the data platform you already have, inside your own environment. Your data does not leave it. You choose which work to move, and everything else stays where it is.
+
+See how it fits your platform 
+
+[Image: A row of red glass bricks joining a clear glass wall to a red one]
+
+Platforms and tools QBricks works with.
+
+[Image: Microsoft Fabric]
+
+[Image: Snowflake]
+
+[Image: Cloudera]
+
+[Image: Oracle]
+
+[Image: Alteryx]
+
+[Image: Quantexa]
+
+----- section use-cases -----
+
+Use cases
+
+## What banks can use it for.
+
+The same four steps, pointed at the work a bank has to get right. The aim in each case is listed here.
+
+See the use cases 
+
+Perpetual KYC and AMLRReviews triggered by risk, not the calendar, on current, traceable data. 
+
+AMLFewer false positives, defensible investigations and lower cost. 
+
+KYCFaster onboarding, a reliable single view and a clean audit trail. 
+
+Fraud and financial crimeStronger detection, fewer false positives and a clear audit trail. 
+
+Master dataCustomer intelligence and cross-sell built on a single view you can trust. 
+
+Credit riskDefensible risk models and reporting, with the audit trail built in. 
+
+----- section -----
+
+Infinium
+QBricks is developed and owned by Infinium Consulting B.V., based in Amsterdam. Infinium delivers the data, AI and transformation programmes that QBricks was built to accelerate.
+
+About us 
+
+----- section demo -----
+
+## Test it on your own data.
+
+Give us one real data job. We will run it and show you the compute bill before and after.
+
+[button] Request a demo [button] See how it works

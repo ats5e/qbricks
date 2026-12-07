@@ -14,8 +14,8 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const siteTitle = "QBricks | Accelerate AI adoption with streaming data";
-const shareTitle = "QBricks: accelerate AI adoption with streaming data";
+const siteTitle = "QBricks | Significantly reduce your compute costs";
+const shareTitle = "QBricks: significantly reduce your compute costs";
 const shareDescription = "Governed data products for AI in hours, not months, on far less compute.";
 
 export const metadata: Metadata = {

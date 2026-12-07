@@ -9,7 +9,7 @@ import { CTA, SECONDARY_CTA } from "@/lib/story";
 export const metadata = pageMeta({
   title: "Use cases",
   description:
-    "What banks can use QBricks for: perpetual KYC and AMLR, AML, KYC, fraud and financial crime, master data and credit risk, with sample data products for five areas of banking.",
+    "What banks can use QBricks for, at a lower, capped and fixed compute cost: perpetual KYC and AMLR, AML, KYC, fraud and financial crime, master data and credit risk.",
   path: "/solutions",
 });
 
@@ -25,10 +25,7 @@ export default function UseCasesPage() {
             What banks can use <QBricksText /> for.
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-xl leading-relaxed text-q-gray-700">
-            <QBricksText /> is a streaming data management platform. It turns the data in your systems of record, such as core banking and payments, into data products for your AI teams, in hours, not months of waiting on pipelines. Below is the work a bank can point it at.
-          </p>
-          <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-q-gray-600">
-            Three terms recur on this page. A data product is a clean, approved data set that carries its rules, quality score and history. A data contract is the rules for that data, agreed in advance and written down. Lineage is a record of where each figure came from.
+            <QBricksText /> gets the data in your core systems, such as core banking and payments, ready for your AI teams. It keeps the cost of compute, the processing power you pay for, capped, fixed and far lower. Below is the work a bank can point it at.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link href={CTA.href} className="btn-primary group">

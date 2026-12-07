@@ -7,16 +7,16 @@ import { pageMeta } from "@/lib/seo";
 import { CTA, SECONDARY_CTA } from "@/lib/story";
 
 export const metadata = pageMeta({
-  title: "Works with Databricks, Microsoft Fabric and Snowflake",
+  title: "Works with Microsoft Fabric and Snowflake",
   description:
-    "Nothing to rip out. QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database. It runs alongside your platform, inside your own environment. See who does what.",
+    "Nothing to rip out. QBricks runs alongside Microsoft Fabric, Snowflake or your own database. The work you move runs on one machine in place of a cluster, at a capped, fixed cost.",
   path: "/integrations",
 });
 
 // Division of labour as on the homepage, sourced from the platform pages
-// (src/app/resources/qbricks-databricks/page.tsx). Each platform page keeps its own list.
+// (the platform pages under src/app/resources). Each platform page keeps its own list.
 const takesOn = [
-  "Connecting to your systems of record",
+  "Connecting to your core systems",
   "Checking every record against its data contract",
   "Building the pipelines and the data products",
   "Running that work on low-cost compute",
@@ -30,13 +30,6 @@ const stays = [
 
 // One sentence each on how the data is handed over, from that platform's own page.
 const platforms = [
-  {
-    name: "Databricks",
-    href: "/resources/qbricks-databricks",
-    logo: "/assets/partners/Databricks-dark.png",
-    logoClass: "h-7 max-w-[10rem]",
-    text: "Data products arrive as Delta and Iceberg tables, registered in Unity Catalog, the Databricks governance catalogue.",
-  },
   {
     name: "Microsoft Fabric",
     href: "/resources/qbricks-fabric",
@@ -89,7 +82,7 @@ export default function IntegrationsPage() {
           <p className="eyebrow mb-6">Integrations</p>
           <h1 className="h-display mx-auto max-w-5xl">Nothing to rip out.</h1>
           <p className="mx-auto mt-8 max-w-3xl text-xl leading-relaxed text-q-gray-700 md:text-2xl">
-            <QBricksText /> works with Databricks, Microsoft Fabric, Snowflake or your own database. It runs alongside your platform, inside your own environment, and your platform keeps doing what it does today.
+            <QBricksText /> runs alongside Microsoft Fabric, Snowflake or your own database. Your platform keeps doing what it does today. The work you move to <QBricksText /> runs on one machine in place of a cluster, at a capped, fixed cost.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link href={CTA.href} className="btn-primary group">
@@ -112,10 +105,10 @@ export default function IntegrationsPage() {
                 What <QBricksText /> takes on, and what stays where it is.
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                You choose which pipeline work moves. It then runs on EOS, the engine inside <QBricksText />, on one machine in place of a cluster. Nothing else moves. The engine runs as a container inside your environment, and data never leaves your tenancy.
+                You choose which work moves: the jobs that move and check your data. It then runs on EOS, the engine inside <QBricksText />, on one machine in place of a cluster. Nothing else moves. The engine runs inside your own environment, and your data never leaves it.
               </p>
               <p className="mt-4 leading-relaxed text-q-gray-600">
-                We estimate up to 85% less compute for each job you move to EOS. That is our estimate, and yours to test.
+                We estimate up to 85% less compute, the processing power you pay for, for each job you move to EOS. That is our estimate, and yours to test.
               </p>
               <p className="mt-6">
                 <Link href="/eos#benchmarks" className={textLink}>
@@ -162,7 +155,7 @@ export default function IntegrationsPage() {
               </h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              <QBricksText /> delivers data products: clean, approved data sets that carry their rules, quality score and history. They arrive in open, portable formats, such as Delta and Iceberg. The cards below cover the three platforms named at the top of this page and your own database, plus Cloudera and two tools that read the data, Alteryx and Quantexa. Each platform and tool has its own page with the detail.
+              <QBricksText /> delivers data products: clean, approved data sets that carry their rules, quality score and history. They arrive in open, portable formats, such as Delta and Iceberg. The cards below cover the platforms named at the top of this page and your own database, plus Cloudera and two tools that read the data, Alteryx and Quantexa. Each platform and tool has its own page with the detail.
             </p>
           </div>
 

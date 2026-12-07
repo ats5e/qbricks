@@ -33,7 +33,7 @@ const cases: UseCase[] = [
     id: "kyc",
     label: "KYC",
     pain: "Customer data is fragmented across systems, so keeping KYC current is costly and prone to error.",
-    help: "QBricks brings customer data from each system of record together into data products, checked against the same agreed rules on the way in. Each one carries its history, so a reviewer can see where a customer's details came from.",
+    help: "QBricks brings customer data from each system of record together into data products: clean, approved data sets that carry their rules, quality score and history. They are checked against the same agreed rules on the way in. Each one carries its history, so a reviewer can see where a customer's details came from.",
     aim: "Faster onboarding, a reliable single view and a clean audit trail.",
   },
   {

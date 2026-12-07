@@ -281,3 +281,14 @@ Not adopted, with reasons:
 - Sceptic: say "new product, looking for first banks". No source says whether QBricks has customers, so the site says neither. The benchmark block says the tests are our own and unaudited.
 - Sceptic: replace "data product" and "data contract" in the top layer with "approved data sets" and "rules your owners sign off". Data products are David's stated focus; both terms are kept and explained in those plain words on first use.
 - Sceptic: give a typical saving range, not a ceiling. No source has one.
+
+## 11. David's changes after seeing the preview (7 December 2026)
+
+These override the sections above where they differ.
+
+1. **Compute is the key message.** The headline returns to "Significantly reduce your compute costs." The story under it is capped, fixed compute with a gain share: the work runs on one machine in place of a cluster, the compute bill for that work is one committed line item, and QBricks is paid through a share of what the customer saves. AI adoption, speed and governance are now supporting points, in that order.
+2. **Databricks is off the site.** Homepage logo, the `/resources/qbricks-databricks` page (301 to `/integrations`), platform cards, named platform lists and the pill in the EOS ingest graphic are removed. Article mentions in white papers and insights stay.
+3. **Simpler first landing.** The homepage is hero, the cost in three points, how it works, nothing to rip out, use cases, Infinium, closing. The four-figure EOS block and the "takes on / keeps" lists moved off the homepage: the figures live on `/eos`, one click away. First-screen copy explains compute in plain words.
+4. **Imagery and motion (Jack, 7 December).** The homepage carries two brand images (`eos-bar`, `hero-integrations`) and a gentle fade and rise as sections scroll into view, the same motion the EOS page already uses. This relaxes the earlier "no new scroll-triggered animation" rule for the homepage only.
+
+Still needed from David for this message: the terms of the gain share (percentage, what counts as the saving, whether a fixed fee also applies), and confirmation that "capped and fixed" may be stated as how QBricks is sold today rather than where it is heading.

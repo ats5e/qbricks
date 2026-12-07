@@ -19,13 +19,6 @@ export const metadata = pageMeta({
 // logoCls sets each logo by optical size, as on the homepage logo row (wide marks shorter, compact marks taller).
 const platformPages = [
   {
-    partner: "Databricks",
-    logo: "/assets/partners/Databricks-dark.png",
-    logoCls: "h-7",
-    href: "/resources/qbricks-databricks",
-    text: "Governed data products delivered into Databricks and registered in Unity Catalog.",
-  },
-  {
     partner: "Microsoft Fabric",
     logo: "/assets/partners/Fabric-dark.png",
     logoCls: "h-10",
@@ -69,7 +62,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     id: "what-is-qbricks",
     question: "What is QBricks?",
     answer: [
-      "QBricks is a streaming data management platform: it turns the data in your systems of record into governed data products for AI, in hours, not months, on far less compute.",
+      "QBricks is a streaming data management platform that significantly reduces the cost of compute, the processing power you pay for. It gets the data in your core systems ready for AI on one machine in place of a cluster, so that cost is capped and fixed. Our aim is data ready in hours, not months.",
       "It connects to your systems of record, such as core banking and payments, streams changes as they land, and checks every record against rules you agreed in advance. It then builds the pipelines automatically from those rules, not by hand, and delivers the data to the platform you already run.",
     ],
     link: { label: "See how it works", href: "/product" },
@@ -102,9 +95,9 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
   },
   {
     id: "does-it-replace-my-platform",
-    question: "Does it replace Databricks, Microsoft Fabric or Snowflake?",
+    question: "Does it replace Microsoft Fabric or Snowflake?",
     answer: [
-      "No. QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database.",
+      "No. QBricks works with Microsoft Fabric, Snowflake or your own database.",
       "QBricks takes on connecting to your systems of record, checking every record against its data contract, and building the pipelines and the data products on low-cost compute. Your platform keeps doing what it does today: hosting and cataloguing your data, serving BI and analytics, and running your machine learning and AI. The pipeline work you choose moves to EOS, and everything else stays where it is. Each platform page lists who does what.",
     ],
     link: { label: "See how it fits each platform", href: "/integrations" },
@@ -113,7 +106,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     id: "where-does-it-run",
     question: "Where does it run?",
     answer: [
-      "The engine runs as a container inside your environment, and data never leaves your tenancy. The container inherits the host platform's identity, encryption and access controls.",
+      "The engine runs inside your own environment, and your data never leaves it. The container inherits the host platform's identity, encryption and access controls.",
     ],
   },
   {

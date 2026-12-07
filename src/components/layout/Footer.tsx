@@ -62,7 +62,7 @@ export function Footer() {
               <Logo height={32} />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-q-gray-500">
-              The streaming data management platform that turns the data in your systems of record into governed data products for AI.
+              The streaming data management platform that gets your data ready for AI at a capped, fixed compute cost.
             </p>
             <a
               href="https://infinium-technology.com/"
