@@ -1,208 +1,116 @@
-Route /
-[Browser tab title] QBricks | Accelerate AI adoption with streaming data
-[Meta description] QBricks is a streaming data management platform. It turns the data in your systems of record into governed data products, ready for your AI teams in hours, not months, on far less compute.
-[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
-===== FIRST SCREEN =====
+TAB TITLE: QBricks | Significantly reduce your compute costs
+META DESCRIPTION (156 chars): QBricks significantly reduces compute costs for banks. It runs data pipelines on one machine, so the compute bill for the work you move is capped and fixed.
 
-# Accelerate AI adoption with streaming data.
-
-QBricks is a streaming data management platform. It takes the data in your core systems, such as core banking and payments, checks it, and delivers it to your AI teams as governed data products, in hours, not months, on far less compute.
-
-For banks and financial institutions. It runs alongside Databricks, Microsoft Fabric, Snowflake or your own database. Nothing to rip out.
-
-[button] Request a demo [button] See how it works 
-
-Or test it on your own data: give us one real data job and we will show you the compute bill before and after.
-
-[Picture: a large letter Q built from red glass bricks]
-
-===== END OF FIRST SCREEN =====
-
------ section how-it-works -----
-
+Skip to content [link→#main-content]
+[image: QBricks logo] [link→/]
+How it works [link→/product/]Cost [link→/resources/cost-calculator/]EOS [link→/eos/]Use cases [link→/solutions/]Resources [link→/resources/]About [link→/about/]
+Request a demo [link→/contact/]
+[button] 
+# Significantly reduce your compute costs.
+Every time your bank moves, checks or queries data, it pays for processing power. That is compute. QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many. The compute bill for the work you move to it is far lower, capped and fixed.
+Request a demo [link→/contact/]See how it works [link→/product/]
+We estimate up to 85% less compute on each job you move. It runs alongside the data platform you already have, so there is nothing to rip out.
+The cost
+## A compute bill you can forecast.
+On a cluster, the bill rises each time you add work. QBricks moves that work to one machine.
+[image: Many small red glass cubes gathering into one large block]
+Up to 85%
+### Less compute on each job you move
+This is our estimate. A cluster pays to split work up, pass it between machines and put it back together. One machine does none of that. After the first load, only what has changed is moved.
+1 machine
+### In place of a cluster of many
+Your data pipelines run on one machine, sized for the work you move. The machine in our own pipeline test costs about $31 a day at cloud list price.
+Fixed
+### One line in your budget
+The compute bill for the work you move does not change with how often that work runs. It takes the place of costs that rise each time you add work.
+### What you pay: two separate things.
+1. The compute bill
+This is the cost of the one machine. It is sized once for the work you move and you commit to it. That is why this bill is capped and fixed.
+2. Our fee
+Our fee is a gain share: a share of what you save. We are paid from what you save. The savings figures on this site are before that share.
+These figures are our own estimates and tests, and a cloud list price. They are not independently audited and they are not client results.
+See the test results [link→/eos/#benchmarks]Model it on your own numbers [link→/resources/cost-calculator/]
 How it works
-
-## From your systems of record to your AI teams, in four steps.
-
-In most organisations the right data takes months to reach the people building models. Data scientists wait for pipelines to be built by hand, find what is missing, and wait again. QBricks removes the wait.
-
+## From your core systems to data ready for AI, in four steps.
+QBricks takes the data in your core systems, checks it and delivers it ready for AI. Our aim is data ready in hours, not months. Every decision is recorded, so Risk, Compliance and Internal Audit can see what happened.
 In
-
-Your systems of record
-
+Your core systems
 Core banking, payments, cards, CRM.
-
 QBricks
-
-Runs on EOS, the engine inside
-
+Pipeline work runs on EOS, our engine, on one machine
 1
-
 ### Connect
-
-QBricks connects to your systems of record, such as core banking and payments, and streams changes as they land.
-
+QBricks connects to your core systems, such as core banking and payments. After the first load it moves only what has changed.
 2
-
 ### Check
-
 Every record is checked against rules you agreed in advance. Anything that fails is stopped and shown to a person.
-
 3
-
 ### Build
-
-QBricks builds the pipelines automatically from those rules, not by hand, and produces data products: clean, approved data sets.
-
+QBricks builds the pipelines, the jobs that move and shape your data, from those rules, not by hand. Each one produces a data product: a clean, approved data set.
 4
-
 ### Deliver
-
 The data arrives where your teams already work, ready for models, agents and reports.
-
 Your data platform
-
 Your data scientists
-
 Your models and agents
-
-See each step in detail 
-
------ section what-you-get -----
-
-What you get
-
-## The right data, fast, at lower cost.
-
-### AI projects that keep moving
-
-Your data science teams test and iterate on governed data in hours, not months of waiting on pipelines. Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines.
-
-### A compute bill you can forecast
-
-The same pipeline work runs on one machine in place of a cluster. We estimate up to 85% less compute, the processing power you pay for, on each job you move to EOS. The compute bill for that pipeline work becomes one committed line item. These figures are compute only: the QBricks fee is separate.
-
-Open the calculator 
-
-### Governed from the start
-
-Governed means every record is checked and every decision is recorded. Each data product carries its rules (the data contract), its quality score and its history (lineage), so models and agents work on approved data, and Risk, Compliance and Internal Audit can see what happened to it.
-
------ section eos -----
-
-The engine
-
-## EOS, the engine inside QBricks.
-
-EOS does the work: it takes the data in, builds the pipelines and runs the queries. Three of these figures come from our own test runs, each with the conditions it was measured under. The fourth is our estimate.
-
-50.6s
-
-to take in 1 TB of raw CSV data, at €0.48 of compute
-
-Single run on nine cloud machines, 29 Sept 2026. 12.08 TB in total.
-
-14.5s
-
-to build complex data sets across 866M records
-
-22 queries derived from TPC-H, on one machine (32 vCPU, 64 GiB).
-
-266.7s
-
-to run 99 queries across 1 TB of data
-
-Queries derived from TPC-DS, with table statistics. Best of two runs.
-
-up to85%
-
-less compute per job moved to EOS
-
-Our estimate, yours to test.
-
-These are our own batch tests of engine speed. They do not measure delivery time at a client: “in hours, not months” is our stated aim, not a measured result. Not independently audited, and not comparable to published TPC results. Figures are compute only. Cost savings are subject to the QBricks gain share and are not shown here.
-Read the benchmarks 
-
------ section works-with -----
-
+See each step in detail [link→/product/]
 Works with what you run
-
 ## Nothing to rip out.
-
-QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database. The pipeline work you choose moves to EOS, and everything else stays where it is. The engine runs as a container inside your environment, and data never leaves your tenancy.
-
-See how it fits each platform 
-
-### QBricks takes on
-
-Connecting to your systems of record
-
-Checking every record against its data contract
-
-Building the pipelines and the data products
-
-Running that work on low-cost compute
-
-### Your platform keeps
-
-Hosting and cataloguing your data
-
-BI and analytics
-
-Large-scale engineering and streaming
-
-Machine learning and generative AI
-
+The one machine runs inside your own environment, alongside the data platform you already have. Your data does not leave it. You choose which work to move. Everything else stays where it is.
+See how it fits your platform [link→/integrations/]
 Platforms and tools QBricks works with.
-
-[Image: Databricks]
-
-[Image: Microsoft Fabric]
-
-[Image: Snowflake]
-
-[Image: Cloudera]
-
-[Image: Oracle]
-
-[Image: Alteryx]
-
-[Image: Quantexa]
-
------ section use-cases -----
-
+[image: Microsoft Fabric]
+[image: Snowflake]
+[image: Cloudera]
+[image: Oracle]
+[image: Alteryx]
+[image: Quantexa]
 Use cases
-
-## What banks can use it for.
-
-The same four steps, pointed at the data behind the work a bank has to get right. The aim in each case is listed here.
-
-See the use cases 
-
-Perpetual KYC and AMLRReviews triggered by risk, not the calendar, on current, traceable data. 
-
-AMLFewer false positives, defensible investigations and lower cost. 
-
-KYCFaster onboarding, a reliable single view and a clean audit trail. 
-
-Fraud and financial crimeStronger detection, fewer false positives and a clear audit trail. 
-
-Master dataCustomer intelligence and cross-sell built on a single view you can trust. 
-
-Credit riskDefensible risk models and reporting, with the audit trail built in. 
-
------ section -----
-
-[Graphic: Infinium faceted glass cube mark]
+## Where a bank can start.
+Six areas where data has to be current, checked and traceable. Each one gives the aim, not a client result.
+Perpetual KYC and the EU AML RegulationReviews triggered by risk, not the calendar, on current, traceable data. [link→/solutions/#pkyc]
+Anti-money laundering (AML)Fewer false positives, defensible investigations and lower cost. [link→/solutions/#aml]
+Know your customer (KYC)Faster onboarding, a reliable single view and a clean audit trail. [link→/solutions/#kyc]
+Fraud and financial crimeStronger detection, fewer false positives and a clear audit trail. [link→/solutions/#fraud]
+Master dataCustomer intelligence and cross-sell built on a single view you can trust. [link→/solutions/#mdm]
+Credit riskDefensible risk models and reporting, with the audit trail built in. [link→/solutions/#credit-risk]
+See the use cases [link→/solutions/]
 Infinium
-QBricks is developed and owned by Infinium Consulting B.V., based in Amsterdam. Infinium delivers the data, AI and transformation programmes that QBricks was built to accelerate.
-
-About us 
-
------ section demo -----
-
+QBricks is developed and owned by Infinium Consulting B.V., based in Amsterdam. Infinium delivers data, AI and transformation programmes, and built QBricks for that work.
+About us [link→/about/]
 ## Test it on your own data.
-
-Give us one real data job. We will run it and show you the compute bill before and after.
-
-[button] Request a demo [button] See how it works
+Do not take our estimate on trust. Pick one real data job, such as a nightly load from a core system. We will run it and show you the compute bill before and after. You decide what happens next.
+Request a demo [link→/contact/]See how it works [link→/product/]
+[image: QBricks logo] [link→/]
+QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many.
+sales@infinium.consulting [link→mailto:sales@infinium.consulting]
+A product ofInfiniumEngineering with context. [link→https://infinium-technology.com/]
+Product
+How it works [link→/product/]
+Cost calculator [link→/resources/cost-calculator/]
+EOS [link→/eos/]
+Machine learning [link→/product/machine-learning/]
+Agents [link→/product/agents/]
+How it fits your platform [link→/integrations/]
+Sustainability [link→/sustainability/]
+Use cases
+All use cases [link→/solutions/]
+Perpetual KYC and AMLR [link→/solutions/#pkyc]
+AML [link→/solutions/#aml]
+KYC [link→/solutions/#kyc]
+Fraud and financial crime [link→/solutions/#fraud]
+Master data [link→/solutions/#mdm]
+Credit risk [link→/solutions/#credit-risk]
+Data products [link→/solutions/data-products/]
+Resources
+All resources [link→/resources/]
+White papers [link→/resources/#white-papers]
+Insights [link→/resources/#insights]
+Video [link→/resources/10-reasons-why/]
+Questions [link→/resources/#faq]
+Company
+About [link→/about/]
+Request a demo [link→/contact/]
+Privacy [link→/privacy/]
+© 2026 Infinium Consulting B.V. [link→https://infinium-technology.com/] All rights reserved.
+Amsterdam and Dubai

@@ -1,113 +1,90 @@
-Route /resources/qbricks-snowflake/
-[Browser tab title] QBricks works with Snowflake
-[Meta description] QBricks turns the data in your systems of record into governed data products and delivers them straight into your Snowflake account, in hours, not months of waiting on pipelines.
-[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
------ section -----
+TAB TITLE: QBricks works with Snowflake
+META DESCRIPTION (132 chars): QBricks works with Snowflake. The pipeline work you move runs on one machine in place of a cluster, at a capped, fixed compute cost.
 
-Integrations 
-
-[Image: Snowflake]
-
+Skip to content [link→#main-content]
+[image: QBricks logo] [link→/]
+How it works [link→/product/]Cost [link→/resources/cost-calculator/]EOS [link→/eos/]Use cases [link→/solutions/]Resources [link→/resources/]About [link→/about/]
+Request a demo [link→/contact/]
+[button] 
+ Integrations [link→/integrations/]
+[image: Snowflake]
 # QBricks works with Snowflake.
-
-QBricks turns the data in your systems of record into governed data products and delivers them straight into your Snowflake account, in hours, not months of waiting on pipelines.
-
-A data product is a clean, approved data set that carries its rules, quality score and history. Nothing is ripped out: Snowflake keeps doing what it does today.
-
-[button] Request a demo [button] See how it works 
-
------ section who-does-what -----
-
+The data products QBricks builds arrive straight in your Snowflake account. The pipeline work you move runs on one machine in place of a cluster.
+A data product is a clean, approved data set that carries its rules, quality score and history. Our aim is data ready in hours, not months of waiting on pipelines. Nothing is ripped out: Snowflake keeps doing what it does today.
+Request a demo [link→/contact/]See how it works [link→/product/]
 Who does what
-
 ## What QBricks takes on, and what stays with Snowflake.
-
-QBricks does not replace any part of Snowflake. The pipeline work you choose moves to EOS, the engine inside QBricks, and everything else stays where it is.
-
+QBricks does not replace any part of Snowflake. The pipeline work you choose moves to EOS, our engine, and everything else stays where it is.
 Where Snowflake stores, shares and serves, QBricks prepares and governs what it works from.
-
 ### QBricks takes on
-
-Connecting to your systems of record
-
+Connecting to your core systems
 Checking every record against its data contract
-
 Building the pipelines and the data products
-
 Running that work on low-cost compute
-
 ### Snowflake keeps
-
 Elastic warehousing and serving at scale
-
 Secure data sharing and the Marketplace
-
 Cortex AI and Snowpark workloads
-
 Governance and access with Horizon
-
------ section -----
-
 Why it helps
-
 ## Snowflake works best on data that is already checked.
-
 Snowflake is built to store, share and serve coherent data at scale. It works best when the data that reaches it is already clean, consistent and agreed. In most organisations, getting it there takes months of pipelines built by hand. QBricks takes on that part.
-
------ section how-it-works -----
-
 How it works
-
-## From your systems of record to Snowflake, in four steps.
-
+## From your core systems to Snowflake, in four steps.
 The first three steps are the same wherever the data is going. The rules in step two are ones you agree in advance, written down as a data contract. Only the last step changes with the platform.
-
 1
-
 ### Connect
-
-QBricks connects to your systems of record, such as core banking and payments, and streams changes as they land.
-
+QBricks connects to your core systems, such as core banking and payments. After the first load it moves only what has changed.
 2
-
 ### Check
-
 Every record is checked against rules you agreed in advance. Anything that fails is stopped and shown to a person.
-
 3
-
 ### Build
-
-QBricks builds the pipelines automatically from those rules, not by hand, and produces data products: clean, approved data sets.
-
+QBricks builds the pipelines, the jobs that move and shape your data, from those rules, not by hand. Each one produces a data product: a clean, approved data set.
 4
-
 ### Deliver to Snowflake
-
 Each data product is delivered as open Apache Iceberg tables, which Snowflake reads natively and catalogues through Apache Polaris, the open catalogue standard it originated. It can also arrive as native Snowflake tables through SQL push-down: running the query where the data already sits.
-
------ section -----
-
 In more detail
-
 ## Where the work runs, who governs what, and what format the data is in.
-
 ### Where the work runs
-
-The pipeline work runs on EOS: one machine in place of a cluster, and it can run on compute you already own. The engine runs as a container inside your environment, and data never leaves your tenancy. Your Snowflake credits are kept for what they are for: serving, applications and Cortex AI.
-
+The pipeline work runs on EOS: one machine in place of a cluster, and it can run on compute you already own. The engine runs as a container inside your own environment, and your data never leaves it. Your Snowflake credits are kept for what they are for: serving, applications and Cortex AI.
 ### Governance, end to end
-
 QBricks checks quality and meaning as data is created. Snowflake governs access as data is consumed, through Horizon, policies and sharing controls. The data is trusted by the time it lands, and controlled once it is there.
-
 ### Open by default
-
 Iceberg is an open table format, so your data stays portable: readable by Snowflake today and by anything else tomorrow.
-
------ section demo -----
-
 ## Test it on your own data.
-
-Give us one real data job. We will run it and show you the compute bill before and after.
-
-[button] Request a demo [button] See how it works
+Do not take our estimate on trust. Pick one real data job, such as a nightly load from a core system. We will run it and show you the compute bill before and after. You decide what happens next.
+Request a demo [link→/contact/]See how it works [link→/product/]
+[image: QBricks logo] [link→/]
+QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many.
+sales@infinium.consulting [link→mailto:sales@infinium.consulting]
+A product ofInfiniumEngineering with context. [link→https://infinium-technology.com/]
+Product
+How it works [link→/product/]
+Cost calculator [link→/resources/cost-calculator/]
+EOS [link→/eos/]
+Machine learning [link→/product/machine-learning/]
+Agents [link→/product/agents/]
+How it fits your platform [link→/integrations/]
+Sustainability [link→/sustainability/]
+Use cases
+All use cases [link→/solutions/]
+Perpetual KYC and AMLR [link→/solutions/#pkyc]
+AML [link→/solutions/#aml]
+KYC [link→/solutions/#kyc]
+Fraud and financial crime [link→/solutions/#fraud]
+Master data [link→/solutions/#mdm]
+Credit risk [link→/solutions/#credit-risk]
+Data products [link→/solutions/data-products/]
+Resources
+All resources [link→/resources/]
+White papers [link→/resources/#white-papers]
+Insights [link→/resources/#insights]
+Video [link→/resources/10-reasons-why/]
+Questions [link→/resources/#faq]
+Company
+About [link→/about/]
+Request a demo [link→/contact/]
+Privacy [link→/privacy/]
+© 2026 Infinium Consulting B.V. [link→https://infinium-technology.com/] All rights reserved.
+Amsterdam and Dubai

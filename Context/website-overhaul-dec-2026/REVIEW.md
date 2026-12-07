@@ -200,3 +200,65 @@ Detail is in `STRATEGY.md` section 11.
 - **Cold read, two fresh readers on the new homepage.** CEO: "Something that prepares our data for AI on one computer instead of many, so the processing bill is smaller and fixed." First screen 3 of 5, whole page 3.5, "short and easy to skim". CFO: first screen 3.5, whole page 3. After their reads the 85% estimate moved onto the first screen, the nine-machine test figure came off the homepage, and the gain share card now says the fee is separate from the capped compute cost.
 - **What the CFO still cannot work out:** the gain share percentage, who measures the saving and against what, and whether the $31 a day is paid to the cloud provider. None of this is in any source. Needed from David before the model can be stated more firmly.
 - **Checks:** tsc pass, lint 0 errors, static export pass with `.htaccess`, 1,403 internal links with none broken. Screens checked by eye on desktop and phone for the homepage only; the full four-width screenshot sweep was not rerun.
+
+
+## 10. Final pass, 7 December 2026 (third and fourth review rounds)
+
+Jack asked for one last multi-agent pass on function, look and messaging. Twelve fresh reviewers audited the site (round 3, `review/round-3.json`), four fixers applied the findings (`review/fix-round-3.json`), nine fresh reviewers checked the result (round 4, `review/round-4.json`) and a last fixer applied what they found.
+
+**What changed**
+
+- **Homepage.** First screen cut to headline, one paragraph, two buttons and one line. The cost section now shows three large figures (Up to 85%, 1 machine, Fixed), gives the reason one machine costs less, and explains the two separate bills: the compute bill (capped and fixed) and the fee (a gain share). Step texts are in plain words. Motion: staggered reveals and a count-up on the 85%.
+- **Hidden content bug fixed.** Every block wrapped in `Reveal` was invisible for visitors with reduced motion switched on. The server HTML is now visible by default and animation is applied only on the client.
+- **Hero Q.** A still image (`public/assets/brand/hero-q.webp`) shows at once and stays if WebGL is unavailable. One instance is mounted, not two.
+- **Navigation.** "Cost" added, pointing at the calculator. Active states corrected. Mobile menu finished (Escape, scroll lock, aria).
+- **Claims tightened.** "One machine" is scoped to pipeline work. "$31 a day" is stated as the list price of the machine in our own test. Capped and fixed is scoped to the compute bill for the work moved. "Hours, not months" is an aim everywhere.
+- **Sub-pages.** Each hero now says what that page is for. The superseded "accelerate AI adoption" heading on /about is gone. /product links mechanism to saving. FAQ has three cost questions. Contact form comes first on phones, says what happens next, and the job field is optional. The calculator has "Request a demo" beside its result and its slider is capped at 85%. /eos has a plain-words introduction in front of David's figures, which are untouched.
+- **Live host.** `deploy/siteground.htaccess` no longer serves the homepage for unknown URLs: it returns the 404 page. Folder URLs without an index redirect to /resources.
+- **Clean-up.** Dead CSS, the film-grain layer and hidden scrollbar removed. Focus ring, button hover contrast and metadata lengths fixed.
+
+**Checks:** tsc pass, lint 0 errors, static export pass with `.htaccess` and `404.html`, normal build pass. No "Databricks" or "Unity Catalog" in any non-article page of the export. Screens captured at 1440, 1024 and 390 after each round; the homepage at 1024 was also checked in a real browser.
+
+**Cold reads after the fixes.** CEO first screen 4 of 5 (was 3), whole page 3. CFO, CDO and architect 3 and 3. What they still ask for is not in any source: a worked example in money, the gain share terms, what happens if the one machine fails, the largest workload tested, named connectors.
+
+**Left as they are**
+
+- White paper pages keep their own titles, including the two that name Databricks or Spark (David: article mentions stay). Only the cards on /resources show display titles.
+- Grey-background white paper thumbnails (image files).
+- Vercel Analytics still loads on the SiteGround export, where its script does not exist (analytics was out of scope). Fix: render `<Analytics />` only on Vercel.
+- Unlinked files still published from `public/`: `assets/qbricks-gainshare-calculator_6.html` (names Databricks and states gain share terms), six Databricks logo files and `assets/Website graphics /`. Removal was not permitted in this session; delete before the next upload.
+
+**Needed from David**
+
+- Gain share terms: the homepage says 'Our fee is a gain share: a share of what you save. We are paid from what you save.' Confirm that gain share is the whole fee, or whether a fixed fee also applies (a published white paper describes a fixed, containerised fee).
+- Confirm that 'capped and fixed' (one machine, sized once, committed) is how the compute bill is sold today.
+- $31 a day is about $11,300 a year, but /sustainability gives $7,300 a year for the same machine. How was the $7,300 derived? The homepage now shows the $31 figure.
+- The homepage states 'Our aim is data ready in hours, not months' as an aim in the how-it-works intro. Confirm he wants this supporting point on the homepage.
+- Infinium line now reads 'Infinium delivers data, AI and transformation programmes, and built QBricks for that work.' Confirm the wording.
+- The closing offer promises: pick one real data job, we run it, we show the compute bill before and after, and the bank decides what happens next. Confirm QBricks will run this test for any prospect who asks.
+- Hero Q: to guarantee the first screen is never half empty, the Q now appears finished at once (a still image, then the live 3D version takes over on the same frame). The opening animation where the bricks fly in and build the Q on load no longer plays; bricks still swap in and out one at a time and the Q still tilts to the pointer. Is that acceptable, or do you want the build-in back? Bringing it back means the still can only be a fallback for no-WebGL and reduced-motion visitors.
+- Infinium lockup: the cube now sits flat to the left of the word, not behind the letters with a blue glow as on the Infinium site. This was needed for it to be legible at footer size on white. Please confirm Infinium is happy with this arrangement of its mark, or supply an official small-size lockup file.
+- Navigation: "Cost" now links to the cost calculator, because no other cost page exists and URLs must not change. Confirm the calculator is the right landing page for a CFO clicking "Cost".
+- The footer now shows sales@infinium.consulting and "Amsterdam and Dubai" on every page (both taken from the contact page). Confirm that address should be site-wide.
+- Default search description is now: "QBricks runs the data pipelines that get your data ready for AI on one machine in place of a cluster. The compute bill for that work is capped and fixed." Confirm the wording.
+- Is qbricks.ai served only from SiteGround, or also from Vercel? This decides whether analytics counts anything on the live site and what the privacy page should say about it.
+- Streaming (PRODUCT-TRUTH D9): what does 'streaming stays on the platform' mean? /integrations now says the platform keeps 'Large-scale engineering and your own event streaming', while QBricks moves changes from core systems. Please confirm or correct.
+- Data products page: which data products share the foundation? The old footnote said 1, 2 and 5; card 05 (reference data) says it is the reference layer under 1 and 3. The footnote now says 'several of the five' until you confirm.
+- Data products page: are you happy with the H1 'Five data products. One data foundation.' (was 'Five use cases...'), changed so the five are not confused with the six use cases on /solutions? Also with the new line saying the outcome beside each one is an aim, not a measured result.
+- May 'capped and fixed' be stated as how the compute bill is sold today? It is used in the present tense on /integrations, /about and the five platform meta descriptions. Is the QBricks fee a gain share only, or can a fixed fee also apply?
+- /about needs facts only you can supply (nothing was invented): names and roles of the people leading QBricks, when Infinium was founded, the kinds of programmes it has delivered (by type, no client names unless cleared), and whether 'offices in Amsterdam and Dubai' is right to state.
+- /about: the new reason for building is 'Getting data ready for AI should not need a cluster', and the text says the compute bill 'rises each time work is added'. Please confirm this is how you want the founding reason put.
+- 'Up to 85% less compute on each job you move' is on /product and /integrations as our estimate, and /product now gives three reasons for it (only changes move, bad data stops early, no cluster to coordinate). Please confirm the three reasons are the right basis and that 'Compute follows what changed today, not the size of what you already hold' is fair.
+- Perpetual KYC card: wording now reads 'KYC checks move towards continuous review: an event, such as a change of owner, must update the customer record. Expect supervisors to ask for the data behind each decision.' Please have compliance confirm against AMLR.
+- Reader questions the site cannot answer without you: named source systems and connectors, which governance catalogues are supported, what happens if the one machine fails and its scale limits, where the 'test it on your own data' job runs and how long it takes, and whether any customer or pilot can be referred to.
+- /product Step 4 now says data products 'can be' registered in your governance catalogue (was 'are'). Confirm whether registration is automatic on Fabric and Snowflake.
+- Agents and machine learning pages: your headline, subhead and body are unchanged, but the hero lead is now a placing line and your subhead sits in the first section under a new heading ('Three ways to put agents on governed data.' / 'Three ways to run machine learning on governed data.'). Please confirm.
+- /eos '−90% Cost per workload vs managed Spark': no stated basis, and the page footnote says cost savings are not shown. Supply a basis line or agree to drop it.
+- /eos 'complex joins (60M × 15M rows) in less than a second': no stated basis. Supply the test conditions or agree to remove.
+- /eos features 08 and 09 'Best-in-class ingestion' and 'Best-in-class pipeline builds': unsupported comparatives. Reviewers suggest 'Ingestion at scale' and 'Fast pipeline builds'.
+- /sustainability 'Annual platform cost $7,300' against '≈ $31/day' on /eos for the same machine: $31 a day is about $11,300 a year. How was $7,300 derived?
+- /eos hero line 'From system of record to data product ... in minutes.' appears twice within one screen (hero foot and the next heading). Keep both or drop the hero one?
+- Two white papers show different titles on the /resources index only: 'Getting past the Bronze layer.' (paper title names Databricks and uses 'stuck') and 'A hedge against the rising cost of memory and compute.' (paper title names Spark). Approve these, or say if the papers themselves should be retitled.
+- /contact now says 'We reply by email to arrange a first call' with no response time. Confirm that is the real process, and whether a response time may be promised.
+- Three progress bars were removed from the /eos benchmark cards (all were full width and carried no information). Say if you want them back.
+- The /contact job field is now optional, so some requests will arrive with no job named. Confirm that is acceptable for sales.

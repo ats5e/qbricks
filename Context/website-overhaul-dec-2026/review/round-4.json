@@ -1,0 +1,458 @@
+{
+ "visual": [
+  {
+   "width": 1440,
+   "verdict": "All 56 slices at 1440 viewed. The site is close to agency standard: nothing is clipped, overlapping or blank, the nav (six items plus button) fits cleanly on every page, the footer is consistent, the contact form and calculator result panel both render correctly (calculator total 7.2m matches its four lines). Homepage: the first screen is light and clear (headline, one paragraph, two buttons, one object, estimate line all above the fold); the three big cost figures work and read in two seconds; imagery is used well but two images are over-used across adjacent pages. Three things to fix before it goes to David: (1) hero button pairs are two different heights on every inner page; (2) the 404 design has NOT been checked, the nope-404 screenshot is the capture server's own plain error page, not the site's; (3) the same two images repeat on consecutive steps of the journey. The rest are polish. Not raised: David's figures on /eos and /sustainability, and anything needing his facts.",
+   "findings": [
+    {
+     "page": "All inner pages (solutions, product, integrations, resources, cost calculator, data products, ML, agents, partner pages, about, EOS, sustainability)",
+     "where": "Hero button pair. Screenshots: solutions-01.jpg, integrations-01.jpg, resources-01.jpg, eos-01.jpg, product_agents-01.jpg",
+     "problem": "The red primary button is 52px high and the grey secondary beside it is 48px, so the pair is visibly mismatched. Home hero and every closing CTA are 48px, so button size also changes between pages. Cause: the arrow icon is h-5 w-5 in these heroes and h-4 w-4 in Hero.tsx and ClosingCta.tsx (globals.css says 'one size').",
+     "fix": "Change `<ArrowRight className=\"h-5 w-5 ...\"` to `h-4 w-4` inside every .btn-primary: src/app/solutions/page.tsx:37, solutions/data-products/page.tsx:50, about/page.tsx:43, product/CopyPage.tsx:54, product/page.tsx:143, integrations/page.tsx:100, resources/page.tsx:278, resources/cost-calculator/page.tsx:32, resources/cost-calculator/Calculator.tsx:249, components/resources/CapabilityOverview.tsx:101, components/interactive/Sustainability.tsx:78, components/interactive/EosEngine.tsx:148, and the Download icon at resources/whitepapers/[slug]/page.tsx:31.",
+     "impact": "high",
+     "file": "src/app/solutions/page.tsx"
+    },
+    {
+     "page": "404",
+     "where": "nope-404-01.jpg",
+     "problem": "The screenshot shows the static capture server's default 'Error response / Error code: 404' page in Times, not the site's 404. The designed page exists (src/app/not-found.tsx, exported as .next-export/404.html, and deploy/siteground.htaccess line 24 has `ErrorDocument 404 /404.html`), so nothing is broken in source, but the 404 has not been visually checked in this round.",
+     "fix": "No code change. Capture /404.html directly at 1440, 1024 and 390 and look at it before sending. Confirm the uploaded .htaccess is the one with `ErrorDocument 404 /404.html`. Note it also uses hero-why.webp (see image repetition finding).",
+     "impact": "high",
+     "file": "src/app/not-found.tsx"
+    },
+    {
+     "page": "Home, Use cases, EOS, Resources, 404",
+     "where": "home-03.jpg (glass grid band) then solutions-01.jpg (same band as hero); home-01.jpg (cubes into box) then eos-01/02.jpg and resources-03.jpg",
+     "problem": "hero-why.webp (red cube on clear glass grid) sits directly above the home 'Where a bank can start' section, and is the hero of /solutions, which is the next click from that section; it is also the 404 image. eos-bar.webp (cubes flowing into a box) is the home cost image, the EOS 'In plain words' image and the resources calculator card. A reader following the journey sees the same picture twice in a row.",
+     "fix": "Home keeps eos-bar.webp for the cost section. In src/app/page.tsx:205 replace `/assets/brand/hero-why.webp` with the unused `/assets/brand/poster-use-cases.webp` (check the crop with object-cover object-bottom) or remove the band (the `<div className=\"relative mt-10 h-[clamp(120px,19vw,280px)] ...\">`), leaving hero-why to /solutions. In src/components/interactive/EosEngine.tsx:214 and src/app/resources/page.tsx:335 use a different asset for one of the two (for example section-features.webp on the resources calculator card).",
+     "impact": "medium",
+     "file": "src/app/page.tsx"
+    },
+    {
+     "page": "Partner pages (/resources/qbricks-fabric and the four siblings)",
+     "where": "resources_qbricks-fabric-01.jpg, hero",
+     "problem": "The hero is left aligned with the right 40% of a 1440 screen empty and no image, while every other page hero on the site is centred with an image band. It looks like a different template and unfinished.",
+     "fix": "In src/components/resources/CapabilityOverview.tsx (section at line 76) centre the hero to match the site pattern: add `text-center` to the hero text wrapper, change the partner logo classes to `mx-auto mb-8 h-8 w-auto max-w-[11rem] object-contain`, add `mx-auto` to the h1 (`h-display mx-auto max-w-4xl`) and to both paragraphs (`mx-auto mt-7 max-w-3xl ...`, `mx-auto mt-4 max-w-3xl ...`), and change the button row to `mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4`. Keep the 'Integrations' back link left aligned.",
+     "impact": "medium",
+     "file": "src/components/resources/CapabilityOverview.tsx"
+    },
+    {
+     "page": "Resources",
+     "where": "resources-05.jpg, 'Questions, in plain words.'",
+     "problem": "The heading sits alone in a narrow left column with its own hairline that stops at the column edge and about 600px of empty space beneath it. Every other section head on this page is full width with a full-width rule. The accordion's last rule is also only 33px above the closing section border (wrapper has pb-8) while sections above have about 96px.",
+     "fix": "In src/app/resources/page.tsx:396 to 399 replace `<section className=\"grid gap-10 lg:grid-cols-[0.8fr_1.2fr]\"><div><SectionHead id=\"faq\" label=\"Questions, in plain words.\" /></div><div className=\"divide-y ... border-y ...\">` with `<section><SectionHead id=\"faq\" label=\"Questions, in plain words.\" /><div className=\"max-w-4xl divide-y divide-black/[0.08] border-b border-black/[0.08]\">`. At line 294 change `pb-8` to `pb-20 lg:pb-28`.",
+     "impact": "medium",
+     "file": "src/app/resources/page.tsx"
+    },
+    {
+     "page": "How it works (/product)",
+     "where": "product-03.jpg bottom into product-04.jpg, 'Where it runs'",
+     "problem": "The heading 'Inside your environment, alongside what you run.' breaks into four short lines in the 0.9fr column, twice the height of the paragraph beside it and of every other section head on the page (all two lines).",
+     "fix": "In src/app/product/page.tsx:235 change `grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12` to a stacked block: `<div className=\"max-w-4xl\">` containing the eyebrow and `<h2 className=\"h-section\">`, then change the text wrapper from `lg:pt-8` to `mt-6 max-w-3xl`. This matches the Step 4 heading above it, which runs on one line.",
+     "impact": "medium",
+     "file": "src/app/product/page.tsx"
+    },
+    {
+     "page": "Resources",
+     "where": "resources-02.jpg and resources-03.jpg, white paper cards",
+     "problem": "Card images mix pure white backgrounds with grey studio backgrounds (the Fabric paper, 'Why the numbers on the AI revolution', 'The environmental cost of AI', 'Getting past the Bronze layer'), so the grid looks patchy and breaks the white-only rule. On the Fabric card the glass tray is cut off at the right edge of the image.",
+     "fix": "Re-export the grey-background images in public/assets/brand/resources/ on pure white (#fff) so all cards match. For the Fabric card, until the image is redone, set the image in StoryCard to `object-cover object-right` for that slug so the tray is not clipped (src/app/resources/page.tsx, StoryCard image around line 236).",
+     "impact": "medium",
+     "file": "src/app/resources/page.tsx"
+    },
+    {
+     "page": "Cost calculator",
+     "where": "resources_cost-calculator-02.jpg, section 03 third slider",
+     "problem": "The slider label is two full sentences ('Share of compute removed. Opens at our estimate: up to 85% less compute on each job you move.'). It wraps to two lines and leaves 'move.' alone on the second line; every other slider label is two or three words.",
+     "fix": "src/app/resources/cost-calculator/Calculator.tsx:196 change the first span to `<span>Share of compute removed (our estimate: up to 85%)</span>`.",
+     "impact": "medium",
+     "file": "src/app/resources/cost-calculator/Calculator.tsx"
+    },
+    {
+     "page": "White paper and insight pages",
+     "where": "resources_whitepapers_realtime-regulation-01.jpg, hero image card",
+     "problem": "The image card carries a 100px blurred shadow that shows as a grey halo around it on the white page. Nothing else at rest on the site has a shadow, and the brand rule is no glows.",
+     "fix": "Remove `shadow-[0_40px_100px_rgba(0,0,0,0.08)]` from src/app/resources/whitepapers/[slug]/page.tsx:75 and src/app/resources/insights/[slug]/page.tsx:59, leaving `border border-black/[0.06] bg-white`.",
+     "impact": "low",
+     "file": "src/app/resources/whitepapers/[slug]/page.tsx"
+    },
+    {
+     "page": "Contact",
+     "where": "contact-01.jpg, 'Or reach us directly.' card",
+     "problem": "The card is stretched to match the form height and has about 100px of empty grey below the two addresses.",
+     "fix": "src/app/contact/page.tsx:252 change `premium-card flex-1 p-6 sm:p-8 md:p-10` to `premium-card flex flex-1 flex-col justify-between p-6 sm:p-8 md:p-10` and wrap the heading plus email row in one div so the addresses sit at the bottom of the card, level with the submit button.",
+     "impact": "low",
+     "file": "src/app/contact/page.tsx"
+    },
+    {
+     "page": "Home and How it works",
+     "where": "home-02.jpg and product-01.jpg, four-step diagram",
+     "problem": "The 'In / Your core systems' card has three short lines at the top and about 200px of empty white below; the Deliver card has about 90px empty. The outer cards look unfinished beside the full middle panel.",
+     "fix": "src/components/sections/HowItWorks.tsx:42 add `xl:justify-center` to the In card's inner div (`... xl:flex-col xl:items-start xl:justify-center xl:p-6`) and the same `xl:justify-center` on the Deliver card's column wrapper, so both sit level with the arrows.",
+     "impact": "low",
+     "file": "src/components/sections/HowItWorks.tsx"
+    },
+    {
+     "page": "Machine learning and Agents",
+     "where": "product_machine-learning-02.jpg and product_agents-02.jpg, last section links",
+     "problem": "'Back to how it works' is followed by a forward arrow, so the direction contradicts the word.",
+     "fix": "src/app/product/CopyPage.tsx:105 change the label to `See how it works <ArrowRight className=\"h-4 w-4\" />` (the site's standard secondary wording).",
+     "impact": "low",
+     "file": "src/app/product/CopyPage.tsx"
+    },
+    {
+     "page": "10 reasons video",
+     "where": "resources_10-reasons-why-02.jpg, closing CTA",
+     "problem": "The closing block shows only 'Request a demo'; every other page except /product shows the pair with 'See how it works'.",
+     "fix": "src/components/resources/VideoResourcePage.tsx:71 change `<ClosingCta />` to `<ClosingCta secondary />`.",
+     "impact": "low",
+     "file": "src/components/resources/VideoResourcePage.tsx"
+    },
+    {
+     "page": "White paper: Regulators feel the need",
+     "where": "resources_whitepapers_realtime-regulation-02.jpg, 'The architecture that satisfies the clock'",
+     "problem": "The body names 'Unity Catalog', a Databricks product, on a page reached from the site. The code comment says papers deliberately keep their own wording (the Bronze paper's own page also keeps its Databricks title and logo), so this is a decision to confirm, not an oversight.",
+     "fix": "If the rule is to cover paper pages too: src/app/resources/whitepapers/data.ts:41 change 'enforced at ingestion in Unity Catalog or the equivalent on Fabric and Snowflake' to 'enforced at ingestion in your governance catalogue'. Otherwise leave as is.",
+     "impact": "low",
+     "file": "src/app/resources/whitepapers/data.ts"
+    }
+   ]
+  },
+  {
+   "width": 1024,
+   "verdict": "At 1024px the site is clean and consistent: all 57 slices viewed. The nav (six items plus button) fits with room to spare, the footer, contact form and calculator result panel are sound, and nothing is clipped, blank or broken. No high-impact defects. Homepage: the first screen is light and the headline is clear, and the cost section's three big figures work well, but at this width the hero is the weakest composition on the site (empty right half, small Q floating underneath). Five real issues, all small fixes. One gap: the 404 screenshot is not the site's 404 page, so that page is unverified visually.",
+   "findings": [
+    {
+     "page": "/ (home)",
+     "where": "home-01.jpg, hero (first screen)",
+     "file": "src/components/interactive/Hero.tsx",
+     "problem": "The two-column hero only starts at xl (1280). At 1024 the copy is capped at max-w-2xl, so the right 40% of the first screen is empty white, then the brick Q sits small and centred in a roughly 380px band of dead space below the buttons. It reads as a layout that has fallen back rather than a designed one, on the most important screen of the site.",
+     "fix": "Start the side-by-side layout at lg. In the <section>: change `xl:flex xl:min-h-[86svh] xl:items-center xl:pb-8` to `lg:flex lg:min-h-[86svh] lg:items-center lg:pb-8`. Copy wrapper: `max-w-2xl lg:max-w-[32rem] xl:max-w-[36rem]`. Q container: replace every `xl:` prefix with `lg:` and use `lg:left-[54%] xl:left-[48%]` (drop `lg:max-h-[22rem]`). Inner div: `lg:bottom-[2%] lg:top-[14%]`. Update the comment (\"Below lg it sits under the copy\"). Re-check the h1 still breaks in two lines at 1024.",
+     "impact": "medium"
+    },
+    {
+     "page": "/ (home)",
+     "where": "home-02.jpg, row under the 'What you pay' card",
+     "file": "src/app/page.tsx",
+     "problem": "Both text links wrap to two lines at 1024 ('See the test / results', 'Model it on your own / numbers') with the arrows pushed far right of the text. Looks unfinished directly under the commercial model.",
+     "fix": "Line 132: change `<p className=\"flex flex-col gap-3 sm:flex-row sm:gap-8\">` to `<p className=\"flex shrink-0 flex-col gap-3 whitespace-nowrap sm:flex-row sm:gap-8\">`, and on the note paragraph (line 129) change `max-w-xl` to `max-w-md xl:max-w-xl` so the row still fits on one line.",
+     "impact": "medium"
+    },
+    {
+     "page": "/solutions/data-products",
+     "where": "solutions_data-products-04.jpg, 'One foundation' card",
+     "file": "src/app/solutions/data-products/page.tsx",
+     "problem": "At 1024 the body paragraph (max-w-xl plus lg:p-16 ends at about 670px) runs over the faded glass tiles of the background image, which starts at 50% of the card. The words 'use cases, so' and 'models' sit on top of tile shapes, which hurts legibility.",
+     "fix": "Line 160: change `relative z-10 max-w-xl` to `relative z-10 max-w-xl lg:max-w-[26rem] xl:max-w-xl`. (Alternative: image wrapper `w-1/2` to `lg:w-[42%] xl:w-1/2`.)",
+     "impact": "medium"
+    },
+    {
+     "page": "/ (home) and /solutions",
+     "where": "home-03.jpg (band under the partner logos) and solutions-01.jpg (hero band)",
+     "file": "src/app/page.tsx",
+     "problem": "The same image, hero-why.webp (one red cube on a clear glass grid), is used at the same crop on the homepage directly above the 'Use cases' section and again as the hero of /solutions, the page that section links to. A reader clicking 'See the use cases' sees the identical picture twice in a row. It is also the 404 image.",
+     "fix": "Keep it on /solutions. On the homepage (lines 203 to 211) either remove the image band, or swap to a different asset, for example `src=\"/assets/brand/hero-integrations.webp\"` with alt \"Clear glass bricks joined to a run of red glass bricks\", which also suits the 'Nothing to rip out' section it closes.",
+     "impact": "low"
+    },
+    {
+     "page": "/ (home)",
+     "where": "home-01.jpg, the three cost columns (Up to 85%, 1 machine, Fixed)",
+     "file": "src/app/page.tsx",
+     "problem": "The first column's subhead wraps to two lines ('Less compute on / each job you move') while the other two are one line, so the three body paragraphs start at different heights and column one runs on into the next screen. The figures themselves are strong; the misaligned text beneath them weakens the row.",
+     "fix": "Line 100, the h3: add `lg:min-h-[3.5rem]` so all three subheads reserve two lines: `className=\"mt-4 text-xl font-black leading-snug tracking-tight text-q-ink lg:min-h-[3.5rem]\"`.",
+     "impact": "low"
+    },
+    {
+     "page": "404 (nope-404)",
+     "where": "nope-404-01.jpg",
+     "file": "src/app/not-found.tsx",
+     "problem": "The screenshot shows the capture server's own plain 'Error response / Error code: 404' page, not the site's 404, so the designed page was never captured and cannot be signed off visually. The source looks correct (branded page, word mark component, links to /product, /solutions, /resources, /contact) and deploy/siteground.htaccess has `ErrorDocument 404 /404.html`, with 404.html present in the export.",
+     "fix": "No code change. Capture /404.html directly (or /404/) at 1440, 1024 and 390 and look at it before sending, and after upload load a nonsense URL on qbricks.ai to confirm the .htaccess rule serves the branded page.",
+     "impact": "medium"
+    },
+    {
+     "page": "/resources/whitepapers/[slug]",
+     "where": "resources_whitepapers_realtime-regulation-01.jpg, hero image card",
+     "file": "src/app/resources/whitepapers/[slug]/page.tsx",
+     "problem": "The hero image card carries a very large diffuse shadow (0 40px 100px) that shows as a grey halo spreading about 100px around the card and under the download button. It is the only heavy shadow on the site and reads as a glow against the white-only, no-glow rule.",
+     "fix": "Line 75: replace `shadow-[0_40px_100px_rgba(0,0,0,0.08)]` with `shadow-sm` (or remove it; the `border border-black/[0.06]` already defines the card).",
+     "impact": "low"
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "verdict": "At 390px the site is clean and consistent: all 82 slices viewed, with no clipping, overlap, horizontal scroll or blank sections on any page. It is not ready for David until the white paper detail pages are fixed, and the 404 page has not been visually checked.\n\n- **Blocker:** white paper detail pages still name Databricks, use \"stuck\", en dashes and off-rule fee wording. This comes from the source and the static export, not the screenshots, because only one white paper page was captured.\n- **404 not checked:** the nope-404 screenshots show the capture server's own error page, not the site's.\n- **Homepage first screen:** light and clear. Headline, one paragraph, two full-width buttons and the 85% line all sit above the fold. The Q image falls below the fold, which is acceptable.\n- **Homepage cost figures:** \"Up to 85% / 1 machine / Fixed\" work well stacked, each with a red rule and a qualifier. The \"What you pay: two separate things\" card is clear.\n- **Homepage imagery:** well used, with two faults: the cost image is cropped at 4:3, and the glass-grid band repeats as the Use cases hero one tap later.\n- **Nav:** hamburger at 390; the open menu was not captured. At 1024 the six items plus the button fit on one line with room.\n- **Footer, contact form, calculator result panel:** all clean. The calculator total equals the sum of its four lines (\u20ac7.2m).\n\nThe remaining findings are polish.",
+   "findings": [
+    {
+     "page": "/resources/whitepapers/* (stuck-at-bronze, memory-compute-hedge, compute-commodity-hedge, ai-compute-numbers, cfo-compute-cost, new-paradigm, realtime-regulation)",
+     "where": "Not in the 390 set (only realtime-regulation was captured). Seen in src/app/resources/whitepapers/data.ts and .next-export/resources/whitepapers/*/index.html; 'Unity Catalog' is visible in resources_whitepapers_realtime-regulation-03.jpg",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/whitepapers/data.ts",
+     "problem": "The resources card reads 'Getting past the Bronze layer.' but the page it opens has the H1, meta title and og:title 'Are you stuck at the Bronze layer when implementing Databricks?'. That breaks three rules at once (Databricks named, 'stuck', card and page titles differ). Databricks is also named in body copy at lines 95, 115, 122, 149, 188 and 206, and 'Unity Catalog' (a Databricks product) at lines 41 and 204. En dashes at lines 95, 109, 116, 117, 118 ('47\u201359', '+93\u201398%', '2027\u201328', '$700\u2013800', '2028\u201329'). Fee wording off-rule: 'gain-share means the hedge pays for itself' (95) and 'gain-share: QBricks is paid from audited savings' (122).",
+     "fix": "Line 186: title: \"Getting past the Bronze layer.\" (then the override at src/app/resources/page.tsx:188 can go). Line 188: 'The problem is not Databricks.' -> 'The problem is not the platform.' Line 206: '...ODCS-native on Databricks.' -> '...ODCS-native on the platform you run.' Lines 95, 122: 'Databricks, Microsoft Fabric or Snowflake' -> 'Your data platform, such as Microsoft Fabric or Snowflake'. Line 115: 'Databricks DBUs and Dataproc profiles are built the same way' -> 'Other Spark billing units are built the same way'. Line 149: 'runs natively on Databricks, Microsoft Fabric and Snowflake' -> 'runs alongside Microsoft Fabric and Snowflake'. Lines 41, 204: 'in Unity Catalog or the equivalent on Fabric and Snowflake' / 'registered in Unity Catalog' -> 'in your governance catalogue'. Dashes: '47 to 59 percent', '+93 to 98%', '2027 to 2028', '$700 to 800 billion', '2028 to 2029'. Fee: 'Our fee is a gain share: a share of what you save.' Remove the sceneLogo/sceneLogoAlt Databricks lines 209-210. The downloadable PDFs probably carry the same wording; check them.",
+     "impact": "high"
+    },
+    {
+     "page": "404",
+     "where": "390/nope-404-01.jpg and nope-404-02.jpg",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/not-found.tsx",
+     "problem": "The screenshot is the capture server's default 'Error response / Error code: 404' page in Times, not the site's 404, so the designed page has not been visually checked at any width. The source page exists, .next-export/404.html is built and deploy/siteground.htaccess line 24 has 'ErrorDocument 404 /404.html', so this is most likely a capture artefact, not a site bug. Two things to check in the real page: pt-44 puts the eyebrow 176px down on a phone where every other page uses page-hero (pt-32), and it reuses hero-why.webp, the same band as the homepage and Use cases.",
+     "fix": "Re-capture from .next-export/404.html directly (or serve with a server that honours 404.html) before sending. In not-found.tsx change 'pb-[max(22vw,172px)] pt-44' to 'pb-[max(22vw,172px)] page-hero' so the top spacing matches the other pages.",
+     "impact": "high"
+    },
+    {
+     "page": "All centred heroes (/product, /solutions, /solutions/data-products, /integrations, /product/agents, /product/machine-learning, /eos, /sustainability, /resources, video page)",
+     "where": "390/solutions-01.jpg, integrations-01.jpg, product_agents-01.jpg, eos-01.jpg, sustainability-01.jpg, compared with home-01.jpg and any closing CTA (e.g. home-05.jpg)",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/solutions/page.tsx",
+     "problem": "Two button treatments on the same phone screen family. Homepage hero, integration sub-pages and every closing CTA stack the two buttons full width. The centred page heroes stack them at their natural widths, so 'Request a demo' (about 204px) sits over a narrower 'See how it works' (about 182px) with ragged edges. The same page then ends with the full-width pair.",
+     "fix": "In each wrapper 'mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4' change items-center to 'items-stretch sm:items-center' (the ClosingCta pattern). Files: src/app/solutions/page.tsx:35, src/app/solutions/data-products/page.tsx:48, src/app/product/CopyPage.tsx:52, src/app/product/page.tsx:145, src/app/integrations/page.tsx:98, src/components/resources/VideoResourcePage.tsx:59, plus the equivalent wrappers in EosEngine.tsx, Sustainability.tsx, src/app/resources/page.tsx and src/app/about/page.tsx.",
+     "impact": "medium"
+    },
+    {
+     "page": "/ and /solutions",
+     "where": "390/home-04.jpg (band above 'Use cases') and 390/solutions-01.jpg (hero band)",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/page.tsx",
+     "problem": "The same image (hero-why.webp, one red cube in a clear glass grid) sits directly above the homepage 'Where a bank can start' list and is then the first thing seen on /solutions, the page that list links to. It is also the 404 image. On adjacent steps of the main journey it reads as a reused asset.",
+     "fix": "Remove the band from the homepage (delete the div at src/app/page.tsx:203-210, 'relative mt-10 h-[clamp(120px,19vw,280px)] ...') and keep it as the Use cases hero. The homepage already has the Q and the cost image; the logo card above then runs straight into the Use cases section.",
+     "impact": "medium"
+    },
+    {
+     "page": "/resources",
+     "where": "390/resources-08.jpg, under 'Questions, in plain words.'",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/page.tsx",
+     "problem": "The heading has its own bottom rule, then about 72px of empty space, then a second rule before the first question. On a phone it looks like a block failed to load. Every other section head on the page runs straight into its content.",
+     "fix": "Line 396: 'grid gap-10 lg:grid-cols-[0.8fr_1.2fr]' -> 'grid gap-0 lg:gap-10 lg:grid-cols-[0.8fr_1.2fr]'. Line 400: 'divide-y divide-black/[0.08] border-y border-black/[0.08]' -> 'divide-y divide-black/[0.08] border-b border-black/[0.08] lg:border-t'. To close the gap fully, also wrap SectionHead in '-mb-8 lg:mb-0'.",
+     "impact": "medium"
+    },
+    {
+     "page": "/",
+     "where": "390/home-01.jpg, cost section image (y 1300 to 1575)",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/page.tsx",
+     "problem": "The wide 'many cubes into one block' image is forced to 4:3 on phones, so object-cover cuts the scattered cubes off hard at the left edge and leaves a tall band of empty grey above and below. The same image shows whole and looks better in the EOS card (390/eos-02.jpg).",
+     "fix": "Line 84: 'relative aspect-[4/3] w-full overflow-hidden sm:aspect-[21/9]' -> 'relative aspect-[16/9] w-full overflow-hidden sm:aspect-[21/9]'. If the left is still cut, add 'object-right' to the Image className.",
+     "impact": "medium"
+    },
+    {
+     "page": "/resources/whitepapers/[slug]",
+     "where": "390/resources_whitepapers_realtime-regulation-03.jpg, 'The architecture that satisfies the clock' card",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/whitepapers/[slug]/page.tsx",
+     "problem": "The solution text is set at 18px inside a card with 32px padding, giving a column about 290px wide and one unbroken paragraph of roughly 30 lines. It is the heaviest block of text on the site at phone width and larger than the body copy around it.",
+     "fix": "Line 109: 'p-8 md:p-12' -> 'p-6 sm:p-8 md:p-12'. Line 114: 'mt-6 text-lg leading-relaxed text-q-gray-700' -> 'mt-5 text-base leading-relaxed text-q-gray-700 sm:mt-6 sm:text-lg'.",
+     "impact": "low"
+    },
+    {
+     "page": "/eos",
+     "where": "390/eos-01.jpg (bottom) and 390/eos-02.jpg ('Benchmarked')",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/interactive/EosEngine.tsx",
+     "problem": "Nearly the same headline appears twice within one scroll: 'From system of record to data product, available for consumption via a Python SDK, in minutes.' (line 177) and, one card later, 'From system of record to data product in minutes.' (line 225). At phone width they sit about 1,300px apart and read as a duplicate. No figures are involved.",
+     "fix": "Keep the line 177 statement and change the line 225 H2 to a label for what follows, e.g. 'Three tests, with the conditions for each.' (keep the red full stop span).",
+     "impact": "low"
+    },
+    {
+     "page": "/solutions/data-products",
+     "where": "390/solutions_data-products-03.jpg, under 'AML transaction monitoring'",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/solutions/data-products/page.tsx",
+     "problem": "'On the use cases page: AML \u00b7 KYC \u00b7 Perpetual KYC and AMLR' breaks inside the last link, leaving 'and AMLR' alone on a second line in red bold.",
+     "fix": "Add 'whitespace-nowrap' to each link in that row so the row wraps between links, not inside one; the parent stays as normal inline text.",
+     "impact": "low"
+    },
+    {
+     "page": "All pages (footer)",
+     "where": "390/home-05.jpg, footer 'Use cases' column",
+     "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/layout/Footer.tsx",
+     "problem": "'Perpetual KYC and AMLR' and 'Fraud and financial crime' fill the right column exactly to the gutter at 390px with no spare room. On 360 to 375px phones they will wrap to two lines and the link list loses its even rhythm.",
+     "fix": "On the two-column link grid reduce the mobile column gap (e.g. 'gap-x-8' -> 'gap-x-4 sm:gap-x-8'), or shorten the labels to 'Perpetual KYC' and 'Fraud'.",
+     "impact": "low"
+    }
+   ]
+  }
+ ],
+ "cold": [
+  {
+   "persona": "ceo",
+   "first_one_sentence": "QBricks is software that runs a bank's data-preparation jobs on one computer in place of many, so the processing bill for that work is much lower (they estimate up to 85%) and fixed, without replacing the data platform we already have.",
+   "first_confused": "Clear enough to follow, but three things stopped me. (1) \"QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many.\" I accept the definition, but \"one machine\" makes me nervous rather than impressed: my first thought is a single point of failure, not a saving. (2) \"The compute bill for the work you move is far lower, capped and fixed.\" and \"on each job you move\" - the phrase \"the work you move\" is repeated and I do not know how much of my total bill that is. 85% of what? If compute is a rounding error in my technology budget, I stop reading. Nothing on the first screen tells me how big this is in money terms for a bank my size. (3) \"We estimate up to 85%\" - \"estimate\" and \"up to\" together, with no source, reads as a vendor number. I have no idea who these people are or whether any bank uses this.",
+   "first_score": 4,
+   "whole_confused": "The page is unusually plain and honest, which I liked, but the whole thing left me with more doubt than the first screen did. (a) The pricing block lost me: \"What you pay: two separate things... It is sized once for the work you move and you commit to it.\" Commit to whom, for how long? Do I pay the cloud provider for the machine and you separately? Then \"Our fee is a gain share: a share of what you save... The savings figures on this site are before that share.\" So the 85% is not what I keep, and I am not told roughly what I do keep. I understand you cannot publish the percentage, but I cannot tell who measures the saving or against what baseline, and that is the whole deal. (b) \"The machine in our own pipeline test costs about $31 a day at cloud list price.\" $31 a day against what? Without the 'before' figure this number means nothing to me, and it is so small it makes me wonder whether the problem is worth my time. (c) The disclaimer \"They are not independently audited and they are not client results\", then \"Each one gives the aim, not a client result\", then \"Our aim is data ready in hours, not months.\" Read together, I conclude nobody has bought this yet. Honest, but nothing is offered to offset it: no pilot, no partner, no team credentials, no statement of how many banks are testing it. (d) The page changes subject halfway. It opens as a cost product, then becomes a data quality and audit product (\"Every record is checked against rules you agreed in advance\"), then a financial-crime product (KYC, AML, fraud, credit risk). I no longer know which one I am being sold, and \"data ready in hours, not months\" is a bigger claim to me than the compute saving but is buried in a paragraph. (e) Jargon that crept back in below the fold: \"Runs on EOS, our engine\" (EOS is also in the top menu with no explanation), \"data product: a clean, approved data set\", \"models and agents\", \"Perpetual KYC and the EU AML Regulation\". (f) Risk is barely addressed. \"Your data does not leave it\" is good. But what happens when the one machine fails, who supports it, and what my regulator would say about a critical data job on a new vendor's engine are not mentioned anywhere. (g) \"Request a demo\" appears three times but the closing offer, \"Pick one real data job... We will run it and show you the compute bill before and after\", is far better and is at the very bottom.",
+   "whole_score": 3,
+   "journey": "I clicked \"Model it on your own numbers\" (/resources/cost-calculator/), because my one question after the home page was: how much money is this for a bank my size? It did not answer it. In the page text I was given there is no calculator at all: a button says \"Start with your numbers\" and points to a calculator section, but what follows is four explanatory blocks and then the closing call to action. No input fields, no worked example, no output figure. (It may be an interactive widget that did not come through in this text version, but if so nothing in the copy tells me what it asks for or what a typical answer looks like, and as a CEO I do not have \"person-weeks x day rate\" or \"cost per run x runs per year\" to hand anyway. Those are questions for my CIO's team, not for me.) What I did find was a surprise: the saving is now spread across four cost lines, and the first two are people, the \"Data remediation team\" and \"Pipeline build and engineering\". That is a bigger and more interesting story than compute, since headcount and contractor day rates are numbers I do recognise, but the home page told me this was about the compute bill. So the page widened the pitch and confused the headline rather than answering my question. The same caveat is repeated (\"indicative and illustrative only\", savings \"before the QBricks fee\"), and there is still no single illustrative figure such as \"a bank with X spends about Y and might save about Z\". I left without a number and would not have gone further; at best I would forward the link to my CIO with \"is this real?\"",
+   "three_changes": [
+    "Give me the size of the prize in money, not only a percentage. On the first screen or directly under it, show one clearly labelled illustrative example for a mid-sized bank: what the work costs today, what it costs on QBricks, and the difference per year (before your fee, labelled as your estimate). Put the same worked example at the top of the cost calculator page with pre-filled default figures, so a non-technical reader sees an answer before being asked for 'person-weeks x day rate'. Also give the '$31 a day' figure its 'before' comparison or remove it; alone it is meaningless.",
+    "Answer the risk questions the 'one machine' claim raises, on the home page, in plain words: what happens if the machine fails, who runs and supports it, that data stays inside our environment (already said, keep it), and how the saving is measured and by whom for the gain share (the baseline and method, not the percentage). Alongside this, replace the repeated 'not audited, not client results, an aim not a result' caveats with one clear statement of where the product actually stands (for example how the tests were run and that you will prove it on our data), and say more about who Infinium is and what it has delivered for banks, so honesty does not read as 'nobody has bought this'.",
+    "Decide what the one message is and make the rest support it. Either keep compute as the lead and say in one line near the top that the same move also cuts manual data-fixing and pipeline-building cost (which the calculator page reveals and the home page hides), or lead with total cost of getting data ready. Then cut or define the leftover jargon for a non-technical reader ('EOS' in the top menu, 'data product', 'agents', 'the work you move'), and move the strongest offer, 'pick one real data job and we will show you the bill before and after', up to the first screen in place of the generic 'Request a demo'."
+   ]
+  },
+  {
+   "persona": "cfo",
+   "first_one_sentence": "QBricks is software that runs a bank's data-preparation jobs (the \"pipelines\" that get data ready for AI) on one computer instead of a group of many, which the vendor estimates cuts the processing bill for that work by up to 85% and makes it a fixed amount.",
+   "first_confused": "Three things stopped me. (1) \"on one machine in place of a cluster of many\" - I do not know what a cluster is, whose machine this is, or who buys and runs it. Is it my cloud bill or a new one from you? (2) \"far lower, capped and fixed\" next to \"We estimate up to 85% less compute on each job you move\" - \"up to\" and \"we estimate\" are the two phrases I trust least, and \"capped and fixed\" is a strong claim with nothing on the first screen saying capped at what, fixed for how long, or what happens if the work outgrows the machine. (3) \"on each job you move\" - 85% of what? If the jobs I can move are 5% of my data spend, this is a rounding error. Nothing tells me how big the addressable slice is, and nothing on this screen tells me what QBricks itself costs. Also the headline \"Significantly reduce your compute costs\" could be any of fifty vendors; \"significantly\" is not a number.",
+   "first_score": 3,
+   "whole_confused": "The page is more honest than most, and the line \"They are not independently audited and they are not client results\" is the sentence that kept me reading. But several things still do not add up for a finance reader. (1) \"Our fee is a gain share: a share of what you save\" sits right beside \"Fixed - One line in your budget\". A gain share is by definition variable, so my total cost is not one fixed line. I also cannot see who measures the saving, against what baseline, or for how many years I keep paying a share. That is where these deals go wrong. (2) \"It is sized once for the work you move and you commit to it\" - commit to whom, for how long, and what happens when volumes grow or I add jobs? \"Capped\" suggests I am protected; \"sized once\" suggests I am not. (3) \"The machine in our own pipeline test costs about $31 a day at cloud list price\" - a number with no comparison. $31 a day versus what cluster cost, for how much data? Without the before figure it tells me nothing, and it invites me to think the whole thing costs $11k a year, which cannot be right. (4) \"After the first load, only what has changed is moved\" - if the saving comes from only processing changes, is that the 85%, or is it the one machine? I cannot tell which claim is doing the work. (5) Jargon creeps back in lower down: \"Runs on EOS, our engine\", \"data product: a clean, approved data set\", \"models, agents\". (6) The page changes subject halfway. It opens as a cost story, then becomes a data quality and compliance story (KYC, AML, fraud, credit risk) with aims like \"Fewer false positives\" that have no numbers at all. I ended unsure whether I am buying a cheaper way to run existing jobs or a new data programme. Those are very different business cases. (7) No payback period, no implementation cost or effort, no timescale for the trial, and the only proof is the vendor's own test. The offer \"We will run it and show you the compute bill before and after\" is the best thing on the page and it is at the very bottom.",
+   "whole_score": 3,
+   "journey": "I clicked \"Model it on your own numbers\" (/resources/cost-calculator/), because my question was: what would this be worth on my figures, and how fast does it pay back? It did not answer it. In the page text I was given there is no calculator at all: no input fields, no default values, no output, no worked example. The button \"Start with your numbers\" points to a #calculator section that does not appear in what I read (it may be an interactive element that was not captured, but as a reader of this text I got nothing to put a number into). What is there is a description of four cost lines: remediation team, pipeline engineering, processing compute, and run-and-maintain. That was useful in one way and worrying in another. Useful: it finally tells me the cost drivers in finance terms (\"number of FTE x loaded cost per FTE\", \"person-weeks x day rate\", \"cost per run x runs per year\"). Worrying: the home page sold me a compute saving, and here three of the four lines are people and engineering costs. \"the people who fixed exceptions by hand can move to other work\" is a headcount saving in polite language, and headcount savings are the ones that never reach my P&L. The only percentage on the page is the same \"up to 85%\" repeated; the other three lines have no reduction estimate, so I cannot see what assumption the model applies. There is no payback period, no one-off cost of moving a job, no line for the machine I must commit to, and the gain-share fee is excluded (\"Savings are shown before the QBricks fee\"), so whatever figure it produces is gross, not what I keep. The disclaimer \"indicative and illustrative only\" is fair but on top of everything else it means I leave with nothing I could put in a paper to my board. I would not have requested a demo from here; I would have gone back and looked for the test results instead.",
+   "three_changes": [
+    "Show one worked example with the full arithmetic, clearly labelled as your own test, on the home page and as the default state of the calculator: the job, the data volume, the cluster cost before, the one-machine cost after (this is where the $31 a day belongs, next to its 'before' figure), the gross saving, then an illustrative fee line so I can see net saving and payback in months. You do not need to publish the real percentage; say 'at an illustrative share of X' or show the net as a formula. Right now every number is gross and has no baseline.",
+    "Explain the commercial mechanics in plain terms in the 'What you pay' block, because 'fixed' and 'gain share' contradict each other as written. State: who owns and pays for the machine (my cloud account or yours), how long the commitment is and what happens when volumes grow or I add jobs, who measures the saving and against what baseline, how long the gain share runs, and what I pay if the saving does not appear. Then stop calling it 'one line in your budget' unless it really is one line; say 'a fixed compute line plus a fee that only exists if you save'.",
+    "Tell me how big the prize is and what the trial costs me, on the first screen. Replace 'Significantly' with the number and say what share of a typical bank's data-processing spend is the kind of work that can move, even as a range, so '85% on each job you move' is not 85% of an unknown. Move the 'test it on one real job, we show you the bill before and after' offer up beside the headline as the proof, and add its terms: how long it takes, what you need from my team, and whether it is free. Keep the compliance use cases as a second story lower down so the page stays one business case, not two."
+   ]
+  },
+  {
+   "persona": "cdo",
+   "first_one_sentence": "QBricks is software that runs a bank's data pipelines (the jobs that prepare data for AI) on a single machine instead of a cluster, alongside the existing data platform, claiming an estimated cut of up to 85% in compute cost on the jobs you move, with that cost capped and fixed.",
+   "first_confused": "Three things. (1) \"on one machine in place of a cluster of many\" - my first reaction is disbelief, not interest. I run nightly loads over billions of rows; nothing on the first screen tells me what size of work fits on one machine, or what happens when that machine fails. (2) \"Every time your bank moves, checks or queries data, it pays for processing power. That is compute.\" - I am a CDO; being told what compute is makes me wonder whether this is aimed at me or at my CFO, and it uses up the sentence where I wanted to learn what the thing actually is (an engine? a managed service? an ETL tool?). (3) \"We estimate up to 85% less compute on each job you move\" - \"we estimate\" plus \"up to\" is two hedges on one number, with no baseline: 85% less than what, on which platform, measured how? And \"far lower, capped and fixed\" - capped by whom, fixed for how long? Also \"the jobs that get data ready for AI\" - are these just my ETL jobs, or something narrower?",
+   "first_score": 3,
+   "whole_confused": "The full page is honest but it changes what the product is halfway down, and leaves my hard questions unanswered.\n\n- The product shifts shape. The top sells a cheaper compute engine. Then \"How it works\" says \"QBricks takes the data in your core systems, checks it and delivers it ready for AI\" and \"QBricks builds the pipelines ... from those rules, not by hand\". So this is not my existing pipelines running cheaper; it is a new ingestion, data quality and pipeline-generation layer that I have to rebuild my work in. That contradicts the easy reading of \"each job you move\" and \"Nothing to rip out.\" Moving a job evidently means re-specifying it as rules. That is a migration, and the page never says so.\n- \"Runs on EOS, our engine, on one machine\" - EOS appears with no explanation. It is in the nav too. Is QBricks the product and EOS the engine? Is EOS proprietary? I should not have to click to learn what a three-letter name is.\n- \"The machine in our own pipeline test costs about $31 a day at cloud list price.\" A number with no workload behind it. $31 a day to do what - how many rows, how many tables, how long? Without that it is meaningless, and a little alarming: a $31-a-day machine does not sound like something that carries a bank's nightly batch.\n- \"It is sized once for the work you move and you commit to it. That is why this bill is capped and fixed.\" So I commit to a machine. For what term? What happens when volumes grow or I move more work - is it re-sized, and then is it still \"fixed\"? \"does not change with how often that work runs\" cannot be literally true without limit.\n- \"Our fee is a gain share: a share of what you save.\" Saved against what baseline, measured by whom, for how long? I accept you cannot publish the percentage, but the mechanism of measuring the saving is the whole commercial question and it is absent. \"The savings figures on this site are before that share\" quietly tells me the 85% is not what I keep.\n- \"These figures are our own estimates and tests ... not independently audited and they are not client results.\" And later \"Each one gives the aim, not a client result.\" I respect the candour, but read together they tell me there may be no production client at all. Nothing on the page tells me whether anyone runs this live.\n- \"Our aim is data ready in hours, not months.\" An aim, not a result; and it is a second, different value proposition (speed) dropped into a page about cost.\n- \"Platforms and tools QBricks works with\": Fabric, Snowflake, Cloudera, Oracle, Alteryx, Quantexa. \"Works with\" how - reads from, writes to, replaces jobs on? Quantexa and Alteryx are not data platforms. Logos without a verb.\n- Use cases: \"Fewer false positives\", \"Stronger detection\", \"Defensible risk models\". A pipeline engine does not reduce AML false positives; my models and data quality do. These read like a consultancy's service list bolted onto a compute product, and they weaken the credibility of the precise claims above.\n- Missing entirely for a bank: resilience of a single machine (failover, recovery, what happens to the nightly run if it dies), security and assurance (who operates it, access model, certifications, operational resilience / DORA and outsourcing angle), support model, and whether Infinium is a software vendor or a consultancy selling a tool with a programme attached (\"Infinium delivers data, AI and transformation programmes, and built QBricks for that work\").\n\nThe closing offer - \"Pick one real data job ... We will run it and show you the compute bill before and after\" - is the strongest thing on the page and the reason my score does not fall below 3.",
+   "whole_score": 3,
+   "journey": "I clicked \"See how it works\" (/product/, product.txt), the secondary button in the hero, because my question was: how can one machine replace a cluster, and what do I actually have to change to use this?\n\nWhat I found: a competent, plainly written page. The same four-step diagram as the home page, then real detail. The saving is explained by three mechanisms - incremental loads (\"moves only what has changed, not the whole table again each night\"), rejecting bad records before they consume compute downstream, and no cluster coordination overhead. Rules are written as data contracts in the Open Data Contract Standard (ODCS). Rejected and accepted records are kept in before-and-after files for Risk, Compliance and Internal Audit. Pipelines are generated from contracts and metadata. Output lands as Delta or Iceberg tables in Fabric or Snowflake, or in my own database including on-premises, plus a Python SDK. \"The engine runs as a container inside your environment, and data never leaves your tenancy.\" Built-in agents propose metadata changes and a person approves each one.\n\nDid it answer my question? Half. It answered \"what is it really\": a contract-driven ingestion, data quality and pipeline-generation layer with its own single-node engine, deployed as a container in my tenancy. That is much clearer than the home page and more interesting to me as a CDO than the cost headline; the ODCS contracts and the audit trail are what I would take to my Head of Data Governance.\n\nIt did not answer the credibility question. Two of the three saving mechanisms (incremental loads, early rejection) are things I can already do on my existing cluster, so they do not justify \"one machine in place of a cluster\" - only the third does, and it is one paragraph of assertion. Still no statement of data volume or workload size the one machine handles, no machine specification, no word on failover or recovery, no explanation of what EOS is beyond \"our engine\", and no description of what moving an existing job involves (the page confirms pipelines are generated from contracts, which means my existing jobs are rewritten, not lifted across - but it never says that out loud or says how long it takes). The proof is again deferred to another click (\"See the test results\" to /eos/#benchmarks), which I did not follow. It also confirmed the consultancy worry: Cloudera, Oracle, Alteryx and Quantexa from the home page logo strip are not mentioned here at all - only Fabric, Snowflake and my own database.\n\nNet: I left knowing what it does, and still not knowing whether to believe the number. I would not book a demo yet; I would forward the page to my head of data engineering with \"is this plausible?\"\n\nNote on method: files read were home.txt and product.txt only, in /Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/Context/website-overhaul-dec-2026/review/pages/. Nothing was edited.",
+   "three_changes": [
+    "Put the evidence and its limits next to the claim, on the home page. Wherever '85%' and '$31 a day' appear, state the test in one line: what the job was, the data volume (rows, tables, GB), the machine specification, what it was compared against, and how long it ran. Add one honest sentence on scope: the size of work one machine handles and what you do above that. A CDO's first reaction to 'one machine in place of a cluster' is disbelief; the page currently answers it two clicks away, if at all.",
+    "Say plainly what it is and what adopting it involves, in the first screen. Replace the definition of compute with a sentence such as: QBricks is software that runs as a container in your own environment; it takes data from your core systems, checks it against agreed data contracts, generates the pipelines and delivers tables to Fabric, Snowflake or your own database, using its own single-machine engine (EOS). Then state honestly what 'moving a job' means: the job is rebuilt from rules in QBricks, not lifted across, and roughly how long one job takes. As written, 'each job you move' and 'Nothing to rip out' imply a lift-and-shift that the How it works section contradicts.",
+    "Add a short 'Questions a bank will ask' block covering what the page is silent on: what happens if the one machine fails (failover, restart, recovery of the nightly run); who operates it and who has access; what 'capped and fixed' means in practice (commitment term, what happens when volumes grow or more work moves); how the saving behind the gain share is measured and against what baseline (the method, not the percentage); and the product's maturity stated directly (in production, in pilot, or pre-client) instead of leaving me to infer it from 'not client results'. In the same pass, tie each use case to what the data layer actually contributes (current, checked, traceable data for the AML model) and drop outcome promises like 'fewer false positives' that a pipeline engine cannot own, and give each partner logo a verb (reads from, delivers to)."
+   ]
+  },
+  {
+   "persona": "architect",
+   "first_one_sentence": "QBricks is software that runs a bank's data pipelines (the prep jobs feeding AI) on a single machine instead of a distributed cluster, alongside the existing data platform, claiming up to 85% less compute and a capped, fixed bill for whatever work you move onto it.",
+   "first_confused": "Three things. (1) \"on one machine in place of a cluster of many\" - a cluster of what? Nothing on the first screen names the thing being replaced (Spark? warehouse compute? an ETL tool?), so I cannot tell whether this is an engine, an ETL product or a managed service. One machine also reads to me as a single point of failure with a hard ceiling, and nothing addresses that. (2) \"The compute bill for the work you move is far lower, capped and fixed\" - capped by whom, fixed for how long, and what happens when my volumes grow past the box? A fixed bill for a variable workload sounds like either over-provisioning or a contract term, not an engineering property. (3) \"We estimate up to 85% less compute on each job you move\" - \"estimate\" plus \"up to\" is two hedges on one number, with no baseline: 85% less than what, on what workload? Also \"That is compute.\" explains the one word I already know and none of the ones I need.",
+   "first_score": 3,
+   "whole_confused": "The full page tells me more about commercial terms than about the technology, and leaves my architect questions open. Quotes that tripped me: \"Runs on EOS, our engine, on one machine\" - an engine of what kind? SQL? Dataframe? Built on what? Not a word on the home page. \"After the first load it moves only what has changed\" - so CDC, but by what mechanism (log-based, query-based, file drops) and at what latency? Batch or streaming is never stated. \"QBricks builds the pipelines ... from those rules, not by hand\" - generated how, in what language, and can my engineers read and version what it generates? \"The data arrives where your teams already work\" next to logos for Fabric, Snowflake, Cloudera, Oracle, Alteryx, Quantexa - are these sources, targets or things it displaces? \"Works with\" is carrying the whole section. \"It is sized once for the work you move and you commit to it. That is why this bill is capped and fixed.\" - so the cap is a commitment I make, not something the product guarantees; what happens when the work outgrows the machine, and what about failover and DR on a single node? \"The machine in our own pipeline test costs about $31 a day\" - meaningless without the workload size beside it. \"Our aim is data ready in hours, not months\" compares compute time with project time. Finally the page lurches from a compute-cost pitch into six financial-crime use cases (\"Fewer false positives, defensible investigations\") which have nothing to do with a cheaper engine; by then I am unsure whether this is an engine, a governed-data-product platform or a consultancy accelerator. Credit where due: the disclaimer \"not independently audited and they are not client results\" and the offer to run one of my real jobs and show before/after are honest and are the best things on the page.",
+   "whole_score": 3,
+   "journey": "I clicked \"See the test results\" (/eos/#benchmarks), because the only question I cared about was: what is this engine, and what is the 85% measured against. The EOS page answered the first half well and far better than the home page: a hardened fork of Apache DataFusion, Arrow-native, Vortex columnar format, Rust, no JVM, no Spark; the single box is a 32 vCPU / 64 GiB Azure D32als_v6 at about $31/day; test dates, instance types, vCPU counts and caveats are all there. That one sentence (\"Built on Apache DataFusion, Arrow-native streaming and Vortex\") would have saved me the entire home page - now I know it is single-node vectorised SQL versus Spark, which is a credible and familiar argument.\n\nIt did not answer the second half, and it raised new doubts. (a) The headline ingestion number - 12 TB of CSV at 50.6 s/TB - ran on nine machines with 576 vCPU. The whole site says \"one machine\". So the first load is a cluster after all; that needs saying on the home page, not in a footnote. (b) The one-machine test is TPC-H-derived SF100, roughly 100 GB. That is small. Anything runs SF100 on one node; my nightly estate is not 100 GB of clean retail schema. \"22 queries in 14.5 seconds\" is a query benchmark relabelled as \"complex pipeline builds\". (c) \"1.81x Spark's estimated speed\" - the Spark time is an estimate, not a measured run. A benchmark against a competitor you did not actually run is not a benchmark. (d) The 85% is still only a \"QBricks engineering estimate\" with no derivation, and a second number, \"-90% cost per workload vs managed Spark\", appears with no source at all. (e) \"Arrow-native streaming\" and \"Streaming data\" sit beside a footnote saying these are \"batch tests ... not streaming results\"; \"Incremental changes are streamed as they land\" and \"Uses managed tables to deliver incremental changes\" still do not tell me the CDC mechanism. (f) Lines like \"Every Spark billing unit comes with a fixed 16 GB of DRAM\", \"next generation of SQL engines\", \"lightning speed\", \"A new era in data management\" and \"Best-in-class\" read as marketing and lower my trust in the careful footnotes. (g) \"SQL prompts replace hand-built pipelines\" - prompts? Is an LLM writing my SQL? Not explained. (h) Still nothing on HA, failover, restart behaviour, memory spill when a join exceeds 64 GiB, concurrency, table formats (Iceberg/Delta/Parquet interop with Vortex), or security.\n\nVerdict: half answered. I now believe there is a real engine and I know its lineage. I do not yet believe the 85%, and I would not take it to my head of platform without running my own job - which, to be fair, is exactly what they offer.",
+   "three_changes": [
+    "Say what it is and what it replaces in the first screen, in engineering terms. One line such as: a single-node SQL engine (EOS, a Rust fork of Apache DataFusion, Arrow-native) that runs pipeline jobs you would otherwise run on a Spark-style cluster. Replace 'a cluster of many' with the named class of thing being displaced, and move the engine lineage from the EOS page up to the home page 'How it works' section. Drop 'That is compute.' or keep it for the business reader but give the architect his sentence too.",
+    "Show the working behind 85% and be straight about the limits of 'one machine'. Publish the derivation (baseline cluster shape and cost versus the one VM for the same workload), state the workload size next to the $31/day figure, and say on the home page that the large first load ran on nine machines and steady-state incremental work runs on one. Replace the 'estimated' Spark time with a measured run on stated hardware, or remove the 1.81x comparison; remove the unsourced '-90% vs managed Spark'. Add a short honest section on what happens when a job outgrows the box, and on failover, restart and DR for a single node - that is the first objection every architect will raise.",
+    "Make the fit with my platform concrete and cut the contradictions. State for each logo whether it is a source, a target or something whose compute is offloaded, what table/file formats are read and written (Iceberg, Delta, Parquet, Vortex), and how change capture works (log-based CDC, file drops, query-based) and at what latency. Stop saying 'streaming' in headlines while the footnote says 'batch tests, not streaming results'; pick one. Explain 'builds the pipelines from rules' and 'SQL prompts' (is it generated SQL, is an LLM involved, can I review and version it). Strip 'lightning speed', 'next generation', 'new era' and 'best-in-class' from the EOS page; the footnotes are more persuasive than the adjectives."
+   ]
+  }
+ ],
+ "facts": {
+  "verdict": "Close to ready: one real rule break and a handful of smaller fixes. Nothing invented, and no customer or client-result implication found.\n\n**Clean on all 22 rendered pages**\n- No \"Databricks\", \"Unity Catalog\", \"A.I.\", em or en dashes, or superseded positioning lines.\n- \"stuck\" appears only inside the URL slug /resources/whitepapers/stuck-at-bronze/.\n- Titles are 59 characters at most and meta descriptions 153 at most.\n- 85% is always \"our estimate\", $31 is always the list price of the machine in our own pipeline test, and the fee is always \"a gain share: a share of what you save\" with no percentage.\n- The capped, fixed claim is scoped correctly everywhere except the homepage meta description (finding below).\n- British English and sentence case hold.\n\n**White paper display titles: confirmed**\n- The /resources index shows \"Getting past the Bronze layer.\" and \"A hedge against the rising cost of memory and compute.\"\n- The papers' own pages still carry the original titles (finding below).\n\n**Source grep**\n- Visible \"QBricks\" goes through brand() or QBricksText everywhere I traced it.\n- No TODO or FIXME, no bracket placeholders, and no unused exports or unimported components turned up.\n- The only leftover note is the code comment \"Legal to confirm before\" at src/app/privacy/page.tsx:3; the privacy notice is still a draft awaiting Legal.\n\n**Not raised as findings**\n- David's figures on /eos and /sustainability were left alone as instructed.\n- One cross-page mismatch needs David: the homepage and /eos give the pipeline machine as about $31 a day (roughly $11,300 a year), while /sustainability gives \"Annual platform cost $7,300\" for the same Azure D32als_v6.\n- I did not review the screenshots; this was a text and source check only.",
+  "findings": [
+   {
+    "page": "/product/machine-learning",
+    "where": "\"Where it fits\" section, second paragraph",
+    "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/product/machine-learning/page.tsx (line 23)",
+    "problem": "\"Hours, not months\" is stated as fact, not as our aim: \"QBricks breaks the cycle with streaming data products that your data science teams can design and build themselves, so they test and iterate in hours, not months of waiting on pipelines.\" Every other page says \"Our aim is\". No source has a measured delivery time.",
+    "fix": "Replace the sentence with: \"QBricks breaks the cycle with data products that your data science teams can design and build themselves. Our aim is that they test and iterate in hours, not months of waiting on pipelines.\"",
+    "impact": "high"
+   },
+   {
+    "page": "/ (homepage) and /product",
+    "where": "\"How it works\" H2 on the homepage, and the diagram label under \"QBricks\" on both pages",
+    "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/page.tsx (line 150); /Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/sections/HowItWorks.tsx (line 57)",
+    "problem": "One machine is stretched beyond pipeline work. \"What the one machine does, in four steps.\" and the label \"Runs on EOS, our engine, on one machine\" cover all four steps, including Connect. /eos and the FAQ both say the large first load ran on nine machines, so the homepage contradicts them.",
+    "fix": "H2: \"From your core systems to data ready for AI, in four steps.\" Diagram label: \"Pipeline work runs on EOS, our engine, on one machine\".",
+    "impact": "medium"
+   },
+   {
+    "page": "/ (homepage)",
+    "where": "Meta description",
+    "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/layout.tsx",
+    "problem": "The capped, fixed claim loses its scope: \"QBricks significantly reduces compute costs for banks. It runs data pipelines on one machine in place of a cluster, so that bill is capped and fixed.\" The only bill mentioned is the bank's compute costs, so \"that bill\" reads as the whole compute bill.",
+    "fix": "\"QBricks significantly reduces compute costs for banks. It runs data pipelines on one machine, so the compute bill for the work you move is capped and fixed.\" (156 characters)",
+    "impact": "medium"
+   },
+   {
+    "page": "/product/agents, /product/machine-learning and the five /resources/qbricks-* pages",
+    "where": "First sentence of each hero paragraph",
+    "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/product/agents/page.tsx (line 18); /Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/product/machine-learning/page.tsx (line 18); /Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/components/resources/CapabilityOverview.tsx (line 42)",
+    "problem": "The same sentence opens eight page heroes word for word: \"QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many.\" It is also in the homepage hero, the footer of every page, the 404 page and the FAQ. On these pages it appears twice on one screen and reads as boilerplate.",
+    "fix": "Agents hero: \"Agents are one thing you can run on the data QBricks delivers: data that has already been checked against rules you agreed in advance.\" Machine learning hero: \"Machine learning is one thing you can run on the data QBricks delivers, alongside the models you already trust.\" Platform template (CapabilityOverview.tsx line 42): `The data products QBricks builds ${content.delivers}. The pipeline work you move runs on one machine in place of a cluster.` Keep the full sentence on the homepage hero and footer only.",
+    "impact": "medium"
+   },
+   {
+    "page": "/resources/whitepapers/stuck-at-bronze and /resources/whitepapers/memory-compute-hedge",
+    "where": "H1, tab title and structured-data headline of the two paper pages",
+    "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/whitepapers/[slug]/page.tsx (lines 19, 45, 67); /Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/page.tsx (lines 187 to 191)",
+    "problem": "The display titles apply on the /resources index only. One click on, the paper pages still show \"Are you stuck at the Bronze layer when implementing Databricks?\" and \"QBricks: a hedge to the cost of rising memory, Spark and compute.\" as H1 and browser title. So \"Databricks\" and \"stuck\" are still headline text on the site, and each card title differs from the page it opens. A code comment marks this as deliberate. These pages were not in the rendered set, so this comes from source.",
+    "fix": "Move DISPLAY_TITLES into a shared export beside the paper data and use displayTitle(paper) for metadata.title (line 19), headline (line 45) and the H1 (line 67) in [slug]/page.tsx. The PDFs keep their own titles. Otherwise confirm with David that the Databricks rule exempts white paper pages.",
+    "impact": "medium"
+   },
+   {
+    "page": "/resources and /product",
+    "where": "Platform cards and video card on /resources; \"After delivery\" cards on /product",
+    "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/page.tsx (lines 216 and about 381); /Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/product/page.tsx (card titles near lines 95 to 101)",
+    "problem": "Sentence headings without a full stop, each differing from the H1 of the page it links to: \"QBricks works with Microsoft Fabric\" (and Snowflake, Quantexa, Cloudera, Alteryx, your own database), \"10 reasons why QBricks\", \"Machine learning where your governed data already lives\" and \"Agents that work on governed data, not around it\". The linked H1s all end with a full stop.",
+    "fix": "Add the full stop to each: `<QBricksText /> works with {item.partner}.`, `10 reasons why <QBricksText />.`, \"Machine learning where your governed data already lives.\" and \"Agents that work on governed data, not around it.\"",
+    "impact": "low"
+   },
+   {
+    "page": "/resources",
+    "where": "FAQ, \"Where does it run?\"",
+    "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/page.tsx (line 146)",
+    "problem": "\"The engine runs inside your own environment, and your data never leaves it. The container inherits the host platform's identity, encryption and access controls.\" \"The container\" is never introduced in this answer. Every other page says the engine \"runs as a container\".",
+    "fix": "\"The engine runs as a container inside your own environment, and your data never leaves it. The container inherits the host platform's identity, encryption and access controls.\"",
+    "impact": "low"
+   },
+   {
+    "page": "/resources",
+    "where": "\"How it fits your platform\", own-database card",
+    "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/resources/page.tsx (line 62)",
+    "problem": "Inconsistent wording for the same thing: \"such as an on-premise Oracle database.\" /integrations and /product say \"on your own premises\". \"On-premise\" is also the incorrect form of \"on-premises\".",
+    "fix": "\"Data products delivered to a database you run yourself, such as an Oracle database on your own premises.\"",
+    "impact": "low"
+   },
+   {
+    "page": "/solutions/data-products",
+    "where": "Closing \"One foundation\" section",
+    "file": "/Users/jackhenrydonaldson/Documents/Alliance TS/QBricks/qbricks-next-site-overhaul/src/app/solutions/data-products/page.tsx",
+    "problem": "The five are called \"data products\" in the H1 and H2 but \"use cases\" at the bottom: \"Build the data products once. Every use case reuses them.\" and \"The same resolved party and reference data sit under several use cases, so the second one starts from products that already exist.\" On this site \"use cases\" means the six on /solutions, which this section then links to.",
+    "fix": "Heading: \"Build the data products once. Each of the five reuses them.\" Body: \"The same resolved party and reference data sit under several of the five, so the second one starts from products that already exist.\"",
+    "impact": "low"
+   }
+  ]
+ },
+ "code": {
+  "verdict": "Code is in good shape and safe to show the CEO; I found no blocking bug in the named files. Verified clean: Reveal (server HTML is fully visible; hold is applied only after mount, only below the fold, only with motion allowed; threshold 0 so tall blocks still fire; observer, listener and attribute all cleaned up; print override present), CountUp (export HTML contains \"Up to <span class=\\\"tabular-nums\\\">85</span>%\"; animation stopped and final value restored on cleanup), Navbar (one active link for every route listed: / none, /product and /product/agents and /integrations and /resources/qbricks-fabric -> How it works, /resources -> Resources, /resources/cost-calculator -> Cost, /solutions/data-products -> Use cases, /eos, /about correct, /contact none; trailing slash stripped; scroll lock released on route change, Escape, desktop breakpoint and unmount), contact form (fetch URL, method, headers and JSON body byte-identical to HEAD; honeypot kept; native validation works; error role=alert, success focus move correct; only intended change is message no longer required), calculator (no formula changed; only the 85 cap, a clamp for old saved values, and display formatting), IngestFlow (useSyncExternalStore with a false server snapshot, no hydration mismatch; timeline torn down when the breakpoint flips), sitemap and canonicals (export: every canonical, og:url and sitemap loc has a trailing slash and all 37 sitemap URLs exist as folders; Vercel build: none have one; consistent in both), all hash links resolve to real ids, and the .htaccess (HTTPS rule and both redirects identical to HEAD, SPA fallback correctly removed, ErrorDocument 404 /404.html correct and the file exists, no rule touches /_next, no loop possible). Built output: index.html ships zero elements with opacity:0; the only pages that ship hidden content are /eos (24 elements) and /sustainability (16), from framer-motion fadeUp. Six findings follow, one medium and five low; none is a release blocker.",
+  "findings": [
+   {
+    "page": "/eos and /sustainability",
+    "file": "src/components/interactive/EosEngine.tsx, src/components/interactive/Sustainability.tsx, src/components/interactive/IngestFlow.tsx, src/app/globals.css, src/app/layout.tsx",
+    "where": "const fadeUp = { initial: { opacity: 0, y: 22 }, whileInView ... } spread onto motion elements (EosEngine.tsx line 16, Sustainability.tsx line 10, IngestFlow.tsx line 116)",
+    "problem": "These are the only blocks on the site that still ship hidden. The export HTML has 24 elements on /eos/index.html and 16 on /sustainability/index.html with inline style=\"opacity:0;transform:translateY(22px)\": the three hero stat cards, the 'Ingest to data product' and 'The distributed tax' eyebrow, heading and lead, the three red-rule points, both comparison panels, the 'Why EOS is different' heading and its nine cards. Two real consequences: (1) printing or saving the page as PDF (likely for the benchmark page) leaves every block not yet scrolled into view blank, because the print override in globals.css only covers [data-reveal]; (2) with JavaScript off or failed, those blocks never appear. The rest of the site was moved to the new Reveal and does not have this problem. No figure or copy needs to change to fix it.",
+    "fix": "Tag the framer blocks and override them where Reveal is already overridden. In each of the three files change the constant to:\nconst fadeUp = {\n  initial: { opacity: 0, y: 22 },\n  whileInView: { opacity: 1, y: 0 },\n  viewport: { once: true, margin: \"-90px\" },\n  \"data-fade\": \"\",\n} as const;\nIn globals.css change the print rule to:\n@media print {\n  [data-reveal], [data-fade] { opacity: 1 !important; transform: none !important; }\n}\nIn src/app/layout.tsx, first child of <body>:\n<noscript><style>{`[data-fade]{opacity:1!important;transform:none!important}`}</style></noscript>",
+    "impact": "medium"
+   },
+   {
+    "page": "All pages on qbricks.ai (static export only)",
+    "file": "deploy/siteground.htaccess",
+    "where": "Options -Indexes together with the new ErrorDocument 404 line",
+    "problem": "With the SPA fallback removed (correctly), folders that have no index.html now answer with Apache's bare, unbranded 403 Forbidden page instead of the site's 404. In the export these are /resources/whitepapers/ and /resources/insights/ (what a reader gets by trimming a white paper or insight URL), plus /whitepapers/, /partners/, /assets/ and /_next/. On Vercel the same addresses give the branded 404, so the two hosts disagree.",
+    "fix": "Add directly under the two existing redirect rules:\nRewriteRule ^resources/(whitepapers|insights)/?$ /resources/ [R=301,L]\nand directly under ErrorDocument 404 /404.html:\nErrorDocument 403 /404.html\nFor parity add to redirects() in next.config.ts:\n{ source: \"/resources/whitepapers\", destination: \"/resources#white-papers\", permanent: true },\n{ source: \"/resources/insights\", destination: \"/resources#insights\", permanent: true },",
+    "impact": "low"
+   },
+   {
+    "page": "All pages on qbricks.ai (static export only)",
+    "file": "src/app/layout.tsx",
+    "where": "<Analytics /> from @vercel/analytics/next, rendered unconditionally",
+    "problem": "Not introduced by this change, but it is live on every page of the SiteGround build: the Vercel Analytics component injects <script src=\"/_vercel/insights/script.js\">, which does not exist off Vercel. Apache now returns 404.html (text/html) for it and, with X-Content-Type-Options: nosniff, the browser logs a red console error on every page view. Nothing is measured on qbricks.ai and anyone technical who opens DevTools sees an error.",
+    "fix": "Render it only on Vercel builds (VERCEL is set to \"1\" at build time there):\n{process.env.VERCEL ? <Analytics /> : null}\nThe track() calls in the contact page and CtaTracker are safe no-ops without the script, so nothing else needs to change.",
+    "impact": "low"
+   },
+   {
+    "page": "/ (home hero)",
+    "file": "src/components/interactive/QBrickHero.tsx",
+    "where": "resize() portrait branch (camera.position.z = 17 / max(0.6, w/h); group x -0.75) and showCanvas()",
+    "problem": "The poster only matches the canvas on a landscape host, as the file's own comment says, but the host can be portrait at xl: it is 52% of the viewport wide and about 0.84 x 86svh tall, so at 1366x1024 (iPad Pro landscape) or 1280x1024 it is roughly 710x740. The canvas then draws the Q about 4% smaller and shifted left relative to the poster, and the 0.4s canvas fade-in over a poster that only starts fading 0.2s later shows two offset Qs for around half a second on load. Landscape hosts (1440, 1024, 390 screenshots) are exact; I saw no doubling there.",
+    "fix": "Skip the crossfade when the two frames do not match. Replace showCanvas with:\nconst showCanvas = () => {\n  if (portrait) {\n    canvas.style.transition = \"none\";\n    posterEl.style.transition = \"none\";\n  }\n  canvas.style.opacity = \"1\";\n  posterEl.style.opacity = \"0\";\n};\n(The swap is then a single frame with no ghost.)",
+    "impact": "low"
+   },
+   {
+    "page": "/ (home hero)",
+    "file": "src/components/interactive/QBrickHero.tsx",
+    "where": "cleanup = () => { ... renderer.dispose(); canvas.remove(); }",
+    "problem": "renderer.dispose() does not release the WebGL context, and the PMREM environment texture, the floor's geometry and ShadowMaterial are never disposed. Each client-side visit back to the homepage therefore creates another live context that survives until garbage collection; browsers cap these (16 in Chrome) and then kill the oldest with a console warning. The effect also re-runs when the reduced-motion setting changes.",
+    "fix": "In cleanup, replace the last three lines with:\nscene.environment?.dispose();\nfloor.geometry.dispose();\nfloor.material.dispose();\npmrem.dispose();\nrenderer.dispose();\nrenderer.forceContextLoss();\ncanvas.remove();\n(The webglcontextlost listener is already removed above this point, so onLost will not fire.)",
+    "impact": "low"
+   },
+   {
+    "page": "All pages using pageMeta",
+    "file": "src/lib/seo.ts",
+    "where": "snippet(): text.match(/[^.!?]+[.!?]+(?=\\s|$)/g)",
+    "problem": "Latent bug, not visible in today's build (I checked every built description: all current pageMeta descriptions are 160 characters or under, so the function returns early). For any future description over 160 characters that contains a decimal or an abbreviation before its first sentence end (\"50.6 s per TB\", \"\u20ac0.48\", \"Infinium Consulting B.V.\"), the regex cannot match across the inner full stop and silently drops the start of the sentence, so the meta description would begin mid-sentence, for example \"6 s per TB. ...\".",
+    "fix": "Let a sentence run across full stops that are not followed by a space:\nfor (const sentence of text.match(/.+?[.!?]+(?=\\s|$)/g) ?? []) {",
+    "impact": "low"
+   }
+  ]
+ }
+}

@@ -1,251 +1,191 @@
-Route /eos/
-[Browser tab title] EOS | QBricks
-[Meta description] EOS is the engine inside QBricks. In our own test runs, not independently audited: 1 TB of raw CSV ingested in 50.6 seconds (single run, nine cloud machines) and 866M records through 22 TPC-H-derived queries in 14.5 seconds on one machine.
-[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
------ section -----
+TAB TITLE: EOS, the engine inside QBricks: our test results
+META DESCRIPTION (152 chars): EOS is the engine inside QBricks. It runs data pipelines on one machine in place of a cluster. See our own test results and what they mean for the bill.
 
-EOS is the engine inside QBricks.
-
+Skip to content [link→#main-content]
+[image: QBricks logo] [link→/]
+How it works [link→/product/]Cost [link→/resources/cost-calculator/]EOS [link→/eos/]Use cases [link→/solutions/]Resources [link→/resources/]About [link→/about/]
+Request a demo [link→/contact/]
+[button] 
+The engine inside QBricks
 # Meet EOS.
-
+EOS is why your data pipelines run on one machine in place of a cluster of many. Below are our own test results, with the conditions for each.
 Built on Apache DataFusion, Arrow-native streaming and Vortex, EOS represents the next generation of SQL engines. It runs an organisation's entire pipeline estate at lightning speed and with minimal compute cost. EOS powers QBricks.
-
 Streaming data. No Spark. Low compute.
-
-[button] Request a demo [button] See how it works 
-
+Request a demo [link→/contact/]See how it works [link→/product/]
 Ingestion
-
 50.6s
-
 per TB of raw CSV · €0.48 compute per TB · single run on nine cloud machines
-
+ [link→#benchmarks]
 Complex pipeline builds
-
 14.5s
-
 866M records · full 22-query TPC-H-derived suite* · one machine
-
+ [link→#benchmarks]
 Query
-
 266.7s
-
 1.81× Spark's estimated speed · all 99 TPC‑DS‑derived queries at 1 TB*
-
+ [link→#benchmarks]
 * Workloads derived from the TPC-H and TPC-DS benchmarks. Our own test runs. Results are not audited and are not comparable to published TPC-H or TPC-DS results.
-
-Our own test runs on workloads derived from TPC-H and TPC-DS. Not independently audited.
-
 From system of record to data product, available for consumption via a Python SDK, in minutes.
-
------ section benchmarks -----
-
+In plain words
+## What we tested, and what it means for the bill.
+We ran three tests of EOS, our engine: how fast it takes data in, how fast it builds data pipelines (the jobs that move and shape your data) and how fast it answers queries. The pipeline test ran on one machine. The large first load, 12 TB at once, ran on nine. After the first load, only what has changed is moved.
+A cluster pays to split work up, pass it between machines and put it back together. One machine does none of that. So the compute bill for the work you move is far lower, capped and fixed. Our estimate is up to 85% less compute on each job you move. The machine in our own pipeline test costs about $31 a day at cloud list price.
+These are our own test runs, not independently audited. That is why we offer to run one of your own data jobs and show you the compute bill before and after.
+Request a demo [link→/contact/]Model it on your own numbers [link→/resources/cost-calculator/]
+[image: Many small red glass cubes gathering into one large block]
 Benchmarked
-
 ## From system of record to data product in minutes.
-
 A new era in data management.
-
-Our own test runs on workloads derived from the TPC-H and TPC-DS benchmarks. Results are not audited and are not comparable to published TPC-H or TPC-DS results. The ingestion and pipeline figures come from two separate runs on different data sizes and hardware: ingestion on nine cloud machines, pipeline builds on one machine. They are batch tests of engine speed, not delivery time at a client.
-
+Our own test runs on workloads derived from the TPC-H and TPC-DS benchmarks. Results are not audited and are not comparable to published TPC-H or TPC-DS results. The ingestion and pipeline figures come from two separate runs on different data sizes and hardware: ingestion on nine cloud machines, pipeline builds on one machine. They are batch tests of engine speed, not delivery time at a client. "In minutes" adds up those separate engine timings: it is not a measured end-to-end run from a system of record.
 01 · IngestionCSV at scale
-
 ### 1 TB of CSV ingested every 50.6 seconds. €0.48 compute per TB.
-
 Raw, uncompressed CSV turned into governed, query-ready data at 71 TB an hour. Measured on a single 12.08 TB run of 86.6 BN records on nine cloud machines (576 vCPU), 29 Sept 2026, with every table validated.
-
-0.0s50.6s per TB
-
 12.08 TB
-
 Raw CSV, one run, nine machines
-
 86.6 BN
-
 Records
-
 €0.48
-
 Compute per TB
-
 02 · Complex pipeline buildsTPC-H-derived, SF100
-
 ### 866M records through the full TPC-H-derived suite in 14.5 seconds.
-
 Our workload is derived from TPC-H, the industry-standard analytics benchmark: one retail schema and 22 fixed queries of joins, aggregations and sub-queries. It ran on one machine. There's no network shuffle or cluster tuning to hide behind, so the result shows pure engine efficiency.
-
-0.0s14.5s
-
 22
-
 Queries, fixed by spec
-
 8
-
 Tables, ~100 GB
-
 1 VM
-
 No cluster, no tuning
-
 03 · QueryTPC-DS-derived, 1 TB
-
 ### All 99 TPC-DS-derived queries in 266.7 seconds, 1.81× Spark's estimated speed.
-
 Our workload is derived from TPC-DS, the industry-standard decision-support benchmark: 99 complex queries of joins, aggregations and sub-queries. EOS finishes the full suite in just over half of Spark's estimated time (0.55×), 81% faster. The Spark time is an estimate, not a measured run. Compiled Rust and no JVM mean less compute on every query.
-
-0.0s266.7s
-
 99
-
 Queries, best of two
-
 1.81×
-
 Spark's estimated speed
-
 9.5%
-
 Gain from table statistics
-
------ section -----
-
 Ingest to data product
-
 ## Large scale data ingestion in.Data products out.
-
 Source systems hand over CSV. QBricks ingests it at 50.6 s per TB, builds the SQL pipeline in 14.5 s, generates the Open Data Contract Standard (ODCS) data contract, and publishes a governed data product with an ODPS (Open Data Product Standard) specification, to the lakehouse or to the data science team.
-
-1Ingest
-
-2Build data product
-
-3Publish
-
-Extracting 12.08 TB of CSV from sourcePauseReplay
-
+1
+Ingest
+Source systems hand over CSV. QBricks ingests it at 50.6 s per TB.
+2
+Build data product
+QBricks builds the SQL pipeline in 14.5 s and generates the ODCS data contract.
+3
+Publish
+A governed data product is published with its ODPS specification, to the lakehouse or to the data science team.
+Ingestion, per TB of CSV
+Ingestion time
+50.6 s / TB
+Sustained throughput
+71.2 TB / hour
+Rows ingested
+7.17 B rows / TB
+Timed ingest compute
+€0.48 per TB
+SQL pipeline build
+SQL pipeline build time
+14.5 seconds
+Rows built by pipeline
+866 M rows
+[button] 1Ingest
+[button] 2Build data product
+[button] 3Publish
+Extracting 12.08 TB of CSV from source
+[button] Pause
+[button] Replay
 Swipe across to follow the flow.
-
-[Graphic: Animated flow: five systems of record hand over CSV; QBricks ingests one terabyte in 50.6 seconds at 71.2 TB per hour for 0.48 euros of compute, then builds a SQL pipeline in 14.5 seconds producing 866 million rows; the pipeline carries an ODCS data contract and the resulting data product an ODPS specification, and is published back to the lakehouse and to data scientists through the QBricks Python SDK.]
-
 Ingest figures from a single measured run on 29 September 2026: TPC-H-derived SF10000 CSV (12.08 TB, 86.6 billion rows), nine workers, 576 vCPUs, Azure West Europe. Compute cost covers the timed ingestion window only. SQL pipeline build: 14.5 s for 866 million rows, 22 queries derived from TPC-H SF100, on one machine (32 vCPU, 64 GiB). The ingestion and pipeline build figures come from two separate test runs on different data sizes and hardware. They are batch tests of engine speed, not one end-to-end run, not streaming results and not delivery time at a client. Not independently audited. Source systems, data product details and SDK code are illustrative.
-
------ section -----
-
 The distributed tax
-
 ## SQL prompts replace hand-built pipelines. Single node.
-
 Spark splits your data up, runs it in parallel and recompiles it, and you pay for all of that before a single row is processed.EOS removes the coordination layer. Achieve large scale, complex joins (60M × 15M rows) in less than a second.
-
 up to−85%
-
 Compute per migrated workload (our estimate)
-
 −90%
-
 Cost per workload vs managed Spark
-
 1 VM
-
 32 vCPU / 64 GiB, ≈ $31/day, replaces the cluster (for pipelines)
-
 Today with Spark
-
 Distributed cluster · memory-heavy
-
 Executor & driver computethe work
-
 Shuffle, serialisation, replicationcoordination tax
-
 Idle and autoscale headroomcoordination tax
-
 Orchestration and per-step minimumscoordination tax
-
 Cross-service data movementcoordination tax
-
 Every Spark billing unit comes with a fixed 16 GB of DRAM. Memory prices are rising fast, so you're locked into a rising market.
-
 With EOS
-
 One right-sized VM node
-
 The work itselfremains
-
 Shuffle, replication, serialisationremoved
-
 Idle headroom, minimums, transfersremoved
-
 Compute per migrated workload (our estimate)up to −85%
-
 Insulate your organisation from rising compute costs, memory shortages and environmental and geopolitical impact.
-
 One committed line item for pipeline compute.
-
------ section -----
-
+See the energy and carbon model [link→/sustainability/]
 ## Why EOS is different.
-
 01
-
 ### Forked, not wrapped
-
 A hardened fork of Apache DataFusion, a proven vectorised query core, tuned for the single-node execution path that managed Spark can’t take.
-
 02
-
 ### Arrow-native streaming
-
 Data moves through the engine as Arrow from end to end, with no serialisation between stages. Incremental changes are streamed as they land.
-
 03
-
 ### Vortex columnar format
-
 State-of-the-art compression means the engine can filter and compute directly on compressed data.
-
 04
-
 ### Built with Rust
-
 Compiled, memory-safe and free of garbage collection. No JVM and no pauses mean predictable low latency with a fraction of the memory footprint.
-
 05
-
 ### Capped compute cost
-
 The whole pipeline estate runs on one right-sized VM as a single committed line item. Compression also shrinks your lakehouse storage bill.
-
 06
-
 ### Governed by design
-
 Every record is checked against an Open Data Contract Standard contract. Fully auditable, with a human in the loop.
-
 07
-
 ### Python SDK
-
 Data science teams connect with a few lines of Python and pull governed data products in seconds, with no hand-built pipeline and no wait on engineering.
-
 08
-
 ### Best-in-class ingestion
-
 1 TB of raw CSV landed every 50.6 seconds, at €0.48 compute per TB. 86.6 BN records ingested in a single 12 TB run on nine cloud machines, with all 8 tables validated.
-
 09
-
 ### Best-in-class pipeline builds
-
 Complex, multi-join pipelines over 866M records built in 14.5 seconds across the full TPC-H-derived suite, on one machine. Uses managed tables to deliver incremental changes.
-
 Ingestion: 12.08 TB TPC-H-derived CSV (SF10000), 86.6 BN records in 610.8s on nine Azure D64ds_v5 workers (576 vCPU), so 50.6s and €0.48 timed compute per TB; 8/8 tables validated; single run, 29 Sept 2026 · Pipeline builds: TPC-H SF100 (~866M rows total, lineitem ~600M), 22 queries, single Azure D32als_v6 (32 vCPU / 64 GiB), pay-as-you-go ≈ $31/day at the $1.286/hr US baseline · Query: 99 TPC-DS-derived statements at 1 TB, EOS with table statistics, best of two runs, 266.7s; the Spark time (≈483.6s) is an estimate, not a measured run · Compute reduction: QBricks engineering estimate, up to 85% · Cost savings are subject to the QBricks gain share and aren't shown here.
-
------ section demo -----
-
 ## Test it on your own data.
-
-Give us one real data job. We will run it and show you the compute bill before and after.
-
-[button] Request a demo [button] See how it works
+Do not take our estimate on trust. Pick one real data job, such as a nightly load from a core system. We will run it and show you the compute bill before and after. You decide what happens next.
+Request a demo [link→/contact/]See how it works [link→/product/]
+[image: QBricks logo] [link→/]
+QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many.
+sales@infinium.consulting [link→mailto:sales@infinium.consulting]
+A product ofInfiniumEngineering with context. [link→https://infinium-technology.com/]
+Product
+How it works [link→/product/]
+Cost calculator [link→/resources/cost-calculator/]
+EOS [link→/eos/]
+Machine learning [link→/product/machine-learning/]
+Agents [link→/product/agents/]
+How it fits your platform [link→/integrations/]
+Sustainability [link→/sustainability/]
+Use cases
+All use cases [link→/solutions/]
+Perpetual KYC and AMLR [link→/solutions/#pkyc]
+AML [link→/solutions/#aml]
+KYC [link→/solutions/#kyc]
+Fraud and financial crime [link→/solutions/#fraud]
+Master data [link→/solutions/#mdm]
+Credit risk [link→/solutions/#credit-risk]
+Data products [link→/solutions/data-products/]
+Resources
+All resources [link→/resources/]
+White papers [link→/resources/#white-papers]
+Insights [link→/resources/#insights]
+Video [link→/resources/10-reasons-why/]
+Questions [link→/resources/#faq]
+Company
+About [link→/about/]
+Request a demo [link→/contact/]
+Privacy [link→/privacy/]
+© 2026 Infinium Consulting B.V. [link→https://infinium-technology.com/] All rights reserved.
+Amsterdam and Dubai

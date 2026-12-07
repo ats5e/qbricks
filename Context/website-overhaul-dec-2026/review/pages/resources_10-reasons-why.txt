@@ -1,26 +1,50 @@
-Route /resources/10-reasons-why/
-[Browser tab title] 10 reasons why QBricks (video)
-[Meta description] Ten reasons to use QBricks, the streaming data management platform that turns the data in your systems of record into governed data products for AI, in hours, not months of waiting on pipelines, on far less compute.
-[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
------ section -----
+TAB TITLE: 10 reasons why QBricks (video)
+META DESCRIPTION (121 chars): Ten reasons to use QBricks, in one short video. It runs your data pipelines on one machine in place of a cluster of many.
 
-Back to resources 
-
+Skip to content [link→#main-content]
+[image: QBricks logo] [link→/]
+How it works [link→/product/]Cost [link→/resources/cost-calculator/]EOS [link→/eos/]Use cases [link→/solutions/]Resources [link→/resources/]About [link→/about/]
+Request a demo [link→/contact/]
+[button] 
+Back to resources [link→/resources/]
 Video
-
-# 10 reasons why QBricks
-
-Ten reasons to use QBricks, the streaming data management platform that turns the data in your systems of record into governed data products for AI, in hours, not months of waiting on pipelines, on far less compute.
-
------ section -----
-
-[Image: 10 reasons why QBricks video cover]
-Watch · 10 reasons why QBricks
-
------ section demo -----
-
+# 10 reasons why QBricks.
+Ten reasons to use QBricks, in one short video. It runs your data pipelines on one machine in place of a cluster of many.
+[image: 10 reasons why QBricks video cover]Watch · 10 reasons why QBricks
+See how it works [link→/product/]See the test results [link→/eos/#benchmarks]
 ## Test it on your own data.
-
-Give us one real data job. We will run it and show you the compute bill before and after.
-
-[button] Request a demo [button] See how it works
+Do not take our estimate on trust. Pick one real data job, such as a nightly load from a core system. We will run it and show you the compute bill before and after. You decide what happens next.
+Request a demo [link→/contact/]
+[image: QBricks logo] [link→/]
+QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many.
+sales@infinium.consulting [link→mailto:sales@infinium.consulting]
+A product ofInfiniumEngineering with context. [link→https://infinium-technology.com/]
+Product
+How it works [link→/product/]
+Cost calculator [link→/resources/cost-calculator/]
+EOS [link→/eos/]
+Machine learning [link→/product/machine-learning/]
+Agents [link→/product/agents/]
+How it fits your platform [link→/integrations/]
+Sustainability [link→/sustainability/]
+Use cases
+All use cases [link→/solutions/]
+Perpetual KYC and AMLR [link→/solutions/#pkyc]
+AML [link→/solutions/#aml]
+KYC [link→/solutions/#kyc]
+Fraud and financial crime [link→/solutions/#fraud]
+Master data [link→/solutions/#mdm]
+Credit risk [link→/solutions/#credit-risk]
+Data products [link→/solutions/data-products/]
+Resources
+All resources [link→/resources/]
+White papers [link→/resources/#white-papers]
+Insights [link→/resources/#insights]
+Video [link→/resources/10-reasons-why/]
+Questions [link→/resources/#faq]
+Company
+About [link→/about/]
+Request a demo [link→/contact/]
+Privacy [link→/privacy/]
+© 2026 Infinium Consulting B.V. [link→https://infinium-technology.com/] All rights reserved.
+Amsterdam and Dubai

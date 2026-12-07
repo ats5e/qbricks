@@ -1,40 +1,72 @@
-Route /contact/
-[Browser tab title] Request a demo | QBricks
-[Meta description] Request a demo of QBricks. Give us one real data job. We will run it and show you the compute bill before and after.
-[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
+TAB TITLE: Request a demo | QBricks
+META DESCRIPTION (119 chars): Request a demo of QBricks. Pick one data job you already run. We run it and show you the compute bill before and after.
+
+Skip to content [link→#main-content]
+[image: QBricks logo] [link→/]
+How it works [link→/product/]Cost [link→/resources/cost-calculator/]EOS [link→/eos/]Use cases [link→/solutions/]Resources [link→/resources/]About [link→/about/]
+Request a demo [link→/contact/]
+[button] 
+Contact
 # Request a demo.
-
-Give us one real data job. We will run it and show you the compute bill before and after. The demo is the first conversation about that job.
-
-## Our offices
-
-### Amsterdam office
-
-Infinium Consulting BV 
-
-Edge Olympic, Fred. Roeskestraat 115
-
-Amsterdam, The Netherlands
-
-### Dubai office
-
-Level 02, Innovation One
-
-Dubai International Financial Centre, UAE
-
-sales@infinium.consulting 
-
-## Tell us about your data job
-
+Give us one data job you already run. We run it on QBricks and show you the compute bill before and after. You need to bring nothing: a rough description of the job is enough.
+## Start with your details.
+Name, company and work email are required.
 Full name
-
+[field name required] 
 Company
-
+[field company required] 
 Work email
-
-The job you would like us to run
-
+[field email required] 
+Which data job should we run? (optional)
+[field message] 
+For example, a nightly load or a reconciliation. A rough description is enough. Not sure yet? Leave this blank and we will choose one together on the call.
 Company website
-
-We use these details only to reply to your enquiry and follow up on it. The form is delivered through Formspree. See our privacy notice .
-Request a demo
+[field company_website] 
+We use these details only to reply to your enquiry and follow up on it. The form is delivered through Formspree. See our privacy notice [link→/privacy/].
+[button] Request a demo
+## What happens next.
+1We reply by email to arrange a first call.
+2On the call we agree one real data job to test.
+3We run it and show you the compute bill before and after.
+## Or reach us directly.
+sales@infinium.consulting [link→mailto:sales@infinium.consulting]
+### Amsterdam office
+Infinium Consulting BV [link→https://infinium-technology.com/]
+Edge Olympic, Fred. Roeskestraat 115
+Amsterdam, The Netherlands
+### Dubai office
+Level 02, Innovation One
+Dubai International Financial Centre, UAE
+[image: QBricks logo] [link→/]
+QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many.
+sales@infinium.consulting [link→mailto:sales@infinium.consulting]
+A product ofInfiniumEngineering with context. [link→https://infinium-technology.com/]
+Product
+How it works [link→/product/]
+Cost calculator [link→/resources/cost-calculator/]
+EOS [link→/eos/]
+Machine learning [link→/product/machine-learning/]
+Agents [link→/product/agents/]
+How it fits your platform [link→/integrations/]
+Sustainability [link→/sustainability/]
+Use cases
+All use cases [link→/solutions/]
+Perpetual KYC and AMLR [link→/solutions/#pkyc]
+AML [link→/solutions/#aml]
+KYC [link→/solutions/#kyc]
+Fraud and financial crime [link→/solutions/#fraud]
+Master data [link→/solutions/#mdm]
+Credit risk [link→/solutions/#credit-risk]
+Data products [link→/solutions/data-products/]
+Resources
+All resources [link→/resources/]
+White papers [link→/resources/#white-papers]
+Insights [link→/resources/#insights]
+Video [link→/resources/10-reasons-why/]
+Questions [link→/resources/#faq]
+Company
+About [link→/about/]
+Request a demo [link→/contact/]
+Privacy [link→/privacy/]
+© 2026 Infinium Consulting B.V. [link→https://infinium-technology.com/] All rights reserved.
+Amsterdam and Dubai

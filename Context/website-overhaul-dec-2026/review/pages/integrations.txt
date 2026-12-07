@@ -1,101 +1,84 @@
-Route /integrations/
-[Browser tab title] Works with Databricks, Microsoft Fabric and Snowflake | QBricks
-[Meta description] Nothing to rip out. QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database. It runs alongside your platform, inside your own environment. See who does what.
-[Navigation] How it works · EOS · Use cases · Resources · About · [button] Request a demo
------ section -----
+TAB TITLE: How it fits your platform: Fabric and Snowflake | QBricks
+META DESCRIPTION (153 chars): QBricks runs alongside Microsoft Fabric, Snowflake or your own database. The pipeline work you move runs on one machine, at a capped, fixed compute cost.
 
+Skip to content [link→#main-content]
+[image: QBricks logo] [link→/]
+How it works [link→/product/]Cost [link→/resources/cost-calculator/]EOS [link→/eos/]Use cases [link→/solutions/]Resources [link→/resources/]About [link→/about/]
+Request a demo [link→/contact/]
+[button] 
 Integrations
-
-# Nothing to rip out.
-
-QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database. It runs alongside your platform, inside your own environment, and your platform keeps doing what it does today.
-
-[button] Request a demo [button] See how it works 
-
------ section who-does-what -----
-
+# How QBricks fits the platform you run.
+Nothing to rip out. QBricks runs alongside Microsoft Fabric, Snowflake or your own database. The pipeline work you move runs on one machine in place of a cluster, at a capped, fixed compute cost.
+Request a demo [link→/contact/]See how it works [link→/product/]
 Who does what
-
 ## What QBricks takes on, and what stays where it is.
-
-You choose which pipeline work moves. It then runs on EOS, the engine inside QBricks, on one machine in place of a cluster. Nothing else moves. The engine runs as a container inside your environment, and data never leaves your tenancy.
-
-We estimate up to 85% less compute for each job you move to EOS. That is our estimate, and yours to test.
-
-Read the benchmarks 
-
+You choose which pipelines move: the jobs that move and shape your data. They then run on EOS, our engine, on one machine in place of a cluster. Nothing else moves. The engine runs inside your own environment, and your data never leaves it.
+Our estimate is up to 85% less compute on each job you move. It is yours to test.
+See the test results [link→/eos/#benchmarks]Model it on your own numbers [link→/resources/cost-calculator/]
 ### QBricks takes on
-
-Connecting to your systems of record
-
+Connecting to your core systems
 Checking every record against its data contract
-
 Building the pipelines and the data products
-
 Running that work on low-cost compute
-
 ### Your platform keeps
-
 Hosting and cataloguing your data
-
 BI and analytics
-
-Large-scale engineering and streaming
-
+Large-scale engineering and your own event streaming
 Machine learning and generative AI
-
------ section platforms -----
-
 Platform by platform
-
 ## How QBricks hands data to the platform you run.
-
-QBricks delivers data products: clean, approved data sets that carry their rules, quality score and history. They arrive in open, portable formats, such as Delta and Iceberg. The cards below cover the three platforms named at the top of this page and your own database, plus Cloudera and two tools that read the data, Alteryx and Quantexa. Each has its own page with the detail.
-
-[Image: Databricks]
-
-Data products arrive as Delta and Iceberg tables, registered in Unity Catalog, the Databricks governance catalogue.
-
-Read how it fits Databricks 
-
-[Image: Microsoft Fabric]
-
+QBricks delivers data products: clean, approved data sets that carry their rules, quality score and history. They arrive in open, portable formats, such as Delta and Iceberg, in the platform you already run or in your own database.
+[image: Microsoft Fabric]
 Data products land as open Delta Parquet in OneLake, where Fabric stores its data, ready for Power BI and Copilot.
-
-Read how it fits Microsoft Fabric 
-
-[Image: Snowflake]
-
+Read how it fits Microsoft Fabric [link→/resources/qbricks-fabric/]
+[image: Snowflake]
 Data products arrive as Apache Iceberg tables, which Snowflake reads natively.
-
-Read how it fits Snowflake 
-
-[Image: Cloudera]
-
+Read how it fits Snowflake [link→/resources/qbricks-snowflake/]
+[image: Cloudera]
 Data products are delivered as Apache Iceberg tables and can be registered through Apache Polaris, an open catalogue.
-
-Read how it fits Cloudera 
-
-[Image: Alteryx]
-
+Read how it fits Cloudera [link→/resources/qbricks-cloudera/]
+[image: Alteryx]
 Data products land in the stores your Alteryx workflows already read: warehouse tables, databases or files.
-
-Read how it fits Alteryx 
-
-[Image: Quantexa]
-
+Read how it fits Alteryx [link→/resources/qbricks-alteryx/]
+[image: Quantexa]
 Data products are delivered already mapped, field by field, to the Quantexa data model, ready for entity resolution: working out which records refer to the same person or company.
-
-Read how it fits Quantexa 
-
-[Image: Oracle]
-
-Your own database. QBricks also delivers data products to a database you run yourself, such as an on-premise Oracle database.
-
------ section demo -----
-
+Read how it fits Quantexa [link→/resources/qbricks-quantexa/]
+[image: Oracle]
+Your own database. QBricks also delivers data products to a database you run yourself, such as an Oracle database on your own premises.
+See the delivery step [link→/product/#deliver]
 ## Test it on your own data.
-
-Give us one real data job. We will run it and show you the compute bill before and after.
-
-[button] Request a demo [button] See how it works
+Do not take our estimate on trust. Pick one real data job, such as a nightly load from a core system. We will run it and show you the compute bill before and after. You decide what happens next.
+Request a demo [link→/contact/]See how it works [link→/product/]
+[image: QBricks logo] [link→/]
+QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many.
+sales@infinium.consulting [link→mailto:sales@infinium.consulting]
+A product ofInfiniumEngineering with context. [link→https://infinium-technology.com/]
+Product
+How it works [link→/product/]
+Cost calculator [link→/resources/cost-calculator/]
+EOS [link→/eos/]
+Machine learning [link→/product/machine-learning/]
+Agents [link→/product/agents/]
+How it fits your platform [link→/integrations/]
+Sustainability [link→/sustainability/]
+Use cases
+All use cases [link→/solutions/]
+Perpetual KYC and AMLR [link→/solutions/#pkyc]
+AML [link→/solutions/#aml]
+KYC [link→/solutions/#kyc]
+Fraud and financial crime [link→/solutions/#fraud]
+Master data [link→/solutions/#mdm]
+Credit risk [link→/solutions/#credit-risk]
+Data products [link→/solutions/data-products/]
+Resources
+All resources [link→/resources/]
+White papers [link→/resources/#white-papers]
+Insights [link→/resources/#insights]
+Video [link→/resources/10-reasons-why/]
+Questions [link→/resources/#faq]
+Company
+About [link→/about/]
+Request a demo [link→/contact/]
+Privacy [link→/privacy/]
+© 2026 Infinium Consulting B.V. [link→https://infinium-technology.com/] All rights reserved.
+Amsterdam and Dubai
