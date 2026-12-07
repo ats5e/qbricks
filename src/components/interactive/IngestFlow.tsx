@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { brand, brandSvg } from "@/components/ui/QBricksText";
 
 /*
@@ -38,6 +38,25 @@ const TILES: [string, string, string, string, number, string][] = [
 ];
 
 const STAGES = ["Ingest", "Build data product", "Publish"];
+
+/* Phones get the three stages as a short list, not a diagram wider than the screen. Wording from the section lead. */
+const STAGE_NOTES = [
+  "Source systems hand over CSV. QBricks ingests it at 50.6 s per TB.",
+  "QBricks builds the SQL pipeline in 14.5 s and generates the ODCS data contract.",
+  "A governed data product is published with its ODPS specification, to the lakehouse or to the data science team.",
+];
+const TILE_GROUPS = [
+  { label: "Ingestion, per TB of CSV", stage: 1 },
+  { label: "SQL pipeline build", stage: 2 },
+];
+
+/* The animated diagram is shown from tablet width up; below that it is hidden and its timeline does not run. */
+const DIAGRAM_QUERY = "(min-width: 768px)";
+const subscribeDiagram = (onChange: () => void) => {
+  const query = window.matchMedia(DIAGRAM_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
 
 const CODE = ["import qbricks", "dp = qbricks.product(", '  "payments_settled")', "df = dp.to_pandas()"];
 
@@ -98,14 +117,17 @@ const fadeUp = {
   initial: { opacity: 0, y: 22 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "-90px" },
+  // Lets the no-script and print rules (layout.tsx, globals.css) show these blocks without the animation.
+  "data-fade": "",
 } as const;
 
 export function IngestFlow() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const diagramShown = useSyncExternalStore(subscribeDiagram, () => window.matchMedia(DIAGRAM_QUERY).matches, () => false);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (!root || !diagramShown) return;
     const $ = (k: string) => root.querySelector<SVGElement & HTMLElement>(`[data-k="${k}"]`)!;
     const all = (k: string) => Array.from(root.querySelectorAll<SVGElement>(`[data-k="${k}"]`));
     const clamp = (v: number) => Math.max(0, Math.min(1, v));
@@ -341,7 +363,7 @@ export function IngestFlow() {
       stBtns.forEach((b, k) => b.removeEventListener("click", stageHandlers[k]));
       pool.forEach((d) => d.remove());
     };
-  }, []);
+  }, [diagramShown]);
 
   return (
     <section className="section-y border-b border-black/5 bg-white">
@@ -363,6 +385,37 @@ export function IngestFlow() {
         <div ref={rootRef} className="qf mt-10">
           <style>{css}</style>
 
+          {/* Phones: the same three stages and the same measured figures, as a list. */}
+          <div className="md:hidden">
+            <ol className="space-y-3">
+              {STAGES.map((label, i) => (
+                <li key={label} className="flex gap-4 rounded-2xl border border-black/[0.08] bg-q-panel px-5 py-4">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-q-brand text-xs font-bold text-white">{i + 1}</span>
+                  <div>
+                    <p className="font-bold text-q-ink">{label}</p>
+                    <p className="mt-1 text-[15px] leading-relaxed text-q-gray-600">{brand(STAGE_NOTES[i])}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            {TILE_GROUPS.map((group) => (
+              <div key={group.label} className="mt-7">
+                <p className="text-sm font-bold text-q-ink">{group.label}</p>
+                <dl className="mt-3 grid grid-cols-2 gap-3">
+                  {TILES.filter((tile) => tile[4] === group.stage).map(([num, u, l1, l2]) => (
+                    <div key={l1 + l2} className="rounded-2xl border border-black/[0.08] bg-white px-4 py-3.5">
+                      <dt className="text-sm text-q-gray-600">{l1} {l2}</dt>
+                      <dd className="mt-1 text-xl font-black tracking-tight text-q-ink">
+                        {num} <span className="text-xs font-semibold text-q-brand-deep">{u}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
             <ol className="flex flex-wrap gap-2">
               {STAGES.map((label, i) => (
@@ -390,12 +443,13 @@ export function IngestFlow() {
             </div>
           </div>
 
-          <p className="mt-5 text-sm text-q-gray-600 xl:hidden">Swipe across to follow the flow.</p>
-          <div className="relative mt-3 xl:mt-5">
+          {/* From 1024 the diagram scales to its container; only tablet widths scroll sideways. */}
+          <p className="mt-5 text-sm text-q-gray-600 lg:hidden">Swipe across to follow the flow.</p>
+          <div className="relative mt-3 lg:mt-5">
           <div className="overflow-x-auto rounded-[2rem] border border-black/[0.08] bg-q-panel">
             <svg
               viewBox="0 0 1280 630"
-              className="block h-auto w-full min-w-[1180px]"
+              className="block h-auto w-full min-w-[1180px] lg:min-w-0"
               role="img"
               aria-label="Animated flow: five systems of record hand over CSV; QBricks ingests one terabyte in 50.6 seconds at 71.2 TB per hour for 0.48 euros of compute, then builds a SQL pipeline in 14.5 seconds producing 866 million rows; the pipeline carries an ODCS data contract and the resulting data product an ODPS specification, and is published back to the lakehouse and to data scientists through the QBricks Python SDK."
             >
@@ -572,7 +626,8 @@ export function IngestFlow() {
               <g data-k="particles" />
             </svg>
           </div>
-          <div aria-hidden className="pointer-events-none absolute inset-y-px right-px w-12 rounded-r-[2rem] bg-gradient-to-l from-q-panel to-transparent xl:hidden" />
+          <div aria-hidden className="pointer-events-none absolute inset-y-px right-px w-12 rounded-r-[2rem] bg-gradient-to-l from-q-panel to-transparent lg:hidden" />
+          </div>
           </div>
 
           <p className="mt-5 max-w-5xl text-xs leading-relaxed text-q-gray-600">

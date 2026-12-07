@@ -6,7 +6,6 @@ import Image from "next/image";
 import { whitepaperImage, whitepapers } from "../data";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { clip, pageMeta } from "@/lib/seo";
-import { CTA } from "@/lib/story";
 
 export function generateStaticParams() {
   return whitepapers.map(({ slug }) => ({ slug }));
@@ -24,14 +23,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
-function DownloadButton({ href, large = false }: { href: string; large?: boolean }) {
+// The download is this page's primary action, in the standard button, top and bottom.
+// "Request a demo" is carried by the closing block.
+function DownloadButton({ href }: { href: string }) {
   return (
-    <a
-      href={href}
-      download
-      className={`group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-q-brand font-black text-white transition-all hover:-translate-y-0.5 hover:bg-q-brand-ember ${large ? "px-8 py-4 text-base" : "px-7 py-3.5 text-sm"}`}
-    >
-      <Download className={`transition-transform group-hover:translate-y-0.5 ${large ? "h-5 w-5" : "h-4 w-4"}`} />
+    <a href={href} download className="btn-primary group w-full shrink-0 whitespace-nowrap sm:w-auto">
+      <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
       Download the white paper
     </a>
   );
@@ -70,15 +67,12 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ slu
                 {brand(paper.title)}
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-relaxed text-q-gray-700">{brand(paper.standfirst)}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="mt-8">
                 <DownloadButton href={paper.pdf} />
-                <Link href={CTA.href} className="btn-secondary shrink-0 whitespace-nowrap">
-                  {CTA.label} <ArrowRight className="h-4 w-4" />
-                </Link>
               </div>
             </div>
 
-            <div className="relative aspect-[3/2] overflow-hidden rounded-[2rem] border border-black/[0.06] bg-white shadow-[0_40px_100px_rgba(0,0,0,0.08)]">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-[2rem] border border-black/[0.06] bg-white">
               <Image src={whitepaperImage(paper.slug)} alt="" fill priority className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
             </div>
           </div>
@@ -112,12 +106,12 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ slu
           </div>
 
           {/* Solution */}
-          <div className="relative mt-16 overflow-hidden rounded-[2rem] border border-q-brand/25 bg-white p-8 md:p-12">
+          <div className="relative mt-16 overflow-hidden rounded-[2rem] border border-q-brand/25 bg-white p-6 sm:p-8 md:p-12">
             <div className="relative max-w-4xl">
               <h2 className="h-sub">
                 {brand(paper.solutionTitle)}
               </h2>
-              <p className="mt-6 text-lg leading-relaxed text-q-gray-700">{brand(paper.solutionText)}</p>
+              <p className="mt-5 text-base leading-relaxed text-q-gray-700 sm:mt-6 sm:text-lg">{brand(paper.solutionText)}</p>
             </div>
           </div>
 
@@ -127,7 +121,7 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ slu
               “{paper.quote}”
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-6 sm:flex-row">
-              <DownloadButton href={paper.pdf} large />
+              <DownloadButton href={paper.pdf} />
               <Link href="/resources" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">
                 Browse all resources <ArrowRight className="h-4 w-4" />
               </Link>

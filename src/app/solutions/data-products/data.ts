@@ -91,7 +91,7 @@ export const useCases: UseCaseArea[] = [
     title: "Reference and market data",
     scope: "Security master · pricing · LEI hierarchies",
     value: "Cost and operations",
-    oneLiner: "Lower data licence spend and fewer trade breaks; the reference layer under use cases 1 and 3.",
+    oneLiner: "Lower data licence spend and fewer trade breaks; the reference layer under data products 1 and 3.",
     support:
       "Instruments, legal entities, prices, calendars, client static and vendor licences are mastered once as foundation data products. Each vendor file and registry extract is checked against its contract on arrival, before it reaches a golden copy, and every product is versioned point in time, so a mark or a report can be replayed with the reference data of the day.",
     related: [{ label: "Master data", href: "/solutions#mdm" }],

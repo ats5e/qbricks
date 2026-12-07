@@ -2,9 +2,9 @@ import { Sustainability } from "@/components/interactive/Sustainability";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Sustainability",
+  title: "Sustainability: less compute, less carbon",
   description:
-    "Less compute, less carbon. QBricks runs the same pipeline work on far less compute, so it uses less energy. Our worked example models 88% less energy a year for one pipeline. Modelled scenarios, not predictions.",
+    "QBricks runs the same pipeline work on far less compute, so it uses less energy. Our modelled example shows 88% less energy a year. Not a prediction.",
   path: "/sustainability",
 });
 

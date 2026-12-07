@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "10 reasons why QBricks (video)",
   description:
-    "Ten reasons to use QBricks, the streaming data management platform that turns the data in your systems of record into governed data products for AI, in hours, not months of waiting on pipelines, on far less compute.",
+    "Ten reasons to use QBricks, in one short video. It runs your data pipelines on one machine in place of a cluster of many.",
   path: "/resources/10-reasons-why",
   absolute: true,
 });
@@ -13,8 +13,8 @@ export const metadata = pageMeta({
 export default function TenReasonsWhyPage() {
   return (
     <VideoResourcePage
-      title={<>10 reasons why <QBricksText /></>}
-      description={<>Ten reasons to use <QBricksText />, the streaming data management platform that turns the data in your systems of record into governed data products for AI, in hours, not months of waiting on pipelines, on far less compute.</>}
+      title={<>10 reasons why <QBricksText />.</>}
+      description={<>Ten reasons to use <QBricksText />, in one short video. It runs your data pipelines on one machine in place of a cluster of many.</>}
       playerSrc="https://player.mux.com/oDXZTXbzTpzcA28orBxyGhTJxouFBatpFta3nl023aYs?metadata-video-title=QBricks+Ten+Reasons+Why&video-title=QBricks+Ten+Reasons+Why"
       posterAlt="10 reasons why QBricks video cover"
       posterSrc="/assets/brand/poster-10-reasons.webp"

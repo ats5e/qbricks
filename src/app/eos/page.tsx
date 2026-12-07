@@ -2,10 +2,11 @@ import { EosEngine } from "@/components/interactive/EosEngine";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "EOS",
+  title: "EOS, the engine inside QBricks: our test results",
   description:
-    "EOS is the engine inside QBricks. In our own test runs, not independently audited: 1 TB of raw CSV ingested in 50.6 seconds (single run, nine cloud machines) and 866M records through 22 TPC-H-derived queries in 14.5 seconds on one machine.",
+    "EOS is the engine inside QBricks. It runs data pipelines on one machine in place of a cluster. See our own test results and what they mean for the bill.",
   path: "/eos",
+  absolute: true,
 });
 
 export default function EosPage() {

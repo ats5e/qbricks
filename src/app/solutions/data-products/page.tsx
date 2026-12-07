@@ -11,7 +11,7 @@ import { useCases } from "./data";
 export const metadata = pageMeta({
   title: "Data products for financial services",
   description:
-    "The depth behind the QBricks use cases: sample data products for risk data and regulatory reporting, AML transaction monitoring, credit risk, Customer 360 and reference data.",
+    "Sample data products for risk data and regulatory reporting, AML transaction monitoring, credit risk, Customer 360 and reference data.",
   path: "/solutions/data-products",
 });
 
@@ -30,24 +30,24 @@ export default function DataProductsPage() {
   return (
     <main className="min-h-screen bg-white">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-black/5 page-hero pb-[22vw]">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-[19vw]" aria-hidden="true">
+      <section className="relative overflow-hidden border-b border-black/5 page-hero pb-[max(22vw,172px)]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-[max(19vw,150px)]" aria-hidden="true">
           <Image src="/assets/brand/hero-data-products.webp" alt="" fill priority className="object-cover object-bottom" sizes="100vw" />
         </div>
         <div className="container-x relative z-10 text-center">
           <p className="eyebrow mb-6">
             <Link href="/solutions" className="hover:underline">
               Use cases
-            </Link>
-            : sample data products for financial services
+            </Link>{" "}
+            · Data products
           </p>
-          <h1 className="h-display mx-auto max-w-4xl font-black tracking-tight text-q-ink">Five use cases. One data foundation.</h1>
-          <p className="mx-auto mt-8 max-w-3xl text-xl leading-relaxed text-q-gray-700 md:text-2xl">
+          <h1 className="h-display mx-auto max-w-4xl">Five data products. One data foundation.</h1>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl md:text-2xl">
             From regulatory reporting to revenue, these are five places a bank can get the most from governed data. <QBricksText /> builds the data products once, and every engine, model and report reuses them.
           </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
             <Link href={CTA.href} className="btn-primary group">
-              {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              {CTA.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link href={SECONDARY_CTA.href} className="btn-secondary">
               {SECONDARY_CTA.label}
@@ -60,7 +60,10 @@ export default function DataProductsPage() {
       <section className="border-b border-black/5 bg-white section-y-sm">
         <div className="container-x">
           <p className="eyebrow mb-3">The top five</p>
-          <h2 className="h-sub">Five use cases, crucial for the running of a financial organisation.</h2>
+          <h2 className="h-sub">Five data products, crucial for the running of a financial organisation.</h2>
+          <p className="mt-5 max-w-3xl leading-relaxed text-q-gray-600">
+            A data product is a clean, approved data set that carries its rules, quality score and history. The outcome beside each one is the aim, not a measured result.
+          </p>
 
           <ol className="mt-10 divide-y divide-black/10 border-y border-black/10">
             {useCases.map((uc) => (
@@ -84,12 +87,12 @@ export default function DataProductsPage() {
           </ol>
 
           <p className="mt-6 text-sm leading-relaxed text-q-gray-500">
-            Shared foundation: use cases 1, 2 and 5 reuse the same entity resolution, lineage and data quality controls. On the watch list: ESG data for CSRD and SFDR.
+            Shared foundation: several of the five reuse the same entity resolution, lineage and data quality controls. On the watch list: ESG data for CSRD and SFDR.
           </p>
         </div>
       </section>
 
-      {/* One section per use case */}
+      {/* One section per data product area */}
       {useCases.map((uc) => (
         <section key={uc.id} id={uc.id} className="scroll-mt-28 border-b border-black/5 bg-white section-y-sm">
           <div className="container-x">
@@ -106,7 +109,7 @@ export default function DataProductsPage() {
                     {uc.related.map((r, i) => (
                       <span key={r.href}>
                         {i > 0 && " · "}
-                        <Link href={r.href} className="font-semibold text-q-brand-deep hover:underline">
+                        <Link href={r.href} className="whitespace-nowrap font-semibold text-q-brand-deep hover:underline">
                           {r.label}
                         </Link>
                       </span>
@@ -154,14 +157,14 @@ export default function DataProductsPage() {
                 sizes="(min-width: 1024px) 60vw, 1px"
               />
             </div>
-            <div className="relative z-10 max-w-xl">
+            <div className="relative z-10 max-w-xl lg:max-w-[26rem] xl:max-w-xl">
               <p className="eyebrow mb-3">One foundation</p>
               <h2 className="h-sub">
                 <span className="block">Build the data products once.</span>
-                <span className="block">Every use case reuses them.</span>
+                <span className="block">Each of the five reuses them.</span>
               </h2>
               <p className="mt-6 leading-relaxed text-q-gray-700">
-                The same resolved party and reference data sit under several use cases, so the second one starts from products that already exist. <QBricksText /> contracts, reconciles, versions and proves them; your engines, platforms and models stay where they are.
+                The same resolved party and reference data sit under several of the five, so the second one starts from products that already exist. <QBricksText /> contracts, reconciles, versions and proves them; your engines, platforms and models stay where they are.
               </p>
               <p className="mt-8">
                 <Link href="/solutions" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">

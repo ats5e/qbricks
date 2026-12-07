@@ -1,13 +1,13 @@
-import { CapabilityOverview, capabilityIntro, type CapabilityContent } from "@/components/resources/CapabilityOverview";
+import { CapabilityOverview, capabilityDescription, type CapabilityContent } from "@/components/resources/CapabilityOverview";
 import { pageMeta } from "@/lib/seo";
 
 // Platform facts as on the live page before the December 2026 overhaul; the shared template
-// (opening sentence, four steps, where the work runs) lives in CapabilityOverview.
+// (hero opening, meta description, four steps, where the work runs) lives in CapabilityOverview.
 const content: CapabilityContent = {
   partner: "Snowflake",
   partnerLogo: "/assets/partners/Snowflake.png",
   delivers:
-    "delivers them straight into your Snowflake account",
+    "arrive straight in your Snowflake account",
   builtFor:
     "Snowflake is built to store, share and serve coherent data at scale.",
   deliver:
@@ -16,7 +16,7 @@ const content: CapabilityContent = {
     "Your Snowflake credits are kept for what they are for: serving, applications and Cortex AI.",
   fits: {
     qbricksHandles: [
-      "Connecting to your systems of record",
+      "Connecting to your core systems",
       "Checking every record against its data contract",
       "Building the pipelines and the data products",
       "Running that work on low-cost compute",
@@ -44,7 +44,7 @@ const content: CapabilityContent = {
 
 export const metadata = pageMeta({
   title: "QBricks works with Snowflake",
-  description: capabilityIntro(content),
+  description: capabilityDescription(content),
   path: "/resources/qbricks-snowflake",
   absolute: true,
 });

@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { brand } from "@/components/ui/QBricksText";
+import { QBricksText, brand } from "@/components/ui/QBricksText";
 
 type UseCase = {
   id: string;
@@ -17,8 +17,8 @@ const cases: UseCase[] = [
   {
     id: "pkyc",
     label: "Perpetual KYC and AMLR",
-    pain: "The EU AML Regulation (AMLR) applies from 10 July 2027. Know your customer (KYC) checks become continuous: reviews are triggered by events, not the calendar, and must update the customer record. Supervisors will ask for the data behind every decision.",
-    help: "QBricks streams every owner, sanctions and transaction change as it lands, in place of a nightly batch. Each change is checked against rules you agree in advance, written down as a data contract, and only the customers affected are recomputed. The engine runs as a container (a self-contained package of software) inside your own environment, and your data does not leave it.",
+    pain: "The EU AML Regulation (AMLR) applies from 10 July 2027. Know your customer (KYC) checks move towards continuous review: an event, such as a change of owner, must update the customer record. Expect supervisors to ask for the data behind each decision.",
+    help: "QBricks streams every owner, sanctions and transaction change as it lands, in place of a nightly batch. Each change is checked against rules you agree in advance, written down as a data contract, and only the customers affected are recomputed.",
     aim: "Reviews triggered by risk, not the calendar, on current, traceable data.",
   },
   {
@@ -33,7 +33,7 @@ const cases: UseCase[] = [
     id: "kyc",
     label: "KYC",
     pain: "Customer data is fragmented across systems, so keeping KYC current is costly and prone to error.",
-    help: "QBricks brings customer data from each system of record together into data products: clean, approved data sets that carry their rules, quality score and history. They are checked against the same agreed rules on the way in. Each one carries its history, so a reviewer can see where a customer's details came from.",
+    help: "QBricks brings customer data from each core system together into data products: clean, approved data sets that carry their rules, quality score and history. They are checked against the same agreed rules on the way in. Each one carries its history, so a reviewer can see where a customer's details came from.",
     aim: "Faster onboarding, a reliable single view and a clean audit trail.",
   },
   {
@@ -61,39 +61,45 @@ const cases: UseCase[] = [
   },
 ];
 
-/** The one list of use cases, on /solutions: the problem, what QBricks does, the aim. */
+const label = "text-sm font-semibold text-q-gray-500";
+
+/** The one list of use cases, on /solutions: the aim, the problem, what QBricks does. */
 export function UseCases() {
   return (
     <section id="use-cases" className="section-y-sm bg-white">
       <div className="container-x">
-        {/* From md up each card spans three shared rows (title, copy, aim), so "The aim" rule sits at the same height across a row. */}
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {/* One row per use case, so every card is as tall as its own copy. From lg up: name and aim, the problem, what QBricks does. */}
+        <div className="grid gap-5">
           {cases.map((useCase) => (
             <article
               key={useCase.id}
               id={useCase.id}
-              className="premium-card flex scroll-mt-28 flex-col p-7 md:grid md:gap-y-0 md:p-8 md:[grid-row:span_3] md:[grid-template-rows:subgrid]"
+              className="premium-card grid scroll-mt-28 gap-6 p-7 md:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-10"
             >
-              <h2 className="text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">{useCase.label}</h2>
               <div>
-                <p className="mt-4 leading-relaxed text-q-gray-700">{useCase.pain}</p>
-                <p className="mt-4 leading-relaxed text-q-ink">{brand(useCase.help)}</p>
+                <h2 className="text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">{useCase.label}</h2>
+                <p className="mt-4 text-sm font-bold text-q-brand-deep">The aim</p>
+                <p className="mt-1.5 font-bold leading-snug text-q-ink">{useCase.aim}</p>
+                {useCase.dataProducts && (
+                  <p className="mt-4">
+                    <Link
+                      href={useCase.dataProducts}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline"
+                    >
+                      See the sample data products <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </p>
+                )}
               </div>
-              <div className="mt-auto pt-6 md:mt-0">
-                <div className="border-t border-black/10 pt-5">
-                  <p className="text-sm font-bold text-q-brand-deep">The aim</p>
-                  <p className="mt-1.5 font-bold leading-snug text-q-ink">{useCase.aim}</p>
-                  {useCase.dataProducts && (
-                    <p className="mt-4">
-                      <Link
-                        href={useCase.dataProducts}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline"
-                      >
-                        See the sample data products <ArrowRight className="h-4 w-4" />
-                      </Link>
-                    </p>
-                  )}
-                </div>
+              <div className="border-t border-black/10 pt-5 lg:border-t-0 lg:pt-1">
+                <p className={label}>The problem</p>
+                <p className="mt-1.5 leading-relaxed text-q-gray-700">{useCase.pain}</p>
+              </div>
+              <div className="lg:pt-1">
+                <p className={label}>
+                  What <QBricksText /> does
+                </p>
+                <p className="mt-1.5 leading-relaxed text-q-gray-700">{brand(useCase.help)}</p>
               </div>
             </article>
           ))}

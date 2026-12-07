@@ -17,6 +17,10 @@ export type CopyPageContent = {
   crumb: string;
   image: string;
   headline: string;
+  /** Hero lead: what QBricks is in one line, then what this page adds. */
+  placing: string;
+  /** Heading of the first section, which carries David's subhead and intro. */
+  introHeading: string;
   subhead: string;
   intro: string;
   sections: CopySection[];
@@ -24,16 +28,16 @@ export type CopyPageContent = {
 };
 
 /* Shared layout for the product sub-pages written by David (Machine learning, Agents):
-   a hero, the intro, then one section per item in his copy, as on /solutions/data-products. */
+   a hero that places the page in the story, his intro, then one section per item in his copy. */
 
-// Places both pages in the story (STRATEGY.md section 7).
-const PLACING = "Something you can run on the data QBricks delivers, alongside the models and agent platforms you already use.";
+const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
+
 export function CopyPage({ content }: { content: CopyPageContent }) {
   return (
     <main className="min-h-screen bg-white">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-black/5 page-hero pb-[22vw]">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-[19vw]" aria-hidden="true">
+      <section className="relative overflow-hidden border-b border-black/5 page-hero pb-[max(22vw,172px)]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-[max(19vw,150px)]" aria-hidden="true">
           <Image src={content.image} alt="" fill priority className="object-cover object-bottom" sizes="100vw" />
         </div>
         <div className="container-x relative z-10 text-center">
@@ -43,11 +47,11 @@ export function CopyPage({ content }: { content: CopyPageContent }) {
             </Link>{" "}
             · {content.crumb}
           </p>
-          <h1 className="h-display mx-auto max-w-5xl font-black tracking-tight text-q-ink">{brand(content.headline)}</h1>
-          <p className="mx-auto mt-8 max-w-3xl text-xl leading-relaxed text-q-gray-700 [text-wrap:balance] md:text-2xl">{brand(content.subhead)}</p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <h1 className="h-display mx-auto max-w-5xl">{brand(content.headline)}</h1>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl md:text-2xl">{brand(content.placing)}</p>
+          <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
             <Link href={CTA.href} className="btn-primary group">
-              {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              {CTA.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link href={SECONDARY_CTA.href} className="btn-secondary">
               {SECONDARY_CTA.label}
@@ -60,9 +64,15 @@ export function CopyPage({ content }: { content: CopyPageContent }) {
       <section className="border-b border-black/5 bg-white section-y-sm">
         <div className="container-x">
           {/* Same two columns as the sections below, so the left edge does not jump. */}
-          <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <p className="font-semibold leading-relaxed text-q-ink lg:text-lg">{brand(PLACING)}</p>
-            <p className="text-lg leading-relaxed text-q-gray-700">{brand(content.intro)}</p>
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="eyebrow mb-3">Where it fits</p>
+              <h2 className="h-sub max-w-md">{brand(content.introHeading)}</h2>
+            </div>
+            <div className="lg:pt-1">
+              <p className="text-lg font-semibold leading-relaxed text-q-ink">{brand(content.subhead)}</p>
+              <p className="mt-4 text-lg leading-relaxed text-q-gray-700">{brand(content.intro)}</p>
+            </div>
           </div>
         </div>
       </section>
@@ -85,14 +95,14 @@ export function CopyPage({ content }: { content: CopyPageContent }) {
               </div>
               <div className="lg:pt-1">
                 <p className="text-lg leading-relaxed text-q-gray-700">{brand(section.intro)}</p>
-                {/* Next: the sibling page, as a plain text link under the last section's copy */}
+                {/* Onward: the sibling page and the way back to the main story, under the last section's copy */}
                 {index === content.sections.length - 1 && (
-                  <p className="mt-6">
-                    <Link
-                      href={content.next.href}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline"
-                    >
+                  <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-8">
+                    <Link href={content.next.href} className={textLink}>
                       {content.next.label} <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <Link href="/product#on-the-data" className={textLink}>
+                      See how it works <ArrowRight className="h-4 w-4" />
                     </Link>
                   </p>
                 )}

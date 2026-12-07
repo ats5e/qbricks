@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
@@ -8,20 +8,19 @@ import { pageMeta } from "@/lib/seo";
 import { CTA, STEPS, WORKS_WITH } from "@/lib/story";
 
 export const metadata = pageMeta({
-  title: "How it works",
+  title: "How it works: connect, check, build, deliver",
   description:
-    "How QBricks gets your data ready for AI at a lower, capped and fixed compute cost, in four steps: connect to your core systems, check every record, build the pipelines automatically and deliver the data.",
+    "How QBricks gets your data ready for AI in four steps: connect, check, build and deliver. The pipeline work runs on one machine in place of a cluster.",
   path: "/product",
 });
 
 // Depth for each step, in plain words. Wording and sources follow
 // Context/website-overhaul-dec-2026/STRATEGY.md section 3; nothing here goes further than its source.
 // The top-layer sentence of each step (STEPS in src/lib/story.ts) is shown once, in the picture above;
-// each step section opens with its depth, not the summary again.
+// each step chapter opens with its depth, not the summary again.
 const depth = [
   {
     heading: "It starts with the systems you already record your data in.",
-    intro: "Exactly what streams, and from where:",
     points: [
       {
         title: "What streams",
@@ -29,13 +28,12 @@ const depth = [
       },
       {
         title: "Two ways in",
-        text: "Directly from the system of record, or from a governed database you already land data in. Either way, every record is processed and governed in the same way.",
+        text: "Directly from your core systems (your systems of record), or from a governed database you already land data in. Either way, every record is processed and governed in the same way.",
       },
     ],
   },
   {
     heading: "Rules agreed first. Every record checked against them.",
-    intro: "Who agrees the rules, what happens when a record fails, and what Risk and Audit can see:",
     points: [
       {
         title: "Who agrees the rules",
@@ -53,29 +51,27 @@ const depth = [
   },
   {
     heading: "Pipelines generated from the rules you agreed.",
-    intro: "How the pipelines are built, what a data product carries, and what the agents inside QBricks do:",
     points: [
       {
         title: "The ETL layer",
-        text: "This is the ETL layer, the pipelines that move and shape your data. QBricks generates them from the data contracts and runs them on EOS, the engine inside QBricks.",
+        text: "This is the ETL layer, the pipelines that move and shape your data. QBricks generates them from the data contracts and runs them on EOS, our engine.",
       },
       {
         title: "Built from metadata",
         text: "Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines. Each data product carries its rules, as a data contract, its quality score and its history, known as lineage: the record of where the data came from and what was done to it.",
       },
       {
-        title: "The agents inside QBricks",
+        title: "The agents built into QBricks",
         text: "QBricks has agents built in. They help with the metadata work: they propose improvements to metadata and quality rules, while isolated from the data lake. A person approves every change.",
       },
     ],
   },
   {
     heading: "Delivered to where your teams already work.",
-    intro: "Three ways the data arrives:",
     points: [
       {
         title: "Into your data platform",
-        text: "As tables in open formats (Delta and Iceberg), so they stay portable, in Microsoft Fabric or Snowflake. They are registered in your governance catalogue, the place your organisation lists and controls its data.",
+        text: "As tables in open formats (Delta and Iceberg), so they stay portable, in Microsoft Fabric or Snowflake. They can be registered in your governance catalogue, the place your organisation lists and controls its data.",
       },
       {
         title: "Into your own database",
@@ -94,16 +90,35 @@ const onTheData = [
   {
     label: "Machine learning",
     href: "/product/machine-learning",
-    title: "Machine learning where your governed data already lives",
+    title: "Machine learning where your governed data already lives.",
     text: "Use our models, build your own in SQL, or take the data to the models you already trust.",
     link: "Read about machine learning",
   },
   {
     label: "Agents",
     href: "/product/agents",
-    title: "Agents that work on governed data, not around it",
+    title: "Agents that work on governed data, not around it.",
     text: "Build agents of your own on the data QBricks delivers, connect the agent platforms you already use, or put the agents built into QBricks to work.",
     link: "Read about agents",
+  },
+];
+
+// Why the compute bill is lower: one reason from each of the first three steps.
+const savings = [
+  {
+    step: 0,
+    title: "Only changes move.",
+    text: "After the first load, QBricks moves only what has changed, not the whole table again each night. Compute follows what changed today, not the size of what you already hold.",
+  },
+  {
+    step: 1,
+    title: "Bad data stops early.",
+    text: "A record that fails its rules is stopped on the way in, before it uses any compute further down the line.",
+  },
+  {
+    step: 2,
+    title: "No cluster to coordinate.",
+    text: "A cluster pays to split work up, pass it between machines and put it back together. EOS, our engine, runs the pipeline work on one machine and does none of that.",
   },
 ];
 
@@ -112,26 +127,27 @@ const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-br
 export default function ProductPage() {
   return (
     <main className="min-h-screen bg-white selection:bg-q-brand/30 selection:text-q-ink">
-      {/* Hero: what it is, in one sentence, and what to do next */}
-      <section className="relative overflow-hidden border-b border-black/5 page-hero pb-[22vw]">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-[19vw]" aria-hidden="true">
+      {/* Hero: what this page is for, and what to do next */}
+      <section className="relative overflow-hidden border-b border-black/5 page-hero pb-[max(22vw,172px)]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-[max(19vw,150px)]" aria-hidden="true">
           <Image src="/assets/brand/hero-product.webp" alt="" fill priority className="object-cover object-bottom" sizes="100vw" />
         </div>
 
         <div className="container-x relative z-10 text-center">
           <p className="eyebrow mb-6">How it works</p>
-          <h1 className="h-display mx-auto max-w-5xl font-black tracking-tight text-q-ink">
-            How <QBricksText /> works.
-          </h1>
-          <p className="mx-auto mt-8 max-w-3xl text-xl leading-relaxed text-q-gray-700 [text-wrap:balance] md:text-2xl">
-            <QBricksText /> gets the data in your core systems, such as core banking and payments, ready for AI. It does the work on one machine in place of a cluster, which keeps the cost of compute, the processing power you pay for, capped, fixed and far lower. Our aim: data ready in hours, not months.
+          <h1 className="h-display mx-auto max-w-5xl text-balance">Four steps from your core systems to data your AI can use.</h1>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl md:text-2xl">
+            <QBricksText /> connects to your core systems, checks every record, builds the pipelines and delivers the data. The pipeline work runs on one machine in place of a cluster, which is where the saving comes from.
           </p>
-          <Link href={CTA.href} className="btn-primary group mt-10">
-            {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+          <Link href={CTA.href} className="btn-primary group mt-10 w-full sm:w-auto">
+            {CTA.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
-          <p className="mt-6">
-            <Link href="/eos" className={textLink}>
+          <p className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-8">
+            <Link href="/eos#benchmarks" className={textLink}>
               See the test results <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link href="/resources/cost-calculator" className={textLink}>
+              Model it on your own numbers <ArrowRight className="h-4 w-4" />
             </Link>
           </p>
         </div>
@@ -146,7 +162,7 @@ export default function ProductPage() {
               <h2 className="h-section">What happens at each step.</h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              A data product is a clean, approved data set that carries its rules, quality score and history. The hours in our claim are the time to a new data product for your AI team, in place of months of waiting on pipelines. That is our stated aim, not a measured result at a client. After that, changes stream in as they land, in place of a nightly batch.
+              Four steps turn the data in your core systems into data products: clean, approved data sets that carry their rules, quality score and history. Our aim is a new data product for your AI team in hours, not months of waiting on pipelines.
             </p>
           </div>
           <div className="mt-12">
@@ -155,29 +171,60 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {/* One section per step: straight to the depth. The plain sentence is in the picture above. */}
-      {depth.map((step, index) => (
-        <section key={STEPS[index].name} id={STEPS[index].name.toLowerCase()} className="section-y-sm scroll-mt-24 border-b border-black/5 bg-white">
-          <div className="container-x">
-            <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-              <div>
-                <p className="eyebrow mb-3">
-                  Step {index + 1} · {STEPS[index].name}
-                </p>
-                <h2 className="h-sub">{step.heading}</h2>
-              </div>
-              <div className="lg:pt-1">
-                <p className="text-lg font-semibold leading-relaxed text-q-ink">{brand(step.intro)}</p>
-                <dl className="mt-4 divide-y divide-black/10 border-y border-black/10">
-                  {step.points.map((point) => (
-                    <div key={point.title} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[11rem_minmax(0,1fr)]">
-                      <dt className="font-black leading-snug tracking-tight text-q-ink">{brand(point.title)}</dt>
-                      <dd className="text-[15px] leading-relaxed text-q-gray-600">{brand(point.text)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+      {/* The mechanism, tied to the money: one reason from each of the first three steps */}
+      <section id="the-saving" className="section-y-sm scroll-mt-24 border-b border-black/5 bg-white">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="eyebrow mb-3">The saving</p>
+              <h2 className="h-section">Where the saving comes from.</h2>
             </div>
+            <div className="lg:pt-8">
+              <p className="text-lg leading-relaxed text-q-gray-700">
+                Three of the four steps are also the reason the compute bill for the work you move is lower. Together, our estimate is up to 85% less compute on each job you move.
+              </p>
+              <p className="mt-6">
+                <Link href="/resources/cost-calculator" className={textLink}>
+                  Model it on your own numbers <ArrowRight className="h-4 w-4" />
+                </Link>
+              </p>
+            </div>
+          </div>
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+            {savings.map((saving) => (
+              <li key={saving.title} className="premium-card flex flex-col p-7 md:p-8">
+                <h3 className="text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">{saving.title}</h3>
+                <p className="mt-4 leading-relaxed text-q-gray-700">{brand(saving.text)}</p>
+                <p className="mt-auto pt-6">
+                  <a href={`#${STEPS[saving.step].name.toLowerCase()}`} className={textLink}>
+                    Step {saving.step + 1}: {STEPS[saving.step].name} <ArrowDown className="h-4 w-4" />
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* One chapter per step: the number and name from the picture above, then the depth. */}
+      {depth.map((step, index) => (
+        <section key={STEPS[index].name} id={STEPS[index].name.toLowerCase()} className="scroll-mt-24 border-b border-black/5 bg-white py-14 lg:py-20">
+          <div className="container-x">
+            <p className="eyebrow mb-4 flex items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-q-brand text-sm font-black text-white" aria-hidden="true">
+                {index + 1}
+              </span>
+              Step {index + 1}: {STEPS[index].name}
+            </p>
+            <h2 className="h-sub max-w-3xl">{step.heading}</h2>
+            <dl className={`mt-8 grid gap-x-10 lg:mt-10 ${step.points.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
+              {step.points.map((point) => (
+                <div key={point.title} className="border-t border-black/10 py-5 lg:pb-0">
+                  <dt className="font-black leading-snug tracking-tight text-q-ink">{brand(point.title)}</dt>
+                  <dd className="mt-2 text-[15px] leading-relaxed text-q-gray-600">{brand(point.text)}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
       ))}
@@ -185,27 +232,22 @@ export default function ProductPage() {
       {/* Where it runs: does it replace what I run, and where does my data go */}
       <section id="where-it-runs" className="section-y-sm scroll-mt-24 border-b border-black/5 bg-white">
         <div className="container-x">
-          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <div>
-              <p className="eyebrow mb-3">Where it runs</p>
-              <h2 className="h-section">Inside your environment, alongside what you run.</h2>
-            </div>
-            <div className="lg:pt-8">
-              <p className="text-lg leading-relaxed text-q-gray-700">
-                The engine runs as a container inside your environment, and data never leaves your tenancy. {brand(WORKS_WITH)} The pipeline work you choose moves to EOS, and everything else stays where it is.
-              </p>
-              <p className="mt-5 text-lg leading-relaxed text-q-gray-700">
-                On EOS, that pipeline work runs on one machine in place of a cluster: up to 85% less compute per job moved to EOS (our estimate).
-              </p>
-              <p className="mt-7 flex flex-col gap-3 sm:flex-row sm:gap-8">
-                <Link href="/integrations" className={textLink}>
-                  See how it fits each platform <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link href="/eos" className={textLink}>
-                  Read about EOS <ArrowRight className="h-4 w-4" />
-                </Link>
-              </p>
-            </div>
+          <div className="max-w-4xl">
+            <p className="eyebrow mb-3">Where it runs</p>
+            <h2 className="h-section">Inside your environment, alongside what you run.</h2>
+          </div>
+          <div className="mt-6 max-w-3xl">
+            <p className="text-lg leading-relaxed text-q-gray-700">
+              The engine runs as a container inside your environment, and data never leaves your tenancy. {brand(WORKS_WITH)} The pipeline work you choose moves to EOS, our engine, and runs there on one machine in place of a cluster. Everything else stays where it is.
+            </p>
+            <p className="mt-7 flex flex-col gap-3 sm:flex-row sm:gap-8">
+              <Link href="/integrations" className={textLink}>
+                See how it fits each platform <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link href="/eos#benchmarks" className={textLink}>
+                Read about EOS <ArrowRight className="h-4 w-4" />
+              </Link>
+            </p>
           </div>
         </div>
       </section>
@@ -238,7 +280,7 @@ export default function ProductPage() {
           </div>
           <p className="mt-10">
             <Link href="/resources/10-reasons-why" className={textLink}>
-              Watch the video: 10 reasons why <QBricksText /> <ArrowRight className="h-4 w-4" />
+              Watch the 10 reasons video <ArrowRight className="h-4 w-4" />
             </Link>
           </p>
         </div>

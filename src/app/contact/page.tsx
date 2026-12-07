@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
-import { Mail, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
-import { CLOSING, CTA } from "@/lib/story";
+import { AlertCircle, ArrowRight, CheckCircle2, Mail, MapPin, Send } from "lucide-react";
+import { QBricksText } from "@/components/ui/QBricksText";
+import { CTA, SECONDARY_CTA } from "@/lib/story";
 
 // Hosted form-backend endpoint (Formspree). The endpoint is a public URL (it
 // lives in the plain-HTML form action), so it's safe to keep here. An env var
@@ -18,6 +19,19 @@ const FORM_ENDPOINT =
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+// No response time is promised here: none is given in the sources.
+const nextSteps = [
+  "We reply by email to arrange a first call.",
+  "On the call we agree one real data job to test.",
+  "We run it and show you the compute bill before and after.",
+];
+
+// Field boundary at 45% black on white (3.4:1), with a solid red border and ring on focus.
+const field =
+  "rounded-xl border border-black/45 bg-white px-4 py-3 text-q-ink transition-colors focus:border-q-brand-deep focus:outline-none focus:ring-2 focus:ring-q-brand-deep/40";
+const label = "text-sm font-bold text-q-gray-700";
+const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
+
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
@@ -28,6 +42,12 @@ export default function ContactPage() {
     company_website: "",
   });
   const [status, setStatus] = useState<Status>("idle");
+  const confirmation = useRef<HTMLDivElement>(null);
+
+  // The confirmation replaces the form, so focus moves to it and screen readers announce it.
+  useEffect(() => {
+    if (status === "success") confirmation.current?.focus();
+  }, [status]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -71,163 +91,206 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white selection:bg-q-brand/30 selection:text-q-ink pb-24 relative overflow-hidden">
+    <main className="relative min-h-screen overflow-hidden bg-white pb-24 selection:bg-q-brand/30 selection:text-q-ink">
       <div className="container-x page-hero relative z-10">
-        <div className="mb-16 text-center md:mb-24">
-          <h1 className="h-display font-black tracking-tight text-q-ink">
-            {CTA.label}.
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-xl leading-relaxed text-q-gray-700">
-            {CLOSING.line} The demo is the first conversation about that job.
+        <div className="mb-10 text-center md:mb-16">
+          <p className="eyebrow mb-5">Contact</p>
+          <h1 className="h-display">{CTA.label}.</h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:text-xl">
+            Give us one data job you already run. We run it on <QBricksText /> and show you the compute bill before and after. You need to bring nothing: a rough description of the job is enough.
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-          
-          {/* Left Column: Contact Info & Address */}
-          <div className="flex flex-col gap-8">
-            <div className="premium-card relative overflow-hidden p-8 md:p-10">
-              
-              <h2 className="mb-8 text-2xl font-black text-q-ink">Our offices</h2>
-              
-              <div className="mb-10 grid gap-7 text-q-gray-700">
-                <div className="flex items-start gap-4">
-                  <div className="mt-0.5 shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-ember">
-                    <MapPin className="h-4 w-4" />
-                  </div>
-                  <div className="flex flex-col gap-1.5 leading-relaxed">
-                    <h3 className="text-lg font-bold text-q-ink mb-1">Amsterdam office</h3>
-                    <p className="text-sm text-q-gray-700">
-                      <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-q-ink">Infinium Consulting BV</a>
-                    </p>
-                    <p className="text-sm text-q-gray-700">Edge Olympic, Fred. Roeskestraat 115</p>
-                    <p className="text-sm text-q-gray-700">Amsterdam, The Netherlands</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="mt-0.5 shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-ember">
-                    <MapPin className="h-4 w-4" />
-                  </div>
-                  <div className="flex flex-col gap-1.5 leading-relaxed">
-                    <h3 className="text-lg font-bold text-q-ink mb-1">Dubai office</h3>
-                    <p className="text-sm text-q-gray-700">Level 02, Innovation One</p>
-                    <p className="text-sm text-q-gray-700">Dubai International Financial Centre, UAE</p>
-                  </div>
-                </div>
+        {/* The form comes first in the source, so it is first on phones and the wider column on desktop. */}
+        <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
+          {status === "success" ? (
+            <div
+              ref={confirmation}
+              role="status"
+              tabIndex={-1}
+              className="rounded-3xl border border-q-brand/40 bg-white p-8 focus:outline-none md:p-10"
+            >
+              <CheckCircle2 className="h-10 w-10 text-q-brand-deep" aria-hidden="true" />
+              <h2 className="mt-5 text-2xl font-black text-q-ink">Thank you. Your request is with us.</h2>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-q-gray-700">
+                We will reply by email to arrange a first call. You need to prepare nothing. If you have a data job in mind, a rough description is enough.
+              </p>
+              <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+                <Link href={SECONDARY_CTA.href} className="btn-secondary">
+                  {SECONDARY_CTA.label}
+                </Link>
+                <Link href="/resources/cost-calculator" className={textLink}>
+                  Model it on your own numbers <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
-
-              <div className="flex flex-col gap-5 text-q-gray-700">
-                <div className="flex items-center gap-4">
-                  <div className="shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-ember">
-                    <Mail className="h-4 w-4" />
+            </div>
+          ) : (
+            <div className="premium-card p-6 sm:p-8 md:p-10">
+              <h2 className="text-2xl font-black text-q-ink">Start with your details.</h2>
+              <p className="mb-8 mt-2 text-sm text-q-gray-600">Name, company and work email are required.</p>
+              <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="name" className={label}>Full name</label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      autoComplete="name"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className={field}
+                    />
                   </div>
-                  <a href="mailto:sales@infinium.consulting" className="text-sm font-medium transition-colors hover:text-q-ink">
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="company" className={label}>Company</label>
+                    <input
+                      type="text"
+                      id="company"
+                      name="company"
+                      autoComplete="organization"
+                      required
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      className={field}
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="email" className={label}>Work email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    autoComplete="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className={field}
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="message" className={label}>
+                    Which data job should we run? <span className="font-medium text-q-gray-600">(optional)</span>
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={4}
+                    aria-describedby="message-help"
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className={`resize-none ${field}`}
+                  />
+                  <p id="message-help" className="text-sm leading-relaxed text-q-gray-600">
+                    For example, a nightly load or a reconciliation. A rough description is enough. Not sure yet? Leave this blank and we will choose one together on the call.
+                  </p>
+                </div>
+
+                {/* Honeypot: hidden from users, catches bots */}
+                <div className="absolute left-[-9999px]" aria-hidden="true">
+                  <label htmlFor="company_website">Company website</label>
+                  <input
+                    type="text"
+                    id="company_website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.company_website}
+                    onChange={(e) => setFormData({ ...formData, company_website: e.target.value })}
+                  />
+                </div>
+
+                <p className="text-xs leading-relaxed text-q-gray-600">
+                  We use these details only to reply to your enquiry and follow up on it. The form is delivered through Formspree. See our{" "}
+                  <Link href="/privacy" className="font-semibold text-q-gray-700 underline underline-offset-2 hover:text-q-ink">
+                    privacy notice
+                  </Link>
+                  .
+                </p>
+
+                {status === "error" && (
+                  <p role="alert" className="flex items-start gap-3 rounded-xl border border-q-brand-deep bg-white px-4 py-3 text-sm font-bold leading-relaxed text-q-brand-dark">
+                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                    <span>
+                      Your request was not sent. Please try again, or email{" "}
+                      <a href="mailto:sales@infinium.consulting" className="underline underline-offset-2">
+                        sales@infinium.consulting
+                      </a>
+                      .
+                    </span>
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  className="btn-primary group disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {status === "submitting" ? "Sending…" : CTA.label}
+                  <Send className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </button>
+              </form>
+            </div>
+          )}
+
+          <div className="flex flex-col gap-8">
+            <div className="premium-card p-6 sm:p-8 md:p-10">
+              <h2 className="text-2xl font-black text-q-ink">What happens next.</h2>
+              <ol className="mt-6 space-y-4">
+                {nextSteps.map((step, i) => (
+                  <li key={step} className="flex gap-4 leading-relaxed text-q-gray-700">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-q-brand/10 text-sm font-bold text-q-brand-dark">{i + 1}</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="premium-card flex flex-1 flex-col justify-between p-6 sm:p-8 md:p-10">
+              <div>
+                <h2 className="text-2xl font-black text-q-ink">Or reach us directly.</h2>
+
+                <div className="mt-6 flex items-center gap-4">
+                  <div className="shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-dark">
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <a href="mailto:sales@infinium.consulting" className="font-bold text-q-ink underline-offset-4 hover:underline">
                     sales@infinium.consulting
                   </a>
                 </div>
               </div>
+
+              <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <div className="flex items-start gap-4">
+                  <div className="mt-0.5 shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-dark">
+                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div className="text-sm leading-relaxed text-q-gray-700">
+                    <h3 className="mb-1 text-base font-bold text-q-ink">Amsterdam office</h3>
+                    <p>
+                      <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-q-ink">Infinium Consulting BV</a>
+                    </p>
+                    <p>Edge Olympic, Fred. Roeskestraat 115</p>
+                    <p>Amsterdam, The Netherlands</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="mt-0.5 shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-dark">
+                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div className="text-sm leading-relaxed text-q-gray-700">
+                    <h3 className="mb-1 text-base font-bold text-q-ink">Dubai office</h3>
+                    <p>Level 02, Innovation One</p>
+                    <p>Dubai International Financial Centre, UAE</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-
-          {/* Right Column: Contact Form */}
-          <div className="premium-card p-8 md:p-10">
-            <h2 className="mb-8 text-2xl font-black text-q-ink">Tell us about your data job</h2>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-              <div className="grid gap-6 md:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="name" className="text-sm font-bold text-q-gray-700">Full name</label>
-                  <input
-                    type="text"
-                    id="name"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="rounded-xl border border-black/15 bg-white px-4 py-3 text-q-ink transition-colors focus:border-q-brand/50 focus:outline-none focus:ring-2 focus:ring-q-brand/15"
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="company" className="text-sm font-bold text-q-gray-700">Company</label>
-                  <input
-                    type="text"
-                    id="company"
-                    required
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    className="rounded-xl border border-black/15 bg-white px-4 py-3 text-q-ink transition-colors focus:border-q-brand/50 focus:outline-none focus:ring-2 focus:ring-q-brand/15"
-                  />
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label htmlFor="email" className="text-sm font-bold text-q-gray-700">Work email</label>
-                <input
-                  type="email"
-                  id="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="rounded-xl border border-black/15 bg-white px-4 py-3 text-q-ink transition-colors focus:border-q-brand/50 focus:outline-none focus:ring-2 focus:ring-q-brand/15"
-                />
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-sm font-bold text-q-gray-700">The job you would like us to run</label>
-                <textarea
-                  id="message"
-                  required
-                  rows={5}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="resize-none rounded-xl border border-black/15 bg-white px-4 py-3 text-q-ink transition-colors focus:border-q-brand/50 focus:outline-none focus:ring-2 focus:ring-q-brand/15"
-                />
-              </div>
-
-              {/* Honeypot: hidden from users, catches bots */}
-              <div className="absolute left-[-9999px]" aria-hidden="true">
-                <label htmlFor="company_website">Company website</label>
-                <input
-                  type="text"
-                  id="company_website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={formData.company_website}
-                  onChange={(e) => setFormData({ ...formData, company_website: e.target.value })}
-                />
-              </div>
-
-              <p className="text-xs leading-relaxed text-q-gray-500">
-                We use these details only to reply to your enquiry and follow up on it. The form is delivered through Formspree. See our{" "}
-                <Link href="/privacy" className="font-semibold text-q-gray-700 underline underline-offset-2 hover:text-q-ink">
-                  privacy notice
-                </Link>
-                .
-              </p>
-
-              <button
-                type="submit"
-                disabled={status === "submitting"}
-                className="btn-primary group mt-2 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {status === "submitting" ? "Sending…" : CTA.label}
-                <Send className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </button>
-
-              {status === "success" && (
-                <p role="status" className="flex items-center gap-2 text-sm font-bold text-q-ink">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-q-brand-deep" />
-                  Thank you. Your request is on its way. We&apos;ll be in touch shortly.
-                </p>
-              )}
-              {status === "error" && (
-                <p role="alert" className="flex items-center gap-2 text-sm font-bold text-q-brand-deep">
-                  <AlertCircle className="h-5 w-5 shrink-0" />
-                  Something went wrong. Please try again, or email sales@infinium.consulting directly.
-                </p>
-              )}
-            </form>
-          </div>
-
         </div>
       </div>
     </main>

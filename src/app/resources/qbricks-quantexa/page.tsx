@@ -1,13 +1,13 @@
-import { CapabilityOverview, capabilityIntro, type CapabilityContent } from "@/components/resources/CapabilityOverview";
+import { CapabilityOverview, capabilityDescription, type CapabilityContent } from "@/components/resources/CapabilityOverview";
 import { pageMeta } from "@/lib/seo";
 
 // Platform facts as on the live page before the December 2026 overhaul; the shared template
-// (opening sentence, four steps, where the work runs) lives in CapabilityOverview.
+// (hero opening, meta description, four steps, where the work runs) lives in CapabilityOverview.
 const content: CapabilityContent = {
   partner: "Quantexa",
   partnerLogo: "/assets/partners/Quantexa-dark.png",
   delivers:
-    "delivers them to Quantexa already mapped to its data model",
+    "arrive in Quantexa already mapped to its data model",
   builtFor:
     "Quantexa is built to resolve entities, build networks and reveal context at scale.",
   deliver:
@@ -16,7 +16,7 @@ const content: CapabilityContent = {
     "Quantexa's compute stays free for what it is for: resolution, networks and scoring.",
   fits: {
     qbricksHandles: [
-      "Connecting to your systems of record",
+      "Connecting to your core systems",
       "Checking every record against its data contract",
       "Building the pipelines and the data products",
       "Field mapping to the Quantexa data model",
@@ -45,7 +45,7 @@ const content: CapabilityContent = {
 
 export const metadata = pageMeta({
   title: "QBricks works with Quantexa",
-  description: capabilityIntro(content),
+  description: capabilityDescription(content),
   path: "/resources/qbricks-quantexa",
   absolute: true,
 });

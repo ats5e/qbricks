@@ -1,16 +1,18 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Leaf } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
-import { CTA } from "@/lib/story";
+import { CTA, SECONDARY_CTA } from "@/lib/story";
 
 const fadeUp = {
   initial: { opacity: 0, y: 22 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "-90px" },
+  // Lets the no-script and print rules (layout.tsx, globals.css) show these blocks without the animation.
+  "data-fade": "",
 } as const;
 
 // Dec 2026 review: David's figures are unchanged. Labels now say they are modelled, not a client result.
@@ -47,6 +49,8 @@ const scaleCards = [
   },
 ];
 
+const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
+
 const basis =
   "Basis: Infinium QBricks impact model, Aug 2026, modelled scenarios, not predictions. Worked example: illustrative energy model, provisioned capacity × 8,760 h; QBricks on Azure D32als_v6, ~7.5 W/vCPU incl. server overhead, PUE 1.2; warehouse ≈ 560 slots (~0.5 vCPU-eq/slot), PUE 1.1; grid average 0.37 kg CO₂/kWh. Pipeline share of estate: working assumption 40%, stress-tested at 20 to 30%; internal estimate, not externally sourced. Cost savings are subject to the QBricks gain share, not shown here.";
 
@@ -59,34 +63,24 @@ export function Sustainability() {
           <div className="absolute inset-0 bg-grid-pattern opacity-20" />
         </div>
 
-        <div className="container-x relative z-10 text-center">
-          <motion.span
-            {...fadeUp}
-            className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-black/10 bg-black/[0.04] px-4 py-1.5 text-[13px] font-bold text-q-gray-700 backdrop-blur-sm"
-          >
-            <Leaf className="h-3.5 w-3.5 text-q-brand-deep" />
-            Sustainability
-          </motion.span>
+        {/* The hero uses the CSS entrance (hero-in), so its text is in the page without JavaScript. */}
+        <div className="container-x hero-in relative z-10 text-center">
+          <p className="eyebrow mb-5">Sustainability</p>
 
-          <motion.h1
-            {...fadeUp}
-            transition={{ duration: 0.7 }}
-            className="h-display mx-auto max-w-4xl font-black tracking-tight text-q-ink"
-          >
+          <h1 className="h-display mx-auto max-w-4xl">
             Less compute. Less <span className="text-q-brand-ember">carbon</span>.
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            {...fadeUp}
-            transition={{ duration: 0.7, delay: 0.08 }}
-            className="mx-auto mt-7 max-w-2xl text-xl leading-relaxed text-q-gray-700"
-          >
+          <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:text-xl">
             <QBricksText /> runs the same pipeline work on far less compute. Less compute means less energy, and less energy means less carbon. This page shows how much, in modelled scenarios, not predictions.
-          </motion.p>
+          </p>
 
-          <div className="mt-9 flex justify-center">
+          <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
             <Link href={CTA.href} className="btn-primary">
-              {CTA.label} <ArrowRight className="h-5 w-5" />
+              {CTA.label} <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link href={SECONDARY_CTA.href} className="btn-secondary">
+              {SECONDARY_CTA.label}
             </Link>
           </div>
         </div>
@@ -123,7 +117,7 @@ export function Sustainability() {
         <div className="container-x relative z-10">
           <motion.p {...fadeUp} className="eyebrow mb-5">Worked example</motion.p>
           <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="max-w-3xl text-[clamp(2rem,4vw,3.1rem)] font-black leading-[1.05] tracking-tight text-q-ink">
-            One pipeline, restated as a carbon overview
+            One pipeline, restated as a carbon overview.
           </motion.h2>
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-5 max-w-3xl text-lg leading-relaxed text-q-gray-700">
             An illustrative example, not a client result: a financial crime risk management (FCRM) pipeline, 3 runs a day, 1,095 runs a year, modelled on one <QBricksText /> machine against a cloud warehouse we assume is provisioned at about 280 vCPU-equivalent.
@@ -133,10 +127,10 @@ export function Sustainability() {
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-black/10">
-                  <th className="px-6 py-5 text-sm font-bold text-q-gray-500">Dimension</th>
+                  <th className="px-6 py-5 text-sm font-bold text-q-ink">Dimension</th>
                   <th className="px-6 py-5 text-sm font-bold text-q-brand-deep"><QBricksText /> · one machine (modelled)</th>
-                  <th className="px-6 py-5 text-sm font-bold text-q-gray-500">Cloud warehouse, provisioned (assumed)</th>
-                  <th className="px-6 py-5 text-sm font-bold text-q-gray-500">Delta</th>
+                  <th className="px-6 py-5 text-sm font-bold text-q-ink">Cloud warehouse, provisioned (assumed)</th>
+                  <th className="px-6 py-5 text-right text-sm font-bold text-q-ink">Delta</th>
                 </tr>
               </thead>
               <tbody>
@@ -145,7 +139,7 @@ export function Sustainability() {
                     <td className="px-6 py-4 text-[15px] font-bold text-q-ink">{brand(row.dimension)}</td>
                     <td className="px-6 py-4 text-[15px] text-q-gray-700">{brand(row.qbricks)}</td>
                     <td className="px-6 py-4 text-[15px] text-q-gray-600">{brand(row.warehouse)}</td>
-                    <td className="px-6 py-4 text-[15px] font-black text-q-brand-deep">{brand(row.delta)}</td>
+                    <td className="whitespace-nowrap px-6 py-4 text-right text-[15px] font-black text-q-brand-deep">{brand(row.delta)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -177,6 +171,11 @@ export function Sustainability() {
           <motion.p {...fadeUp} transition={{ duration: 0.6, delay: 0.16 }} className="mt-8 max-w-4xl text-[15px] leading-relaxed text-q-gray-700">
             In this model, 6.6 tCO₂e a year is roughly 1.4 passenger cars, for <em className="not-italic font-black text-q-ink">one</em> pipeline. Scaled to ~300 such pipelines, our assumption for a typical tier-2 bank, the same model gives ~5.3 GWh and ~2,000 tCO₂e avoided a year. Modelled, not measured.
           </motion.p>
+          <p className="mt-5">
+            <Link href="/resources/cost-calculator" className={textLink}>
+              Model it on your own numbers <ArrowRight className="h-4 w-4" />
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -185,29 +184,29 @@ export function Sustainability() {
 
         <div className="container-x relative z-10">
           <motion.h2 {...fadeUp} className="max-w-3xl text-[clamp(2rem,4vw,3.1rem)] font-black leading-[1.05] tracking-tight text-q-ink">
-            The quiet 40% of the data centre, on our assumption
+            The quiet 40% of the data centre, on our assumption.
           </motion.h2>
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-5 max-w-3xl text-lg leading-relaxed text-q-gray-700">
             Data preparation and pipelines (ETL, clusters, orchestration, warehouse transforms) account for roughly 40% of today’s data-centre compute estate. That is our impact model’s working assumption, not an external figure, and we stress-test it at 20 to 30%. Our estimate is up to 85% less compute per job moved to EOS, the engine inside <QBricksText />. At scale, in our model, that is capacity that would not have to be built.
           </motion.p>
           <p className="mt-5">
-            <Link href="/eos#benchmarks" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">
-              Read the benchmarks <ArrowRight className="h-4 w-4" />
+            <Link href="/eos#benchmarks" className={textLink}>
+              See the test results <ArrowRight className="h-4 w-4" />
             </Link>
           </p>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
+          <div className="mt-12 grid gap-8 md:grid-cols-3">
             {scaleCards.map((card, index) => (
               <motion.div
                 key={card.unit}
                 {...fadeUp}
                 transition={{ duration: 0.6, delay: index * 0.08 }}
-                className="flex h-full flex-col rounded-3xl border border-black/10 bg-black/[0.035] p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-q-brand/40"
+                className="border-l-[3px] border-q-brand pl-5"
               >
-                <p className="text-[clamp(2rem,3.4vw,2.7rem)] font-black leading-none tracking-tight text-q-ink">
+                <p className="text-[2.5rem] font-black leading-none tracking-tight text-q-ink">
                   {brand(card.value)} <span className="text-q-brand-ember">{brand(card.unit)}</span>
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-q-gray-600">{brand(card.text)}</p>
+                <p className="mt-2.5 text-sm leading-relaxed text-q-gray-600">{brand(card.text)}</p>
               </motion.div>
             ))}
           </div>

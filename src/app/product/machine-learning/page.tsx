@@ -4,7 +4,7 @@ import { CopyPage, type CopyPageContent } from "../CopyPage";
 export const metadata = pageMeta({
   title: "Machine learning on governed data",
   description:
-    "Train, score and explain models on governed data without moving it. Use QBricks models, build your own in SQL, or take the data to the models you already trust with the Python SDK.",
+    "Train, score and explain models on governed data without moving it. Use QBricks models, build your own in SQL, or bring the models you already trust.",
   path: "/product/machine-learning",
 });
 
@@ -14,10 +14,13 @@ const content: CopyPageContent = {
   crumb: "Machine learning",
   image: "/assets/brand/hero-ml.webp",
   headline: "Machine learning where your governed data already lives.",
+  placing:
+    "Machine learning is one thing you can run on the data QBricks delivers, alongside the models you already trust.",
+  introHeading: "Three ways to run machine learning on governed data.",
   subhead:
     "Train, score and explain models on governed data, without moving it to another platform. Use our models, build your own in SQL, or take the data to the models you already trust.",
   intro:
-    "Most machine learning projects in financial services slow down long before the model. Data scientists wait for IT to design a data product, pull the data, test their models, find what is missing, and go back to IT to start the cycle again. Each loop is slow, and every extract drifts further from the lineage regulators expect. QBricks breaks the cycle with streaming data products that your data science teams can design and build themselves, so they test and iterate in hours, not months of waiting on pipelines. The same data contracts, quality rules and lineage that govern your data also govern the features and predictions.",
+    "Most machine learning projects in financial services slow down long before the model. Data scientists wait for IT to design a data product, pull the data, test their models, find what is missing, and go back to IT to start the cycle again. Each loop is slow, and every extract drifts further from the lineage regulators expect. QBricks breaks the cycle with data products that your data science teams can design and build themselves. Our aim is that they test and iterate in hours, not months of waiting on pipelines. The same data contracts, quality rules and lineage that govern your data also govern the features and predictions.",
   sections: [
     {
       id: "models",

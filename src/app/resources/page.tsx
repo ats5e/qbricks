@@ -5,19 +5,19 @@ import Link from "next/link";
 import Image from "next/image";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
-import { clip, pageMeta } from "@/lib/seo";
-import { CTA } from "@/lib/story";
+import { pageMeta } from "@/lib/seo";
+import { CTA, SECONDARY_CTA } from "@/lib/story";
 
 export const metadata = pageMeta({
-  title: "Resources",
+  title: "White papers, cost calculator and plain answers",
   description:
-    "White papers, insights, a video and a cost calculator from QBricks, plus plain answers on data products, data contracts and EOS, the engine inside QBricks.",
+    "White papers, insights, a video and a cost calculator from QBricks, plus plain answers on compute cost, how we are paid and what each term means.",
   path: "/resources",
 });
 
 // One card per platform page under /resources/qbricks-*.
 // logoCls sets each logo by optical size, as on the homepage logo row (wide marks shorter, compact marks taller).
-const platformPages = [
+const platformPages: Array<{ partner: string; logo: string; logoAlt?: string; logoCls: string; href: string; text: string; cta?: string }> = [
   {
     partner: "Microsoft Fabric",
     logo: "/assets/partners/Fabric-dark.png",
@@ -53,19 +53,56 @@ const platformPages = [
     href: "/resources/qbricks-alteryx",
     text: "Governed data landed in the stores your Alteryx workflows already read.",
   },
+  {
+    partner: "your own database",
+    logo: "/assets/partners/Oracle.png",
+    logoAlt: "Oracle",
+    logoCls: "h-7",
+    href: "/integrations",
+    text: "Data products delivered to a database you run yourself, such as an Oracle database on your own premises.",
+    cta: "See all integrations",
+  },
 ];
 
 // The plain glossary of the site. Wording follows Context/website-overhaul-dec-2026/STRATEGY.md
-// (sections 1, 3, 4 and 5). The same text feeds the visible FAQ and the FAQ structured data.
+// (sections 1, 3, 4, 5 and 11). The same text feeds the visible FAQ and the FAQ structured data.
+// The three cost questions come straight after "What is QBricks?": they are the first things a CFO asks.
 const faqs: Array<{ id: string; question: string; answer: string[]; link?: { label: string; href: string } }> = [
   {
     id: "what-is-qbricks",
     question: "What is QBricks?",
     answer: [
-      "QBricks is a streaming data management platform that significantly reduces the cost of compute, the processing power you pay for. It gets the data in your core systems ready for AI on one machine in place of a cluster, so that cost is capped and fixed. Our aim is data ready in hours, not months.",
-      "It connects to your systems of record, such as core banking and payments, streams changes as they land, and checks every record against rules you agreed in advance. It then builds the pipelines automatically from those rules, not by hand, and delivers the data to the platform you already run.",
+      "QBricks is a streaming data management platform that significantly reduces your compute costs. Compute is the processing power you pay for. QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many. So the compute bill for the work you move is far lower, capped and fixed. Our aim is data ready in hours, not months.",
+      "It connects to your core systems, such as core banking and payments, streams changes as they land, and checks every record against rules you agreed in advance. It then builds the pipelines automatically from those rules, not by hand, and delivers the data to the platform you already run.",
     ],
     link: { label: "See how it works", href: "/product" },
+  },
+  {
+    id: "what-does-capped-and-fixed-mean",
+    question: "What does capped and fixed mean?",
+    answer: [
+      "The pipeline work you move to QBricks runs on one machine, sized once for that work. You commit to that machine, so the compute bill for that work is one line that does not rise each time a job runs. That is what we mean by capped and fixed.",
+      "It covers the compute for the work you move, not the rest of your platform.",
+    ],
+    link: { label: "Model it on your own numbers", href: "/resources/cost-calculator" },
+  },
+  {
+    id: "how-is-qbricks-paid",
+    question: "How is QBricks paid?",
+    answer: [
+      "Our fee is a gain share: a share of what you save. We are paid from what you save.",
+      "The fee is separate from the compute bill, which is the cost of the one machine. Savings figures on this site are before that share. Ask us for the terms when you request a demo.",
+    ],
+    link: { label: "Request a demo", href: "/contact" },
+  },
+  {
+    id: "where-does-the-85-come-from",
+    question: "Where does the 85% come from?",
+    answer: [
+      "It is our estimate: up to 85% less compute on each job you move to EOS, our engine. It is an engineering estimate, not a measured result.",
+      "The reason is simple. A cluster pays to split work up, pass it between machines and put it back together. One machine does none of that, and after the first load only what has changed is moved. To replace the estimate with a real figure, we will run one of your own data jobs and show you the compute bill before and after.",
+    ],
+    link: { label: "See the test results", href: "/eos#benchmarks" },
   },
   {
     id: "what-is-a-data-product",
@@ -88,8 +125,8 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     id: "what-is-eos",
     question: "What is EOS?",
     answer: [
-      "EOS is the engine inside QBricks. It does the work: it takes the data in, builds the pipelines and runs the queries.",
-      "Pipeline work runs on one machine in place of a cluster. We put the saving at up to 85% less compute per job moved to EOS (our estimate).",
+      "EOS is our engine, inside QBricks. It does the work: it takes the data in, builds the pipelines and runs the queries.",
+      "Pipeline work runs on one machine in place of a cluster. Our large first-load test, 12 TB at once, used nine machines. Day to day, only what has changed is moved. Our estimate is up to 85% less compute on each job you move.",
     ],
     link: { label: "Read about EOS", href: "/eos" },
   },
@@ -98,7 +135,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     question: "Does it replace Microsoft Fabric or Snowflake?",
     answer: [
       "No. QBricks works with Microsoft Fabric, Snowflake or your own database.",
-      "QBricks takes on connecting to your systems of record, checking every record against its data contract, and building the pipelines and the data products on low-cost compute. Your platform keeps doing what it does today: hosting and cataloguing your data, serving BI and analytics, and running your machine learning and AI. The pipeline work you choose moves to EOS, and everything else stays where it is. Each platform page lists who does what.",
+      "QBricks takes on connecting to your core systems, checking every record against its data contract, and building the pipelines and the data products on low-cost compute. Your platform keeps doing what it does today: hosting and cataloguing your data, serving BI and analytics, and running your machine learning and AI. The pipeline work you choose moves to EOS, and everything else stays where it is. Each platform page lists who does what.",
     ],
     link: { label: "See how it fits each platform", href: "/integrations" },
   },
@@ -106,7 +143,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     id: "where-does-it-run",
     question: "Where does it run?",
     answer: [
-      "The engine runs inside your own environment, and your data never leaves it. The container inherits the host platform's identity, encryption and access controls.",
+      "The engine runs as a container inside your own environment, and your data never leaves it. The container inherits the host platform's identity, encryption and access controls.",
     ],
   },
   {
@@ -116,7 +153,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
       "Our aim is a new governed data product, ready for your AI team in hours, not months of waiting on pipelines. That is a stated aim, not a measured result.",
       "What we have measured is the speed of the engine. In our own test runs, not independently audited and not comparable to published TPC results, EOS took in 1 TB of raw CSV data every 50.6 seconds (a single run of 12.08 TB on nine cloud machines, 29 Sept 2026) and built complex data sets across 866 million records in 14.5 seconds on one machine (22 queries derived from TPC-H). These are batch tests of engine speed, not delivery time at a client.",
     ],
-    link: { label: "Read the benchmarks", href: "/eos#benchmarks" },
+    link: { label: "See the test results", href: "/eos#benchmarks" },
   },
 ];
 
@@ -130,19 +167,53 @@ const faqJsonLd = {
   })),
 };
 
-const sections = [
-  { id: "white-papers", label: "White papers" },
-  { id: "watch", label: "Video" },
-  { id: "insights", label: "Insights" },
-  { id: "platforms", label: "How it fits your platform" },
-  { id: "faq", label: "Questions" },
+// Hero chips: the questions and the calculator first, then the library in page order.
+const chips = [
+  { href: "#faq", label: "New here? Start with the questions" },
+  { href: "/resources/cost-calculator", label: "Cost calculator" },
+  { href: "#white-papers", label: "White papers" },
+  { href: "#watch", label: "Video" },
+  { href: "#insights", label: "Insights" },
+  { href: "#platforms", label: "How it fits your platform" },
 ];
+
+// The library leads with compute cost. Papers not listed keep their order after these; the regulation paper goes last.
+const FEATURED_PAPER = "cfo-compute-cost";
+const PAPER_ORDER = ["query-at-scale", "memory-compute-hedge", "compute-commodity-hedge", "fabric-compute", "ai-compute-numbers", "new-paradigm"];
+const LAST_PAPER = "realtime-regulation";
+
+// Card titles on this index are marketing copy, so two papers show a display title here.
+// The papers keep their own titles on their own pages and in the PDFs.
+const DISPLAY_TITLES: Record<string, string> = {
+  "stuck-at-bronze": "Getting past the Bronze layer.",
+  "memory-compute-hedge": "A hedge against the rising cost of memory and compute.",
+};
+const displayTitle = (paper: { slug: string; title: string }) => DISPLAY_TITLES[paper.slug] ?? paper.title;
+
+// Kicker labels in sentence case, keeping acronyms and product names as they are.
+const KEEP_CASE = new Set(["Microsoft", "Fabric"]);
+const sentenceCase = (label: string) =>
+  label
+    .split(" ")
+    .map((word, i) => (i === 0 || KEEP_CASE.has(word) || word === word.toUpperCase() ? word : word.toLowerCase()))
+    .join(" ");
+
+// The opening of a standfirst in whole sentences, so a card excerpt never stops mid-sentence.
+function leadSentences(text: string, max = 260) {
+  const sentences = text.split(/(?<=[.?!])\s+/);
+  let lead = sentences[0];
+  for (const sentence of sentences.slice(1)) {
+    if (lead.length + 1 + sentence.length > max) break;
+    lead += ` ${sentence}`;
+  }
+  return lead;
+}
 
 const videos = [
   {
     href: "/resources/10-reasons-why",
     poster: "/assets/brand/poster-10-reasons.webp",
-    title: <>10 reasons why <QBricksText /></>,
+    title: <>10 reasons why <QBricksText />.</>,
     text: "Ten reasons to use QBricks to get governed data to your AI teams, in one short video.",
   },
 ];
@@ -165,7 +236,7 @@ function StoryCard({ href, image, kicker, title, cta }: { href: string; image: s
         <Image src={image} alt="" fill className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw" />
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs font-medium text-q-gray-500">{brand(kicker)}</p>
+        <p className="text-xs font-medium text-q-gray-500">{brand(sentenceCase(kicker))}</p>
         <h3 className="mt-2 flex-1 text-lg font-black leading-snug tracking-tight text-q-ink">{brand(title)}</h3>
         <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-q-ink transition-colors group-hover:text-q-brand-deep">
           {cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -176,10 +247,13 @@ function StoryCard({ href, image, kicker, title, cta }: { href: string; image: s
 }
 
 export default function ResourcesPage() {
-  // Lead with a paper on the lead message (data products), not the regulation paper, which goes last.
-  const featured = whitepapers.find((paper) => paper.slug === "shift-right") ?? whitepapers[0];
-  const rest = whitepapers.filter((paper) => paper !== featured);
-  const papers = [...rest.filter((paper) => paper.slug !== "realtime-regulation"), ...rest.filter((paper) => paper.slug === "realtime-regulation")];
+  const featured = whitepapers.find((paper) => paper.slug === FEATURED_PAPER) ?? whitepapers[0];
+  const rank = (slug: string) => {
+    if (slug === LAST_PAPER) return PAPER_ORDER.length + 1;
+    const listed = PAPER_ORDER.indexOf(slug);
+    return listed === -1 ? PAPER_ORDER.length : listed;
+  };
+  const papers = whitepapers.filter((paper) => paper !== featured).sort((a, b) => rank(a.slug) - rank(b.slug));
 
   // At three columns, 3n+1 cards put four two-up (2 + 2, then threes) and 3n+2 cards put two two-up.
   const twoUp = ["", "xl:[&>*:nth-child(-n+4)]:col-span-3", "xl:[&>*:nth-child(-n+2)]:col-span-3"][papers.length % 3];
@@ -189,37 +263,35 @@ export default function ResourcesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-black/5 pb-[22vw] page-hero">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-[19vw]" aria-hidden="true">
+      <section className="relative overflow-hidden border-b border-black/5 pb-[max(22vw,172px)] page-hero">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-[max(19vw,150px)]" aria-hidden="true">
           <Image src="/assets/brand/resources/resources-hero.webp" alt="" fill priority className="object-cover object-bottom" sizes="100vw" />
         </div>
-        <div className="container-x relative z-10">
-          <div className="max-w-3xl">
-            <p className="eyebrow mb-4">Resources</p>
-            <h1 className="h-display">White papers, insights and plain answers.</h1>
-            <p className="mt-6 text-lg leading-relaxed text-q-gray-700 md:text-xl">
-              Everything we have published on <QBricksText />. Read the papers, watch the video or open the cost calculator. New to <QBricksText />? The questions at the foot of the page explain what it is and what each term means.
-            </p>
-            <div className="mt-8">
-              <Link href={CTA.href} className="btn-primary group">
-                {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </div>
-          <nav className="mt-10 flex flex-wrap gap-2" aria-label="On this page">
-            {sections.map((s) => (
-              <a key={s.id} href={`#${s.id}`} className="rounded-full border border-black/10 bg-white/80 px-4 py-2 text-sm font-bold text-q-gray-700 backdrop-blur transition-colors hover:border-q-brand/40 hover:text-q-ink">
-                {s.label}
-              </a>
-            ))}
-            <Link href="/resources/cost-calculator" className="rounded-full border border-black/10 bg-white/80 px-4 py-2 text-sm font-bold text-q-gray-700 backdrop-blur transition-colors hover:border-q-brand/40 hover:text-q-ink">
-              Cost calculator
+        <div className="container-x relative z-10 text-center">
+          <p className="eyebrow mb-6">Resources</p>
+          <h1 className="h-display mx-auto max-w-4xl">White papers, insights and plain answers.</h1>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl">
+            Everything we have published on <QBricksText />. Read the papers, watch the video or open the cost calculator. New to <QBricksText />? Start with the questions. They explain what it is, what it costs and what each term means.
+          </p>
+          <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <Link href={CTA.href} className="btn-primary group">
+              {CTA.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
+            <Link href={SECONDARY_CTA.href} className="btn-secondary">
+              {SECONDARY_CTA.label}
+            </Link>
+          </div>
+          <nav className="mt-10 flex flex-wrap justify-center gap-2" aria-label="On this page">
+            {chips.map((chip) => (
+              <Link key={chip.href} href={chip.href} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-bold text-q-gray-700 transition-colors hover:border-q-brand/40 hover:text-q-ink">
+                {chip.label}
+              </Link>
+            ))}
           </nav>
         </div>
       </section>
 
-      <div className="container-x space-y-24 pb-8 pt-20 lg:pt-28">
+      <div className="container-x space-y-24 pb-20 pt-20 lg:pb-28 lg:pt-28">
         {/* White papers */}
         <section>
           <SectionHead id="white-papers" label="White papers" />
@@ -231,9 +303,9 @@ export default function ResourcesPage() {
               <Image src={whitepaperImage(featured.slug)} alt="" fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(min-width: 1280px) 55vw, 100vw" />
             </div>
             <div className="flex flex-col justify-center p-8 md:p-12">
-              <p className="text-sm font-medium text-q-brand-deep">{brand(featured.category)}</p>
-              <h3 className="mt-3 text-3xl font-black leading-tight tracking-tight text-q-ink md:text-4xl">{brand(featured.title)}</h3>
-              <p className="mt-5 text-lg leading-relaxed text-q-gray-600">{brand(clip(featured.standfirst, 220))}</p>
+              <p className="text-sm font-medium text-q-brand-deep">{brand(sentenceCase(featured.category))}</p>
+              <h3 className="mt-3 text-3xl font-black leading-tight tracking-tight text-q-ink md:text-4xl">{brand(displayTitle(featured))}</h3>
+              <p className="mt-5 text-lg leading-relaxed text-q-gray-600">{brand(leadSentences(featured.standfirst))}</p>
               <span className="mt-8 inline-flex items-center gap-2 font-bold text-q-ink transition-colors group-hover:text-q-brand-deep">
                 Read and download <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </span>
@@ -242,7 +314,7 @@ export default function ResourcesPage() {
           {/* Two columns from md (an odd last card sits centred). Three from xl: when the count does not divide by three, the first cards go two-up so no row ends with a stranded card. */}
           <div className={`grid gap-6 md:grid-cols-4 md:[&>*]:col-span-2 md:max-xl:[&>*:last-child:nth-child(odd)]:col-start-2 xl:grid-cols-6 ${twoUp}`}>
             {papers.map((paper) => (
-              <StoryCard key={paper.slug} href={`/resources/whitepapers/${paper.slug}`} image={whitepaperImage(paper.slug)} kicker={paper.category} title={paper.title} cta="Read and download" />
+              <StoryCard key={paper.slug} href={`/resources/whitepapers/${paper.slug}`} image={whitepaperImage(paper.slug)} kicker={paper.category} title={displayTitle(paper)} cta="Read and download" />
             ))}
           </div>
         </section>
@@ -251,16 +323,16 @@ export default function ResourcesPage() {
         <Link href="/resources/cost-calculator" className="group grid overflow-hidden rounded-[2rem] border border-black/[0.08] bg-q-panel transition-shadow duration-300 hover:shadow-[0_40px_90px_rgba(0,0,0,0.08)] lg:grid-cols-[1fr_0.8fr]">
           <div className="flex flex-col justify-center p-8 md:p-12">
             <p className="eyebrow mb-3">Illustrative cost calculator</p>
-            <h2 className="h-sub">Model the saving on your own numbers</h2>
+            <h2 className="h-sub">Model the saving on your own numbers.</h2>
             <p className="mt-4 max-w-xl text-lg text-q-gray-700">
-              Four cost lines an organisation carries to keep data fit for use: the remediation team, pipeline building, build compute and ongoing compute. Put your own figures in each. The result is a gross saving: it leaves out the <QBricksText /> fee.
+              Four cost lines an organisation carries to keep data fit for use: the remediation team, pipeline building, build compute and ongoing compute. Put your own figures in each. The result is shown before the <QBricksText /> fee, a gain share: a share of what you save.
             </p>
             <span className="mt-8 inline-flex items-center gap-2 font-bold text-q-ink transition-colors group-hover:text-q-brand-deep">
               Open the calculator <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </span>
           </div>
           <div className="relative hidden min-h-[280px] lg:block">
-            <Image src={whitepaperImage("cfo-compute-cost")} alt="" fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="40vw" />
+            <Image src="/assets/brand/poster-use-cases.webp" alt="" fill className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" sizes="40vw" />
           </div>
         </Link>
 
@@ -304,15 +376,15 @@ export default function ResourcesPage() {
             {platformPages.map((item) => (
               <Link key={item.partner} href={item.href} className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-black/[0.08] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_70px_rgba(0,0,0,0.08)]">
                 <div className="flex h-32 items-center justify-center border-b border-black/[0.06] bg-q-panel">
-                  <Image src={item.logo} alt={item.partner} width={320} height={40} className={`w-auto max-w-[75%] object-contain transition-transform duration-500 group-hover:scale-105 ${item.logoCls}`} />
+                  <Image src={item.logo} alt={item.logoAlt ?? item.partner} width={320} height={40} className={`w-auto max-w-[75%] object-contain transition-transform duration-500 group-hover:scale-105 ${item.logoCls}`} />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="text-lg font-black leading-snug text-q-ink sm:max-xl:min-h-[2.75em]">
-                    <QBricksText /> works with {item.partner}
+                    <QBricksText /> works with {item.partner}.
                   </h3>
                   <p className="mt-2.5 flex-1 text-[15px] leading-relaxed text-q-gray-600">{item.text}</p>
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-q-ink transition-colors group-hover:text-q-brand-deep">
-                    Read how it fits {item.partner} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    {item.cta ?? `Read how it fits ${item.partner}`} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
               </Link>
@@ -321,11 +393,9 @@ export default function ResourcesPage() {
         </section>
 
         {/* Questions: the plain glossary of the site */}
-        <section className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <SectionHead id="faq" label="Questions, in plain words" />
-          </div>
-          <div className="divide-y divide-black/[0.08] border-y border-black/[0.08]">
+        <section>
+          <SectionHead id="faq" label="Questions, in plain words." />
+          <div className="max-w-4xl divide-y divide-black/[0.08] border-b border-black/[0.08]">
             {faqs.map(({ id, question, answer, link }) => (
               <details key={id} id={id} className="group scroll-mt-28 py-5 [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-black text-q-ink">

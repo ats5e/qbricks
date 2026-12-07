@@ -2,14 +2,14 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
-import { QBricksText } from "@/components/ui/QBricksText";
+import { QBricksText, brand } from "@/components/ui/QBricksText";
 import { pageMeta } from "@/lib/seo";
 import { CTA, SECONDARY_CTA } from "@/lib/story";
 
 export const metadata = pageMeta({
-  title: "Works with Microsoft Fabric and Snowflake",
+  title: "How it fits your platform: Fabric and Snowflake",
   description:
-    "Nothing to rip out. QBricks runs alongside Microsoft Fabric, Snowflake or your own database. The work you move runs on one machine in place of a cluster, at a capped, fixed cost.",
+    "QBricks runs alongside Microsoft Fabric, Snowflake or your own database. The pipeline work you move runs on one machine, at a capped, fixed compute cost.",
   path: "/integrations",
 });
 
@@ -24,12 +24,13 @@ const takesOn = [
 const stays = [
   "Hosting and cataloguing your data",
   "BI and analytics",
-  "Large-scale engineering and streaming",
+  "Large-scale engineering and your own event streaming",
   "Machine learning and generative AI",
 ];
 
 // One sentence each on how the data is handed over, from that platform's own page.
-const platforms = [
+// The last card is the bank's own database, which has no page of its own: it links to the delivery step.
+const platforms: { name: string; href: string; link?: string; logo: string; logoClass: string; text: string }[] = [
   {
     name: "Microsoft Fabric",
     href: "/resources/qbricks-fabric",
@@ -65,6 +66,14 @@ const platforms = [
     logoClass: "h-7 max-w-[10rem]",
     text: "Data products are delivered already mapped, field by field, to the Quantexa data model, ready for entity resolution: working out which records refer to the same person or company.",
   },
+  {
+    name: "Oracle",
+    href: "/product#deliver",
+    link: "See the delivery step",
+    logo: "/assets/partners/Oracle.png",
+    logoClass: "h-7 max-w-[10rem]",
+    text: "Your own database. QBricks also delivers data products to a database you run yourself, such as an Oracle database on your own premises.",
+  },
 ];
 
 const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
@@ -73,20 +82,22 @@ export default function IntegrationsPage() {
   return (
     <main className="min-h-screen bg-white selection:bg-q-brand/30 selection:text-q-ink">
       {/* Does it replace what I run */}
-      <section className="page-hero relative overflow-hidden border-b border-black/5 pb-[22vw]">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-[19vw]" aria-hidden="true">
+      <section className="page-hero relative overflow-hidden border-b border-black/5 pb-[max(22vw,172px)]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-[max(19vw,150px)]" aria-hidden="true">
           <Image src="/assets/brand/hero-integrations.webp" alt="" fill priority className="object-cover object-bottom" sizes="100vw" />
         </div>
 
         <div className="container-x relative z-10 text-center">
           <p className="eyebrow mb-6">Integrations</p>
-          <h1 className="h-display mx-auto max-w-5xl">Nothing to rip out.</h1>
-          <p className="mx-auto mt-8 max-w-3xl text-xl leading-relaxed text-q-gray-700 md:text-2xl">
-            <QBricksText /> runs alongside Microsoft Fabric, Snowflake or your own database. Your platform keeps doing what it does today. The work you move to <QBricksText /> runs on one machine in place of a cluster, at a capped, fixed cost.
+          <h1 className="h-display mx-auto max-w-5xl">
+            How <QBricksText /> fits the platform you run.
+          </h1>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl md:text-2xl">
+            Nothing to rip out. <QBricksText /> runs alongside Microsoft Fabric, Snowflake or your own database. The pipeline work you move runs on one machine in place of a cluster, at a capped, fixed compute cost.
           </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
             <Link href={CTA.href} className="btn-primary group">
-              {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              {CTA.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link href={SECONDARY_CTA.href} className="btn-secondary">
               {SECONDARY_CTA.label}
@@ -105,14 +116,17 @@ export default function IntegrationsPage() {
                 What <QBricksText /> takes on, and what stays where it is.
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                You choose which work moves: the jobs that move and check your data. It then runs on EOS, the engine inside <QBricksText />, on one machine in place of a cluster. Nothing else moves. The engine runs inside your own environment, and your data never leaves it.
+                You choose which pipelines move: the jobs that move and shape your data. They then run on EOS, our engine, on one machine in place of a cluster. Nothing else moves. The engine runs inside your own environment, and your data never leaves it.
               </p>
               <p className="mt-4 leading-relaxed text-q-gray-600">
-                We estimate up to 85% less compute, the processing power you pay for, for each job you move to EOS. That is our estimate, and yours to test.
+                Our estimate is up to 85% less compute on each job you move. It is yours to test.
               </p>
-              <p className="mt-6">
+              <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-8">
                 <Link href="/eos#benchmarks" className={textLink}>
-                  Read the benchmarks <ArrowRight className="h-4 w-4" />
+                  See the test results <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href="/resources/cost-calculator" className={textLink}>
+                  Model it on your own numbers <ArrowRight className="h-4 w-4" />
                 </Link>
               </p>
             </div>
@@ -155,7 +169,7 @@ export default function IntegrationsPage() {
               </h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              <QBricksText /> delivers data products: clean, approved data sets that carry their rules, quality score and history. They arrive in open, portable formats, such as Delta and Iceberg. The cards below cover the platforms named at the top of this page and your own database, plus Cloudera and two tools that read the data, Alteryx and Quantexa. Each platform and tool has its own page with the detail.
+              <QBricksText /> delivers data products: clean, approved data sets that carry their rules, quality score and history. They arrive in open, portable formats, such as Delta and Iceberg, in the platform you already run or in your own database.
             </p>
           </div>
 
@@ -165,22 +179,14 @@ export default function IntegrationsPage() {
                 <div className="flex h-12 items-center">
                   <Image src={platform.logo} alt={platform.name} width={220} height={56} className={`w-auto object-contain object-left ${platform.logoClass}`} />
                 </div>
-                <p className="mt-5 leading-relaxed text-q-gray-700">{platform.text}</p>
+                <p className="mt-5 leading-relaxed text-q-gray-700">{brand(platform.text)}</p>
                 <p className="mt-auto pt-6">
                   <Link href={platform.href} className={textLink}>
-                    Read how it fits {platform.name} <ArrowRight className="h-4 w-4" />
+                    {platform.link ?? `Read how it fits ${platform.name}`} <ArrowRight className="h-4 w-4" />
                   </Link>
                 </p>
               </li>
             ))}
-            <li className="premium-card flex flex-col gap-5 p-7 md:col-span-2 md:flex-row md:items-center md:gap-10 md:p-8 lg:col-span-3">
-              <div className="flex h-12 shrink-0 items-center">
-                <Image src="/assets/partners/Oracle.png" alt="Oracle" width={220} height={56} className="h-7 w-auto max-w-[10rem] object-contain object-left" />
-              </div>
-              <p className="leading-relaxed text-q-gray-700">
-                <span className="font-black text-q-ink">Your own database.</span> <QBricksText /> also delivers data products to a database you run yourself, such as an on-premise Oracle database.
-              </p>
-            </li>
           </ul>
         </div>
       </section>

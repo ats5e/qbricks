@@ -20,7 +20,7 @@ export type CapabilityContent = {
   /** Short name for running text where it differs: "Fabric". */
   partnerShort?: string;
   partnerLogo: string;
-  /** Completes "QBricks turns the data in your systems of record into governed data products and ...". */
+  /** Completes "The data products QBricks builds ...". */
   delivers: string;
   /** What the platform is built to do, in one sentence. */
   builtFor: string;
@@ -37,9 +37,14 @@ export type CapabilityContent = {
   cards: { title: string; text: string }[];
 };
 
-/** The opening sentence, the same on every platform page. Plain text, also used for metadata. */
-export function capabilityIntro(content: Pick<CapabilityContent, "delivers">) {
-  return `QBricks turns the data in your systems of record into governed data products and ${content.delivers}, in hours, not months of waiting on pipelines.`;
+/** The opening of the hero, the same on every platform page: where the data lands, then the compute line. */
+function capabilityIntro(content: Pick<CapabilityContent, "delivers">) {
+  return `The data products QBricks builds ${content.delivers}. The pipeline work you move runs on one machine in place of a cluster.`;
+}
+
+/** Meta description, the same on every platform page. Plain text, 155 characters or fewer for every platform. */
+export function capabilityDescription(content: Pick<CapabilityContent, "partner">) {
+  return `QBricks works with ${content.partner}. The pipeline work you move runs on one machine in place of a cluster, at a capped, fixed compute cost.`;
 }
 
 /** Stops a line break at the hyphen in one term; the characters are unchanged. */
@@ -76,24 +81,24 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
           >
             <ArrowLeft className="h-4 w-4" /> Integrations
           </Link>
-          <div className="max-w-4xl">
+          <div className="text-center">
             <Image
               src={content.partnerLogo}
               alt={content.partner}
               width={220}
               height={56}
-              className="mb-8 h-8 w-auto max-w-[11rem] object-contain object-left"
+              className="mx-auto mb-8 h-8 w-auto max-w-[11rem] object-contain"
             />
-            <h1 className="h-display">
+            <h1 className="h-display mx-auto max-w-4xl">
               <QBricksText /> works with {content.partner}.
             </h1>
-            <p className="mt-7 max-w-3xl text-xl leading-relaxed text-q-gray-700">{brand(capabilityIntro(content))}</p>
-            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-q-gray-600">
-              A data product is a clean, approved data set that carries its rules, quality score and history. Nothing is ripped out: {short} keeps doing what it does today.
+            <p className="mx-auto mt-7 max-w-3xl text-lg leading-relaxed text-q-gray-700 sm:text-xl">{brand(capabilityIntro(content))}</p>
+            <p className="mx-auto mt-4 max-w-3xl leading-relaxed text-q-gray-600 sm:text-lg">
+              A data product is a clean, approved data set that carries its rules, quality score and history. Our aim is data ready in hours, not months of waiting on pipelines. Nothing is ripped out: {short} keeps doing what it does today.
             </p>
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
               <Link href={CTA.href} className="btn-primary group">
-                {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                {CTA.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link href={SECONDARY_CTA.href} className="btn-secondary">
                 {SECONDARY_CTA.label}
@@ -113,7 +118,7 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
                 What <QBricksText /> takes on, and what stays with {short}.
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                <QBricksText /> does not replace any part of {short}. The pipeline work you choose moves to EOS, the engine inside <QBricksText />, and everything else stays where it is.
+                <QBricksText /> does not replace any part of {short}. The pipeline work you choose moves to EOS, our engine, and everything else stays where it is.
               </p>
               <p className="mt-4 leading-relaxed text-q-gray-600">{brand(content.fits.complementary)}</p>
             </div>
@@ -166,7 +171,7 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
               <p className="eyebrow mb-3">How it works</p>
-              <h2 className="h-section">From your systems of record to {content.partner}, in four steps.</h2>
+              <h2 className="h-section">From your core systems to {content.partner}, in four steps.</h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
               The first three steps are the same wherever the data is going. The rules in step two are ones you agree in advance, written down as a data contract. Only the last step changes with the platform.
@@ -203,7 +208,7 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
             <article className="premium-card p-7 md:p-8">
               <h3 className="text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">Where the work runs</h3>
               <p className="mt-4 leading-relaxed text-q-gray-700">
-                The pipeline work runs on EOS: one machine in place of a cluster, and it can run on compute you already own. The engine runs as a container inside your environment, and data never leaves your tenancy. {brand(content.keptFor)}
+                The pipeline work runs on EOS: one machine in place of a cluster, and it can run on compute you already own. The engine runs as a container inside your own environment, and your data never leaves it. {brand(content.keptFor)}
               </p>
             </article>
             {content.cards.map((card) => (

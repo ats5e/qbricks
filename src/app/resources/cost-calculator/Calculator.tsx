@@ -2,8 +2,13 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, animate, useMotionValue, useTransform } from "framer-motion";
-import { Calculator as CalculatorIcon, Info } from "lucide-react";
+import { ArrowRight, Calculator as CalculatorIcon, Info } from "lucide-react";
+import Link from "next/link";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
+import { CTA } from "@/lib/story";
+
+// Our estimate is "up to 85%" less compute on each job moved, so the slider stops there.
+const MAX_SHARE_REMOVED = 85;
 
 // A value kept in localStorage. Only used inside CalculatorBody, which renders
 // in the browser after mount, so the saved value can be read as the initial state.
@@ -40,7 +45,7 @@ function Counter({ value, isMillion = false }: { value: number; isMillion?: bool
   
   const formatted = useTransform(motionValue, (latest) => {
     if (isMillion && latest >= 1000000) {
-      return `€ ${(latest / 1000000).toFixed(1)} m / year`;
+      return `€${(latest / 1000000).toFixed(1)}m a year`;
     }
     return new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(latest);
   });
@@ -80,7 +85,9 @@ function CalculatorBody() {
 
   const [runs, setRuns] = useLocalStorage("qb-runs", 900);
   const [costPerRun, setCostPerRun] = useLocalStorage("qb-costPerRun", 600);
-  const [shareRemoved, setShareRemoved] = useLocalStorage("qb-shareRemoved", 85);
+  const [savedShareRemoved, setShareRemoved] = useLocalStorage("qb-shareRemoved", MAX_SHARE_REMOVED);
+  // A value saved before the slider was capped is brought back inside the estimate.
+  const shareRemoved = Math.min(savedShareRemoved, MAX_SHARE_REMOVED);
 
   const [runMaintainToday, setRunMaintainToday] = useLocalStorage("qb-runMaintainToday", 300000);
   const [runMaintainWith, setRunMaintainWith] = useLocalStorage("qb-runMaintainWith", 30000);
@@ -96,9 +103,9 @@ function CalculatorBody() {
   return (
     <div>
       <div className="mb-12 max-w-3xl">
-        <h2 className="h-sub">Enter your own figures</h2>
+        <h2 className="h-sub">Enter your own figures.</h2>
         <p className="mt-4 text-lg text-q-gray-600">
-          This is an indicative example model only. The figures it opens with are placeholders, not results. Replace them with your own baseline to estimate the gross saving.
+          This is an indicative example model only. The figures it opens with are placeholders, not results. Replace them with your own baseline to estimate the saving, before the <QBricksText /> fee.
         </p>
       </div>
 
@@ -126,7 +133,7 @@ function CalculatorBody() {
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="calc-3" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  Loaded cost per FTE <span>€{loadedCost.toLocaleString()}</span>
+                  Loaded cost per FTE <span>€{loadedCost.toLocaleString("en-GB")}</span>
                 </label>
                 <input id="calc-3" type="range" min="50000" max="300000" step="5000" value={loadedCost} onChange={e => setLoadedCost(Number(e.target.value))} className="w-full accent-q-gray-600" />
               </div>
@@ -153,13 +160,13 @@ function CalculatorBody() {
               </div>
               <div className="flex flex-col justify-between">
                 <label htmlFor="calc-6" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  Contractor day rate <span>€{dayRate}</span>
+                  Contractor day rate <span>€{dayRate.toLocaleString("en-GB")}</span>
                 </label>
                 <input id="calc-6" type="range" min="300" max="2000" step="50" value={dayRate} onChange={e => setDayRate(Number(e.target.value))} className="w-full accent-q-gray-600" />
               </div>
               <div className="flex flex-col justify-between">
                 <label htmlFor="calc-7" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  Annual maintenance avoided <span>€{maintenanceAvoided.toLocaleString()}</span>
+                  Maintenance avoided, a year <span>€{maintenanceAvoided.toLocaleString("en-GB")}</span>
                 </label>
                 <input id="calc-7" type="range" min="0" max="300000" step="10000" value={maintenanceAvoided} onChange={e => setMaintenanceAvoided(Number(e.target.value))} className="w-full accent-q-gray-600" />
               </div>
@@ -180,15 +187,15 @@ function CalculatorBody() {
               </div>
               <div className="flex flex-col justify-between">
                 <label htmlFor="calc-9" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  Cost per run <span>€{costPerRun}</span>
+                  Cost per run <span>€{costPerRun.toLocaleString("en-GB")}</span>
                 </label>
                 <input id="calc-9" type="range" min="100" max="5000" step="50" value={costPerRun} onChange={e => setCostPerRun(Number(e.target.value))} className="w-full accent-q-gray-600" />
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="calc-10" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  <span>Share of compute removed (our estimate: up to 85% per job moved to EOS)</span> <span>{shareRemoved}%</span>
+                  <span>Share of compute removed (our estimate: up to 85%)</span> <span>{shareRemoved}%</span>
                 </label>
-                <input id="calc-10" type="range" min="0" max="100" value={shareRemoved} onChange={e => setShareRemoved(Number(e.target.value))} className="w-full accent-q-brand" />
+                <input id="calc-10" type="range" min="0" max={MAX_SHARE_REMOVED} value={shareRemoved} onChange={e => setShareRemoved(Number(e.target.value))} className="w-full accent-q-brand" />
               </div>
             </div>
           </div>
@@ -201,74 +208,89 @@ function CalculatorBody() {
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="flex flex-col justify-between">
                 <label htmlFor="calc-11" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  Run + maintain today <span>€{runMaintainToday.toLocaleString()}</span>
+                  Run + maintain today <span>€{runMaintainToday.toLocaleString("en-GB")}</span>
                 </label>
                 <input id="calc-11" type="range" min="10000" max="500000" step="5000" value={runMaintainToday} onChange={e => setRunMaintainToday(Number(e.target.value))} className="w-full accent-q-ink" />
               </div>
               <div className="flex flex-col justify-between">
                 <label htmlFor="calc-12" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  <span>With <QBricksText /></span> <span>€{runMaintainWith.toLocaleString()}</span>
+                  <span>With <QBricksText /></span> <span>€{runMaintainWith.toLocaleString("en-GB")}</span>
                 </label>
                 <input id="calc-12" type="range" min="10000" max="250000" step="5000" value={runMaintainWith} onChange={e => setRunMaintainWith(Number(e.target.value))} className="w-full accent-q-brand" />
               </div>
             </div>
           </div>
-          
+
+          {/* Phones: the total stays in view while the figures above change. */}
+          <p className="sticky bottom-3 flex items-baseline justify-between gap-4 rounded-2xl border border-black/10 bg-white px-5 py-3 lg:hidden">
+            <span className="text-sm font-bold text-q-gray-600">Total annual saving</span>
+            <span className="text-lg font-black text-q-brand-deep">
+              <Counter value={totalAnnualSaving} isMillion={true} />
+            </span>
+          </p>
         </div>
 
-        {/* Right Col - Summary Sticky */}
+        {/* Right col: the result first, then the action, then the breakdown */}
         <div>
-          <div className="sticky top-24 rounded-[2rem] border border-black/10 bg-q-gray-100 p-8 shadow-2xl">
-            <div className="mb-8 flex items-center gap-3 text-q-brand-ember">
+          <div className="rounded-[2rem] border border-black/10 bg-q-gray-100 p-6 sm:p-8 lg:sticky lg:top-24">
+            <div className="mb-6 flex items-center gap-3 text-q-brand-ember">
               <CalculatorIcon className="h-6 w-6" />
               <h3 className="text-xl font-bold text-q-ink">Savings summary</h3>
             </div>
-            
-            <div className="space-y-6">
-              <div>
-                <p className="mb-1 text-sm text-q-gray-600">01 Remediation</p>
-                <p className="text-2xl font-bold text-q-brand-deep"><Counter value={savingRemediation} /></p>
-              </div>
-              
-              <div className="border-t border-black/10 pt-4">
-                <p className="mb-1 text-sm text-q-gray-600">02 Pipeline maintenance avoided, per year</p>
-                <p className="text-2xl font-bold text-q-brand-deep"><Counter value={savingPipelineAnnual} /></p>
-                
-                <div className="mt-3 rounded-xl bg-black/5 p-3 text-sm">
-                  <p className="text-q-gray-600">Plus one-off build saving:</p>
-                  <p className="font-bold text-q-ink"><Counter value={savingPipelineOneOff} /></p>
-                </div>
-              </div>
-              
-              <div className="border-t border-black/10 pt-4">
-                <p className="mb-1 text-sm text-q-gray-600">03 Processing compute</p>
-                <p className="text-2xl font-bold text-q-brand-deep"><Counter value={savingCompute} /></p>
-              </div>
-              
-              <div className="border-t border-black/10 pt-4">
-                <p className="mb-1 text-sm text-q-gray-600">04 Ongoing compute and maintenance</p>
-                <p className="text-2xl font-bold text-q-brand-deep"><Counter value={savingOngoing} /></p>
-              </div>
-              
-              <p className="mt-8 text-sm font-bold leading-relaxed text-q-gray-700">
-                Example inputs, not results. Replace them with your own.
-              </p>
 
-              <div className="rounded-2xl border border-q-brand/30 bg-white p-6 pt-5 mt-3">
-                <p className="text-sm font-bold text-q-brand-dark mb-1">Total annual saving</p>
-                <p className="text-4xl font-black text-q-brand-deep">
-                  <Counter value={totalAnnualSaving} isMillion={true} />
-                </p>
+            <div className="rounded-2xl border border-q-brand/30 bg-white p-6 pt-5">
+              <p className="mb-1 text-sm font-bold text-q-brand-dark">Total annual saving</p>
+              <p className="text-4xl font-black text-q-brand-deep">
+                <Counter value={totalAnnualSaving} isMillion={true} />
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-q-gray-700">
+                Example inputs, not results. Replace them with your own. Shown before the <QBricksText /> fee.
+              </p>
+            </div>
+
+            <div className="mt-5">
+              <p className="text-sm leading-relaxed text-q-gray-700">
+                Give us one real data job. We will run it and show you the compute bill before and after.
+              </p>
+              <Link href={CTA.href} data-cta="Calculator: Request a demo" className="btn-primary group mt-4 w-full">
+                {CTA.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <p className="mt-4 text-center">
+                <Link href="/eos#benchmarks" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">
+                  See the test results <ArrowRight className="h-4 w-4" />
+                </Link>
+              </p>
+            </div>
+
+            <dl className="mt-6 divide-y divide-black/10 border-t border-black/10">
+              <div className="py-3.5">
+                <dt className="text-sm text-q-gray-600">01 Remediation</dt>
+                <dd className="mt-0.5 text-xl font-bold text-q-ink"><Counter value={savingRemediation} /></dd>
               </div>
-              
-              <div className="mt-6 flex items-start gap-3 text-sm leading-relaxed text-q-gray-600">
-                <Info className="mt-0.5 h-5 w-5 shrink-0 text-q-gray-600" />
-                <div className="space-y-2">
-                  <p>
-                    <strong className="text-q-ink">What this leaves out: the <QBricksText /> fee.</strong> Savings shown are gross. Gains are subject to a gain share model.
-                  </p>
-                  <p>These numbers are indicative and illustrative only. Actual results may vary depending on a client&apos;s individual environment. Not commercial or financial advice.</p>
-                </div>
+              <div className="py-3.5">
+                <dt className="text-sm text-q-gray-600">02 Pipeline maintenance avoided, a year</dt>
+                <dd className="mt-0.5 text-xl font-bold text-q-ink"><Counter value={savingPipelineAnnual} /></dd>
+                <dd className="mt-1 text-sm text-q-gray-600">
+                  Plus a one-off build saving of <span className="font-bold text-q-ink"><Counter value={savingPipelineOneOff} /></span>, not in the annual total.
+                </dd>
+              </div>
+              <div className="py-3.5">
+                <dt className="text-sm text-q-gray-600">03 Processing compute</dt>
+                <dd className="mt-0.5 text-xl font-bold text-q-ink"><Counter value={savingCompute} /></dd>
+              </div>
+              <div className="py-3.5">
+                <dt className="text-sm text-q-gray-600">04 Ongoing compute and maintenance</dt>
+                <dd className="mt-0.5 text-xl font-bold text-q-ink"><Counter value={savingOngoing} /></dd>
+              </div>
+            </dl>
+
+            <div className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-q-gray-600">
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-q-gray-600" />
+              <div className="space-y-2">
+                <p>
+                  <strong className="text-q-ink">What this leaves out: the <QBricksText /> fee.</strong> Our fee is a gain share: a share of what you save. Savings shown are before that share.
+                </p>
+                <p>These numbers are indicative and illustrative only. What you would save depends on your own environment. Not commercial or financial advice.</p>
               </div>
             </div>
           </div>

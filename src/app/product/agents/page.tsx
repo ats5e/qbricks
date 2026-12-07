@@ -4,7 +4,7 @@ import { CopyPage, type CopyPageContent } from "../CopyPage";
 export const metadata = pageMeta({
   title: "Agents on governed data",
   description:
-    "Agents you can run on the data QBricks delivers: build your own, connect the agent platforms you already use, or put the crew of agents inside QBricks to work.",
+    "Agents you can run on the data QBricks delivers: build your own, connect the platforms you already use, or put the agents built into QBricks to work.",
   path: "/product/agents",
 });
 
@@ -14,6 +14,9 @@ const content: CopyPageContent = {
   crumb: "Agents",
   image: "/assets/brand/hero-agents.webp",
   headline: "Agents that work on governed data, not around it.",
+  placing:
+    "Agents are one thing you can run on the data QBricks delivers: data that has already been checked against rules you agreed in advance.",
+  introHeading: "Three ways to put agents on governed data.",
   subhead:
     "Put the QBricks Agentic Crew to work, build agents of your own, or connect your governed data to the agentic platforms you already use.",
   intro:
