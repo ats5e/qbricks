@@ -71,20 +71,20 @@ const css = `
 .qf svg text{font-family:inherit}
 .qf .t-label{font-weight:600;font-size:13px;fill:var(--ink)}
 .qf .t-eyebrow{font-weight:600;font-size:12px;fill:var(--red)}
-.qf .t-title{font-weight:700;font-size:15px;fill:var(--ink)}
-.qf .t-big{font-weight:700;font-size:18px;fill:var(--ink)}
+.qf .t-title{font-weight:600;font-size:15px;fill:var(--ink)}
+.qf .t-big{font-weight:600;font-size:18px;fill:var(--ink)}
 .qf .t-sub{font-size:12px;fill:var(--muted)}
 .qf [data-k="cline"] .t-sub{fill:var(--ink)}
 .qf .t-small{font-size:12px;fill:var(--muted)}
 .qf .t-red{font-size:12px;fill:var(--red)}
-.qf .t-num{font-weight:800;font-size:20px;fill:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.qf .t-num{font-weight:600;font-size:20px;fill:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .qf .t-val{font-size:12px;font-weight:600;fill:var(--ink);font-variant-numeric:tabular-nums}
 .qf .t-meta{font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
 .qf .t-code{font-size:12px;font-weight:500;fill:var(--ink)}
 .qf .t-unit{font-size:12px;font-weight:600;fill:var(--red)}
 .qf .t-pill{font-size:12px;font-weight:500;fill:var(--ink)}
 .qf .t-ok{fill:var(--good)}
-.qf .t-badge{font-weight:700;font-size:12px;fill:#fff}
+.qf .t-badge{font-weight:600;font-size:12px;fill:#fff}
 .qf .node{fill:#fff;stroke:var(--line);stroke-width:1.2;transition:stroke .4s}
 .qf .node.on{stroke:var(--red);stroke-width:1.6}
 .qf .pill{fill:var(--soft);stroke:var(--line);transition:fill .4s,stroke .4s}
@@ -366,19 +366,19 @@ export function IngestFlow() {
   }, [diagramShown]);
 
   return (
-    <section className="section-y border-b border-black/5 bg-white">
+    <section className="section-y-sm border-b border-black/5 bg-white">
       <div className="container-x">
-        <motion.p {...fadeUp} className="eyebrow mb-5">Ingest to data product</motion.p>
+        <motion.p {...fadeUp} className="eyebrow mb-3">Ingest to data product</motion.p>
         <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="h-section max-w-3xl">
           <span className="block">Large scale data ingestion in.</span>
           <span className="block">
             Data products out<span className="text-q-brand-ember">.</span>
           </span>
         </motion.h2>
-        <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-5 max-w-3xl text-lg leading-relaxed text-q-gray-700">
+        <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700">
           {brand("Source systems hand over CSV. QBricks ingests it at ")}
-          <strong className="font-bold text-q-ink">50.6 s per TB</strong>, builds the SQL pipeline in{" "}
-          <strong className="font-bold text-q-ink">14.5 s</strong>, generates the Open Data Contract Standard (ODCS) data contract, and publishes a governed data
+          <strong className="font-semibold text-q-ink">50.6 s per TB</strong>, builds the SQL pipeline in{" "}
+          <strong className="font-semibold text-q-ink">14.5 s</strong>, generates the Open Data Contract Standard (ODCS) data contract, and publishes a governed data
           product with an ODPS (Open Data Product Standard) specification, to the lakehouse or to the data science team.
         </motion.p>
 
@@ -387,26 +387,26 @@ export function IngestFlow() {
 
           {/* Phones: the same three stages and the same measured figures, as a list. */}
           <div className="md:hidden">
-            <ol className="space-y-3">
+            <ol className="divide-y divide-black/10 border-y border-black/10">
               {STAGES.map((label, i) => (
-                <li key={label} className="flex gap-4 rounded-2xl border border-black/[0.08] bg-q-panel px-5 py-4">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-q-brand text-xs font-bold text-white">{i + 1}</span>
+                <li key={label} className="grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-4 py-6">
+                  <span className="font-display text-[2.75rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                   <div>
-                    <p className="font-bold text-q-ink">{label}</p>
-                    <p className="mt-1 text-[15px] leading-relaxed text-q-gray-600">{brand(STAGE_NOTES[i])}</p>
+                    <p className="font-display text-xl font-medium tracking-tight text-q-ink">{label}</p>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-q-gray-600">{brand(STAGE_NOTES[i])}</p>
                   </div>
                 </li>
               ))}
             </ol>
             {TILE_GROUPS.map((group) => (
-              <div key={group.label} className="mt-7">
-                <p className="text-sm font-bold text-q-ink">{group.label}</p>
-                <dl className="mt-3 grid grid-cols-2 gap-3">
+              <div key={group.label} className="mt-10">
+                <p className="text-sm font-semibold text-q-gray-600">{group.label}</p>
+                <dl className="mt-4 grid grid-cols-2 gap-x-6">
                   {TILES.filter((tile) => tile[4] === group.stage).map(([num, u, l1, l2]) => (
-                    <div key={l1 + l2} className="rounded-2xl border border-black/[0.08] bg-white px-4 py-3.5">
+                    <div key={l1 + l2} className="flex flex-col border-t border-black/10 pb-6 pt-4">
                       <dt className="text-sm text-q-gray-600">{l1} {l2}</dt>
-                      <dd className="mt-1 text-xl font-black tracking-tight text-q-ink">
-                        {num} <span className="text-xs font-semibold text-q-brand-deep">{u}</span>
+                      <dd className="mt-auto pt-2 font-display text-[2rem] font-light leading-none tracking-[-0.03em] text-q-brand-ember">
+                        {num} <span className="font-sans text-xs font-semibold tracking-normal text-q-gray-600">{u}</span>
                       </dd>
                     </div>
                   ))}
@@ -425,7 +425,7 @@ export function IngestFlow() {
                     data-stage-btn
                     className="stage-btn relative flex items-center gap-2 overflow-hidden rounded-full border border-black/10 bg-white py-2 pl-2.5 pr-4 text-sm font-medium text-q-gray-600 transition-colors hover:border-q-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-q-brand"
                   >
-                    <span className="n grid h-6 w-6 place-items-center rounded-full bg-q-gray-100 text-xs font-bold text-q-gray-600">{i + 1}</span>
+                    <span className="n grid h-6 w-6 place-items-center rounded-full bg-q-gray-100 text-xs font-semibold text-q-gray-600">{i + 1}</span>
                     {label}
                     <span className="fill absolute bottom-0 left-0 h-0.5 w-0 bg-q-brand" />
                   </button>
@@ -446,7 +446,7 @@ export function IngestFlow() {
           {/* From 1024 the diagram scales to its container; only tablet widths scroll sideways. */}
           <p className="mt-5 text-sm text-q-gray-600 lg:hidden">Swipe across to follow the flow.</p>
           <div className="relative mt-3 lg:mt-5">
-          <div className="overflow-x-auto rounded-[2rem] border border-black/[0.08] bg-q-panel">
+          <div className="overflow-x-auto rounded-3xl border border-black/10 bg-white">
             <svg
               viewBox="0 0 1280 630"
               className="block h-auto w-full min-w-[1180px] lg:min-w-0"
@@ -626,7 +626,7 @@ export function IngestFlow() {
               <g data-k="particles" />
             </svg>
           </div>
-          <div aria-hidden className="pointer-events-none absolute inset-y-px right-px w-12 rounded-r-[2rem] bg-gradient-to-l from-q-panel to-transparent lg:hidden" />
+          <div aria-hidden className="pointer-events-none absolute inset-y-px right-px w-12 rounded-r-3xl bg-gradient-to-l from-white to-transparent lg:hidden" />
           </div>
           </div>
 

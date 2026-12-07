@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 function DownloadButton({ href }: { href: string }) {
   return (
     <a href={href} download className="btn-primary group w-full shrink-0 whitespace-nowrap sm:w-auto">
-      <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
       Download the white paper
+      <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
     </a>
   );
 }
@@ -52,75 +52,70 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ slu
     <main className="min-h-screen bg-white selection:bg-q-brand/30 selection:text-q-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-black/5 pb-20 page-hero">
-
-        <div className="container-x relative z-10">
-          <Link href="/resources" className="mb-8 inline-flex items-center gap-2 text-sm font-bold text-q-gray-600 transition-colors hover:text-q-ink">
+      <section className="page-hero border-b border-black/5 pb-16 md:pb-20 lg:pb-24">
+        <div className="container-x">
+          <Link href="/resources" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-q-gray-600 transition-colors hover:text-q-ink md:mb-10">
             <ArrowLeft className="h-4 w-4" /> Resources
             <span className="text-q-gray-500">/</span>
             <span className="text-q-gray-700">White paper</span>
           </Link>
 
-          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div>
-              <h1 className="h-section font-black tracking-tight text-q-ink">
-                {brand(paper.title)}
-              </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-q-gray-700">{brand(paper.standfirst)}</p>
+              <h1 className="h-section font-medium">{brand(paper.title)}</h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-q-gray-700 md:mt-7">{brand(paper.standfirst)}</p>
               <div className="mt-8">
                 <DownloadButton href={paper.pdf} />
               </div>
             </div>
 
-            <div className="relative aspect-[3/2] overflow-hidden rounded-[2rem] border border-black/[0.06] bg-white">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-black/[0.06] bg-white">
               <Image src={whitepaperImage(paper.slug)} alt="" fill priority className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
             </div>
           </div>
 
-          {/* Stats band */}
-          <div className="mt-16 grid gap-4 md:grid-cols-3">
+          {/* The paper's figures: large light numbers on hairlines, as in the homepage cost section. */}
+          <div className="mt-14 grid sm:grid-cols-3 sm:gap-x-8 md:mt-16 lg:mt-20 lg:gap-x-12">
             {paper.stats.map((stat) => (
-              <div key={stat.label} className="rounded-3xl border border-black/10 bg-black/[0.035] p-6 backdrop-blur-xl">
-                <p className="text-4xl font-black tracking-tight text-q-brand-ember">{brand(stat.value)}</p>
-                <p className="mt-2 leading-relaxed text-q-gray-600">{brand(stat.label)}</p>
+              <div key={stat.label} className="border-t border-black/10 py-6 last:pb-0 sm:py-0 sm:pt-7 lg:pt-8">
+                <p className="font-display text-[3.25rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember sm:text-[2rem] md:text-[2.5rem] lg:text-[3.5rem] xl:text-[4.25rem]">{brand(stat.value)}</p>
+                <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-q-gray-600 sm:mt-4 lg:text-base">{brand(stat.label)}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Numbered points */}
-      <section className="relative overflow-hidden bg-white pb-16 pt-12 md:pb-24 md:pt-14 lg:pb-32 lg:pt-16">
-        <div className="container-x relative z-10">
-          <h2 className="h-section max-w-3xl">
-            {brand(paper.pointsTitle)}
-          </h2>
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
+      {/* Numbered points: numerals in light Outfit on hairline rows, two columns from md. */}
+      <section className="section-y-sm bg-white">
+        <div className="container-x">
+          <h2 className="h-section max-w-3xl">{brand(paper.pointsTitle)}</h2>
+          <ol className="mt-10 grid md:mt-14 md:grid-cols-2 md:gap-x-12 lg:gap-x-16">
             {paper.points.map((point, index) => (
-              <div key={point.title} className="rounded-3xl border border-black/10 bg-gradient-to-b from-black/[0.05] to-black/[0.01] p-7 transition-all duration-300 hover:-translate-y-0.5 hover:border-q-brand/30">
-                <p className="text-3xl font-black text-q-brand-ember">0{index + 1}</p>
-                <h3 className="mt-3 text-xl font-black text-q-ink">{brand(point.title)}</h3>
-                <p className="mt-2.5 leading-relaxed text-q-gray-600">{brand(point.text)}</p>
-              </div>
+              <li key={point.title} className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 border-t border-black/10 py-7 sm:grid-cols-[4.75rem_minmax(0,1fr)] sm:gap-x-6 md:py-9">
+                <p className="font-display text-[2.5rem] font-light leading-none tracking-tight text-q-brand-ember sm:text-[3.25rem]" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <div>
+                  <h3 className="font-display text-xl font-medium leading-snug tracking-tight text-q-ink sm:text-2xl">{brand(point.title)}</h3>
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-q-gray-600 sm:text-base">{brand(point.text)}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
 
-          {/* Solution */}
-          <div className="relative mt-16 overflow-hidden rounded-[2rem] border border-q-brand/25 bg-white p-6 sm:p-8 md:p-12">
-            <div className="relative max-w-4xl">
-              <h2 className="h-sub">
-                {brand(paper.solutionTitle)}
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-q-gray-700 sm:mt-6 sm:text-lg">{brand(paper.solutionText)}</p>
-            </div>
+          {/* Solution: heading to the left, the answer to the right, on one hairline. */}
+          <div className="mt-6 grid gap-x-16 gap-y-5 border-t border-black/10 pt-10 md:mt-10 md:pt-14 lg:grid-cols-[0.8fr_1.2fr]">
+            <h2 className="h-sub">{brand(paper.solutionTitle)}</h2>
+            <p className="max-w-3xl text-base leading-relaxed text-q-gray-700 sm:text-lg">{brand(paper.solutionText)}</p>
           </div>
 
           {/* Pull quote and download */}
-          <div className="mt-16 text-center">
-            <p className="mx-auto max-w-4xl h-sub">
+          <div className="mt-14 border-t border-black/10 pt-14 text-center md:mt-20 md:pt-20">
+            <p className="mx-auto max-w-4xl font-display text-[clamp(1.625rem,3.2vw,2.75rem)] font-normal leading-[1.12] tracking-[-0.025em] text-q-ink [text-wrap:balance]">
               “{paper.quote}”
             </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-6 sm:flex-row">
+            <div className="mt-9 flex flex-col items-center justify-center gap-6 sm:flex-row sm:gap-8">
               <DownloadButton href={paper.pdf} />
               <Link href="/resources" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">
                 Browse all resources <ArrowRight className="h-4 w-4" />

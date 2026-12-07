@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
@@ -58,22 +58,13 @@ function keepTogether(text: string, term: string) {
   ));
 }
 
-function StepArrow() {
-  return (
-    <li className="flex items-center justify-center text-q-gray-400 sm:hidden xl:flex" aria-hidden="true">
-      <ArrowDown className="h-5 w-5 xl:hidden" />
-      <ArrowRight className="hidden h-5 w-5 xl:block" />
-    </li>
-  );
-}
-
 export function CapabilityOverview({ content }: { content: CapabilityContent }) {
   const short = content.partnerShort ?? content.partner;
 
   return (
     <main className="min-h-screen bg-white selection:bg-q-brand/30 selection:text-q-ink">
       {/* What QBricks does with this platform */}
-      <section className="page-hero border-b border-black/5 bg-white pb-16 lg:pb-20">
+      <section className="page-hero border-b border-black/5 bg-white pb-16 lg:pb-24">
         <div className="container-x">
           <Link
             href="/integrations"
@@ -122,24 +113,24 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
               </p>
               <p className="mt-4 leading-relaxed text-q-gray-600">{brand(content.fits.complementary)}</p>
             </div>
-            <div className="grid gap-8 sm:grid-cols-2 lg:pt-10">
+            <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:pt-10">
               <div>
-                <h3 className="border-b border-black/10 pb-3 font-black text-q-ink">
+                <h3 className="border-b border-black/10 pb-4 font-display text-xl font-medium tracking-tight text-q-ink">
                   <QBricksText /> takes on
                 </h3>
-                <ul className="divide-y divide-black/[0.08]">
+                <ul className="divide-y divide-black/10 border-b border-black/10">
                   {content.fits.qbricksHandles.map((item) => (
-                    <li key={item} className="py-3 leading-snug text-q-gray-700">
+                    <li key={item} className="py-3.5 leading-snug text-q-gray-700">
                       {brand(item)}
                     </li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h3 className="border-b border-black/10 pb-3 font-black text-q-ink">{short} keeps</h3>
-                <ul className="divide-y divide-black/[0.08]">
+                <h3 className="border-b border-black/10 pb-4 font-display text-xl font-medium tracking-tight text-q-ink">{short} keeps</h3>
+                <ul className="divide-y divide-black/10 border-b border-black/10">
                   {content.fits.partnerHandles.map((item) => (
-                    <li key={item} className="py-3 leading-snug text-q-gray-700">
+                    <li key={item} className="py-3.5 leading-snug text-q-gray-700">
                       {item}
                     </li>
                   ))}
@@ -178,21 +169,26 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
             </p>
           </div>
 
-          <ol className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_1.5rem_minmax(0,1fr)_1.5rem_minmax(0,1fr)_1.5rem_minmax(0,1.35fr)] xl:items-stretch">
+          {/* The same numbered columns on hairlines as the homepage; the last one is this platform's own. */}
+          <ol className="mt-10 grid border-t border-black/10 md:grid-cols-2 lg:mt-14 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)]">
             {STEPS.map((step, index) => {
               const last = index === STEPS.length - 1;
               return (
-                <Fragment key={step.name}>
-                  {index > 0 && <StepArrow />}
-                  <li className={`rounded-3xl border bg-white p-6 ${last ? "border-q-brand/40" : "border-black/10"}`}>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-q-brand text-sm font-black text-white">{index + 1}</span>
-                    <h3 className="mt-4 text-xl font-black tracking-tight text-q-ink">
+                <li
+                  key={step.name}
+                  className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 border-b border-black/10 py-7 md:block md:py-9 md:odd:border-r md:odd:pr-10 md:even:pl-10 xl:border-b-0 xl:border-r xl:!px-8 xl:pb-2 xl:first:!pl-0 xl:last:border-r-0 xl:last:!pr-0"
+                >
+                  <p className="font-display text-[3.25rem] font-light leading-none tracking-tight text-q-brand-ember md:text-[4rem]" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <div>
+                    <h3 className="font-display text-2xl font-medium tracking-tight text-q-ink md:mt-6">
                       {step.name}
-                      {last && <span className="font-bold text-q-gray-600"> to {short}</span>}
+                      {last && <span className="font-normal text-q-gray-500"> to {short}</span>}
                     </h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-q-gray-600">{last ? keepTogether(content.deliver, "push-down") : brand(step.text)}</p>
-                  </li>
-                </Fragment>
+                  </div>
+                </li>
               );
             })}
           </ol>
@@ -204,17 +200,17 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
         <div className="container-x">
           <p className="eyebrow mb-3">In more detail</p>
           <h2 className="h-section max-w-3xl">Where the work runs, who governs what, and what format the data is in.</h2>
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
-            <article className="premium-card p-7 md:p-8">
-              <h3 className="text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">Where the work runs</h3>
-              <p className="mt-4 leading-relaxed text-q-gray-700">
+          <div className="mt-10 grid gap-x-8 lg:mt-14 lg:grid-cols-3 lg:gap-x-12">
+            <article className="border-t border-black/10 pb-9 pt-7 lg:pb-0">
+              <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-q-ink">Where the work runs</h3>
+              <p className="mt-3 leading-relaxed text-q-gray-600">
                 The pipeline work runs on EOS: one machine in place of a cluster, and it can run on compute you already own. The engine runs as a container inside your own environment, and your data never leaves it. {brand(content.keptFor)}
               </p>
             </article>
             {content.cards.map((card) => (
-              <article key={card.title} className="premium-card p-7 md:p-8">
-                <h3 className="text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">{brand(card.title)}</h3>
-                <p className="mt-4 leading-relaxed text-q-gray-700">{brand(card.text)}</p>
+              <article key={card.title} className="border-t border-black/10 pb-9 pt-7 last:pb-0 lg:pb-0">
+                <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-q-ink">{brand(card.title)}</h3>
+                <p className="mt-3 leading-relaxed text-q-gray-600">{brand(card.text)}</p>
               </article>
             ))}
           </div>

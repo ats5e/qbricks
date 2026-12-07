@@ -29,7 +29,7 @@ const nextSteps = [
 // Field boundary at 45% black on white (3.4:1), with a solid red border and ring on focus.
 const field =
   "rounded-xl border border-black/45 bg-white px-4 py-3 text-q-ink transition-colors focus:border-q-brand-deep focus:outline-none focus:ring-2 focus:ring-q-brand-deep/40";
-const label = "text-sm font-bold text-q-gray-700";
+const label = "text-sm font-semibold text-q-ink";
 const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
 
 export default function ContactPage() {
@@ -91,9 +91,9 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-white pb-24 selection:bg-q-brand/30 selection:text-q-ink">
+    <main className="relative min-h-screen overflow-hidden bg-white pb-20 selection:bg-q-brand/30 selection:text-q-ink lg:pb-32">
       <div className="container-x page-hero relative z-10">
-        <div className="mb-10 text-center md:mb-16">
+        <div className="mb-12 text-center md:mb-20">
           <p className="eyebrow mb-5">Contact</p>
           <h1 className="h-display">{CTA.label}.</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:text-xl">
@@ -102,16 +102,16 @@ export default function ContactPage() {
         </div>
 
         {/* The form comes first in the source, so it is first on phones and the wider column on desktop. */}
-        <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
+        <div className="grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           {status === "success" ? (
             <div
               ref={confirmation}
               role="status"
               tabIndex={-1}
-              className="rounded-3xl border border-q-brand/40 bg-white p-8 focus:outline-none md:p-10"
+              className="self-start rounded-3xl border border-black/10 bg-white p-6 focus:outline-none sm:p-8 md:p-10"
             >
-              <CheckCircle2 className="h-10 w-10 text-q-brand-deep" aria-hidden="true" />
-              <h2 className="mt-5 text-2xl font-black text-q-ink">Thank you. Your request is with us.</h2>
+              <CheckCircle2 className="h-10 w-10 text-q-brand-deep" strokeWidth={1.25} aria-hidden="true" />
+              <h2 className="mt-5 font-display text-[1.75rem] font-medium leading-tight tracking-tight text-q-ink">Thank you. Your request is with us.</h2>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-q-gray-700">
                 We will reply by email to arrange a first call. You need to prepare nothing. If you have a data job in mind, a rough description is enough.
               </p>
@@ -125,8 +125,8 @@ export default function ContactPage() {
               </div>
             </div>
           ) : (
-            <div className="premium-card p-6 sm:p-8 md:p-10">
-              <h2 className="text-2xl font-black text-q-ink">Start with your details.</h2>
+            <div className="self-start rounded-3xl border border-black/10 bg-white p-6 sm:p-8 md:p-10">
+              <h2 className="font-display text-2xl font-medium tracking-tight text-q-ink">Start with your details.</h2>
               <p className="mb-8 mt-2 text-sm text-q-gray-600">Name, company and work email are required.</p>
               <form onSubmit={handleSubmit} className="flex flex-col gap-6">
                 <div className="grid gap-6 sm:grid-cols-2">
@@ -174,7 +174,7 @@ export default function ContactPage() {
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="message" className={label}>
-                    Which data job should we run? <span className="font-medium text-q-gray-600">(optional)</span>
+                    Which data job should we run? <span className="font-normal text-q-gray-600">(optional)</span>
                   </label>
                   <textarea
                     id="message"
@@ -212,7 +212,7 @@ export default function ContactPage() {
                 </p>
 
                 {status === "error" && (
-                  <p role="alert" className="flex items-start gap-3 rounded-xl border border-q-brand-deep bg-white px-4 py-3 text-sm font-bold leading-relaxed text-q-brand-dark">
+                  <p role="alert" className="flex items-start gap-3 rounded-xl border border-q-brand-deep bg-white px-4 py-3 text-sm font-semibold leading-relaxed text-q-brand-dark">
                     <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
                     <span>
                       Your request was not sent. Please try again, or email{" "}
@@ -227,49 +227,45 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="btn-primary group disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn-primary group sm:self-start disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {status === "submitting" ? "Sending…" : CTA.label}
-                  <Send className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <Send className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </button>
               </form>
             </div>
           )}
 
-          <div className="flex flex-col gap-8">
-            <div className="premium-card p-6 sm:p-8 md:p-10">
-              <h2 className="text-2xl font-black text-q-ink">What happens next.</h2>
-              <ol className="mt-6 space-y-4">
+          <div className="flex flex-col gap-12 lg:gap-14 lg:pt-10">
+            <div>
+              <h2 className="font-display text-2xl font-medium tracking-tight text-q-ink">What happens next.</h2>
+              <ol className="mt-6 border-t border-black/10">
                 {nextSteps.map((step, i) => (
-                  <li key={step} className="flex gap-4 leading-relaxed text-q-gray-700">
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-q-brand/10 text-sm font-bold text-q-brand-dark">{i + 1}</span>
-                    <span>{step}</span>
+                  <li key={step} className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-center gap-x-4 border-b border-black/10 py-5">
+                    <span className="font-display text-[2.5rem] font-light leading-none tracking-tight text-q-brand-ember" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="leading-relaxed text-q-gray-700">{step}</span>
                   </li>
                 ))}
               </ol>
             </div>
 
-            <div className="premium-card flex flex-1 flex-col justify-between p-6 sm:p-8 md:p-10">
-              <div>
-                <h2 className="text-2xl font-black text-q-ink">Or reach us directly.</h2>
+            <div>
+              <h2 className="font-display text-2xl font-medium tracking-tight text-q-ink">Or reach us directly.</h2>
 
-                <div className="mt-6 flex items-center gap-4">
-                  <div className="shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-dark">
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                  <a href="mailto:sales@infinium.consulting" className="font-bold text-q-ink underline-offset-4 hover:underline">
+              <div className="mt-6 border-t border-black/10">
+                <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-center gap-x-4 border-b border-black/10 py-5">
+                  <Mail className="h-5 w-5 text-q-brand-deep" aria-hidden="true" />
+                  <a href="mailto:sales@infinium.consulting" className="w-fit font-display text-xl font-medium tracking-tight text-q-ink underline-offset-4 hover:underline">
                     sales@infinium.consulting
                   </a>
                 </div>
-              </div>
 
-              <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                <div className="flex items-start gap-4">
-                  <div className="mt-0.5 shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-dark">
-                    <MapPin className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                  <div className="text-sm leading-relaxed text-q-gray-700">
-                    <h3 className="mb-1 text-base font-bold text-q-ink">Amsterdam office</h3>
+                <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-4 border-b border-black/10 py-5">
+                  <MapPin className="mt-1 h-5 w-5 text-q-brand-deep" aria-hidden="true" />
+                  <div className="text-[15px] leading-relaxed text-q-gray-700">
+                    <h3 className="mb-1 font-display text-xl font-medium tracking-tight text-q-ink">Amsterdam office</h3>
                     <p>
                       <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-q-ink">Infinium Consulting BV</a>
                     </p>
@@ -278,12 +274,10 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="mt-0.5 shrink-0 rounded-full bg-q-brand/10 p-2 text-q-brand-dark">
-                    <MapPin className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                  <div className="text-sm leading-relaxed text-q-gray-700">
-                    <h3 className="mb-1 text-base font-bold text-q-ink">Dubai office</h3>
+                <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-4 border-b border-black/10 py-5">
+                  <MapPin className="mt-1 h-5 w-5 text-q-brand-deep" aria-hidden="true" />
+                  <div className="text-[15px] leading-relaxed text-q-gray-700">
+                    <h3 className="mb-1 font-display text-xl font-medium tracking-tight text-q-ink">Dubai office</h3>
                     <p>Level 02, Innovation One</p>
                     <p>Dubai International Financial Centre, UAE</p>
                   </div>

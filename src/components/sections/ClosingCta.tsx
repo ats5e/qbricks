@@ -9,15 +9,15 @@ import { CLOSING, CTA, SECONDARY_CTA } from "@/lib/story";
  */
 export function ClosingCta({ secondary = false }: { secondary?: boolean }) {
   return (
-    <section id="demo" className="section-y-sm border-t border-black/5 bg-white">
+    <section id="demo" className="section-y border-t border-black/5 bg-white">
       <div className="container-x">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="h-section">
-            {CLOSING.heading}
-            <span className="text-q-brand-ember">.</span>
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-q-gray-700">{CLOSING.line}</p>
-          <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
+        <h2 className="font-display text-[clamp(2.75rem,6.6vw,5.75rem)] font-light leading-[0.98] tracking-[-0.04em] text-q-ink">
+          {CLOSING.heading}
+          <span className="text-q-brand-ember">.</span>
+        </h2>
+        <div className="mt-10 grid gap-8 border-t border-black/10 pt-8 lg:mt-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12 lg:pt-10">
+          <p className="max-w-xl text-lg leading-relaxed text-q-gray-700">{CLOSING.line}</p>
+          <div className="flex flex-col items-stretch gap-3 whitespace-nowrap sm:flex-row sm:items-center sm:gap-4 lg:justify-end">
             <Link href={CTA.href} className="btn-primary group">
               {CTA.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>

@@ -58,11 +58,7 @@ export function Sustainability() {
   return (
     <main className="min-h-screen bg-white">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-black/5 pb-24 page-hero">
-        <div className="absolute inset-0 -z-0">
-          <div className="absolute inset-0 bg-grid-pattern opacity-20" />
-        </div>
-
+      <section className="relative overflow-hidden border-b border-black/5 pb-16 page-hero lg:pb-24">
         {/* The hero uses the CSS entrance (hero-in), so its text is in the page without JavaScript. */}
         <div className="container-x hero-in relative z-10 text-center">
           <p className="eyebrow mb-5">Sustainability</p>
@@ -89,57 +85,58 @@ export function Sustainability() {
       {/* Headline stats */}
       <section className="border-b border-black/5 bg-white section-y-sm">
         <div className="container-x">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-y-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-10">
             {headlineStats.map((stat, index) => (
               <motion.div
                 key={stat.value + stat.unit}
                 {...fadeUp}
                 transition={{ duration: 0.6, delay: index * 0.08 }}
-                className="border-l-[3px] border-q-brand pl-5"
+                className="border-t border-black/10 pt-7"
               >
-                <p className="text-[2.5rem] font-black leading-none tracking-tight text-q-ink">
+                <p className="font-display text-[clamp(3.25rem,6vw,5.25rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">
                   {brand(stat.value)}
-                  <span className="text-q-brand-ember">{brand(stat.unit)}</span>
+                  {brand(stat.unit)}
                 </p>
-                <p className="mt-2.5 text-sm leading-relaxed text-q-gray-600">{brand(stat.label)}</p>
+                <p className="mt-4 max-w-xs leading-relaxed text-q-gray-700">{brand(stat.label)}</p>
               </motion.div>
             ))}
           </div>
-          <p className="mt-8 max-w-3xl text-sm leading-relaxed text-q-gray-600">
+          <p className="mt-10 max-w-3xl text-sm leading-relaxed text-q-gray-600">
             Modelled figures from the illustrative worked example below. They are not measured and not a client result.
           </p>
         </div>
       </section>
 
       {/* Worked example */}
-      <section className="section-y relative overflow-hidden border-b border-black/5 bg-white">
+      <section className="section-y-sm relative overflow-hidden border-b border-black/5 bg-white">
 
         <div className="container-x relative z-10">
-          <motion.p {...fadeUp} className="eyebrow mb-5">Worked example</motion.p>
-          <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="max-w-3xl text-[clamp(2rem,4vw,3.1rem)] font-black leading-[1.05] tracking-tight text-q-ink">
+          <motion.p {...fadeUp} className="eyebrow mb-3">Worked example</motion.p>
+          <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="h-section max-w-3xl">
             One pipeline, restated as a carbon overview.
           </motion.h2>
-          <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-5 max-w-3xl text-lg leading-relaxed text-q-gray-700">
+          <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700">
             An illustrative example, not a client result: a financial crime risk management (FCRM) pipeline, 3 runs a day, 1,095 runs a year, modelled on one <QBricksText /> machine against a cloud warehouse we assume is provisioned at about 280 vCPU-equivalent.
           </motion.p>
 
-          <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.12 }} className="premium-card mt-12 hidden overflow-x-auto md:block" tabIndex={0} role="region" aria-label="Annual energy, cost and emissions comparison">
+          {/* The comparison as a plain table on hairlines: quiet column labels, the delta as the figure. */}
+          <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.12 }} className="mt-12 hidden overflow-x-auto md:block lg:mt-16" tabIndex={0} role="region" aria-label="Annual energy, cost and emissions comparison">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-black/10">
-                  <th className="px-6 py-5 text-sm font-bold text-q-ink">Dimension</th>
-                  <th className="px-6 py-5 text-sm font-bold text-q-brand-deep"><QBricksText /> · one machine (modelled)</th>
-                  <th className="px-6 py-5 text-sm font-bold text-q-ink">Cloud warehouse, provisioned (assumed)</th>
-                  <th className="px-6 py-5 text-right text-sm font-bold text-q-ink">Delta</th>
+                  <th className="py-4 pr-6 text-sm font-semibold text-q-gray-600">Dimension</th>
+                  <th className="px-6 py-4 text-sm font-semibold text-q-brand-deep"><QBricksText /> · one machine (modelled)</th>
+                  <th className="px-6 py-4 text-sm font-semibold text-q-gray-600">Cloud warehouse, provisioned (assumed)</th>
+                  <th className="py-4 pl-6 text-right text-sm font-semibold text-q-gray-600">Delta</th>
                 </tr>
               </thead>
               <tbody>
                 {workedExample.map((row) => (
-                  <tr key={row.dimension} className="border-b border-black/[0.07] last:border-0">
-                    <td className="px-6 py-4 text-[15px] font-bold text-q-ink">{brand(row.dimension)}</td>
-                    <td className="px-6 py-4 text-[15px] text-q-gray-700">{brand(row.qbricks)}</td>
-                    <td className="px-6 py-4 text-[15px] text-q-gray-600">{brand(row.warehouse)}</td>
-                    <td className="whitespace-nowrap px-6 py-4 text-right text-[15px] font-black text-q-brand-deep">{brand(row.delta)}</td>
+                  <tr key={row.dimension} className="border-b border-black/10">
+                    <td className="py-6 pr-6 font-display text-lg font-medium tracking-tight text-q-ink lg:text-xl">{brand(row.dimension)}</td>
+                    <td className="px-6 py-6 text-q-ink">{brand(row.qbricks)}</td>
+                    <td className="px-6 py-6 text-q-gray-600">{brand(row.warehouse)}</td>
+                    <td className="whitespace-nowrap py-6 pl-6 text-right font-display text-[1.75rem] font-light leading-none tracking-[-0.03em] text-q-brand-ember lg:text-[2.25rem]">{brand(row.delta)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -147,20 +144,20 @@ export function Sustainability() {
           </motion.div>
 
           {/* Phones: the same rows stacked, so every column is visible without sideways scrolling. */}
-          <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.12 }} className="mt-10 grid gap-4 md:hidden">
+          <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.12 }} className="mt-10 divide-y divide-black/10 border-y border-black/10 md:hidden">
             {workedExample.map((row) => (
-              <div key={row.dimension} className="premium-card p-5">
+              <div key={row.dimension} className="py-6">
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="text-base font-bold text-q-ink">{brand(row.dimension)}</h3>
-                  <p className="shrink-0 text-base font-black text-q-brand-deep">{brand(row.delta)}</p>
+                  <h3 className="font-display text-lg font-medium tracking-tight text-q-ink">{brand(row.dimension)}</h3>
+                  <p className="shrink-0 font-display text-[1.75rem] font-light leading-none tracking-[-0.03em] text-q-brand-ember">{brand(row.delta)}</p>
                 </div>
-                <dl className="mt-4 space-y-3 text-[15px]">
+                <dl className="mt-4 grid gap-3 text-[15px]">
                   <div>
-                    <dt className="text-sm font-bold text-q-brand-deep"><QBricksText /> · one machine (modelled)</dt>
-                    <dd className="mt-0.5 text-q-gray-700">{brand(row.qbricks)}</dd>
+                    <dt className="text-sm font-semibold text-q-brand-deep"><QBricksText /> · one machine (modelled)</dt>
+                    <dd className="mt-0.5 text-q-ink">{brand(row.qbricks)}</dd>
                   </div>
-                  <div className="border-t border-black/[0.07] pt-3">
-                    <dt className="text-sm font-bold text-q-gray-600">Cloud warehouse, provisioned (assumed)</dt>
+                  <div>
+                    <dt className="text-sm font-semibold text-q-gray-600">Cloud warehouse, provisioned (assumed)</dt>
                     <dd className="mt-0.5 text-q-gray-600">{brand(row.warehouse)}</dd>
                   </div>
                 </dl>
@@ -168,8 +165,8 @@ export function Sustainability() {
             ))}
           </motion.div>
 
-          <motion.p {...fadeUp} transition={{ duration: 0.6, delay: 0.16 }} className="mt-8 max-w-4xl text-[15px] leading-relaxed text-q-gray-700">
-            In this model, 6.6 tCO₂e a year is roughly 1.4 passenger cars, for <em className="not-italic font-black text-q-ink">one</em> pipeline. Scaled to ~300 such pipelines, our assumption for a typical tier-2 bank, the same model gives ~5.3 GWh and ~2,000 tCO₂e avoided a year. Modelled, not measured.
+          <motion.p {...fadeUp} transition={{ duration: 0.6, delay: 0.16 }} className="mt-8 max-w-3xl leading-relaxed text-q-gray-700">
+            In this model, 6.6 tCO₂e a year is roughly 1.4 passenger cars, for <em className="font-semibold not-italic text-q-ink">one</em> pipeline. Scaled to ~300 such pipelines, our assumption for a typical tier-2 bank, the same model gives ~5.3 GWh and ~2,000 tCO₂e avoided a year. Modelled, not measured.
           </motion.p>
           <p className="mt-5">
             <Link href="/resources/cost-calculator" className={textLink}>
@@ -180,13 +177,13 @@ export function Sustainability() {
       </section>
 
       {/* The quiet 40% */}
-      <section className="section-y relative overflow-hidden bg-white">
+      <section className="section-y-sm relative overflow-hidden bg-white">
 
         <div className="container-x relative z-10">
-          <motion.h2 {...fadeUp} className="max-w-3xl text-[clamp(2rem,4vw,3.1rem)] font-black leading-[1.05] tracking-tight text-q-ink">
+          <motion.h2 {...fadeUp} className="h-section max-w-3xl">
             The quiet 40% of the data centre, on our assumption.
           </motion.h2>
-          <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-5 max-w-3xl text-lg leading-relaxed text-q-gray-700">
+          <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700">
             Data preparation and pipelines (ETL, clusters, orchestration, warehouse transforms) account for roughly 40% of today’s data-centre compute estate. That is our impact model’s working assumption, not an external figure, and we stress-test it at 20 to 30%. Our estimate is up to 85% less compute per job moved to EOS, the engine inside <QBricksText />. At scale, in our model, that is capacity that would not have to be built.
           </motion.p>
           <p className="mt-5">
@@ -195,23 +192,23 @@ export function Sustainability() {
             </Link>
           </p>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
+          <div className="mt-12 grid gap-y-10 md:grid-cols-3 md:gap-x-8 lg:mt-16 lg:gap-x-12">
             {scaleCards.map((card, index) => (
               <motion.div
                 key={card.unit}
                 {...fadeUp}
                 transition={{ duration: 0.6, delay: index * 0.08 }}
-                className="border-l-[3px] border-q-brand pl-5"
+                className="border-t border-black/10 pt-7"
               >
-                <p className="text-[2.5rem] font-black leading-none tracking-tight text-q-ink">
-                  {brand(card.value)} <span className="text-q-brand-ember">{brand(card.unit)}</span>
+                <p className="font-display text-[clamp(2.75rem,4.6vw,4rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember md:max-lg:min-h-[2em]">
+                  {brand(card.value)} <span className="text-[0.5em] font-normal tracking-normal text-q-gray-500">{brand(card.unit)}</span>
                 </p>
-                <p className="mt-2.5 text-sm leading-relaxed text-q-gray-600">{brand(card.text)}</p>
+                <p className="mt-4 max-w-sm leading-relaxed text-q-gray-700">{brand(card.text)}</p>
               </motion.div>
             ))}
           </div>
 
-          <motion.p {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }} className="mt-10 max-w-5xl text-xs leading-relaxed text-q-gray-500">
+          <motion.p {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }} className="mt-12 max-w-5xl border-t border-black/10 pt-6 text-xs leading-relaxed text-q-gray-500 lg:mt-16">
             {brand(basis)}
           </motion.p>
         </div>

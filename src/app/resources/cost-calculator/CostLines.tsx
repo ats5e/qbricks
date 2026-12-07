@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
 
 // The four cost lines the calculator models. "With QBricks" wording follows
@@ -39,37 +39,41 @@ const costLines = [
   },
 ];
 
+const label = "text-sm text-q-gray-500";
+const note = "mt-5 border-t border-black/10 pt-4 text-sm leading-relaxed text-q-gray-600";
+
 export default function CostLines() {
   return (
-    <div className="divide-y divide-black/[0.08] border-y border-black/[0.08]">
+    <div className="divide-y divide-black/10 border-y border-black/10">
       {costLines.map((line, index) => (
         <details key={line.id} open={index === 0} className="group [&_summary::-webkit-details-marker]:hidden">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-q-brand-ember">
-            <div className="flex items-baseline gap-4">
-              <span className="text-sm font-bold text-q-gray-500">{line.id}</span>
-              <h3 className="text-xl font-bold text-q-ink md:text-2xl">{line.title}</h3>
-            </div>
-            <ChevronDown className="h-5 w-5 shrink-0 text-q-gray-600 transition-transform duration-300 group-open:rotate-180" />
+          <summary className="grid cursor-pointer list-none grid-cols-[3.25rem_minmax(0,1fr)_auto] items-center gap-x-4 py-6 sm:grid-cols-[4.75rem_minmax(0,1fr)_auto] sm:gap-x-6 md:py-8">
+            <span className="font-display text-[2.5rem] font-light leading-none tracking-tight text-q-brand-ember sm:text-[3.25rem]" aria-hidden="true">
+              {line.id}
+            </span>
+            <h3 className="font-display text-xl font-medium leading-snug tracking-tight text-q-ink md:text-2xl">{line.title}</h3>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/10 text-q-brand-deep transition-colors duration-300 group-hover:border-black/25">
+              <Plus className="h-4 w-4 transition-transform duration-300 group-open:rotate-45" />
+            </span>
           </summary>
 
-          <div className="pb-8">
-            <div className="grid gap-5 md:grid-cols-2">
-              <div className="premium-card p-6">
-                <h4 className="font-bold text-q-ink">Today</h4>
-                <p className="mt-3 text-sm leading-relaxed text-q-gray-700">{line.todayText}</p>
-                <p className="mt-4 text-sm text-q-gray-600">
-                  Cost driver: <span className="font-semibold text-q-gray-800">{line.todayDriver}</span>
-                </p>
-              </div>
-              <div className="premium-card p-6">
-                <h4 className="font-bold text-q-ink">
-                  With <QBricksText />
-                </h4>
-                <p className="mt-3 text-sm leading-relaxed text-q-gray-700">{brand(line.withText)}</p>
-                <p className="mt-4 text-sm text-q-gray-600">
-                  What the calculator counts: <span className="font-semibold text-q-brand-deep">{line.savingText}</span>
-                </p>
-              </div>
+          {/* Today and with QBricks side by side, divided by one hairline: no cards. */}
+          <div className="grid gap-y-8 pb-9 sm:pl-[6.25rem] md:grid-cols-2 md:pb-12">
+            <div className="md:border-r md:border-black/10 md:pr-10 lg:pr-14">
+              <h4 className={label}>Today</h4>
+              <p className="mt-3 text-base leading-relaxed text-q-gray-700">{line.todayText}</p>
+              <p className={note}>
+                Cost driver: <span className="font-semibold text-q-ink">{line.todayDriver}</span>
+              </p>
+            </div>
+            <div className="border-t border-black/10 pt-8 md:border-t-0 md:pl-10 md:pt-0 lg:pl-14">
+              <h4 className={label}>
+                With <QBricksText />
+              </h4>
+              <p className="mt-3 text-base leading-relaxed text-q-gray-700">{brand(line.withText)}</p>
+              <p className={note}>
+                What the calculator counts: <span className="font-semibold text-q-brand-deep">{line.savingText}</span>
+              </p>
             </div>
           </div>
         </details>

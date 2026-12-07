@@ -29,7 +29,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-plus-jakarta)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-plus-jakarta)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-outfit)", "var(--font-plus-jakarta)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
     },
   },

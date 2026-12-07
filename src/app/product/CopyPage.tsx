@@ -70,8 +70,8 @@ export function CopyPage({ content }: { content: CopyPageContent }) {
               <h2 className="h-sub max-w-md">{brand(content.introHeading)}</h2>
             </div>
             <div className="lg:pt-1">
-              <p className="text-lg font-semibold leading-relaxed text-q-ink">{brand(content.subhead)}</p>
-              <p className="mt-4 text-lg leading-relaxed text-q-gray-700">{brand(content.intro)}</p>
+              <p className="font-display text-[1.375rem] font-normal leading-snug tracking-tight text-q-ink md:text-2xl">{brand(content.subhead)}</p>
+              <p className="mt-6 border-t border-black/10 pt-6 text-lg leading-relaxed text-q-gray-700">{brand(content.intro)}</p>
             </div>
           </div>
         </div>
@@ -87,17 +87,18 @@ export function CopyPage({ content }: { content: CopyPageContent }) {
           <div className="container-x">
             <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
               <div>
-                <p className="eyebrow mb-3">
-                  {String(index + 1).padStart(2, "0")} · {brand(section.label)}
+                <p className="font-display text-[3.25rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember md:text-[4.5rem]">
+                  {String(index + 1).padStart(2, "0")}
                 </p>
-                <h2 className="h-sub">{brand(section.headline)}</h2>
-                <p className="mt-5 leading-relaxed text-q-gray-600">{brand(section.subhead)}</p>
+                <p className="eyebrow mb-3 mt-6 md:mt-8">{brand(section.label)}</p>
+                <h2 className="h-sub max-w-md">{brand(section.headline)}</h2>
               </div>
-              <div className="lg:pt-1">
-                <p className="text-lg leading-relaxed text-q-gray-700">{brand(section.intro)}</p>
+              <div className="lg:mt-3">
+                <p className="border-t border-black/10 pt-6 font-display text-xl font-normal leading-snug tracking-tight text-q-ink md:text-[1.375rem]">{brand(section.subhead)}</p>
+                <p className="mt-5 text-lg leading-relaxed text-q-gray-700">{brand(section.intro)}</p>
                 {/* Onward: the sibling page and the way back to the main story, under the last section's copy */}
                 {index === content.sections.length - 1 && (
-                  <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-8">
+                  <p className="mt-7 flex flex-col gap-3 sm:flex-row sm:gap-8">
                     <Link href={content.next.href} className={textLink}>
                       {content.next.label} <ArrowRight className="h-4 w-4" />
                     </Link>

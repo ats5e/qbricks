@@ -262,3 +262,11 @@ Jack asked for one last multi-agent pass on function, look and messaging. Twelve
 - /contact now says 'We reply by email to arrange a first call' with no response time. Confirm that is the real process, and whether a response time may be promised.
 - Three progress bars were removed from the /eos benchmark cards (all were full width and carried no information). Say if you want them back.
 - The /contact job field is now optional, so some requests will arrive with no job named. Confirm that is acceptable for sales.
+
+## 11. Visual redesign, 7 December 2026
+
+Jack: the four-step diagram "doesn't look good", the site should look "as slick as possible", take what works from the Infinium site (infinium-technology.com).
+
+Carried over from Infinium: Outfit as the display face at light to medium weight with tight tracking (body stays Plus Jakarta); very large light figures and 01 to 04 numerals on hairline rows and columns in place of grey boxed cards; the pill button with its arrow in a white disc; a lighter white navigation bar and footer. Not carried over: upper-case letter-spaced labels and dark or tinted bands (brand rules).
+
+The four steps (`HowItWorks.tsx`) are now a route line (core systems, QBricks, your teams) above four numbered columns. The same language was then applied to every page by four agents, visual only: no copy, numbers or links changed, apart from the "1." and "2." markers on the homepage fee panel becoming 01 and 02 numerals. Checked at 1440, 1024 and 390 in captures, and in a real browser for the homepage, /eos and the buttons.

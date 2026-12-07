@@ -130,24 +130,24 @@ export default function IntegrationsPage() {
                 </Link>
               </p>
             </div>
-            <div className="grid gap-8 sm:grid-cols-2 lg:pt-10">
+            <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:pt-10">
               <div>
-                <h3 className="border-b border-black/10 pb-3 font-black text-q-ink">
+                <h3 className="border-b border-black/10 pb-4 font-display text-xl font-medium tracking-tight text-q-ink">
                   <QBricksText /> takes on
                 </h3>
-                <ul className="divide-y divide-black/[0.08]">
+                <ul className="divide-y divide-black/10 border-b border-black/10">
                   {takesOn.map((item) => (
-                    <li key={item} className="py-3 leading-snug text-q-gray-700">
+                    <li key={item} className="py-3.5 leading-snug text-q-gray-700">
                       {item}
                     </li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h3 className="border-b border-black/10 pb-3 font-black text-q-ink">Your platform keeps</h3>
-                <ul className="divide-y divide-black/[0.08]">
+                <h3 className="border-b border-black/10 pb-4 font-display text-xl font-medium tracking-tight text-q-ink">Your platform keeps</h3>
+                <ul className="divide-y divide-black/10 border-b border-black/10">
                   {stays.map((item) => (
-                    <li key={item} className="py-3 leading-snug text-q-gray-700">
+                    <li key={item} className="py-3.5 leading-snug text-q-gray-700">
                       {item}
                     </li>
                   ))}
@@ -173,14 +173,15 @@ export default function IntegrationsPage() {
             </p>
           </div>
 
-          <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {/* One panel, six cells: the hairlines between them are the gaps in the grid. */}
+          <ul className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-black/10 bg-black/10 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
             {platforms.map((platform) => (
-              <li key={platform.name} className="premium-card flex flex-col p-7 md:p-8">
+              <li key={platform.name} className="flex flex-col bg-white p-7 md:p-9">
                 <div className="flex h-12 items-center">
                   <Image src={platform.logo} alt={platform.name} width={220} height={56} className={`w-auto object-contain object-left ${platform.logoClass}`} />
                 </div>
-                <p className="mt-5 leading-relaxed text-q-gray-700">{brand(platform.text)}</p>
-                <p className="mt-auto pt-6">
+                <p className="mt-6 leading-relaxed text-q-gray-600">{brand(platform.text)}</p>
+                <p className="mt-auto pt-7">
                   <Link href={platform.href} className={textLink}>
                     {platform.link ?? `Read how it fits ${platform.name}`} <ArrowRight className="h-4 w-4" />
                   </Link>

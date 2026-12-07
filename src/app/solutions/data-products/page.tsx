@@ -60,8 +60,8 @@ export default function DataProductsPage() {
       <section className="border-b border-black/5 bg-white section-y-sm">
         <div className="container-x">
           <p className="eyebrow mb-3">The top five</p>
-          <h2 className="h-sub">Five data products, crucial for the running of a financial organisation.</h2>
-          <p className="mt-5 max-w-3xl leading-relaxed text-q-gray-600">
+          <h2 className="h-section max-w-5xl">Five data products, crucial for the running of a financial organisation.</h2>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700">
             A data product is a clean, approved data set that carries its rules, quality score and history. The outcome beside each one is the aim, not a measured result.
           </p>
 
@@ -70,15 +70,15 @@ export default function DataProductsPage() {
               <li key={uc.id}>
                 <Link
                   href={`#${uc.id}`}
-                  className="group grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 gap-y-3 py-6 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1fr)_10.5rem] md:items-center md:gap-x-8 lg:py-7"
+                  className="group grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-4 gap-y-3 py-7 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1fr)_10.5rem] md:items-center md:gap-x-8 lg:py-9"
                 >
-                  <span className="pt-0.5 text-2xl font-black leading-none tracking-tight text-q-brand-ember md:pt-0 md:text-3xl">{uc.number}</span>
+                  <span className="font-display text-[2.75rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember md:text-[3.5rem]">{uc.number}</span>
                   <div>
-                    <h3 className="text-xl font-black leading-tight tracking-tight text-q-ink transition-colors group-hover:text-q-brand-deep">{brand(uc.title)}</h3>
-                    <p className="mt-1.5 text-sm text-q-gray-500">{brand(uc.scope)}</p>
+                    <h3 className="font-display text-xl font-medium leading-tight tracking-tight text-q-ink transition-colors group-hover:text-q-brand-deep md:text-2xl">{brand(uc.title)}</h3>
+                    <p className="mt-2 text-sm text-q-gray-500">{brand(uc.scope)}</p>
                   </div>
                   <p className="col-start-2 leading-relaxed text-q-gray-700 md:col-start-auto">{brand(uc.oneLiner)}</p>
-                  <span className="col-start-2 justify-self-start rounded-full border md:col-start-auto border-q-brand/30 bg-q-brand/[0.08] px-3.5 py-1.5 text-xs font-bold text-q-brand-dark md:justify-self-end">
+                  <span className="col-start-2 justify-self-start rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-semibold text-q-brand-deep md:col-start-auto md:justify-self-end">
                     {uc.value}
                   </span>
                 </Link>
@@ -101,8 +101,8 @@ export default function DataProductsPage() {
                 <p className="eyebrow mb-3">
                   {uc.number} · {uc.value}
                 </p>
-                <h2 className="h-sub">{brand(uc.title)}</h2>
-                <p className="mt-4 text-sm text-q-gray-500">{brand(uc.scope)}</p>
+                <h2 className="h-section">{brand(uc.title)}</h2>
+                <p className="mt-5 text-sm text-q-gray-500">{brand(uc.scope)}</p>
                 {uc.related.length > 0 && (
                   <p className="mt-3 text-sm text-q-gray-500">
                     On the use cases page:{" "}
@@ -117,24 +117,24 @@ export default function DataProductsPage() {
                   </p>
                 )}
               </div>
-              <div className="lg:pt-1">
-                <p className="mb-3 text-sm font-bold text-q-gray-500">
+              <div className="lg:pt-8">
+                <p className="mb-3 text-sm font-semibold text-q-gray-500">
                   How <QBricksText /> supports it
                 </p>
                 <p className="text-lg leading-relaxed text-q-gray-700">{brand(uc.support)}</p>
               </div>
             </div>
 
-            <div className="mt-10 lg:mt-12">
-              <p className="mb-4 text-sm font-bold text-q-gray-500">Sample data products</p>
-              <div className="grid gap-4 md:grid-cols-3 md:gap-y-0">
+            <div className="mt-12 lg:mt-16">
+              <p className="mb-5 text-sm font-semibold text-q-gray-500">Sample data products</p>
+              <div className="grid gap-y-8 md:grid-cols-3 md:gap-x-8 md:gap-y-0 lg:gap-x-12">
                 {uc.products.map((product) => (
                   <div
                     key={product.name}
-                    className="rounded-3xl border border-black/10 bg-black/[0.035] p-5 md:grid md:p-6 md:[grid-row:span_2] md:[grid-template-rows:subgrid]"
+                    className="border-t border-black/10 pt-6 md:grid md:[grid-row:span_2] md:[grid-template-rows:subgrid]"
                   >
-                    <h3 className="text-lg font-black leading-tight text-q-ink md:text-xl">{brand(product.name)}</h3>
-                    <p className="mt-2 leading-relaxed text-q-gray-600 md:mt-3">{keepTogether(product.text, "model-risk")}</p>
+                    <h3 className="font-display text-xl font-medium leading-tight tracking-tight text-q-ink md:text-2xl">{brand(product.name)}</h3>
+                    <p className="mt-3 leading-relaxed text-q-gray-700 md:mt-4">{keepTogether(product.text, "model-risk")}</p>
                   </div>
                 ))}
               </div>
@@ -146,14 +146,14 @@ export default function DataProductsPage() {
       {/* Why data products: built once, reused (David's copy, kept; the buttons moved to the shared closing block) */}
       <section className="bg-white section-y-sm">
         <div className="container-x">
-          <div className="premium-card relative overflow-hidden p-8 md:p-12 lg:p-16">
+          <div className="relative overflow-hidden rounded-3xl border border-black/10 bg-white p-8 md:p-12 lg:p-16">
             <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 lg:block" aria-hidden="true">
-              {/* One smooth fade: the image is masked, and multiplied so its white matches the card. */}
+              {/* One smooth fade: the image is masked so it runs out into the white card. */}
               <Image
                 src="/assets/brand/section-features.webp"
                 alt=""
                 fill
-                className="object-cover object-right-top mix-blend-multiply [mask-image:linear-gradient(to_right,transparent,black_55%)]"
+                className="object-cover object-right-top [mask-image:linear-gradient(to_right,transparent,black_55%)]"
                 sizes="(min-width: 1024px) 60vw, 1px"
               />
             </div>

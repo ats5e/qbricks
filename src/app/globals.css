@@ -49,33 +49,43 @@
 
   /* Type scale: one display size for page titles, one for section headings. */
   .h-display {
-    @apply font-black tracking-tight text-q-ink;
-    font-size: clamp(2.15rem, 5.2vw, 4.75rem);
-    line-height: 0.98;
+    @apply font-display font-medium text-q-ink;
+    font-size: clamp(2.5rem, 6.2vw, 5.75rem);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
   }
 
   .h-sub {
-    @apply font-black tracking-tight text-q-ink;
+    @apply font-display font-medium text-q-ink;
     font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-    line-height: 1.12;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
 
   .h-section {
-    @apply font-black tracking-tight text-q-ink;
-    font-size: clamp(1.7rem, 3.4vw, 3.25rem);
-    line-height: 1.1;
+    @apply font-display font-normal text-q-ink;
+    font-size: clamp(1.9rem, 3.9vw, 3.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.028em;
   }
 
   /* One button system: primary (red, darker on hover so white text keeps its contrast) and secondary (quiet grey), one size. */
   .btn-primary,
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[0.95rem] font-bold leading-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-q-brand focus-visible:ring-offset-2;
+    @apply inline-flex min-h-[2.875rem] items-center justify-center gap-3 rounded-full px-6 py-3 text-[0.95rem] font-semibold leading-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-q-brand focus-visible:ring-offset-2;
   }
   .btn-primary {
-    @apply bg-q-brand text-white hover:-translate-y-0.5 hover:bg-q-brand-deep;
+    @apply bg-q-brand text-white hover:bg-q-brand-deep;
+  }
+  /* The arrow sits in a white disc at the end of the pill, as on the Infinium site. */
+  .btn-primary:has(> svg:last-child) {
+    @apply py-1.5 pl-6 pr-1.5;
+  }
+  .btn-primary > svg:last-child {
+    @apply box-content h-4 w-4 shrink-0 rounded-full bg-white p-2 text-q-brand-deep;
   }
   .btn-secondary {
-    @apply border border-black/10 bg-black/[0.045] text-q-ink hover:-translate-y-0.5 hover:border-black/20 hover:bg-black/[0.07];
+    @apply border border-black/10 bg-white text-q-ink hover:border-black/25 hover:bg-black/[0.03];
   }
 
   .eyebrow {

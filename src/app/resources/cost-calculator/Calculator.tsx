@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { motion, animate, useMotionValue, useTransform } from "framer-motion";
-import { ArrowRight, Calculator as CalculatorIcon, Info } from "lucide-react";
+import { ArrowRight, Info } from "lucide-react";
 import Link from "next/link";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
 import { CTA } from "@/lib/story";
@@ -61,13 +61,87 @@ function Counter({ value, isMillion = false }: { value: number; isMillion?: bool
   return <motion.span>{formatted}</motion.span>;
 }
 
+// Slider colours: the figure today (ink), the figure with QBricks (red), and a neutral rate or volume (grey).
+const TONES = { today: "#0b0b0c", with: "#e8200f", neutral: "#52525b" } as const;
+const THUMB = 20; // px, matches the h-5 w-5 thumb below
+
+/**
+ * One input of the instrument: a quiet label, the value set large beside it,
+ * and a hairline track that fills to the thumb.
+ */
+function Slider({
+  id,
+  label,
+  display,
+  tone,
+  min,
+  max,
+  step,
+  value,
+  onChange,
+  className = "",
+}: {
+  id: string;
+  label: ReactNode;
+  display: ReactNode;
+  tone: keyof typeof TONES;
+  min: number;
+  max: number;
+  step?: number;
+  value: number;
+  onChange: (value: number) => void;
+  className?: string;
+}) {
+  const share = max > min ? Math.min(1, Math.max(0, (value - min) / (max - min))) : 0;
+  // The thumb's centre travels from half a thumb in to half a thumb short of the end.
+  const fill = `calc(${(share * 100).toFixed(3)}% + ${((0.5 - share) * THUMB).toFixed(2)}px)`;
+  const style = {
+    "--tone": TONES[tone],
+    background: `linear-gradient(var(--tone), var(--tone)) left center / ${fill} 2px no-repeat, linear-gradient(rgba(0,0,0,0.14), rgba(0,0,0,0.14)) left center / 100% 2px no-repeat`,
+  } as CSSProperties;
+
+  return (
+    <div className={`flex flex-col justify-between ${className}`}>
+      <label htmlFor={id} className="mb-3 flex items-baseline justify-between gap-4 text-sm font-medium text-q-gray-600">
+        <span>{label}</span>
+        <span className="font-display text-2xl font-normal leading-none tracking-tight text-q-ink tabular-nums">{display}</span>
+      </label>
+      <input
+        id={id}
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        style={style}
+        className="h-5 w-full cursor-pointer appearance-none rounded-full [&::-moz-range-thumb]:box-border [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-[color:var(--tone)] [&::-moz-range-thumb]:bg-white [&::-moz-range-track]:bg-transparent [&::-webkit-slider-thumb]:box-border [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-[color:var(--tone)] [&::-webkit-slider-thumb]:bg-white"
+      />
+    </div>
+  );
+}
+
+/** One cost line of inputs: a light numeral and its name on a hairline, the sliders beneath. */
+function InputGroup({ number, title, children }: { number: string; title: string; children: ReactNode }) {
+  return (
+    <div className="border-t border-black/10 py-9 md:py-11">
+      <h3 className="mb-8 flex items-baseline gap-4 font-display text-2xl font-medium leading-tight tracking-tight text-q-ink">
+        <span className="shrink-0 text-[2.5rem] font-light leading-none text-q-brand-ember md:text-5xl">{number}</span> {title}
+      </h3>
+      <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">{children}</div>
+    </div>
+  );
+}
+
+const euro = (value: number) => `€${value.toLocaleString("en-GB")}`;
+
 export default function Calculator() {
   // False on the server and during hydration, true in the browser afterwards.
   const mounted = useSyncExternalStore(subscribeNever, () => true, () => false);
 
   // Render a skeleton until mounted to prevent a hydration mismatch
   if (!mounted) {
-    return <div className="min-h-[800px] animate-pulse rounded-3xl bg-black/[0.02]" />;
+    return <div className="min-h-[800px] rounded-3xl border border-black/10 bg-white" />;
   }
 
   return <CalculatorBody />;
@@ -100,131 +174,52 @@ function CalculatorBody() {
 
   const totalAnnualSaving = savingRemediation + savingPipelineAnnual + savingCompute + savingOngoing;
 
+  const row = "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-5 py-4";
+  const rowLabel = "text-sm leading-snug text-q-gray-600";
+  const rowFigure = "font-display text-2xl font-normal leading-none tracking-tight text-q-ink tabular-nums";
+
   return (
     <div>
-      <div className="mb-12 max-w-3xl">
-        <h2 className="h-sub">Enter your own figures.</h2>
-        <p className="mt-4 text-lg text-q-gray-600">
+      <div className="mb-10 max-w-3xl md:mb-14">
+        <h2 className="h-section">Enter your own figures.</h2>
+        <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
           This is an indicative example model only. The figures it opens with are placeholders, not results. Replace them with your own baseline to estimate the saving, before the <QBricksText /> fee.
         </p>
       </div>
 
-      <div className="grid gap-12 lg:grid-cols-[1fr_400px]">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_26rem] xl:gap-20">
         {/* Left Col - Inputs */}
-        <div className="space-y-12">
-          
-          {/* 01 */}
-          <div className="rounded-2xl border border-black/5 bg-black/[0.02] p-6 md:p-8">
-            <h3 className="mb-6 flex items-center gap-3 text-xl font-bold text-q-ink">
-              <span className="text-sm text-q-gray-500 font-medium">01</span> Remediation
-            </h3>
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div className="flex flex-col justify-between">
-                <label htmlFor="calc-1" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  FTE today <span>{brand(fteToday)}</span>
-                </label>
-                <input id="calc-1" type="range" min="1" max="50" value={fteToday} onChange={e => setFteToday(Number(e.target.value))} className="w-full accent-q-ink" />
-              </div>
-              <div className="flex flex-col justify-between">
-                <label htmlFor="calc-2" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  <span>FTE with <QBricksText /></span> <span>{brand(fteWith)}</span>
-                </label>
-                <input id="calc-2" type="range" min="0" max="10" value={fteWith} onChange={e => setFteWith(Number(e.target.value))} className="w-full accent-q-brand" />
-              </div>
-              <div className="sm:col-span-2">
-                <label htmlFor="calc-3" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  Loaded cost per FTE <span>€{loadedCost.toLocaleString("en-GB")}</span>
-                </label>
-                <input id="calc-3" type="range" min="50000" max="300000" step="5000" value={loadedCost} onChange={e => setLoadedCost(Number(e.target.value))} className="w-full accent-q-gray-600" />
-              </div>
-            </div>
-          </div>
+        <div>
+          <div className="border-b border-black/10">
+            <InputGroup number="01" title="Remediation">
+              <Slider id="calc-1" label="FTE today" display={brand(fteToday)} tone="today" min={1} max={50} value={fteToday} onChange={setFteToday} />
+              <Slider id="calc-2" label={<>FTE with <QBricksText /></>} display={brand(fteWith)} tone="with" min={0} max={10} value={fteWith} onChange={setFteWith} />
+              <Slider id="calc-3" label="Loaded cost per FTE" display={euro(loadedCost)} tone="neutral" min={50000} max={300000} step={5000} value={loadedCost} onChange={setLoadedCost} className="sm:col-span-2" />
+            </InputGroup>
 
-          {/* 02 */}
-          <div className="rounded-2xl border border-black/5 bg-black/[0.02] p-6 md:p-8">
-            <h3 className="mb-6 flex items-center gap-3 text-xl font-bold text-q-ink">
-              <span className="text-sm text-q-gray-500 font-medium">02</span> Pipeline build and engineering
-            </h3>
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div className="flex flex-col justify-between">
-                <label htmlFor="calc-4" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  Person-weeks today <span>{brand(weeksToday)}</span>
-                </label>
-                <input id="calc-4" type="range" min="4" max="100" value={weeksToday} onChange={e => setWeeksToday(Number(e.target.value))} className="w-full accent-q-ink" />
-              </div>
-              <div className="flex flex-col justify-between">
-                <label htmlFor="calc-5" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  <span>Person-weeks with <QBricksText /></span> <span>{brand(weeksWith)}</span>
-                </label>
-                <input id="calc-5" type="range" min="1" max="20" value={weeksWith} onChange={e => setWeeksWith(Number(e.target.value))} className="w-full accent-q-brand" />
-              </div>
-              <div className="flex flex-col justify-between">
-                <label htmlFor="calc-6" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  Contractor day rate <span>€{dayRate.toLocaleString("en-GB")}</span>
-                </label>
-                <input id="calc-6" type="range" min="300" max="2000" step="50" value={dayRate} onChange={e => setDayRate(Number(e.target.value))} className="w-full accent-q-gray-600" />
-              </div>
-              <div className="flex flex-col justify-between">
-                <label htmlFor="calc-7" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  Maintenance avoided, a year <span>€{maintenanceAvoided.toLocaleString("en-GB")}</span>
-                </label>
-                <input id="calc-7" type="range" min="0" max="300000" step="10000" value={maintenanceAvoided} onChange={e => setMaintenanceAvoided(Number(e.target.value))} className="w-full accent-q-gray-600" />
-              </div>
-            </div>
-          </div>
+            <InputGroup number="02" title="Pipeline build and engineering">
+              <Slider id="calc-4" label="Person-weeks today" display={brand(weeksToday)} tone="today" min={4} max={100} value={weeksToday} onChange={setWeeksToday} />
+              <Slider id="calc-5" label={<>Person-weeks with <QBricksText /></>} display={brand(weeksWith)} tone="with" min={1} max={20} value={weeksWith} onChange={setWeeksWith} />
+              <Slider id="calc-6" label="Contractor day rate" display={euro(dayRate)} tone="neutral" min={300} max={2000} step={50} value={dayRate} onChange={setDayRate} />
+              <Slider id="calc-7" label="Maintenance avoided, a year" display={euro(maintenanceAvoided)} tone="neutral" min={0} max={300000} step={10000} value={maintenanceAvoided} onChange={setMaintenanceAvoided} />
+            </InputGroup>
 
-          {/* 03 */}
-          <div className="rounded-2xl border border-black/5 bg-black/[0.02] p-6 md:p-8">
-            <h3 className="mb-6 flex items-center gap-3 text-xl font-bold text-q-ink">
-              <span className="text-sm text-q-gray-500 font-medium">03</span> Build and processing compute
-            </h3>
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div className="flex flex-col justify-between">
-                <label htmlFor="calc-8" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  Runs per year <span>{brand(runs)}</span>
-                </label>
-                <input id="calc-8" type="range" min="10" max="2000" step="10" value={runs} onChange={e => setRuns(Number(e.target.value))} className="w-full accent-q-gray-600" />
-              </div>
-              <div className="flex flex-col justify-between">
-                <label htmlFor="calc-9" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  Cost per run <span>€{costPerRun.toLocaleString("en-GB")}</span>
-                </label>
-                <input id="calc-9" type="range" min="100" max="5000" step="50" value={costPerRun} onChange={e => setCostPerRun(Number(e.target.value))} className="w-full accent-q-gray-600" />
-              </div>
-              <div className="sm:col-span-2">
-                <label htmlFor="calc-10" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  <span>Share of compute removed (our estimate: up to 85%)</span> <span>{shareRemoved}%</span>
-                </label>
-                <input id="calc-10" type="range" min="0" max={MAX_SHARE_REMOVED} value={shareRemoved} onChange={e => setShareRemoved(Number(e.target.value))} className="w-full accent-q-brand" />
-              </div>
-            </div>
-          </div>
+            <InputGroup number="03" title="Build and processing compute">
+              <Slider id="calc-8" label="Runs per year" display={brand(runs)} tone="neutral" min={10} max={2000} step={10} value={runs} onChange={setRuns} />
+              <Slider id="calc-9" label="Cost per run" display={euro(costPerRun)} tone="neutral" min={100} max={5000} step={50} value={costPerRun} onChange={setCostPerRun} />
+              <Slider id="calc-10" label="Share of compute removed (our estimate: up to 85%)" display={`${shareRemoved}%`} tone="with" min={0} max={MAX_SHARE_REMOVED} value={shareRemoved} onChange={setShareRemoved} className="sm:col-span-2" />
+            </InputGroup>
 
-          {/* 04 */}
-          <div className="rounded-2xl border border-black/5 bg-black/[0.02] p-6 md:p-8">
-            <h3 className="mb-6 flex items-center gap-3 text-xl font-bold text-q-ink">
-              <span className="text-sm text-q-gray-500 font-medium">04</span> Ongoing compute and maintenance
-            </h3>
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div className="flex flex-col justify-between">
-                <label htmlFor="calc-11" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  Run + maintain today <span>€{runMaintainToday.toLocaleString("en-GB")}</span>
-                </label>
-                <input id="calc-11" type="range" min="10000" max="500000" step="5000" value={runMaintainToday} onChange={e => setRunMaintainToday(Number(e.target.value))} className="w-full accent-q-ink" />
-              </div>
-              <div className="flex flex-col justify-between">
-                <label htmlFor="calc-12" className="mb-2 flex justify-between gap-4 text-sm font-bold text-q-gray-600">
-                  <span>With <QBricksText /></span> <span>€{runMaintainWith.toLocaleString("en-GB")}</span>
-                </label>
-                <input id="calc-12" type="range" min="10000" max="250000" step="5000" value={runMaintainWith} onChange={e => setRunMaintainWith(Number(e.target.value))} className="w-full accent-q-brand" />
-              </div>
-            </div>
+            <InputGroup number="04" title="Ongoing compute and maintenance">
+              <Slider id="calc-11" label="Run + maintain today" display={euro(runMaintainToday)} tone="today" min={10000} max={500000} step={5000} value={runMaintainToday} onChange={setRunMaintainToday} />
+              <Slider id="calc-12" label={<>With <QBricksText /></>} display={euro(runMaintainWith)} tone="with" min={10000} max={250000} step={5000} value={runMaintainWith} onChange={setRunMaintainWith} />
+            </InputGroup>
           </div>
 
           {/* Phones: the total stays in view while the figures above change. */}
-          <p className="sticky bottom-3 flex items-baseline justify-between gap-4 rounded-2xl border border-black/10 bg-white px-5 py-3 lg:hidden">
-            <span className="text-sm font-bold text-q-gray-600">Total annual saving</span>
-            <span className="text-lg font-black text-q-brand-deep">
+          <p className="sticky bottom-3 mt-6 flex items-baseline justify-between gap-4 rounded-full border border-black/10 bg-white px-6 py-3.5 lg:hidden">
+            <span className="text-sm font-semibold text-q-gray-600">Total annual saving</span>
+            <span className="font-display text-xl font-medium tracking-tight text-q-brand-deep tabular-nums">
               <Counter value={totalAnnualSaving} isMillion={true} />
             </span>
           </p>
@@ -232,23 +227,42 @@ function CalculatorBody() {
 
         {/* Right col: the result first, then the action, then the breakdown */}
         <div>
-          <div className="rounded-[2rem] border border-black/10 bg-q-gray-100 p-6 sm:p-8 lg:sticky lg:top-24">
-            <div className="mb-6 flex items-center gap-3 text-q-brand-ember">
-              <CalculatorIcon className="h-6 w-6" />
-              <h3 className="text-xl font-bold text-q-ink">Savings summary</h3>
-            </div>
+          <div className="rounded-3xl border border-black/10 bg-white p-7 sm:p-9 lg:sticky lg:top-28">
+            <h3 className="font-display text-xl font-medium tracking-tight text-q-ink">Savings summary</h3>
 
-            <div className="rounded-2xl border border-q-brand/30 bg-white p-6 pt-5">
-              <p className="mb-1 text-sm font-bold text-q-brand-dark">Total annual saving</p>
-              <p className="text-4xl font-black text-q-brand-deep">
+            <div className="mt-6 border-t border-black/10 pt-6">
+              <p className="text-sm text-q-gray-600">Total annual saving</p>
+              <p className="mt-3 font-display text-[clamp(2.5rem,11vw,3.25rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember tabular-nums lg:text-[2.75rem] xl:text-[3.25rem]">
                 <Counter value={totalAnnualSaving} isMillion={true} />
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-q-gray-700">
+              <p className="mt-4 text-sm leading-relaxed text-q-gray-600">
                 Example inputs, not results. Replace them with your own. Shown before the <QBricksText /> fee.
               </p>
             </div>
 
-            <div className="mt-5">
+            <dl className="mt-7 divide-y divide-black/10 border-y border-black/10">
+              <div className={row}>
+                <dt className={rowLabel}>01 Remediation</dt>
+                <dd className={rowFigure}><Counter value={savingRemediation} /></dd>
+              </div>
+              <div className={row}>
+                <dt className={rowLabel}>02 Pipeline maintenance avoided, a year</dt>
+                <dd className={rowFigure}><Counter value={savingPipelineAnnual} /></dd>
+                <dd className="col-span-2 mt-2 text-sm leading-relaxed text-q-gray-600">
+                  Plus a one-off build saving of <span className="font-semibold text-q-ink"><Counter value={savingPipelineOneOff} /></span>, not in the annual total.
+                </dd>
+              </div>
+              <div className={row}>
+                <dt className={rowLabel}>03 Processing compute</dt>
+                <dd className={rowFigure}><Counter value={savingCompute} /></dd>
+              </div>
+              <div className={row}>
+                <dt className={rowLabel}>04 Ongoing compute and maintenance</dt>
+                <dd className={rowFigure}><Counter value={savingOngoing} /></dd>
+              </div>
+            </dl>
+
+            <div className="mt-7">
               <p className="text-sm leading-relaxed text-q-gray-700">
                 Give us one real data job. We will run it and show you the compute bill before and after.
               </p>
@@ -262,33 +276,11 @@ function CalculatorBody() {
               </p>
             </div>
 
-            <dl className="mt-6 divide-y divide-black/10 border-t border-black/10">
-              <div className="py-3.5">
-                <dt className="text-sm text-q-gray-600">01 Remediation</dt>
-                <dd className="mt-0.5 text-xl font-bold text-q-ink"><Counter value={savingRemediation} /></dd>
-              </div>
-              <div className="py-3.5">
-                <dt className="text-sm text-q-gray-600">02 Pipeline maintenance avoided, a year</dt>
-                <dd className="mt-0.5 text-xl font-bold text-q-ink"><Counter value={savingPipelineAnnual} /></dd>
-                <dd className="mt-1 text-sm text-q-gray-600">
-                  Plus a one-off build saving of <span className="font-bold text-q-ink"><Counter value={savingPipelineOneOff} /></span>, not in the annual total.
-                </dd>
-              </div>
-              <div className="py-3.5">
-                <dt className="text-sm text-q-gray-600">03 Processing compute</dt>
-                <dd className="mt-0.5 text-xl font-bold text-q-ink"><Counter value={savingCompute} /></dd>
-              </div>
-              <div className="py-3.5">
-                <dt className="text-sm text-q-gray-600">04 Ongoing compute and maintenance</dt>
-                <dd className="mt-0.5 text-xl font-bold text-q-ink"><Counter value={savingOngoing} /></dd>
-              </div>
-            </dl>
-
-            <div className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-q-gray-600">
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-q-gray-600" />
+            <div className="mt-7 flex items-start gap-3 border-t border-black/10 pt-6 text-sm leading-relaxed text-q-gray-600">
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-q-gray-500" />
               <div className="space-y-2">
                 <p>
-                  <strong className="text-q-ink">What this leaves out: the <QBricksText /> fee.</strong> Our fee is a gain share: a share of what you save. Savings shown are before that share.
+                  <strong className="font-semibold text-q-ink">What this leaves out: the <QBricksText /> fee.</strong> Our fee is a gain share: a share of what you save. Savings shown are before that share.
                 </p>
                 <p>These numbers are indicative and illustrative only. What you would save depends on your own environment. Not commercial or financial advice.</p>
               </div>

@@ -68,20 +68,20 @@ export function UseCases() {
   return (
     <section id="use-cases" className="section-y-sm bg-white">
       <div className="container-x">
-        {/* One row per use case, so every card is as tall as its own copy. From lg up: name and aim, the problem, what QBricks does. */}
-        <div className="grid gap-5">
+        {/* One row per use case on hairlines, no boxes. From lg up: name and aim, the problem, what QBricks does. */}
+        <div className="divide-y divide-black/10 border-y border-black/10">
           {cases.map((useCase) => (
             <article
               key={useCase.id}
               id={useCase.id}
-              className="premium-card grid scroll-mt-28 gap-6 p-7 md:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-10"
+              className="grid scroll-mt-28 gap-x-10 gap-y-7 py-10 md:grid-cols-2 md:py-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-x-12 lg:py-14"
             >
-              <div>
-                <h2 className="text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">{useCase.label}</h2>
-                <p className="mt-4 text-sm font-bold text-q-brand-deep">The aim</p>
-                <p className="mt-1.5 font-bold leading-snug text-q-ink">{useCase.aim}</p>
+              <div className="md:col-span-2 lg:col-span-1">
+                <h2 className="h-sub">{useCase.label}</h2>
+                <p className="mt-5 text-sm font-semibold text-q-brand-deep lg:mt-6">The aim</p>
+                <p className="mt-1.5 max-w-md font-display text-lg font-medium leading-snug tracking-tight text-q-ink">{useCase.aim}</p>
                 {useCase.dataProducts && (
-                  <p className="mt-4">
+                  <p className="mt-5">
                     <Link
                       href={useCase.dataProducts}
                       className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline"
@@ -91,15 +91,15 @@ export function UseCases() {
                   </p>
                 )}
               </div>
-              <div className="border-t border-black/10 pt-5 lg:border-t-0 lg:pt-1">
+              <div className="lg:pt-2">
                 <p className={label}>The problem</p>
-                <p className="mt-1.5 leading-relaxed text-q-gray-700">{useCase.pain}</p>
+                <p className="mt-2 leading-relaxed text-q-gray-700">{useCase.pain}</p>
               </div>
-              <div className="lg:pt-1">
+              <div className="lg:pt-2">
                 <p className={label}>
                   What <QBricksText /> does
                 </p>
-                <p className="mt-1.5 leading-relaxed text-q-gray-700">{brand(useCase.help)}</p>
+                <p className="mt-2 leading-relaxed text-q-gray-700">{brand(useCase.help)}</p>
               </div>
             </article>
           ))}

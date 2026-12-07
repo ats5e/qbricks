@@ -165,7 +165,7 @@ export default function ProductPage() {
               Four steps turn the data in your core systems into data products: clean, approved data sets that carry their rules, quality score and history. Our aim is a new data product for your AI team in hours, not months of waiting on pipelines.
             </p>
           </div>
-          <div className="mt-12">
+          <div className="mt-10 lg:mt-14">
             <HowItWorks />
           </div>
         </div>
@@ -190,11 +190,11 @@ export default function ProductPage() {
               </p>
             </div>
           </div>
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          <ul className="mt-10 grid gap-x-8 md:grid-cols-3 lg:mt-14 lg:gap-x-12">
             {savings.map((saving) => (
-              <li key={saving.title} className="premium-card flex flex-col p-7 md:p-8">
-                <h3 className="text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">{saving.title}</h3>
-                <p className="mt-4 leading-relaxed text-q-gray-700">{brand(saving.text)}</p>
+              <li key={saving.title} className="flex flex-col border-t border-black/10 pb-9 pt-7 md:pb-0">
+                <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-q-ink">{saving.title}</h3>
+                <p className="mt-3 leading-relaxed text-q-gray-600">{brand(saving.text)}</p>
                 <p className="mt-auto pt-6">
                   <a href={`#${STEPS[saving.step].name.toLowerCase()}`} className={textLink}>
                     Step {saving.step + 1}: {STEPS[saving.step].name} <ArrowDown className="h-4 w-4" />
@@ -208,23 +208,27 @@ export default function ProductPage() {
 
       {/* One chapter per step: the number and name from the picture above, then the depth. */}
       {depth.map((step, index) => (
-        <section key={STEPS[index].name} id={STEPS[index].name.toLowerCase()} className="scroll-mt-24 border-b border-black/5 bg-white py-14 lg:py-20">
+        <section key={STEPS[index].name} id={STEPS[index].name.toLowerCase()} className="section-y-sm scroll-mt-24 border-b border-black/5 bg-white">
           <div className="container-x">
-            <p className="eyebrow mb-4 flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-q-brand text-sm font-black text-white" aria-hidden="true">
-                {index + 1}
-              </span>
-              Step {index + 1}: {STEPS[index].name}
-            </p>
-            <h2 className="h-sub max-w-3xl">{step.heading}</h2>
-            <dl className={`mt-8 grid gap-x-10 lg:mt-10 ${step.points.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
-              {step.points.map((point) => (
-                <div key={point.title} className="border-t border-black/10 py-5 lg:pb-0">
-                  <dt className="font-black leading-snug tracking-tight text-q-ink">{brand(point.title)}</dt>
-                  <dd className="mt-2 text-[15px] leading-relaxed text-q-gray-600">{brand(point.text)}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+              <div>
+                <p className="font-display text-[3.25rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember md:text-[4.5rem]" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <p className="eyebrow mb-3 mt-6 md:mt-8">
+                  Step {index + 1}: {STEPS[index].name}
+                </p>
+                <h2 className="h-sub max-w-md">{step.heading}</h2>
+              </div>
+              <dl className="border-b border-black/10 lg:mt-3">
+                {step.points.map((point) => (
+                  <div key={point.title} className="grid gap-x-8 gap-y-2 border-t border-black/10 py-6 sm:grid-cols-[11rem_minmax(0,1fr)] md:py-7 xl:grid-cols-[13rem_minmax(0,1fr)]">
+                    <dt className="font-display text-lg font-medium leading-snug tracking-tight text-q-ink">{brand(point.title)}</dt>
+                    <dd className="leading-relaxed text-q-gray-600">{brand(point.text)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </section>
       ))}
@@ -232,22 +236,24 @@ export default function ProductPage() {
       {/* Where it runs: does it replace what I run, and where does my data go */}
       <section id="where-it-runs" className="section-y-sm scroll-mt-24 border-b border-black/5 bg-white">
         <div className="container-x">
-          <div className="max-w-4xl">
-            <p className="eyebrow mb-3">Where it runs</p>
-            <h2 className="h-section">Inside your environment, alongside what you run.</h2>
-          </div>
-          <div className="mt-6 max-w-3xl">
-            <p className="text-lg leading-relaxed text-q-gray-700">
-              The engine runs as a container inside your environment, and data never leaves your tenancy. {brand(WORKS_WITH)} The pipeline work you choose moves to EOS, our engine, and runs there on one machine in place of a cluster. Everything else stays where it is.
-            </p>
-            <p className="mt-7 flex flex-col gap-3 sm:flex-row sm:gap-8">
-              <Link href="/integrations" className={textLink}>
-                See how it fits each platform <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/eos#benchmarks" className={textLink}>
-                Read about EOS <ArrowRight className="h-4 w-4" />
-              </Link>
-            </p>
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="eyebrow mb-3">Where it runs</p>
+              <h2 className="h-section">Inside your environment, alongside what you run.</h2>
+            </div>
+            <div className="lg:pt-8">
+              <p className="text-lg leading-relaxed text-q-gray-700">
+                The engine runs as a container inside your environment, and data never leaves your tenancy. {brand(WORKS_WITH)} The pipeline work you choose moves to EOS, our engine, and runs there on one machine in place of a cluster. Everything else stays where it is.
+              </p>
+              <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-8">
+                <Link href="/integrations" className={textLink}>
+                  See how it fits each platform <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href="/eos#benchmarks" className={textLink}>
+                  Read about EOS <ArrowRight className="h-4 w-4" />
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -264,12 +270,12 @@ export default function ProductPage() {
               Machine learning and agents are two things you can run on the data <QBricksText /> delivers, alongside the models and agent platforms you already use. Most of the agents here are yours, working on data that has already been checked. The agents built into <QBricksText />, met in step 3, help with the work of keeping data governed, such as metadata and quality rules.
             </p>
           </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="mt-10 grid border-t border-black/10 md:grid-cols-2 lg:mt-14">
             {onTheData.map((item) => (
-              <article key={item.href} className="premium-card flex flex-col p-7 md:p-8">
-                <p className="text-sm font-semibold text-q-gray-500">{item.label}</p>
-                <h3 className="mt-3 text-[1.35rem] font-black leading-snug tracking-tight text-q-ink">{item.title}</h3>
-                <p className="mt-4 leading-relaxed text-q-gray-700">{brand(item.text)}</p>
+              <article key={item.href} className="flex flex-col border-b border-black/10 py-8 md:py-10 md:odd:border-r md:odd:pr-10 md:even:pl-10 lg:odd:pr-14 lg:even:pl-14">
+                <p className="text-sm text-q-gray-500">{item.label}</p>
+                <h3 className="mt-3 max-w-md font-display text-2xl font-medium leading-tight tracking-tight text-q-ink md:text-[1.75rem]">{item.title}</h3>
+                <p className="mt-4 max-w-lg leading-relaxed text-q-gray-600">{brand(item.text)}</p>
                 <p className="mt-auto pt-6">
                   <Link href={item.href} className={textLink}>
                     {item.link} <ArrowRight className="h-4 w-4" />
@@ -278,7 +284,7 @@ export default function ProductPage() {
               </article>
             ))}
           </div>
-          <p className="mt-10">
+          <p className="mt-8">
             <Link href="/resources/10-reasons-why" className={textLink}>
               Watch the 10 reasons video <ArrowRight className="h-4 w-4" />
             </Link>

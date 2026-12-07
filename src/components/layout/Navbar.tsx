@@ -82,17 +82,15 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:pt-4">
       <div className="mx-auto w-full max-w-6xl">
         <div
-          className={`flex items-center justify-between gap-4 rounded-full border px-3 py-2 pl-5 transition-all duration-300 sm:pl-6 ${
-            scrolled || mobileMenuOpen
-              ? "border-black/10 bg-white/70 shadow-[0_6px_24px_rgba(0,0,0,0.08)] backdrop-blur-2xl"
-              : "border-black/[0.06] bg-black/[0.03] backdrop-blur-xl"
+          className={`flex items-center justify-between gap-4 rounded-full border bg-white py-1.5 pl-5 pr-1.5 transition-colors duration-300 sm:pl-7 ${
+            scrolled || mobileMenuOpen ? "border-black/[0.14]" : "border-black/[0.08]"
           }`}
         >
           <Link href="/" onClick={closeMenu} className="group flex shrink-0 items-center" aria-label="QBricks home">
-            <Logo height={22} className="transition-transform group-hover:scale-[1.03]" />
+            <Logo height={22} />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
+          <nav aria-label="Main" className="hidden items-center lg:flex xl:gap-2">
             {navLinks.map((link) => {
               const isActive = link.href === current;
               return (
@@ -100,14 +98,14 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-colors xl:px-4 ${
+                  className={`relative whitespace-nowrap rounded-full px-3.5 py-2.5 text-[0.95rem] font-medium transition-colors xl:px-4 ${
                     isActive ? "text-q-ink" : "text-q-gray-600 hover:text-q-ink"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="navActivePill"
-                      className="absolute inset-0 -z-10 rounded-full border border-q-brand/50 bg-q-brand/10"
+                      className="absolute inset-x-3.5 bottom-1 h-0.5 rounded-full bg-q-brand xl:inset-x-4"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -121,7 +119,7 @@ export function Navbar() {
             <Link
               href={CTA.href}
               data-cta="Nav: Request a demo"
-              className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-q-brand px-6 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-q-brand-deep"
+              className="btn-primary group min-h-[2.5rem] whitespace-nowrap !py-1 !pl-5 !pr-1 text-sm"
             >
               {CTA.label}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -129,7 +127,7 @@ export function Navbar() {
           </div>
 
           <button
-            className="inline-flex items-center justify-center rounded-full border border-black/10 bg-black/[0.05] p-2.5 text-q-ink lg:hidden"
+            className="inline-flex items-center justify-center rounded-full border border-black/10 bg-white p-2.5 text-q-ink transition-colors hover:border-black/25 lg:hidden"
             ref={menuButton}
             type="button"
             onClick={() => setMobileMenuOpen((open) => !open)}
@@ -149,9 +147,9 @@ export function Navbar() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
               id="mobile-menu"
-              className="mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-3xl border border-black/10 bg-white/95 p-4 backdrop-blur-2xl lg:hidden"
+              className="mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-3xl border border-black/[0.14] bg-white px-6 pb-5 pt-2 lg:hidden"
             >
-              <nav aria-label="Main" className="flex flex-col gap-1">
+              <nav aria-label="Main" className="flex flex-col divide-y divide-black/10">
                 {navLinks.map((link) => {
                   const isActive = link.href === current;
                   return (
@@ -160,8 +158,8 @@ export function Navbar() {
                       href={link.href}
                       onClick={closeMenu}
                       aria-current={isActive ? "page" : undefined}
-                      className={`rounded-2xl px-4 py-3 text-base font-semibold transition-colors ${
-                        isActive ? "bg-black/[0.06] text-q-ink" : "text-q-gray-700 hover:bg-black/[0.04] hover:text-q-ink"
+                      className={`flex items-center justify-between py-4 font-display text-xl font-medium tracking-tight transition-colors ${
+                        isActive ? "text-q-brand-deep" : "text-q-ink hover:text-q-brand-deep"
                       }`}
                     >
                       {link.name}
@@ -173,7 +171,7 @@ export function Navbar() {
                 href={CTA.href}
                 onClick={closeMenu}
                 data-cta="Mobile nav: Request a demo"
-                className="mt-3 flex items-center justify-center gap-2 rounded-full bg-q-brand px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-q-brand-deep"
+                className="btn-primary mt-4 w-full !justify-between"
               >
                 {CTA.label} <ArrowRight className="h-4 w-4" />
               </Link>

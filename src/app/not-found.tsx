@@ -23,8 +23,8 @@ export default function NotFound() {
       </div>
 
       <div className="container-x relative z-10 text-center">
-        <p className="eyebrow mb-6">404</p>
-        <h1 className="h-display mx-auto max-w-3xl">This page could not be found.</h1>
+        <p className="mb-4 font-display text-[clamp(3rem,6.4vw,5.5rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">404</p>
+        <h1 className="h-section mx-auto max-w-3xl">This page could not be found.</h1>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-q-gray-700">
           The link may be out of date, or the page may have moved.
         </p>
@@ -37,12 +37,12 @@ export default function NotFound() {
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
-        <nav aria-label="Other places to go" className="mt-8">
-          <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[0.95rem] font-semibold">
+        <nav aria-label="Other places to go" className="mt-10">
+          <ul className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-black/10 pt-7">
             {links.map(({ label, href }) => (
               <li key={href}>
-                <Link href={href} className="text-q-ink underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-q-brand">
-                  {label}
+                <Link href={href} className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">
+                  {label} <ArrowRight className="h-4 w-4" />
                 </Link>
               </li>
             ))}

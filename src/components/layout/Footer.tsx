@@ -57,20 +57,18 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-black/5 bg-[#fbfbfb] pt-20 pb-10">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-q-brand/70 to-transparent" />
-
-      <div className="container-x relative z-10">
-        <div className="mb-16 grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_2fr]">
+    <footer className="border-t border-black/10 bg-white pb-10 pt-16 lg:pt-24">
+      <div className="container-x">
+        <div className="mb-16 grid grid-cols-1 gap-14 lg:mb-24 lg:grid-cols-[1fr_2fr] lg:gap-12">
           <div>
-            <Link href="/" className="mb-5 inline-flex" aria-label="QBricks home">
-              <Logo height={32} />
+            <Link href="/" className="mb-6 inline-flex" aria-label="QBricks home">
+              <Logo height={34} />
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-q-gray-500">
+            <p className="max-w-sm leading-relaxed text-q-gray-600">
               {brand("QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many.")}
             </p>
-            <p className="mt-4 text-sm text-q-gray-600">
-              <a href={`mailto:${SALES_EMAIL}`} className="font-medium text-q-ink underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-q-brand">
+            <p className="mt-5">
+              <a href={`mailto:${SALES_EMAIL}`} className="font-display text-xl font-medium tracking-tight text-q-ink underline decoration-black/15 decoration-1 underline-offset-[6px] transition-colors hover:decoration-q-brand">
                 {SALES_EMAIL}
               </a>
             </p>
@@ -79,22 +77,22 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="A product of Infinium. Engineering with context. Opens in a new tab."
-              className="mt-10 flex w-fit flex-col items-start gap-2 transition-opacity hover:opacity-80"
+              className="mt-12 flex w-fit flex-col items-start gap-2.5 transition-opacity hover:opacity-80"
             >
-              <span className="text-xs font-medium text-q-gray-500">A product of</span>
+              <span className="text-sm text-q-gray-500">A product of</span>
               <InfiniumLockup className="text-[24px]" />
-              <span className="text-xs text-q-gray-500">Engineering with context.</span>
+              <span className="text-sm text-q-gray-500">Engineering with context.</span>
             </a>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4 sm:gap-x-8">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-4 sm:gap-x-8">
             {columns.map((column) => (
               <div key={column.title}>
-                <p className="mb-5 font-black text-q-ink">{column.title}</p>
-                <ul className="space-y-3 text-sm text-q-gray-600">
+                <p className="mb-5 border-b border-black/10 pb-4 text-sm text-q-gray-500">{column.title}</p>
+                <ul className="space-y-3 text-[0.95rem] text-q-ink">
                   {column.links.map(([label, href]) => (
                     <li key={label}>
-                      <Link href={href} className="transition-colors hover:text-q-ink">
+                      <Link href={href} className="transition-colors hover:text-q-brand-deep">
                         {label}
                       </Link>
                     </li>
@@ -105,15 +103,15 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-black/5 pt-8 md:flex-row">
-          <p className="text-xs text-q-gray-500">
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-black/10 pt-8 sm:flex-row sm:items-center">
+          <p className="text-sm text-q-gray-500">
             &copy; {new Date().getFullYear()}{" "}
             <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-q-ink">
               Infinium Consulting B.V.
             </a>{" "}
             All rights reserved.
           </p>
-          <p className="text-xs text-q-gray-500">Amsterdam and Dubai</p>
+          <p className="text-sm text-q-gray-500">Amsterdam and Dubai</p>
         </div>
       </div>
     </footer>

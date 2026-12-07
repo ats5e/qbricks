@@ -27,7 +27,7 @@ export default function AboutPage() {
         </div>
 
         <div className="container-x relative z-10 text-center">
-          <div className="mb-8 flex items-center justify-center gap-5" aria-label="QBricks and Infinium">
+          <div className="mb-8 flex items-center justify-center gap-5 sm:mb-10" aria-label="QBricks and Infinium">
             <Logo height={30} />
             <span className="h-7 w-px bg-black/15" aria-hidden="true" />
             <InfiniumLockup className="text-[26px]" />
@@ -35,7 +35,7 @@ export default function AboutPage() {
           <h1 className="h-display mx-auto max-w-5xl">
             Who is behind <QBricksText />.
           </h1>
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl md:text-2xl">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl">
             <QBricksText /> is developed and owned by Infinium Consulting B.V., based in Amsterdam. We built it to cut what banks pay in compute to get their data ready for AI.
           </p>
           <div className="mt-9 flex justify-center">
@@ -77,8 +77,8 @@ export default function AboutPage() {
               <h2 className="h-section">A product of Infinium.</h2>
             </div>
             <div className="lg:pt-8">
-              <InfiniumLockup className="mb-5 text-[26px]" />
-              <p className="text-lg leading-relaxed text-q-gray-700">
+              <InfiniumLockup className="mb-6 text-[30px] lg:text-[36px]" />
+              <p className="max-w-xl text-lg leading-relaxed text-q-gray-700">
                 Infinium delivers data, AI and transformation programmes, and built <QBricksText /> for that work. It has offices in Amsterdam and Dubai.
               </p>
               <p className="mt-6">

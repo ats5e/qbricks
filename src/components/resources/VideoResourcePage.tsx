@@ -30,7 +30,7 @@ export function VideoResourcePage({
         <div className="container-x">
           <Link
             href="/resources"
-            className="mb-12 inline-flex items-center gap-2 text-sm font-bold text-q-gray-600 transition-colors hover:text-q-ink"
+            className="mb-12 inline-flex items-center gap-2 text-sm font-semibold text-q-gray-600 transition-colors hover:text-q-ink"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to resources
@@ -46,8 +46,8 @@ export function VideoResourcePage({
 
       <section className="section-y-sm bg-white pt-0">
         <div className="container-x">
-          <div className="premium-card mx-auto max-w-6xl p-2 md:p-3">
-            <div className="aspect-video overflow-hidden rounded-3xl bg-white">
+          <div className="mx-auto max-w-6xl">
+            <div className="aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white">
               <PosterVideo
                 playerSrc={playerSrc}
                 posterAlt={posterAlt}

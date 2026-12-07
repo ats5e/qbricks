@@ -95,38 +95,50 @@ export default function Home() {
           <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8 lg:mt-16 lg:gap-12">
             {costPoints.map((point, i) => (
               <Reveal key={point.title} delay={i * 0.08}>
-                <article className="border-t-2 border-q-brand pt-6">
-                  <p className="text-[clamp(2.25rem,5vw,4rem)] font-black leading-none tracking-tight text-q-brand-ember">{point.figure}</p>
-                  <h3 className="mt-4 text-xl font-black leading-snug tracking-tight text-q-ink md:max-xl:min-h-[3.5rem]">{point.title}</h3>
-                  <p className="mt-3 leading-relaxed text-q-gray-700">{point.text}</p>
+                <article className="border-t border-black/10 pt-7">
+                  <p className="font-display text-[clamp(3rem,6.4vw,5.5rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">{point.figure}</p>
+                  <h3 className="mt-5 font-display text-xl font-medium leading-snug tracking-tight text-q-ink md:max-xl:min-h-[3.5rem]">{point.title}</h3>
+                  <p className="mt-3 max-w-md leading-relaxed text-q-gray-700">{point.text}</p>
                 </article>
               </Reveal>
             ))}
           </div>
 
           {/* The commercial model: two separate things */}
-          <Reveal className="mt-12 lg:mt-16">
-            <div className="rounded-3xl border border-black/10 bg-white p-6 md:p-8 lg:p-10">
-              <h3 className="h-sub">What you pay: two separate things.</h3>
-              <dl className="mt-8 grid gap-8 md:grid-cols-2 md:gap-0 md:divide-x md:divide-black/10">
-                <div className="md:pr-10">
-                  <dt className="text-lg font-black tracking-tight text-q-ink">1. The compute bill</dt>
-                  <dd className="mt-2 leading-relaxed text-q-gray-700">
+          <Reveal className="mt-16 lg:mt-24">
+            <h3 className="h-sub">What you pay: two separate things.</h3>
+            <div className="mt-8 grid border-y border-black/10 md:grid-cols-2 lg:mt-10">
+              <div className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 border-b border-black/10 py-7 md:border-b-0 md:border-r md:py-9 md:pr-10 lg:grid-cols-[6.5rem_minmax(0,1fr)]">
+                <p className="font-display text-[3.25rem] font-light leading-none tracking-tight text-q-brand-ember md:text-[4rem]" aria-hidden="true">
+                  01
+                </p>
+                <div>
+                  <h4 className="font-display text-2xl font-medium tracking-tight text-q-ink">
+                    <span className="sr-only">1. </span>The compute bill
+                  </h4>
+                  <p className="mt-2 leading-relaxed text-q-gray-700">
                     This is the cost of the one machine. It is sized once for the work you move and you commit to it. That is why this bill is capped and fixed.
-                  </dd>
+                  </p>
                 </div>
-                <div className="md:pl-10">
-                  <dt className="text-lg font-black tracking-tight text-q-ink">2. Our fee</dt>
-                  <dd className="mt-2 leading-relaxed text-q-gray-700">
+              </div>
+              <div className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 py-7 md:py-9 md:pl-10 lg:grid-cols-[6.5rem_minmax(0,1fr)]">
+                <p className="font-display text-[3.25rem] font-light leading-none tracking-tight text-q-brand-ember md:text-[4rem]" aria-hidden="true">
+                  02
+                </p>
+                <div>
+                  <h4 className="font-display text-2xl font-medium tracking-tight text-q-ink">
+                    <span className="sr-only">2. </span>Our fee
+                  </h4>
+                  <p className="mt-2 leading-relaxed text-q-gray-700">
                     Our fee is a gain share: a share of what you save. We are paid from what you save. The savings figures on this site are before that share.
-                  </dd>
+                  </p>
                 </div>
-              </dl>
+              </div>
             </div>
           </Reveal>
 
           <div className="mt-8 flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
-            <p className="max-w-xl text-sm leading-relaxed text-q-gray-600">
+            <p className="max-w-xl text-sm leading-relaxed text-q-gray-500">
               These figures are our own estimates and tests, and a cloud list price. They are not independently audited and they are not client results.
             </p>
             <p className="flex shrink-0 flex-col gap-3 whitespace-nowrap sm:flex-row sm:gap-8">
@@ -153,7 +165,7 @@ export default function Home() {
               <QBricksText /> takes the data in your core systems, checks it and delivers it ready for AI. Our aim is data ready in hours, not months. Every decision is recorded, so Risk, Compliance and Internal Audit can see what happened.
             </p>
           </div>
-          <div className="mt-10 lg:mt-12">
+          <div className="mt-12 lg:mt-16">
             <HowItWorks />
           </div>
           <p className="mt-8">
@@ -184,19 +196,17 @@ export default function Home() {
             </div>
           </div>
 
-          <Reveal className="mt-10 lg:mt-12">
-            <div className="rounded-3xl border border-black/[0.08] bg-white px-6 py-7 sm:px-8">
-              <p className="text-center text-sm text-q-gray-600">
-                Platforms and tools <QBricksText /> works with.
-              </p>
-              <ul className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
-                {logos.map((logo) => (
-                  <li key={logo.name} className="flex h-10 min-w-0 items-center justify-center">
-                    <Image src={logo.src} alt={logo.name} width={logo.w} height={logo.h} sizes="160px" className={`w-auto max-w-full object-contain ${logo.cls}`} />
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <Reveal className="mt-12 border-t border-black/10 pt-8 lg:mt-16 lg:pt-10">
+            <p className="text-sm text-q-gray-500">
+              Platforms and tools <QBricksText /> works with.
+            </p>
+            <ul className="mt-8 grid grid-cols-2 items-center gap-x-8 gap-y-8 sm:grid-cols-3 lg:mt-10 lg:flex lg:justify-between lg:gap-x-10">
+              {logos.map((logo) => (
+                <li key={logo.name} className="flex h-10 min-w-0 items-center">
+                  <Image src={logo.src} alt={logo.name} width={logo.w} height={logo.h} sizes="160px" className={`w-auto max-w-full object-contain ${logo.cls}`} />
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </section>
@@ -204,52 +214,71 @@ export default function Home() {
       {/* Where a bank can start */}
       <section id="use-cases" className="section-y-sm border-t border-black/5 bg-white">
         <div className="container-x">
-          <div className="grid gap-y-8 lg:grid-cols-[0.9fr_1.1fr] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-6">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
               <p className="eyebrow mb-3">Use cases</p>
               <h2 className="h-section">Where a bank can start.</h2>
-              <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
+            </div>
+            <div className="lg:pt-8">
+              <p className="text-lg leading-relaxed text-q-gray-700">
                 Six areas where data has to be current, checked and traceable. Each one gives the aim, not a client result.
               </p>
+              <p className="mt-6">
+                <Link href="/solutions" className={textLink}>
+                  See the use cases <ArrowRight className="h-4 w-4" />
+                </Link>
+              </p>
             </div>
-            <Reveal className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-              <ul className="divide-y divide-black/10 border-y border-black/10 lg:mt-1">
-                {useCases.map((uc) => (
-                  <li key={uc.id}>
-                    <Link
-                      href={`/solutions#${uc.id}`}
-                      className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-4 sm:grid-cols-[13rem_minmax(0,1fr)_auto] sm:gap-x-6"
-                    >
-                      <span className="col-start-1 font-black leading-tight tracking-tight text-q-ink transition-colors group-hover:text-q-brand-deep">{uc.label}</span>
-                      <span className="col-start-1 text-[15px] leading-relaxed text-q-gray-600 sm:col-start-2">{uc.aim}</span>
-                      <ArrowRight className="col-start-2 row-span-2 row-start-1 h-4 w-4 text-q-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-q-brand-deep sm:col-start-3 sm:row-span-1" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <p className="lg:col-start-1 lg:row-start-2">
-              <Link href="/solutions" className={textLink}>
-                See the use cases <ArrowRight className="h-4 w-4" />
-              </Link>
-            </p>
           </div>
+
+          <Reveal className="mt-12 lg:mt-16">
+            <ul className="divide-y divide-black/10 border-y border-black/10">
+              {useCases.map((uc, index) => (
+                <li key={uc.id}>
+                  <Link
+                    href={`/solutions#${uc.id}`}
+                    className="group grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-4 py-6 md:grid-cols-[4rem_minmax(0,1fr)_auto] md:py-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-x-12"
+                  >
+                    <span className="contents lg:flex lg:items-baseline lg:gap-x-6">
+                      <span className="col-start-1 row-start-1 self-start font-display text-2xl font-light leading-8 tracking-tight text-q-brand-ember md:text-[2rem] md:leading-9 lg:w-16 lg:shrink-0 lg:self-auto" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="col-start-2 row-start-1 font-display text-xl font-medium leading-8 tracking-tight text-q-ink transition-colors group-hover:text-q-brand-deep md:text-2xl md:leading-9 lg:text-[1.75rem]">
+                        {uc.label}
+                      </span>
+                    </span>
+                    <span className="contents lg:flex lg:items-center lg:justify-between lg:gap-x-8">
+                      <span className="col-start-2 row-start-2 mt-1 text-[15px] leading-relaxed text-q-gray-600 md:text-base lg:mt-0 lg:max-w-md">{uc.aim}</span>
+                      <span
+                        className="col-start-3 row-span-2 row-start-1 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-black/10 text-q-ink transition-colors group-hover:border-q-brand group-hover:bg-q-brand group-hover:text-white"
+                        aria-hidden="true"
+                      >
+                        <ArrowRight className="h-4 w-4" />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
 
       {/* Who is behind it */}
-      <section className="border-t border-black/5 bg-white py-12 lg:py-14">
+      <section className="section-y-sm border-t border-black/5 bg-white">
         <div className="container-x">
-          <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between md:gap-12">
-            <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-10">
-              <InfiniumLockup className="w-fit shrink-0 text-[24px]" />
-              <p className="max-w-2xl leading-relaxed text-q-gray-700">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
+            <InfiniumLockup className="w-fit shrink-0 text-[30px] lg:text-[40px]" />
+            <div>
+              <p className="max-w-2xl text-lg leading-relaxed text-q-gray-700">
                 <QBricksText /> is developed and owned by Infinium Consulting B.V., based in Amsterdam. Infinium delivers data, AI and transformation programmes, and built <QBricksText /> for that work.
               </p>
+              <p className="mt-6">
+                <Link href="/about" className={textLink}>
+                  About us <ArrowRight className="h-4 w-4" />
+                </Link>
+              </p>
             </div>
-            <Link href="/about" className={`${textLink} shrink-0`}>
-              About us <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
         </div>
       </section>

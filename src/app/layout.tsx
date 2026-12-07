@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { CtaTracker } from "@/components/analytics/CtaTracker";
 import { MotionProvider } from "@/components/layout/MotionProvider";
@@ -11,6 +11,14 @@ import "./globals.css";
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+// Display face for headings and large figures, as on the Infinium site.
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -72,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} antialiased`}>
+    <html lang="en" className={`${plusJakarta.variable} ${outfit.variable} antialiased`}>
       <body className="relative bg-white font-sans text-q-gray-800 selection:bg-q-brand/30 selection:text-q-ink">
         {/* Without JavaScript, blocks that fade in on scroll (data-fade) are shown as they are. */}
         <noscript>
@@ -84,7 +92,7 @@ export default function RootLayout({
         />
         <a
           href="#main-content"
-          className="sr-only z-[100] rounded-full bg-q-brand px-6 py-3 font-black text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[100] rounded-full bg-q-brand px-6 py-3 font-display font-medium text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to content
         </a>
