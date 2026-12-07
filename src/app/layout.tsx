@@ -5,7 +5,7 @@ import { CtaTracker } from "@/components/analytics/CtaTracker";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { ONE_LINE } from "@/lib/story";
+import { SITE_DESCRIPTION } from "@/lib/seo";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -16,7 +16,8 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 const siteTitle = "QBricks | Significantly reduce your compute costs";
 const shareTitle = "QBricks: significantly reduce your compute costs";
-const shareDescription = "Governed data products for AI in hours, not months, on far less compute.";
+// The line on the share image (public/og-image.png).
+const shareDescription = "Data ready for AI, at a capped, fixed compute cost.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://qbricks.ai"),
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     default: siteTitle,
     template: "%s | QBricks",
   },
-  description: ONE_LINE,
+  description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
     siteName: "QBricks",
@@ -47,7 +48,7 @@ const organizationJsonLd = {
   name: "QBricks",
   legalName: "Infinium Consulting B.V.",
   url: "https://qbricks.ai",
-  logo: "https://qbricks.ai/assets/qbricks-logo.png",
+  logo: "https://qbricks.ai/assets/qbricks-logo-dark-trim.png",
   email: "sales@infinium.consulting",
   address: {
     "@type": "PostalAddress",
@@ -55,7 +56,7 @@ const organizationJsonLd = {
     addressLocality: "Amsterdam",
     addressCountry: "NL",
   },
-  description: ONE_LINE,
+  description: SITE_DESCRIPTION,
   sameAs: ["https://infinium-technology.com/"],
   parentOrganization: {
     "@type": "Organization",
@@ -73,6 +74,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${plusJakarta.variable} antialiased`}>
       <body className="relative bg-white font-sans text-q-gray-800 selection:bg-q-brand/30 selection:text-q-ink">
+        {/* Without JavaScript, blocks that fade in on scroll (data-fade) are shown as they are. */}
+        <noscript>
+          <style>{`[data-fade]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
@@ -83,12 +88,6 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <svg className="pointer-events-none fixed inset-0 z-50 h-full w-full opacity-[0.025] mix-blend-overlay" xmlns="http://www.w3.org/2000/svg">
-          <filter id="noiseFilter">
-            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#noiseFilter)" />
-        </svg>
         <MotionProvider>
           <Navbar />
           <div id="main-content">{children}</div>

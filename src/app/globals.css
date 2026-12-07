@@ -24,13 +24,7 @@
   body {
     background-color: #ffffff;
     color: #18181b;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
     overflow-x: hidden;
-  }
-
-  body::-webkit-scrollbar {
-    display: none;
   }
 }
 
@@ -45,15 +39,13 @@
 
   /* Tighter band (logo rows, proof bands, sub-sections). */
   .section-y-sm {
-    @apply py-16 lg:py-24;
+    @apply py-12 sm:py-16 lg:py-24;
   }
 
   /* Top of every inner page: clears the floating nav without a void on phones. */
   .page-hero {
     @apply pt-32 md:pt-40 lg:pt-44;
   }
-
-
 
   /* Type scale: one display size for page titles, one for section headings. */
   .h-display {
@@ -74,13 +66,13 @@
     line-height: 1.1;
   }
 
-  /* One button system: primary (red) and secondary (quiet grey), one size. */
+  /* One button system: primary (red, darker on hover so white text keeps its contrast) and secondary (quiet grey), one size. */
   .btn-primary,
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[0.95rem] font-bold leading-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-q-brand focus-visible:ring-offset-2;
   }
   .btn-primary {
-    @apply bg-q-brand text-white hover:-translate-y-0.5 hover:bg-q-brand-ember;
+    @apply bg-q-brand text-white hover:-translate-y-0.5 hover:bg-q-brand-deep;
   }
   .btn-secondary {
     @apply border border-black/10 bg-black/[0.045] text-q-ink hover:-translate-y-0.5 hover:border-black/20 hover:bg-black/[0.07];
@@ -90,25 +82,8 @@
     @apply font-sans text-sm font-semibold tracking-normal text-q-brand-deep;
   }
 
-  .glass-panel {
-    @apply relative overflow-hidden rounded-3xl border border-black/10 bg-black/[0.045] backdrop-blur-2xl transition-all duration-500 hover:border-black/20 hover:bg-black/[0.07];
-  }
-
-  .glass-panel-premium {
-    @apply relative overflow-hidden rounded-3xl border border-black/[0.1] bg-black/[0.035] backdrop-blur-3xl shadow-[inset_0_1px_0_0_rgba(0,0,0,0.12),0_24px_80px_rgba(0,0,0,0.165)] transition-all duration-500 hover:border-black/[0.18] hover:bg-black/[0.055];
-  }
-
   .premium-card {
     @apply relative overflow-hidden rounded-3xl border border-black/[0.09] bg-black/[0.03];
-  }
-
-  .gradient-border-wrapper {
-    @apply relative overflow-hidden rounded-3xl p-[1px] transition-all duration-500 hover:-translate-y-1;
-    background: linear-gradient(135deg, rgba(255,58,38,0.286), rgba(0,0,0,0.1) 42%, transparent 76%);
-  }
-
-  .gradient-border-content {
-    @apply relative z-10 h-full w-full rounded-[inherit] bg-q-panel backdrop-blur-2xl;
   }
 }
 
@@ -120,358 +95,45 @@
   mask-image: radial-gradient(circle at center, black, transparent 82%);
 }
 
-.bg-dot-pattern {
-  background-image: radial-gradient(rgba(0,0,0,0.12) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse at center, black, transparent 72%);
-}
-
-@keyframes float {
-  0% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(2deg); }
-  100% { transform: translateY(0) rotate(0deg); }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-@keyframes float-slow {
-  0% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-20px) rotate(-2deg); }
-  100% { transform: translateY(0) rotate(0deg); }
-}
-
-.animate-float-slow {
-  animation: float-slow 10s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0% { transform: translateX(-120%); }
-  100% { transform: translateX(120%); }
-}
-
-.animate-shimmer {
-  animation: shimmer 5s ease-in-out infinite;
-}
-
-/* Data journey diagrams: staged reveals, energy flow and an active core. */
-@keyframes journey-card-enter {
-  from {
-    opacity: 0;
-    transform: translateY(22px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes journey-energy-vertical {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -8px);
-  }
-  35% { opacity: 1; }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, 42px);
-  }
-}
-
-@keyframes journey-energy-horizontal {
-  0% {
-    opacity: 0;
-    transform: translate(-8px, -50%);
-  }
-  35% { opacity: 1; }
-  100% {
-    opacity: 0;
-    transform: translate(38px, -50%);
-  }
-}
-
-@keyframes journey-core-pulse {
-  0%, 100% {
-    box-shadow: 0 0 34px rgba(232,32,15,0.08), 12px 12px 0 rgba(232,32,15,0.055);
-  }
-  50% {
-    box-shadow: 0 0 90px rgba(232,32,15,0.24), 12px 12px 0 rgba(232,32,15,0.08);
-  }
-}
-
-@keyframes journey-output-scan {
-  from { background-position: 180% 0; }
-  to { background-position: -80% 0; }
-}
-
-[id^="data-journey-"] div[class*="min-h"][class*="rounded-2xl"] {
-  animation: journey-card-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-[id^="data-journey-"] div[class*="min-h"][class*="rounded-2xl"]:nth-child(2) { animation-delay: 80ms; }
-[id^="data-journey-"] div[class*="min-h"][class*="rounded-2xl"]:nth-child(3) { animation-delay: 160ms; }
-[id^="data-journey-"] div[class*="min-h"][class*="rounded-2xl"]:nth-child(4) { animation-delay: 240ms; }
-[id^="data-journey-"] div[class*="min-h"][class*="rounded-2xl"]:nth-child(5) { animation-delay: 320ms; }
-
-[id^="data-journey-"] div[class*="border-dashed"]::after {
-  animation: journey-energy-vertical 1.6s linear infinite;
-  background: #ff3a26;
-  border-radius: 999px;
-  box-shadow: 0 0 18px rgba(255,58,38,0.95);
-  content: "";
-  height: 10px;
-  left: 50%;
-  position: absolute;
-  top: 0;
-  width: 10px;
-}
-
-#data-journey-qbricks div[class*="lg:grid-cols"] > div:nth-child(3) {
-  animation: journey-core-pulse 2.6s ease-in-out infinite;
-}
-
-#data-journey-qbricks div[class*="lg:grid-cols"] > div:nth-child(7) div[class*="rounded-2xl"] {
-  background-image: linear-gradient(105deg, transparent 20%, rgba(255,58,38,0.0715) 42%, transparent 64%);
-  background-position: 180% 0;
-  background-size: 220% 100%;
-  animation:
-    journey-card-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both,
-    journey-output-scan 3.4s linear infinite;
-}
-
-@media (min-width: 1024px) {
-  [id^="data-journey-"] div[class*="border-dashed"]::after {
-    animation-name: journey-energy-horizontal;
-    left: 0;
-    top: 50%;
-  }
-}
-
-@media (max-width: 1023px) {
-  [id^="data-journey-"] div[class*="lg:grid-cols"] > div:not([class*="border-dashed"]) > div[class*="space-y-3"] {
-    display: grid;
-    gap: 0.5rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  [id^="data-journey-"] div[class*="lg:grid-cols"] > div:not([class*="border-dashed"]) > div[class*="space-y-3"] > * {
-    margin-top: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [id^="data-journey-"] *,
-  [id^="data-journey-"] *::after {
-    animation: none !important;
-  }
-}
-
-/* Command centre & without/with redesigned graphics */
-@keyframes cc-spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes cc-spin-r {
-  to { transform: rotate(-360deg); }
-}
-
-@keyframes cc-cube-bob {
-  0%, 100% { transform: scale(var(--sc, 1)) translateY(0); }
-  50% { transform: scale(var(--sc, 1)) translateY(-16px); }
-}
-
-@keyframes cc-twinkle {
-  0%, 100% { opacity: 0.15; }
-  50% { opacity: 0.95; }
-}
-
-@keyframes cc-sweep {
-  0% { transform: translateX(-160%) skewX(-14deg); }
-  100% { transform: translateX(420%) skewX(-14deg); }
-}
-
-@keyframes cc-streak {
-  0% { transform: translateX(-280px); opacity: 0; }
-  8% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateX(110vw); opacity: 0; }
-}
-
-@keyframes cc-halo {
-  0%, 100% { transform: scale(1); opacity: 0.55; }
-  50% { transform: scale(1.8); opacity: 0.12; }
-}
-
-@keyframes cc-hub-pulse {
-  0%, 100% { box-shadow: 0 0 34px rgba(232,32,15,0.35); }
-  50% { box-shadow: 0 0 72px rgba(232,32,15,0.7); }
-}
-
-@keyframes cc-green-glow {
-  0%, 100% { box-shadow: 0 0 16px rgba(34,160,107,0.3); }
-  50% { box-shadow: 0 0 38px rgba(34,160,107,0.65); }
-}
-
-@keyframes cc-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
-}
-
-@keyframes cc-travel {
-  0% { left: 0%; opacity: 0; transform: scale(1); }
-  12% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { left: 100%; opacity: 0; transform: scale(0.6); }
-}
-
-@keyframes cc-breathe {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
-}
-
-@keyframes cc-float-back {
-  0%, 100% { transform: translateZ(-240px) translateY(0); }
-  50% { transform: translateZ(-240px) translateY(-18px); }
-}
-
-@keyframes cc-float-front {
-  0%, 100% { transform: translateZ(20px) translateY(0); }
-  50% { transform: translateZ(20px) translateY(-28px); }
-}
-
-@keyframes cc-scroll-cue {
-  0%, 100% { transform: translateY(0); opacity: 0.7; }
-  50% { transform: translateY(6px); opacity: 1; }
-}
-
-@keyframes cc-shield-draw {
-  from { stroke-dashoffset: 600; }
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes cc-log-scroll {
-  from { transform: translateY(0); }
-  to { transform: translateY(-50%); }
-}
-
-@keyframes cc-dot-bounce {
-  0%, 100% { transform: translateY(0); opacity: 0.45; }
-  50% { transform: translateY(-4px); opacity: 1; }
-}
-
-@keyframes cc-dash-flow {
-  to { stroke-dashoffset: -26; }
-}
-
-@keyframes cc-node-pulse {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
-}
-
-/* Visible keyboard focus site-wide */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-summary:focus-visible {
-  outline: 2px solid rgba(255,58,38,0.85);
+/* Visible keyboard focus site-wide. The outline follows each element's own corner radius.
+   :where() keeps the rule light, so a component can still swap it for its own focus ring. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #d6111f;
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
-@keyframes cc-edge-grow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-@keyframes cc-caret {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [style*="cc-"] {
-    animation: none !important;
+/* Hero copy entrance: a short rise. The copy is visible without the animation, and it never
+   starts fully transparent, so the headline counts as painted from the first frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: qb-hero-in 0.4s ease-out both;
   }
-}
-
-/* Flow graphics (migration / pipeline / routing boards) */
-@keyframes qb-row {
-  0%, 100% { stroke: rgba(0,0,0,0.12); }
-  50% { stroke: rgba(255,58,38,0.75); }
-}
-
-@keyframes qb-stage {
-  0%, 100% { stroke: rgba(0,0,0,0.12); }
-  50% { stroke: rgba(255,58,38,0.7); }
-}
-
-@keyframes qb-step {
-  0%, 100% { fill: rgba(0,0,0,0.06); }
-  50% { fill: rgba(232,32,15,0.85); }
-}
-
-@keyframes qb-chip {
-  0%, 100% { fill: rgba(0,0,0,0.03); stroke: rgba(0,0,0,0.12); }
-  50% { fill: rgba(232,32,15,0.9); stroke: rgba(232,32,15,0.9); }
-}
-
-@keyframes qb-land {
-  0% { opacity: 0; transform: translateX(14px); }
-  10%, 100% { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes qb-pulse {
-  0%, 100% { filter: drop-shadow(0 0 0 rgba(255,58,38,0)); }
-  50% { filter: drop-shadow(0 0 18px rgba(255,58,38,0.6)); }
-}
-
-@keyframes qb-tick {
-  0%, 12% { transform: translateY(0); }
-  16%, 28% { transform: translateY(-28px); }
-  32%, 44% { transform: translateY(-56px); }
-  48%, 60% { transform: translateY(-84px); }
-  64%, 76% { transform: translateY(-112px); }
-  80%, 100% { transform: translateY(-140px); }
-}
-
-@keyframes qb-wave {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-
-@keyframes qb-dash {
-  to { stroke-dashoffset: -24; }
-}
-
-.hero-in {
-  animation: qb-hero-in 0.7s ease-out both;
 }
 
 @keyframes qb-hero-in {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0.01; transform: translateY(10px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-in { animation: none; }
+/* Reveal (src/components/ui/Reveal.tsx). Blocks are visible in the HTML. The script holds back
+   only those still below the screen, and only when motion is allowed, then eases them in once. */
+[data-reveal="hold"] {
+  opacity: 0;
+  transform: translateY(22px);
 }
 
-/* Restrained motion: decorative loops (glow pulses, blinks, spins, floats) are
-   frozen at rest; only loops that explain data flow (dashes, travelling dots)
-   keep moving. Later @keyframes definitions override the ones above. */
-@keyframes cc-hub-pulse { from, to { box-shadow: 0 0 34px rgba(232,32,15,0.35); } }
-@keyframes cc-blink { from, to { opacity: 1; } }
-@keyframes cc-node-pulse { from, to { opacity: 0.8; } }
-@keyframes cc-breathe { from, to { opacity: 0.85; } }
-@keyframes cc-green-glow { from, to { box-shadow: none; } }
-@keyframes float { from, to { transform: none; } }
-@keyframes float-slow { from, to { transform: none; } }
-@keyframes journey-core-pulse { from, to { box-shadow: 0 0 34px rgba(232,32,15,0.08), 12px 12px 0 rgba(232,32,15,0.055); } }
-@keyframes qb-pulse { from, to { filter: none; } }
-@keyframes cc-spin { from, to { transform: none; } }
-@keyframes cc-spin-r { from, to { transform: none; } }
-@keyframes cc-caret { from, to { opacity: 1; } }
+[data-reveal="in"] {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media print {
+  [data-reveal],
+  [data-fade] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
 
 /* Visitors who ask for less motion get none. */
 @media (prefers-reduced-motion: reduce) {

@@ -4,17 +4,21 @@ import { InfiniumLockup } from "@/components/ui/InfiniumLockup";
 import { brand } from "@/components/ui/QBricksText";
 import { CTA } from "@/lib/story";
 
-// Mirrors the main navigation (How it works, EOS, Use cases, Resources, About);
+// The same address as the contact page (src/app/contact/page.tsx).
+const SALES_EMAIL = "sales@infinium.consulting";
+
+// Mirrors the main navigation (How it works, Cost, EOS, Use cases, Resources, About);
 // use case labels match the cards on /solutions.
 const columns = [
   {
     title: "Product",
     links: [
       ["How it works", "/product"],
+      ["Cost calculator", "/resources/cost-calculator"],
       ["EOS", "/eos"],
       ["Machine learning", "/product/machine-learning"],
       ["Agents", "/product/agents"],
-      ["Integrations", "/integrations"],
+      ["How it fits your platform", "/integrations"],
       ["Sustainability", "/sustainability"],
     ],
   },
@@ -37,7 +41,8 @@ const columns = [
       ["All resources", "/resources"],
       ["White papers", "/resources#white-papers"],
       ["Insights", "/resources#insights"],
-      ["Cost calculator", "/resources/cost-calculator"],
+      ["Video", "/resources/10-reasons-why"],
+      ["Questions", "/resources#faq"],
     ],
   },
   {
@@ -62,24 +67,30 @@ export function Footer() {
               <Logo height={32} />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-q-gray-500">
-              The streaming data management platform that gets your data ready for AI at a capped, fixed compute cost.
+              {brand("QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many.")}
+            </p>
+            <p className="mt-4 text-sm text-q-gray-600">
+              <a href={`mailto:${SALES_EMAIL}`} className="font-medium text-q-ink underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-q-brand">
+                {SALES_EMAIL}
+              </a>
             </p>
             <a
               href="https://infinium-technology.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex flex-col items-start gap-2 transition-opacity hover:opacity-80"
+              aria-label="A product of Infinium. Engineering with context. Opens in a new tab."
+              className="mt-10 flex w-fit flex-col items-start gap-2 transition-opacity hover:opacity-80"
             >
               <span className="text-xs font-medium text-q-gray-500">A product of</span>
-              <InfiniumLockup className="text-[22px]" />
+              <InfiniumLockup className="text-[24px]" />
               <span className="text-xs text-q-gray-500">Engineering with context.</span>
             </a>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4 sm:gap-x-8">
             {columns.map((column) => (
               <div key={column.title}>
-                <h2 className="mb-5 font-black text-q-ink">{brand(column.title)}</h2>
+                <p className="mb-5 font-black text-q-ink">{column.title}</p>
                 <ul className="space-y-3 text-sm text-q-gray-600">
                   {column.links.map(([label, href]) => (
                     <li key={label}>
@@ -91,7 +102,7 @@ export function Footer() {
                 </ul>
               </div>
             ))}
-          </div>
+          </nav>
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-black/5 pt-8 md:flex-row">
@@ -102,9 +113,7 @@ export function Footer() {
             </a>{" "}
             All rights reserved.
           </p>
-          <div className="flex items-center gap-4 text-xs text-q-gray-500">
-            <span>qbricks.ai</span>
-          </div>
+          <p className="text-xs text-q-gray-500">Amsterdam and Dubai</p>
         </div>
       </div>
     </footer>

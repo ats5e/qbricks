@@ -20,6 +20,9 @@ const nextConfig: NextConfig = staticExport
           { source: "/why-qbricks", destination: "/product", permanent: true },
           // 7 Dec 2026: Databricks page removed at David's request.
           { source: "/resources/qbricks-databricks", destination: "/integrations", permanent: true },
+          // Folders with no page of their own: send them to the matching part of /resources.
+          { source: "/resources/whitepapers", destination: "/resources#white-papers", permanent: true },
+          { source: "/resources/insights", destination: "/resources#insights", permanent: true },
         ];
       },
     };
