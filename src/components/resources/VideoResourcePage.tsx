@@ -47,7 +47,7 @@ export function VideoResourcePage({
       <section className="section-y-sm bg-white pt-0">
         <div className="container-x">
           <div className="mx-auto max-w-6xl">
-            <div className="aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white">
+            <div className="tile aspect-video">
               <PosterVideo
                 playerSrc={playerSrc}
                 posterAlt={posterAlt}

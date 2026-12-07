@@ -21,6 +21,14 @@
     scroll-behavior: smooth;
   }
 
+  /* Larger type and spacing on desktop screens, so pages do not read small on a wide monitor. */
+  @media (min-width: 1280px) {
+    html { font-size: 106.25%; }
+  }
+  @media (min-width: 1680px) {
+    html { font-size: 112.5%; }
+  }
+
   body {
     background-color: #ffffff;
     color: #18181b;
@@ -92,6 +100,15 @@
     @apply font-sans text-sm font-semibold tracking-normal text-q-brand-deep;
   }
 
+  /* Tile: a soft neutral rounded panel. Brand images sit in it with .tile-img, so their white
+     backgrounds take the panel colour and the red glass appears to stand on the tile itself. */
+  .tile {
+    @apply relative overflow-hidden rounded-[1.75rem] bg-q-panel lg:rounded-[2.25rem];
+  }
+  .tile-img {
+    mix-blend-mode: multiply;
+  }
+
   .premium-card {
     @apply relative overflow-hidden rounded-3xl border border-black/[0.09] bg-black/[0.03];
   }
@@ -118,6 +135,22 @@
   .hero-in {
     animation: qb-hero-in 0.4s ease-out both;
   }
+}
+
+/* The dot that travels along the connectors in the four-step picture. */
+.flow-dot {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow-dot {
+    animation: qb-flow 2.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  }
+}
+@keyframes qb-flow {
+  0% { left: 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
 }
 
 @keyframes qb-hero-in {

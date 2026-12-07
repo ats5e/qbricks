@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
+import { Reveal } from "@/components/ui/Reveal";
 
 type UseCase = {
   id: string;
@@ -61,47 +62,48 @@ const cases: UseCase[] = [
   },
 ];
 
-const label = "text-sm font-semibold text-q-gray-500";
+const label = "border-t border-black/10 pt-5 font-semibold text-q-ink";
 
 /** The one list of use cases, on /solutions: the aim, the problem, what QBricks does. */
 export function UseCases() {
   return (
     <section id="use-cases" className="section-y-sm bg-white">
       <div className="container-x">
-        {/* One row per use case on hairlines, no boxes. From lg up: name and aim, the problem, what QBricks does. */}
-        <div className="divide-y divide-black/10 border-y border-black/10">
+        {/* One tile per use case. From lg up: name and aim on the left, then the problem and what QBricks does. */}
+        <div className="grid gap-4 lg:gap-5">
           {cases.map((useCase) => (
-            <article
-              key={useCase.id}
-              id={useCase.id}
-              className="grid scroll-mt-28 gap-x-10 gap-y-7 py-10 md:grid-cols-2 md:py-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-x-12 lg:py-14"
-            >
-              <div className="md:col-span-2 lg:col-span-1">
-                <h2 className="h-sub">{useCase.label}</h2>
-                <p className="mt-5 text-sm font-semibold text-q-brand-deep lg:mt-6">The aim</p>
-                <p className="mt-1.5 max-w-md font-display text-lg font-medium leading-snug tracking-tight text-q-ink">{useCase.aim}</p>
-                {useCase.dataProducts && (
-                  <p className="mt-5">
-                    <Link
-                      href={useCase.dataProducts}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline"
-                    >
-                      See the sample data products <ArrowRight className="h-4 w-4" />
-                    </Link>
+            <Reveal key={useCase.id}>
+              <article
+                id={useCase.id}
+                className="tile grid scroll-mt-28 gap-x-10 gap-y-8 px-6 py-8 sm:px-9 sm:py-10 md:grid-cols-2 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-12 lg:px-10 lg:py-12"
+              >
+                <div className="md:col-span-2 lg:col-span-1">
+                  <h2 className="font-display text-[clamp(1.875rem,3.2vw,2.75rem)] font-medium leading-[1.05] tracking-tight text-q-ink">{useCase.label}</h2>
+                  <p className="mt-6 font-semibold text-q-brand-deep lg:mt-8">The aim</p>
+                  <p className="mt-2 max-w-md font-display text-xl font-medium leading-snug tracking-tight text-q-ink md:text-2xl">{useCase.aim}</p>
+                  {useCase.dataProducts && (
+                    <p className="mt-6">
+                      <Link
+                        href={useCase.dataProducts}
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline"
+                      >
+                        See the sample data products <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <p className={label}>The problem</p>
+                  <p className="mt-3 leading-relaxed text-q-gray-700">{useCase.pain}</p>
+                </div>
+                <div>
+                  <p className={label}>
+                    What <QBricksText /> does
                   </p>
-                )}
-              </div>
-              <div className="lg:pt-2">
-                <p className={label}>The problem</p>
-                <p className="mt-2 leading-relaxed text-q-gray-700">{useCase.pain}</p>
-              </div>
-              <div className="lg:pt-2">
-                <p className={label}>
-                  What <QBricksText /> does
-                </p>
-                <p className="mt-2 leading-relaxed text-q-gray-700">{brand(useCase.help)}</p>
-              </div>
-            </article>
+                  <p className="mt-3 leading-relaxed text-q-gray-700">{brand(useCase.help)}</p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

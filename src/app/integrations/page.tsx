@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
+import { Reveal } from "@/components/ui/Reveal";
 import { pageMeta } from "@/lib/seo";
 import { CTA, SECONDARY_CTA } from "@/lib/story";
 
@@ -109,16 +110,18 @@ export default function IntegrationsPage() {
       {/* Who does what */}
       <section id="who-does-what" className="section-y-sm bg-white">
         <div className="container-x">
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
               <p className="eyebrow mb-3">Who does what</p>
               <h2 className="h-section">
                 What <QBricksText /> takes on, and what stays where it is.
               </h2>
-              <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
+            </div>
+            <div className="lg:pt-8">
+              <p className="text-lg leading-relaxed text-q-gray-700">
                 You choose which pipelines move: the jobs that move and shape your data. They then run on EOS, our engine, on one machine in place of a cluster. Nothing else moves. The engine runs inside your own environment, and your data never leaves it.
               </p>
-              <p className="mt-4 leading-relaxed text-q-gray-600">
+              <p className="mt-4 leading-relaxed text-q-gray-700">
                 Our estimate is up to 85% less compute on each job you move. It is yours to test.
               </p>
               <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-8">
@@ -130,30 +133,57 @@ export default function IntegrationsPage() {
                 </Link>
               </p>
             </div>
-            <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:pt-10">
-              <div>
-                <h3 className="border-b border-black/10 pb-4 font-display text-xl font-medium tracking-tight text-q-ink">
-                  <QBricksText /> takes on
-                </h3>
-                <ul className="divide-y divide-black/10 border-b border-black/10">
-                  {takesOn.map((item) => (
-                    <li key={item} className="py-3.5 leading-snug text-q-gray-700">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+          </div>
+
+          <div className="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-2 lg:gap-5">
+            <Reveal>
+              <div className="tile group flex h-full flex-col">
+                <div className="px-6 pt-8 sm:px-9 sm:pt-10 lg:px-10">
+                  <h3 className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-medium leading-tight tracking-tight text-q-ink">
+                    <QBricksText /> takes on
+                  </h3>
+                  <ul className="mt-6 divide-y divide-black/10 border-t border-black/10 lg:mt-8">
+                    {takesOn.map((item) => (
+                      <li key={item} className="py-4 text-lg leading-snug text-q-gray-700">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="relative mt-auto aspect-[21/9] w-full overflow-hidden">
+                  <Image
+                    src="/assets/brand/eos-bar.webp"
+                    alt="Many small red glass cubes gathering into one large block"
+                    fill
+                    sizes="(min-width: 1024px) 640px, 100vw"
+                    className="tile-img object-cover object-[72%_50%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
               </div>
-              <div>
-                <h3 className="border-b border-black/10 pb-4 font-display text-xl font-medium tracking-tight text-q-ink">Your platform keeps</h3>
-                <ul className="divide-y divide-black/10 border-b border-black/10">
-                  {stays.map((item) => (
-                    <li key={item} className="py-3.5 leading-snug text-q-gray-700">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <div className="tile group flex h-full flex-col">
+                <div className="px-6 pt-8 sm:px-9 sm:pt-10 lg:px-10">
+                  <h3 className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-medium leading-tight tracking-tight text-q-ink">Your platform keeps</h3>
+                  <ul className="mt-6 divide-y divide-black/10 border-t border-black/10 lg:mt-8">
+                    {stays.map((item) => (
+                      <li key={item} className="py-4 text-lg leading-snug text-q-gray-700">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="relative mt-auto aspect-[21/9] w-full overflow-hidden">
+                  <Image
+                    src="/assets/brand/hero-agents.webp"
+                    alt="A row of clear and red glass cubes standing side by side"
+                    fill
+                    sizes="(min-width: 1024px) 640px, 100vw"
+                    className="tile-img object-cover object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -173,19 +203,23 @@ export default function IntegrationsPage() {
             </p>
           </div>
 
-          {/* One panel, six cells: the hairlines between them are the gaps in the grid. */}
-          <ul className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-black/10 bg-black/10 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-            {platforms.map((platform) => (
-              <li key={platform.name} className="flex flex-col bg-white p-7 md:p-9">
-                <div className="flex h-12 items-center">
-                  <Image src={platform.logo} alt={platform.name} width={220} height={56} className={`w-auto object-contain object-left ${platform.logoClass}`} />
-                </div>
-                <p className="mt-6 leading-relaxed text-q-gray-600">{brand(platform.text)}</p>
-                <p className="mt-auto pt-7">
-                  <Link href={platform.href} className={textLink}>
-                    {platform.link ?? `Read how it fits ${platform.name}`} <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </p>
+          {/* Six tiles, one per platform: the logo on a white card, how the data arrives, the link. */}
+          <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-5">
+            {platforms.map((platform, i) => (
+              <li key={platform.name}>
+                <Reveal delay={(i % 3) * 0.08} className="h-full">
+                  <div className="tile flex h-full flex-col px-6 py-6 sm:px-7 sm:py-7">
+                    <div className="flex h-24 items-center rounded-[1.25rem] bg-white px-6 shadow-[0_1px_2px_rgba(0,0,0,0.05),0_8px_24px_-12px_rgba(0,0,0,0.12)]">
+                      <Image src={platform.logo} alt={platform.name} width={220} height={56} className={`w-auto object-contain object-left ${platform.logoClass}`} />
+                    </div>
+                    <p className="mt-7 px-1 leading-relaxed text-q-gray-700">{brand(platform.text)}</p>
+                    <p className="mt-auto px-1 pb-2 pt-7">
+                      <Link href={platform.href} className={textLink}>
+                        {platform.link ?? `Read how it fits ${platform.name}`} <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </p>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ul>

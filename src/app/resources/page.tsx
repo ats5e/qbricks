@@ -224,8 +224,8 @@ const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-br
 const tileLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep";
 const tileArrow = "h-4 w-4 transition-transform duration-300 group-hover:translate-x-1";
 
-// One tile for the whole library: white, one hairline, no shadow.
-const tile = "group overflow-hidden rounded-3xl border border-black/10 bg-white transition-colors duration-300 hover:border-black/25";
+// One tile for the whole library: the soft panel, as on the homepage.
+const tile = "tile group transition-colors duration-300 hover:bg-q-panel-hover";
 
 function SectionHead({ id, label }: { id: string; label: string }) {
   return (
@@ -239,12 +239,12 @@ function SectionHead({ id, label }: { id: string; label: string }) {
 function StoryCard({ href, image, kicker, title, cta }: { href: string; image: string; kicker: string; title: string; cta: string }) {
   return (
     <Link href={href} className={`${tile} flex h-full flex-col`}>
-      <div className="relative aspect-[3/2] overflow-hidden border-b border-black/[0.06] bg-white">
-        <Image src={image} alt="" fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw" />
+      <div className="relative aspect-[3/2] overflow-hidden">
+        <Image src={image} alt="" fill className="tile-img object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw" />
       </div>
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <p className="text-sm text-q-gray-500">{brand(sentenceCase(kicker))}</p>
-        <h3 className="mt-2.5 flex-1 font-display text-xl font-medium leading-snug tracking-tight text-q-ink">{brand(title)}</h3>
+      <div className="flex flex-1 flex-col px-6 pb-8 pt-6 sm:px-8 sm:pb-9 sm:pt-7">
+        <p className="text-sm text-q-gray-600">{brand(sentenceCase(kicker))}</p>
+        <h3 className="mt-2.5 flex-1 font-display text-[1.375rem] font-medium leading-snug tracking-tight text-q-ink sm:text-2xl">{brand(title)}</h3>
         <span className={`${tileLink} mt-6`}>
           {cta} <ArrowRight className={tileArrow} />
         </span>
@@ -307,8 +307,8 @@ export default function ResourcesPage() {
             href={`/resources/whitepapers/${featured.slug}`}
             className="group mb-10 grid items-center gap-7 border-b border-black/10 pb-10 md:mb-12 md:pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-14"
           >
-            <div className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-black/[0.06] bg-white">
-              <Image src={whitepaperImage(featured.slug)} alt="" fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(min-width: 1280px) 55vw, 100vw" />
+            <div className="tile relative aspect-[3/2]">
+              <Image src={whitepaperImage(featured.slug)} alt="" fill className="tile-img object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(min-width: 1280px) 55vw, 100vw" />
             </div>
             <div>
               <p className="eyebrow">{brand(sentenceCase(featured.category))}</p>
@@ -320,7 +320,7 @@ export default function ResourcesPage() {
             </div>
           </Link>
           {/* Two columns from md (an odd last card sits centred). Three from xl: when the count does not divide by three, the first cards go two-up so no row ends with a stranded card. */}
-          <div className={`grid gap-5 md:grid-cols-4 md:gap-6 md:[&>*]:col-span-2 md:max-xl:[&>*:last-child:nth-child(odd)]:col-start-2 xl:grid-cols-6 ${twoUp}`}>
+          <div className={`grid gap-4 md:grid-cols-4 md:[&>*]:col-span-2 lg:gap-5 md:max-xl:[&>*:last-child:nth-child(odd)]:col-start-2 xl:grid-cols-6 ${twoUp}`}>
             {papers.map((paper) => (
               <StoryCard key={paper.slug} href={`/resources/whitepapers/${paper.slug}`} image={whitepaperImage(paper.slug)} kicker={paper.category} title={displayTitle(paper)} cta="Read and download" />
             ))}
@@ -329,7 +329,7 @@ export default function ResourcesPage() {
 
         {/* Cost calculator */}
         <Link href="/resources/cost-calculator" className={`${tile} grid lg:grid-cols-[1fr_0.8fr]`}>
-          <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
+          <div className="flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-10 lg:p-14">
             <p className="eyebrow mb-3">Illustrative cost calculator</p>
             <h2 className="h-section">Model the saving on your own numbers.</h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-q-gray-700">
@@ -339,8 +339,8 @@ export default function ResourcesPage() {
               Open the calculator <ArrowRight className={tileArrow} />
             </span>
           </div>
-          <div className="relative hidden min-h-[320px] overflow-hidden border-l border-black/[0.06] lg:block">
-            <Image src="/assets/brand/poster-use-cases.webp" alt="" fill className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" sizes="40vw" />
+          <div className="relative hidden min-h-[320px] overflow-hidden lg:block">
+            <Image src="/assets/brand/poster-use-cases.webp" alt="" fill className="tile-img object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" sizes="40vw" />
           </div>
         </Link>
 
@@ -350,7 +350,7 @@ export default function ResourcesPage() {
           <div className="grid gap-6">
             {videos.map((v) => (
               <Link key={v.href} href={v.href} className={`${tile} block lg:grid lg:grid-cols-[1.5fr_1fr] lg:items-center`}>
-                <div className="relative aspect-video overflow-hidden bg-white">
+                <div className="relative aspect-video overflow-hidden">
                   <Image src={v.poster} alt="" fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" sizes="(min-width: 1024px) 60vw, 100vw" />
                   <span className="absolute inset-0 flex items-center justify-center">
                     <span className="flex h-16 w-16 items-center justify-center rounded-full bg-q-brand text-white transition-colors duration-300 group-hover:bg-q-brand-deep">
@@ -358,7 +358,7 @@ export default function ResourcesPage() {
                     </span>
                   </span>
                 </div>
-                <div className="p-7 sm:p-10 lg:p-14">
+                <div className="px-6 py-8 sm:px-10 sm:py-10 lg:p-14">
                   <h3 className="h-sub">{v.title}</h3>
                   <p className="mt-4 text-lg leading-relaxed text-q-gray-700">{brand(v.text)}</p>
                 </div>
@@ -370,7 +370,7 @@ export default function ResourcesPage() {
         {/* Insights */}
         <section>
           <SectionHead id="insights" label="Insights" />
-          <div className="grid gap-5 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 lg:gap-5 xl:grid-cols-3">
             {insights.map((item) => (
               <StoryCard key={item.slug} href={`/resources/insights/${item.slug}`} image={insightImage(item.slug)} kicker={item.category} title={item.title} cta="Read the insight" />
             ))}
@@ -380,16 +380,16 @@ export default function ResourcesPage() {
         {/* Platform pages: one panel, cells divided by hairlines (the 1px gap shows the panel colour). */}
         <section>
           <SectionHead id="platforms" label="How it fits your platform" />
-          <div className="grid gap-px overflow-hidden rounded-3xl border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-px overflow-hidden rounded-[1.75rem] border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-3 lg:rounded-[2.25rem]">
             {platformPages.map((item) => (
               <Link key={item.partner} href={item.href} className="group flex h-full flex-col bg-white p-7 transition-colors duration-300 hover:bg-q-panel sm:p-8 lg:p-10">
                 <div className="flex h-12 items-center">
                   <Image src={item.logo} alt={item.logoAlt ?? item.partner} width={320} height={40} className={`w-auto max-w-[70%] object-contain object-left ${item.logoCls}`} />
                 </div>
-                <h3 className="mt-8 font-display text-xl font-medium leading-snug tracking-tight text-q-ink sm:max-xl:min-h-[2.75em]">
+                <h3 className="mt-8 font-display text-[1.375rem] font-medium leading-snug tracking-tight text-q-ink sm:max-xl:min-h-[2.75em] xl:text-2xl">
                   <QBricksText /> works with {item.partner}.
                 </h3>
-                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-q-gray-600">{item.text}</p>
+                <p className="mt-3 flex-1 leading-relaxed text-q-gray-700">{item.text}</p>
                 <span className={`${tileLink} mt-7`}>
                   {item.cta ?? `Read how it fits ${item.partner}`} <ArrowRight className={tileArrow} />
                 </span>

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
@@ -85,23 +86,23 @@ export function Sustainability() {
       {/* Headline stats */}
       <section className="border-b border-black/5 bg-white section-y-sm">
         <div className="container-x">
-          <div className="grid gap-y-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-10">
+          <div className="grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-4">
             {headlineStats.map((stat, index) => (
               <motion.div
                 key={stat.value + stat.unit}
                 {...fadeUp}
                 transition={{ duration: 0.6, delay: index * 0.08 }}
-                className="border-t border-black/10 pt-7"
+                className="tile px-6 py-8 sm:px-9 sm:py-10 xl:px-8"
               >
-                <p className="font-display text-[clamp(3.25rem,6vw,5.25rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">
+                <p className="font-display text-[clamp(3.5rem,6vw,4.75rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">
                   {brand(stat.value)}
                   {brand(stat.unit)}
                 </p>
-                <p className="mt-4 max-w-xs leading-relaxed text-q-gray-700">{brand(stat.label)}</p>
+                <p className="mt-5 max-w-xs leading-relaxed text-q-gray-700">{brand(stat.label)}</p>
               </motion.div>
             ))}
           </div>
-          <p className="mt-10 max-w-3xl text-sm leading-relaxed text-q-gray-600">
+          <p className="mt-8 max-w-3xl text-sm leading-relaxed text-q-gray-600">
             Modelled figures from the illustrative worked example below. They are not measured and not a client result.
           </p>
         </div>
@@ -151,7 +152,7 @@ export function Sustainability() {
                   <h3 className="font-display text-lg font-medium tracking-tight text-q-ink">{brand(row.dimension)}</h3>
                   <p className="shrink-0 font-display text-[1.75rem] font-light leading-none tracking-[-0.03em] text-q-brand-ember">{brand(row.delta)}</p>
                 </div>
-                <dl className="mt-4 grid gap-3 text-[15px]">
+                <dl className="mt-4 grid gap-3">
                   <div>
                     <dt className="text-sm font-semibold text-q-brand-deep"><QBricksText /> · one machine (modelled)</dt>
                     <dd className="mt-0.5 text-q-ink">{brand(row.qbricks)}</dd>
@@ -180,6 +181,8 @@ export function Sustainability() {
       <section className="section-y-sm relative overflow-hidden bg-white">
 
         <div className="container-x relative z-10">
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
+          <div className="flex flex-col justify-center">
           <motion.h2 {...fadeUp} className="h-section max-w-3xl">
             The quiet 40% of the data centre, on our assumption.
           </motion.h2>
@@ -191,19 +194,30 @@ export function Sustainability() {
               See the test results <ArrowRight className="h-4 w-4" />
             </Link>
           </p>
+          </div>
+          <motion.div {...fadeUp} transition={{ duration: 0.7, delay: 0.12 }} className="tile relative min-h-[15rem] sm:min-h-[20rem] lg:min-h-[30rem]">
+            <Image
+              src="/assets/brand/hero-ml.webp"
+              alt="Stacks of clear glass cubes of different heights, some topped with a red cube"
+              fill
+              sizes="(min-width: 1024px) 600px, 100vw"
+              className="tile-img object-cover object-[38%_100%]"
+            />
+          </motion.div>
+          </div>
 
-          <div className="mt-12 grid gap-y-10 md:grid-cols-3 md:gap-x-8 lg:mt-16 lg:gap-x-12">
+          <div className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-5">
             {scaleCards.map((card, index) => (
               <motion.div
                 key={card.unit}
                 {...fadeUp}
                 transition={{ duration: 0.6, delay: index * 0.08 }}
-                className="border-t border-black/10 pt-7"
+                className="tile px-6 py-8 sm:px-9 sm:py-10 lg:px-8 xl:px-10"
               >
-                <p className="font-display text-[clamp(2.75rem,4.6vw,4rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember md:max-lg:min-h-[2em]">
+                <p className="font-display text-[clamp(3rem,4.6vw,4rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember lg:max-xl:min-h-[2em]">
                   {brand(card.value)} <span className="text-[0.5em] font-normal tracking-normal text-q-gray-500">{brand(card.unit)}</span>
                 </p>
-                <p className="mt-4 max-w-sm leading-relaxed text-q-gray-700">{brand(card.text)}</p>
+                <p className="mt-5 max-w-sm leading-relaxed text-q-gray-700">{brand(card.text)}</p>
               </motion.div>
             ))}
           </div>

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { whitepaperImage, whitepapers } from "../data";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+import { Reveal } from "@/components/ui/Reveal";
 import { clip, pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -69,43 +70,45 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ slu
               </div>
             </div>
 
-            <div className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-black/[0.06] bg-white">
-              <Image src={whitepaperImage(paper.slug)} alt="" fill priority className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <div className="tile relative aspect-[3/2]">
+              <Image src={whitepaperImage(paper.slug)} alt="" fill priority className="tile-img object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
             </div>
           </div>
 
-          {/* The paper's figures: large light numbers on hairlines, as in the homepage cost section. */}
-          <div className="mt-14 grid sm:grid-cols-3 sm:gap-x-8 md:mt-16 lg:mt-20 lg:gap-x-12">
-            {paper.stats.map((stat) => (
-              <div key={stat.label} className="border-t border-black/10 py-6 last:pb-0 sm:py-0 sm:pt-7 lg:pt-8">
-                <p className="font-display text-[3.25rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember sm:text-[2rem] md:text-[2.5rem] lg:text-[3.5rem] xl:text-[4.25rem]">{brand(stat.value)}</p>
-                <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-q-gray-600 sm:mt-4 lg:text-base">{brand(stat.label)}</p>
-              </div>
+          {/* The paper's figures: large light numbers, one tile each, as in the homepage cost section. */}
+          <div className="mt-14 grid gap-4 md:mt-16 lg:mt-20 lg:grid-cols-3 lg:gap-5">
+            {paper.stats.map((stat, index) => (
+              <Reveal key={stat.label} delay={index * 0.08}>
+                <div className="tile h-full px-6 py-8 sm:px-9 sm:py-10 lg:px-8 xl:px-10">
+                  <p className="font-display text-[3.25rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember sm:text-[4rem] lg:text-[2.75rem] xl:text-[3.5rem]">{brand(stat.value)}</p>
+                  <p className="mt-4 max-w-sm leading-relaxed text-q-gray-700 lg:mt-5">{brand(stat.label)}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Numbered points: numerals in light Outfit on hairline rows, two columns from md. */}
+      {/* Numbered points: one tile each, the numeral in light Outfit, two columns from md. */}
       <section className="section-y-sm bg-white">
         <div className="container-x">
           <h2 className="h-section max-w-3xl">{brand(paper.pointsTitle)}</h2>
-          <ol className="mt-10 grid md:mt-14 md:grid-cols-2 md:gap-x-12 lg:gap-x-16">
+          <ol className="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:gap-5">
             {paper.points.map((point, index) => (
-              <li key={point.title} className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 border-t border-black/10 py-7 sm:grid-cols-[4.75rem_minmax(0,1fr)] sm:gap-x-6 md:py-9">
-                <p className="font-display text-[2.5rem] font-light leading-none tracking-tight text-q-brand-ember sm:text-[3.25rem]" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <div>
-                  <h3 className="font-display text-xl font-medium leading-snug tracking-tight text-q-ink sm:text-2xl">{brand(point.title)}</h3>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-q-gray-600 sm:text-base">{brand(point.text)}</p>
-                </div>
+              <li key={point.title}>
+                <Reveal delay={(index % 2) * 0.08} className="tile h-full px-6 py-8 sm:px-9 sm:py-10 lg:px-10">
+                  <p className="font-display text-[3.25rem] font-light leading-none tracking-tight text-q-brand-ember md:text-[4rem]" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-6 font-display text-2xl font-medium leading-snug tracking-tight text-q-ink">{brand(point.title)}</h3>
+                  <p className="mt-2.5 leading-relaxed text-q-gray-700">{brand(point.text)}</p>
+                </Reveal>
               </li>
             ))}
           </ol>
 
           {/* Solution: heading to the left, the answer to the right, on one hairline. */}
-          <div className="mt-6 grid gap-x-16 gap-y-5 border-t border-black/10 pt-10 md:mt-10 md:pt-14 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="mt-12 grid gap-x-16 gap-y-5 border-t border-black/10 pt-10 md:mt-16 md:pt-14 lg:grid-cols-[0.8fr_1.2fr]">
             <h2 className="h-sub">{brand(paper.solutionTitle)}</h2>
             <p className="max-w-3xl text-base leading-relaxed text-q-gray-700 sm:text-lg">{brand(paper.solutionText)}</p>
           </div>

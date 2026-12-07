@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
+import { Reveal } from "@/components/ui/Reveal";
 import { pageMeta } from "@/lib/seo";
 import { CTA, STEPS, WORKS_WITH } from "@/lib/story";
 
@@ -93,6 +94,8 @@ const onTheData = [
     title: "Machine learning where your governed data already lives.",
     text: "Use our models, build your own in SQL, or take the data to the models you already trust.",
     link: "Read about machine learning",
+    img: "/assets/brand/hero-ml.webp",
+    alt: "Clear glass cubes stacked in columns of different heights, each column topped with a red cube",
   },
   {
     label: "Agents",
@@ -100,6 +103,8 @@ const onTheData = [
     title: "Agents that work on governed data, not around it.",
     text: "Build agents of your own on the data QBricks delivers, connect the agent platforms you already use, or put the agents built into QBricks to work.",
     link: "Read about agents",
+    img: "/assets/brand/hero-agents.webp",
+    alt: "A row of clear and red glass cubes standing side by side, with one larger red cube in the middle",
   },
 ];
 
@@ -190,16 +195,18 @@ export default function ProductPage() {
               </p>
             </div>
           </div>
-          <ul className="mt-10 grid gap-x-8 md:grid-cols-3 lg:mt-14 lg:gap-x-12">
-            {savings.map((saving) => (
-              <li key={saving.title} className="flex flex-col border-t border-black/10 pb-9 pt-7 md:pb-0">
-                <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-q-ink">{saving.title}</h3>
-                <p className="mt-3 leading-relaxed text-q-gray-600">{brand(saving.text)}</p>
-                <p className="mt-auto pt-6">
-                  <a href={`#${STEPS[saving.step].name.toLowerCase()}`} className={textLink}>
-                    Step {saving.step + 1}: {STEPS[saving.step].name} <ArrowDown className="h-4 w-4" />
-                  </a>
-                </p>
+          <ul className="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-3 lg:gap-5">
+            {savings.map((saving, i) => (
+              <li key={saving.title} className="flex">
+                <Reveal delay={i * 0.08} className="tile flex w-full flex-col px-6 py-8 sm:px-9 sm:py-10 lg:px-8 xl:px-10">
+                  <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-q-ink xl:text-[1.75rem]">{saving.title}</h3>
+                  <p className="mt-4 leading-relaxed text-q-gray-700">{brand(saving.text)}</p>
+                  <p className="mt-auto pt-8">
+                    <a href={`#${STEPS[saving.step].name.toLowerCase()}`} className={textLink}>
+                      Step {saving.step + 1}: {STEPS[saving.step].name} <ArrowDown className="h-4 w-4" />
+                    </a>
+                  </p>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -208,11 +215,15 @@ export default function ProductPage() {
 
       {/* One chapter per step: the number and name from the picture above, then the depth. */}
       {depth.map((step, index) => (
-        <section key={STEPS[index].name} id={STEPS[index].name.toLowerCase()} className="section-y-sm scroll-mt-24 border-b border-black/5 bg-white">
+        <section
+          key={STEPS[index].name}
+          id={STEPS[index].name.toLowerCase()}
+          className={`scroll-mt-24 bg-white ${index === 0 ? "pt-14 md:pt-20 lg:pt-24" : "pt-4 lg:pt-5"} ${index === depth.length - 1 ? "border-b border-black/5 pb-14 md:pb-20 lg:pb-24" : ""}`}
+        >
           <div className="container-x">
-            <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <Reveal className="tile grid gap-8 px-6 py-8 sm:px-9 sm:py-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:px-12 lg:py-12">
               <div>
-                <p className="font-display text-[3.25rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember md:text-[4.5rem]" aria-hidden="true">
+                <p className="font-display text-[4rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember md:text-[5.5rem] lg:text-[6.5rem]" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <p className="eyebrow mb-3 mt-6 md:mt-8">
@@ -220,15 +231,15 @@ export default function ProductPage() {
                 </p>
                 <h2 className="h-sub max-w-md">{step.heading}</h2>
               </div>
-              <dl className="border-b border-black/10 lg:mt-3">
+              <dl className="divide-y divide-black/10 border-t border-black/10 lg:mt-3">
                 {step.points.map((point) => (
-                  <div key={point.title} className="grid gap-x-8 gap-y-2 border-t border-black/10 py-6 sm:grid-cols-[11rem_minmax(0,1fr)] md:py-7 xl:grid-cols-[13rem_minmax(0,1fr)]">
-                    <dt className="font-display text-lg font-medium leading-snug tracking-tight text-q-ink">{brand(point.title)}</dt>
-                    <dd className="leading-relaxed text-q-gray-600">{brand(point.text)}</dd>
+                  <div key={point.title} className="grid gap-x-8 gap-y-2 py-6 last:pb-0 sm:grid-cols-[11rem_minmax(0,1fr)] md:py-7 xl:grid-cols-[13rem_minmax(0,1fr)]">
+                    <dt className="font-display text-xl font-medium leading-snug tracking-tight text-q-ink">{brand(point.title)}</dt>
+                    <dd className="leading-relaxed text-q-gray-700">{brand(point.text)}</dd>
                   </div>
                 ))}
               </dl>
-            </div>
+            </Reveal>
           </div>
         </section>
       ))}
@@ -236,13 +247,11 @@ export default function ProductPage() {
       {/* Where it runs: does it replace what I run, and where does my data go */}
       <section id="where-it-runs" className="section-y-sm scroll-mt-24 border-b border-black/5 bg-white">
         <div className="container-x">
-          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <div>
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
+            <div className="flex flex-col justify-center lg:py-6">
               <p className="eyebrow mb-3">Where it runs</p>
               <h2 className="h-section">Inside your environment, alongside what you run.</h2>
-            </div>
-            <div className="lg:pt-8">
-              <p className="text-lg leading-relaxed text-q-gray-700">
+              <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
                 The engine runs as a container inside your environment, and data never leaves your tenancy. {brand(WORKS_WITH)} The pipeline work you choose moves to EOS, our engine, and runs there on one machine in place of a cluster. Everything else stays where it is.
               </p>
               <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-8">
@@ -254,6 +263,15 @@ export default function ProductPage() {
                 </Link>
               </p>
             </div>
+            <Reveal className="tile relative min-h-[15rem] sm:min-h-[20rem] lg:min-h-[30rem]">
+              <Image
+                src="/assets/brand/hero-why.webp"
+                alt="One red glass cube standing on a floor of clear glass tiles"
+                fill
+                sizes="(min-width: 1024px) 680px, 100vw"
+                className="tile-img object-cover object-[76%_100%]"
+              />
+            </Reveal>
           </div>
         </div>
       </section>
@@ -270,18 +288,31 @@ export default function ProductPage() {
               Machine learning and agents are two things you can run on the data <QBricksText /> delivers, alongside the models and agent platforms you already use. Most of the agents here are yours, working on data that has already been checked. The agents built into <QBricksText />, met in step 3, help with the work of keeping data governed, such as metadata and quality rules.
             </p>
           </div>
-          <div className="mt-10 grid border-t border-black/10 md:grid-cols-2 lg:mt-14">
-            {onTheData.map((item) => (
-              <article key={item.href} className="flex flex-col border-b border-black/10 py-8 md:py-10 md:odd:border-r md:odd:pr-10 md:even:pl-10 lg:odd:pr-14 lg:even:pl-14">
-                <p className="text-sm text-q-gray-500">{item.label}</p>
-                <h3 className="mt-3 max-w-md font-display text-2xl font-medium leading-tight tracking-tight text-q-ink md:text-[1.75rem]">{item.title}</h3>
-                <p className="mt-4 max-w-lg leading-relaxed text-q-gray-600">{brand(item.text)}</p>
-                <p className="mt-auto pt-6">
-                  <Link href={item.href} className={textLink}>
-                    {item.link} <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </p>
-              </article>
+          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:mt-14 lg:gap-5">
+            {onTheData.map((item, i) => (
+              <Reveal key={item.href} delay={i * 0.08}>
+                <article className="tile group flex h-full flex-col">
+                  <div className="flex flex-1 flex-col px-6 pt-8 sm:px-9 sm:pt-10 lg:px-10">
+                    <p className="text-q-gray-600">{item.label}</p>
+                    <h3 className="mt-3 max-w-md font-display text-2xl font-medium leading-tight tracking-tight text-q-ink md:text-[1.75rem] lg:text-[2rem]">{item.title}</h3>
+                    <p className="mt-4 max-w-lg leading-relaxed text-q-gray-700">{brand(item.text)}</p>
+                    <p className="mt-auto pt-6">
+                      <Link href={item.href} className={textLink}>
+                        {item.link} <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </p>
+                  </div>
+                  <div className="relative mt-6 aspect-[21/9] w-full overflow-hidden">
+                    <Image
+                      src={item.img}
+                      alt={item.alt}
+                      fill
+                      sizes="(min-width: 768px) 680px, 100vw"
+                      className="tile-img object-cover object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
           <p className="mt-8">

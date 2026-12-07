@@ -102,7 +102,7 @@ function Slider({
 
   return (
     <div className={`flex flex-col justify-between ${className}`}>
-      <label htmlFor={id} className="mb-3 flex items-baseline justify-between gap-4 text-sm font-medium text-q-gray-600">
+      <label htmlFor={id} className="mb-3 flex items-baseline justify-between gap-4 font-medium text-q-gray-700">
         <span>{label}</span>
         <span className="font-display text-2xl font-normal leading-none tracking-tight text-q-ink tabular-nums">{display}</span>
       </label>
@@ -126,7 +126,7 @@ function InputGroup({ number, title, children }: { number: string; title: string
   return (
     <div className="border-t border-black/10 py-9 md:py-11">
       <h3 className="mb-8 flex items-baseline gap-4 font-display text-2xl font-medium leading-tight tracking-tight text-q-ink">
-        <span className="shrink-0 text-[2.5rem] font-light leading-none text-q-brand-ember md:text-5xl">{number}</span> {title}
+        <span className="shrink-0 text-[3.25rem] font-light leading-none text-q-brand-ember md:text-[4rem]">{number}</span> {title}
       </h3>
       <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">{children}</div>
     </div>
@@ -141,7 +141,7 @@ export default function Calculator() {
 
   // Render a skeleton until mounted to prevent a hydration mismatch
   if (!mounted) {
-    return <div className="min-h-[800px] rounded-3xl border border-black/10 bg-white" />;
+    return <div className="tile min-h-[800px]" />;
   }
 
   return <CalculatorBody />;
@@ -227,12 +227,12 @@ function CalculatorBody() {
 
         {/* Right col: the result first, then the action, then the breakdown */}
         <div>
-          <div className="rounded-3xl border border-black/10 bg-white p-7 sm:p-9 lg:sticky lg:top-28">
-            <h3 className="font-display text-xl font-medium tracking-tight text-q-ink">Savings summary</h3>
+          <div className="tile px-5 py-7 sm:px-8 sm:py-9 lg:sticky lg:top-28 lg:px-6 xl:px-7">
+            <h3 className="font-display text-2xl font-medium tracking-tight text-q-ink">Savings summary</h3>
 
-            <div className="mt-6 border-t border-black/10 pt-6">
-              <p className="text-sm text-q-gray-600">Total annual saving</p>
-              <p className="mt-3 font-display text-[clamp(2.5rem,11vw,3.25rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember tabular-nums lg:text-[2.75rem] xl:text-[3.25rem]">
+            <div className="mt-6 rounded-[1.25rem] bg-white px-5 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.05),0_8px_24px_-12px_rgba(0,0,0,0.12)] sm:px-6 sm:py-7">
+              <p className="font-semibold text-q-ink">Total annual saving</p>
+              <p className="mt-4 font-display text-[clamp(2.5rem,10vw,4rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember tabular-nums lg:text-[2.75rem] xl:text-[3rem]">
                 <Counter value={totalAnnualSaving} isMillion={true} />
               </p>
               <p className="mt-4 text-sm leading-relaxed text-q-gray-600">
@@ -240,7 +240,7 @@ function CalculatorBody() {
               </p>
             </div>
 
-            <dl className="mt-7 divide-y divide-black/10 border-y border-black/10">
+            <dl className="mt-5 divide-y divide-black/10 border-b border-black/10">
               <div className={row}>
                 <dt className={rowLabel}>01 Remediation</dt>
                 <dd className={rowFigure}><Counter value={savingRemediation} /></dd>

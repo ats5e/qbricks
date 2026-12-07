@@ -102,6 +102,9 @@ const features = [
 const basis =
   "Ingestion: 12.08 TB TPC-H-derived CSV (SF10000), 86.6 BN records in 610.8s on nine Azure D64ds_v5 workers (576 vCPU), so 50.6s and €0.48 timed compute per TB; 8/8 tables validated; single run, 29 Sept 2026 · Pipeline builds: TPC-H SF100 (~866M rows total, lineitem ~600M), 22 queries, single Azure D32als_v6 (32 vCPU / 64 GiB), pay-as-you-go ≈ $31/day at the $1.286/hr US baseline · Query: 99 TPC-DS-derived statements at 1 TB, EOS with table statistics, best of two runs, 266.7s; the Spark time (≈483.6s) is an estimate, not a measured run · Compute reduction: QBricks engineering estimate, up to 85% · Cost savings are subject to the QBricks gain share and aren't shown here.";
 
+// A white card inside a tile, as on the homepage "how it works" tile.
+const card = "rounded-[1.25rem] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05),0_8px_24px_-12px_rgba(0,0,0,0.12)]";
+
 const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
 
 // Keeps benchmark names and "hand-built" on one line, so a line never breaks at their hyphen.
@@ -154,20 +157,20 @@ export function EosEngine() {
             </Link>
           </div>
 
-          {/* The three headline figures: quiet label, large light figure, the conditions beneath, on hairlines. */}
-          <div className="mt-14 grid gap-y-10 text-left md:grid-cols-3 md:gap-x-8 lg:mt-20 lg:gap-x-12">
+          {/* The three headline figures, one tile each: quiet label, large light figure, the conditions beneath. */}
+          <div className="mt-14 grid gap-4 text-left lg:mt-20 lg:grid-cols-3 lg:gap-5">
             {heroStats.map((stat) => (
               <a
                 key={stat.label}
                 href="#benchmarks"
-                className="group block border-t border-black/10 pt-6 transition-colors hover:border-q-brand/60"
+                className="tile group block px-6 py-8 transition-colors hover:bg-q-panel-hover sm:px-9 sm:py-10 lg:px-8 xl:px-10"
               >
-                <p className="text-sm font-semibold text-q-gray-600">{brand(stat.label)}</p>
-                <p className="mt-4 font-display text-[clamp(3.25rem,6vw,5.25rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">
+                <p className="font-display text-xl font-medium tracking-tight text-q-ink">{brand(stat.label)}</p>
+                <p className="mt-6 font-display text-[clamp(3.5rem,6.4vw,5.75rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">
                   {brand(stat.value)}
                   <span className="ml-1 text-[0.42em] font-normal tracking-normal text-q-gray-500">{brand(stat.unit)}</span>
                 </p>
-                <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-q-gray-600">{nb(stat.detail)}</p>
+                <p className="mt-5 max-w-sm leading-relaxed text-q-gray-700">{nb(stat.detail)}</p>
               </a>
             ))}
           </div>
@@ -188,8 +191,8 @@ export function EosEngine() {
         <div className="container-x">
           {/* Plain-words bridge (Dec 2026 overhaul) for the reader who arrives from "See the test results".
               It sits in front of David's figures and changes none of them. Not animated, so it reads without JavaScript. */}
-          <div className="mb-16 grid overflow-hidden rounded-3xl border border-black/10 bg-white lg:mb-24 lg:grid-cols-[1.15fr_0.85fr]">
-            <div className="p-7 md:p-10 lg:p-12">
+          <div className="tile mb-16 grid lg:mb-24 lg:grid-cols-[1.15fr_0.85fr]">
+            <div className="px-6 py-8 sm:px-9 sm:py-10 lg:px-12 lg:py-12">
               <p className="eyebrow mb-3">In plain words</p>
               <h2 className="h-sub">What we tested, and what it means for the bill.</h2>
               <div className="mt-5 max-w-2xl space-y-4 leading-relaxed text-q-gray-700">
@@ -212,13 +215,13 @@ export function EosEngine() {
                 </Link>
               </div>
             </div>
-            <div className="relative min-h-[200px] border-t border-black/10 lg:border-l lg:border-t-0">
+            <div className="relative min-h-[220px]">
               <Image
                 src="/assets/brand/eos-bar.webp"
                 alt="Many small red glass cubes gathering into one large block"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover object-[78%_50%]"
+                className="tile-img object-cover object-[78%_50%]"
               />
             </div>
           </div>
@@ -230,36 +233,38 @@ export function EosEngine() {
           <p className="mt-6 text-lg text-q-gray-700">
             A new era in data management.
           </p>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-q-gray-600">
+          <p className="mt-4 max-w-3xl leading-relaxed text-q-gray-600">
             {nb("Our own test runs on workloads derived from the TPC-H and TPC-DS benchmarks. Results are not audited and are not comparable to published TPC-H or TPC-DS results. The ingestion and pipeline figures come from two separate runs on different data sizes and hardware: ingestion on nine cloud machines, pipeline builds on one machine. They are batch tests of engine speed, not delivery time at a client. \"In minutes\" adds up those separate engine timings: it is not a measured end-to-end run from a system of record.")}
           </p>
 
-          {/* Three results on hairlines. From lg each is two columns (claim left, detail right); from xl they are three columns whose rows line up (subgrid). */}
-          <div className="mt-12 grid gap-y-14 lg:mt-16 xl:grid-cols-3 xl:gap-x-12 xl:gap-y-0">
+          {/* Three results, one tile each. Below xl a tile is two columns (claim left, detail right); from xl the three stand side by side with the facts card at the foot. */}
+          <div className="mt-12 grid gap-4 lg:mt-16 lg:gap-5 xl:grid-cols-3">
             {benchmarks.map((b, index) => (
               <motion.article
                 key={b.kicker}
                 {...fadeUp}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="flex flex-col border-t border-black/10 pt-7 lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-x-12 xl:grid-cols-1 xl:gap-0 xl:[grid-row:span_4] xl:[grid-template-rows:subgrid]"
+                className="tile flex flex-col px-6 py-8 sm:px-9 sm:py-10 lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-x-12 lg:px-10 xl:flex xl:px-8"
               >
-                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 lg:col-span-2 xl:col-span-1">
-                  <span className="text-sm font-semibold text-q-gray-600">{brand(b.kicker)}</span>
-                  <span className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-q-gray-700">{nb(b.tag)}</span>
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 lg:col-span-2">
+                  <span className="font-display text-lg font-medium tracking-tight text-q-ink">{brand(b.kicker)}</span>
+                  <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-q-gray-700">{nb(b.tag)}</span>
                 </div>
-                <h3 className="mt-7 max-w-3xl font-display text-[clamp(1.6rem,2.6vw,2.1rem)] font-medium leading-[1.1] tracking-tight text-q-ink lg:row-span-2 lg:self-start xl:row-span-1 xl:text-[1.75rem]">
+                <h3 className="mt-7 max-w-3xl font-display text-[clamp(1.6rem,2.6vw,2.1rem)] font-medium leading-[1.1] tracking-tight text-q-ink lg:row-span-2 lg:self-start xl:text-[1.75rem]">
                   {nb(b.title)}
                   <span className="text-q-brand-ember">.</span>
                 </h3>
-                <p className="mt-5 max-w-3xl leading-relaxed text-q-gray-700 lg:col-start-2 lg:mt-7 lg:self-start xl:col-start-auto xl:mt-5">{nb(b.text)}</p>
+                <p className="mt-5 max-w-3xl leading-relaxed text-q-gray-700 lg:col-start-2 lg:mt-7 lg:self-start xl:mt-5">{nb(b.text)}</p>
 
-                <div className="grid max-w-3xl grid-cols-3 pt-8 lg:col-start-2 lg:self-start xl:col-start-auto">
-                  {b.facts.map((fact) => (
-                    <div key={fact.label} className="border-l border-t border-black/10 px-4 pt-4 first:border-l-0 first:pl-0 last:pr-0 xl:px-3.5">
-                      <p className="whitespace-nowrap font-display text-xl font-normal tracking-tight text-q-ink sm:text-2xl xl:text-[1.375rem]">{brand(fact.value)}</p>
-                      <p className="mt-1.5 text-[13px] leading-snug text-q-gray-600">{brand(fact.label)}</p>
-                    </div>
-                  ))}
+                <div className="pt-8 lg:col-start-2 lg:self-start xl:mt-auto xl:self-stretch">
+                  <div className={`${card} divide-y divide-black/10 px-5 lg:px-6`}>
+                    {b.facts.map((fact) => (
+                      <div key={fact.label} className="grid grid-cols-[6.75rem_minmax(0,1fr)] items-baseline gap-x-4 py-4">
+                        <p className="whitespace-nowrap font-display text-2xl font-light tracking-tight text-q-brand-ember">{brand(fact.value)}</p>
+                        <p className="text-sm leading-snug text-q-gray-700">{brand(fact.label)}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </motion.article>
             ))}
@@ -286,17 +291,35 @@ export function EosEngine() {
             </span>
           </motion.p>
 
-          <div className="mt-12 grid gap-y-10 md:grid-cols-3 md:gap-x-8 lg:mt-16 lg:gap-x-12">
+          <div className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-12 lg:gap-5">
             {nodeStats.map((stat, index) => (
-              <motion.div key={stat.label} {...fadeUp} transition={{ duration: 0.6, delay: index * 0.08 }} className="border-t border-black/10 pt-7">
-                <p className="font-display text-[clamp(3.25rem,6vw,5.25rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">
+              <motion.div
+                key={stat.label}
+                {...fadeUp}
+                transition={{ duration: 0.6, delay: index * 0.08 }}
+                className={`tile flex flex-col ${index === 2 ? "lg:col-span-12 lg:min-h-[19rem] lg:justify-center" : "lg:col-span-6"}`}
+              >
+                <div className={`relative z-10 px-6 py-8 sm:px-9 sm:py-10 lg:px-10 ${index === 2 ? "lg:max-w-[50%]" : ""}`}>
+                <p className="font-display text-[clamp(3.5rem,6.4vw,6rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">
                   {"prefix" in stat && (
                     <span className="mr-2 font-sans text-base font-semibold tracking-normal text-q-gray-600">{stat.prefix}</span>
                   )}
                   {brand(stat.value)}
                   {brand(stat.unit)}
                 </p>
-                <p className="mt-4 max-w-sm leading-relaxed text-q-gray-700">{brand(stat.label)}</p>
+                <p className="mt-5 max-w-sm text-lg leading-relaxed text-q-gray-700">{brand(stat.label)}</p>
+                </div>
+                {index === 2 && (
+                  <div className="relative mt-auto aspect-[21/9] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[55%]">
+                    <Image
+                      src="/assets/brand/hero-why.webp"
+                      alt="One red glass cube standing on a floor of clear glass cubes"
+                      fill
+                      sizes="(min-width: 1024px) 670px, 100vw"
+                      className="tile-img object-cover object-[78%_100%]"
+                    />
+                  </div>
+                )}
               </motion.div>
             ))}
           </div>
@@ -308,7 +331,7 @@ export function EosEngine() {
               <p className="mt-1.5 text-sm text-q-gray-500">Distributed cluster · memory-heavy</p>
               <div className="mt-7 divide-y divide-black/10 border-y border-black/10">
                 {sparkRows.map((row) => (
-                  <div key={row.label} className="flex items-baseline justify-between gap-4 py-4 text-[15px]">
+                  <div key={row.label} className="flex items-baseline justify-between gap-4 py-4">
                     <span className="text-q-ink">{brand(row.label)}</span>
                     <span className={`shrink-0 text-right text-sm ${row.tax ? "text-q-gray-500" : "text-q-gray-700"}`}>{brand(row.tag)}</span>
                   </div>
@@ -324,7 +347,7 @@ export function EosEngine() {
               <p className="mt-1.5 text-sm text-q-gray-500">One right-sized VM node</p>
               <div className="mt-7 divide-y divide-black/10 border-y border-black/10">
                 {eosRows.map((row) => (
-                  <div key={row.label} className="flex items-baseline justify-between gap-4 py-4 text-[15px]">
+                  <div key={row.label} className="flex items-baseline justify-between gap-4 py-4">
                     <span className="text-q-ink">{brand(row.label)}</span>
                     <span className={`shrink-0 text-right text-sm font-semibold ${row.accent ? "text-q-brand-deep" : "text-q-gray-700"}`}>{brand(row.tag)}</span>
                   </div>
@@ -352,24 +375,24 @@ export function EosEngine() {
             Why EOS is different<span className="text-q-brand-ember">.</span>
           </motion.h2>
 
-          <div className="mt-12 grid md:grid-cols-2 md:gap-x-10 lg:mt-16 lg:grid-cols-3 lg:gap-x-12">
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-5">
             {features.map((item, index) => (
               <motion.div
                 key={item.n}
                 {...fadeUp}
                 transition={{ duration: 0.6, delay: (index % 3) * 0.06 }}
-                className="grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-4 border-t border-black/10 py-7 md:block md:pb-12 md:pt-7"
+                className="tile px-6 py-8 sm:px-9 sm:py-10 lg:px-8 xl:px-10"
               >
-                <p className="font-display text-[2.75rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember md:text-[3.25rem]">{brand(item.n)}</p>
+                <p className="font-display text-[3.25rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember md:text-[4rem]">{brand(item.n)}</p>
                 <div>
-                  <h3 className="font-display text-xl font-medium tracking-tight text-q-ink md:mt-6 md:text-2xl">{brand(item.t)}</h3>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-q-gray-600">{nb(item.d)}</p>
+                  <h3 className="mt-6 font-display text-2xl font-medium tracking-tight text-q-ink">{brand(item.t)}</h3>
+                  <p className="mt-2.5 leading-relaxed text-q-gray-700">{nb(item.d)}</p>
                 </div>
               </motion.div>
             ))}
           </div>
 
-          <p className="mt-6 max-w-5xl border-t border-black/10 pt-6 text-xs leading-relaxed text-q-gray-500 md:mt-0">{nb(basis)}</p>
+          <p className="mt-10 max-w-5xl border-t border-black/10 pt-6 text-xs leading-relaxed text-q-gray-500">{nb(basis)}</p>
         </div>
       </section>
 

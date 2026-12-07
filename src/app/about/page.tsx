@@ -5,6 +5,7 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 import { InfiniumLockup } from "@/components/ui/InfiniumLockup";
 import { Logo } from "@/components/ui/Logo";
 import { QBricksText } from "@/components/ui/QBricksText";
+import { Reveal } from "@/components/ui/Reveal";
 import { pageMeta } from "@/lib/seo";
 import { CTA } from "@/lib/story";
 
@@ -49,13 +50,11 @@ export default function AboutPage() {
       {/* Why we built it */}
       <section className="section-y-sm bg-white">
         <div className="container-x">
-          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <div>
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
+            <div className="flex flex-col justify-center">
               <p className="eyebrow mb-3">Why we built it</p>
               <h2 className="h-section">Getting data ready for AI should not need a cluster.</h2>
-            </div>
-            <div className="lg:pt-8">
-              <p className="text-lg leading-relaxed text-q-gray-700">
+              <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
                 In most organisations the compute bill for preparing data rises each time work is added, and the right data still takes months to reach the people building models. We built <QBricksText /> to change both. It runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many, so the compute bill for the work you move is capped, fixed and far lower. Our aim is checked, approved data in hours, not months. Today we focus on banks and financial institutions.
               </p>
               <p className="mt-6">
@@ -64,6 +63,15 @@ export default function AboutPage() {
                 </Link>
               </p>
             </div>
+            <Reveal className="tile relative min-h-[15rem] sm:min-h-[20rem] lg:min-h-[34rem]">
+              <Image
+                src="/assets/brand/eos-bar.webp"
+                alt="Many small red glass cubes gathering into one large block"
+                fill
+                sizes="(min-width: 1024px) 680px, 100vw"
+                className="tile-img object-cover object-[72%_50%]"
+              />
+            </Reveal>
           </div>
         </div>
       </section>
@@ -71,23 +79,27 @@ export default function AboutPage() {
       {/* Who is behind it */}
       <section className="section-y-sm border-t border-black/5 bg-white">
         <div className="container-x">
-          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <div>
-              <p className="eyebrow mb-3">The company</p>
-              <h2 className="h-section">A product of Infinium.</h2>
+          <Reveal>
+            <div className="tile grid gap-8 px-6 py-8 sm:px-9 sm:py-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:px-14 lg:py-16">
+              <div>
+                <p className="eyebrow mb-3">The company</p>
+                <h2 className="h-section">A product of Infinium.</h2>
+              </div>
+              <div>
+                <div className="mb-7 w-fit rounded-[1.25rem] bg-white px-6 py-5 shadow-[0_1px_2px_rgba(0,0,0,0.05),0_8px_24px_-12px_rgba(0,0,0,0.12)] lg:px-7 lg:py-6">
+                  <InfiniumLockup className="text-[30px] lg:text-[36px]" />
+                </div>
+                <p className="max-w-xl text-lg leading-relaxed text-q-gray-700">
+                  Infinium delivers data, AI and transformation programmes, and built <QBricksText /> for that work. It has offices in Amsterdam and Dubai.
+                </p>
+                <p className="mt-6">
+                  <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className={textLink}>
+                    Visit Infinium <ArrowRight className="h-4 w-4" />
+                  </a>
+                </p>
+              </div>
             </div>
-            <div className="lg:pt-8">
-              <InfiniumLockup className="mb-6 text-[30px] lg:text-[36px]" />
-              <p className="max-w-xl text-lg leading-relaxed text-q-gray-700">
-                Infinium delivers data, AI and transformation programmes, and built <QBricksText /> for that work. It has offices in Amsterdam and Dubai.
-              </p>
-              <p className="mt-6">
-                <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className={textLink}>
-                  Visit Infinium <ArrowRight className="h-4 w-4" />
-                </a>
-              </p>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

@@ -21,7 +21,7 @@ export const metadata = pageMeta({
 
 // Compute is the lead (David, 7 Dec 2026): a capped, fixed compute bill for the work moved, and a gain share.
 // Every figure is as on /eos (src/components/interactive/EosEngine.tsx) and keeps its basis beside it.
-const costPoints: { figure: ReactNode; title: string; text: string }[] = [
+const costPoints: { figure: ReactNode; title: string; text: string; img: string; alt: string; span: string; pos: string }[] = [
   {
     figure: (
       <>
@@ -30,16 +30,28 @@ const costPoints: { figure: ReactNode; title: string; text: string }[] = [
     ),
     title: "Less compute on each job you move",
     text: "This is our estimate. A cluster pays to split work up, pass it between machines and put it back together. One machine does none of that. After the first load, only what has changed is moved.",
+    img: "/assets/brand/eos-bar.webp",
+    alt: "Many small red glass cubes gathering into one large block",
+    span: "lg:col-span-7",
+    pos: "object-[72%_50%]",
   },
   {
     figure: "1 machine",
     title: "In place of a cluster of many",
     text: "Your data pipelines run on one machine, sized for the work you move. The machine in our own pipeline test costs about $31 a day at cloud list price.",
+    img: "/assets/brand/hero-why.webp",
+    alt: "One red glass cube standing on a floor of clear glass cubes",
+    span: "lg:col-span-5",
+    pos: "object-[72%_100%]",
   },
   {
     figure: "Fixed",
     title: "One line in your budget",
     text: "The compute bill for the work you move does not change with how often that work runs. It takes the place of costs that rise each time you add work.",
+    img: "/assets/brand/hero-data-products.webp",
+    alt: "A level row of glass cubes with a red cube at even intervals",
+    span: "lg:col-span-5",
+    pos: "object-center",
   },
 ];
 
@@ -70,72 +82,76 @@ export default function Home() {
     <main className="min-h-screen bg-white selection:bg-q-brand/30 selection:text-q-ink">
       <Hero />
 
-      {/* The cost: the lead message, with its figures at scale */}
+      {/* The cost: the lead message, as four tiles */}
       <section id="cost" className="section-y-sm border-t border-black/5 bg-white">
         <div className="container-x">
-          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
               <p className="eyebrow mb-3">The cost</p>
               <h2 className="h-section">A compute bill you can forecast.</h2>
-              <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                On a cluster, the bill rises each time you add work. <QBricksText /> moves that work to one machine.
-              </p>
             </div>
-            <Reveal className="relative aspect-[16/9] w-full overflow-hidden sm:aspect-[21/9]">
-              <Image
-                src="/assets/brand/eos-bar.webp"
-                alt="Many small red glass cubes gathering into one large block"
-                fill
-                sizes="(min-width: 1280px) 640px, (min-width: 1024px) 52vw, 100vw"
-                className="object-cover object-[70%_50%] sm:object-center"
-              />
-            </Reveal>
+            <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
+              On a cluster, the bill rises each time you add work. <QBricksText /> moves that work to one machine.
+            </p>
           </div>
 
-          <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8 lg:mt-16 lg:gap-12">
+          <div className="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-12 lg:gap-5">
             {costPoints.map((point, i) => (
-              <Reveal key={point.title} delay={i * 0.08}>
-                <article className="border-t border-black/10 pt-7">
-                  <p className="font-display text-[clamp(3rem,6.4vw,5.5rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">{point.figure}</p>
-                  <h3 className="mt-5 font-display text-xl font-medium leading-snug tracking-tight text-q-ink md:max-xl:min-h-[3.5rem]">{point.title}</h3>
-                  <p className="mt-3 max-w-md leading-relaxed text-q-gray-700">{point.text}</p>
+              <Reveal key={point.title} delay={(i % 2) * 0.08} className={point.span}>
+                <article className="tile group flex h-full flex-col">
+                  <div className="px-6 pt-8 sm:px-9 sm:pt-10 lg:px-10">
+                    <p className="font-display text-[clamp(3.25rem,6.2vw,6rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">{point.figure}</p>
+                    <h3 className="mt-5 font-display text-2xl font-medium leading-snug tracking-tight text-q-ink">{point.title}</h3>
+                    <p className="mt-3 max-w-lg leading-relaxed text-q-gray-700">{point.text}</p>
+                  </div>
+                  <div className="relative mt-auto aspect-[21/9] w-full overflow-hidden">
+                    <Image
+                      src={point.img}
+                      alt={point.alt}
+                      fill
+                      sizes="(min-width: 1024px) 760px, 100vw"
+                      className={`tile-img object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${point.pos}`}
+                    />
+                  </div>
                 </article>
               </Reveal>
             ))}
-          </div>
 
-          {/* The commercial model: two separate things */}
-          <Reveal className="mt-16 lg:mt-24">
-            <h3 className="h-sub">What you pay: two separate things.</h3>
-            <div className="mt-8 grid border-y border-black/10 md:grid-cols-2 lg:mt-10">
-              <div className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 border-b border-black/10 py-7 md:border-b-0 md:border-r md:py-9 md:pr-10 lg:grid-cols-[6.5rem_minmax(0,1fr)]">
-                <p className="font-display text-[3.25rem] font-light leading-none tracking-tight text-q-brand-ember md:text-[4rem]" aria-hidden="true">
-                  01
-                </p>
-                <div>
-                  <h4 className="font-display text-2xl font-medium tracking-tight text-q-ink">
-                    <span className="sr-only">1. </span>The compute bill
-                  </h4>
-                  <p className="mt-2 leading-relaxed text-q-gray-700">
-                    This is the cost of the one machine. It is sized once for the work you move and you commit to it. That is why this bill is capped and fixed.
-                  </p>
+            {/* The commercial model: two separate things */}
+            <Reveal delay={0.08} className="lg:col-span-7">
+              <div className="tile flex h-full flex-col px-6 py-8 sm:px-9 sm:py-10 lg:px-10">
+                <h3 className="h-sub">What you pay: two separate things.</h3>
+                <div className="mt-6 flex flex-1 flex-col justify-end divide-y divide-black/10 border-t border-black/10 lg:mt-8">
+                  <div className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 py-6 lg:grid-cols-[6rem_minmax(0,1fr)] lg:py-7">
+                    <p className="font-display text-[3.25rem] font-light leading-none tracking-tight text-q-brand-ember md:text-[4rem]" aria-hidden="true">
+                      01
+                    </p>
+                    <div>
+                      <h4 className="font-display text-2xl font-medium tracking-tight text-q-ink">
+                        <span className="sr-only">1. </span>The compute bill
+                      </h4>
+                      <p className="mt-2 leading-relaxed text-q-gray-700">
+                        This is the cost of the one machine. It is sized once for the work you move and you commit to it. That is why this bill is capped and fixed.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 pt-6 lg:grid-cols-[6rem_minmax(0,1fr)] lg:pt-7">
+                    <p className="font-display text-[3.25rem] font-light leading-none tracking-tight text-q-brand-ember md:text-[4rem]" aria-hidden="true">
+                      02
+                    </p>
+                    <div>
+                      <h4 className="font-display text-2xl font-medium tracking-tight text-q-ink">
+                        <span className="sr-only">2. </span>Our fee
+                      </h4>
+                      <p className="mt-2 leading-relaxed text-q-gray-700">
+                        Our fee is a gain share: a share of what you save. We are paid from what you save. The savings figures on this site are before that share.
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 py-7 md:py-9 md:pl-10 lg:grid-cols-[6.5rem_minmax(0,1fr)]">
-                <p className="font-display text-[3.25rem] font-light leading-none tracking-tight text-q-brand-ember md:text-[4rem]" aria-hidden="true">
-                  02
-                </p>
-                <div>
-                  <h4 className="font-display text-2xl font-medium tracking-tight text-q-ink">
-                    <span className="sr-only">2. </span>Our fee
-                  </h4>
-                  <p className="mt-2 leading-relaxed text-q-gray-700">
-                    Our fee is a gain share: a share of what you save. We are paid from what you save. The savings figures on this site are before that share.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
           <div className="mt-8 flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
             <p className="max-w-xl text-sm leading-relaxed text-q-gray-500">
@@ -179,13 +195,20 @@ export default function Home() {
       {/* Nothing to rip out */}
       <section id="works-with" className="section-y-sm border-t border-black/5 bg-white">
         <div className="container-x">
-          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <div>
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
+            <Reveal className="tile relative min-h-[15rem] sm:min-h-[20rem] lg:min-h-[32rem]">
+              <Image
+                src="/assets/brand/hero-agents.webp"
+                alt="A row of clear and red glass cubes standing side by side"
+                fill
+                sizes="(min-width: 1024px) 680px, 100vw"
+                className="tile-img object-cover object-center"
+              />
+            </Reveal>
+            <div className="flex flex-col justify-center">
               <p className="eyebrow mb-3">Works with what you run</p>
               <h2 className="h-section">Nothing to rip out.</h2>
-            </div>
-            <div className="lg:pt-8">
-              <p className="text-lg leading-relaxed text-q-gray-700">
+              <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
                 The one machine runs inside your own environment, alongside the data platform you already have. Your data does not leave it. You choose which work to move. Everything else stays where it is.
               </p>
               <p className="mt-6">
@@ -193,21 +216,20 @@ export default function Home() {
                   See how it fits your platform <ArrowRight className="h-4 w-4" />
                 </Link>
               </p>
+              <div className="mt-10 border-t border-black/10 pt-7">
+                <p className="text-sm text-q-gray-500">
+                  Platforms and tools <QBricksText /> works with.
+                </p>
+                <ul className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-3">
+                  {logos.map((logo) => (
+                    <li key={logo.name} className="flex h-10 min-w-0 items-center">
+                      <Image src={logo.src} alt={logo.name} width={logo.w} height={logo.h} sizes="160px" className={`w-auto max-w-full object-contain ${logo.cls}`} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
-
-          <Reveal className="mt-12 border-t border-black/10 pt-8 lg:mt-16 lg:pt-10">
-            <p className="text-sm text-q-gray-500">
-              Platforms and tools <QBricksText /> works with.
-            </p>
-            <ul className="mt-8 grid grid-cols-2 items-center gap-x-8 gap-y-8 sm:grid-cols-3 lg:mt-10 lg:flex lg:justify-between lg:gap-x-10">
-              {logos.map((logo) => (
-                <li key={logo.name} className="flex h-10 min-w-0 items-center">
-                  <Image src={logo.src} alt={logo.name} width={logo.w} height={logo.h} sizes="160px" className={`w-auto max-w-full object-contain ${logo.cls}`} />
-                </li>
-              ))}
-            </ul>
-          </Reveal>
         </div>
       </section>
 

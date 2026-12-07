@@ -108,7 +108,7 @@ export default function ContactPage() {
               ref={confirmation}
               role="status"
               tabIndex={-1}
-              className="self-start rounded-3xl border border-black/10 bg-white p-6 focus:outline-none sm:p-8 md:p-10"
+              className="tile self-start px-6 py-8 sm:px-9 sm:py-10 lg:px-10 focus:outline-none"
             >
               <CheckCircle2 className="h-10 w-10 text-q-brand-deep" strokeWidth={1.25} aria-hidden="true" />
               <h2 className="mt-5 font-display text-[1.75rem] font-medium leading-tight tracking-tight text-q-ink">Thank you. Your request is with us.</h2>
@@ -125,9 +125,9 @@ export default function ContactPage() {
               </div>
             </div>
           ) : (
-            <div className="self-start rounded-3xl border border-black/10 bg-white p-6 sm:p-8 md:p-10">
-              <h2 className="font-display text-2xl font-medium tracking-tight text-q-ink">Start with your details.</h2>
-              <p className="mb-8 mt-2 text-sm text-q-gray-600">Name, company and work email are required.</p>
+            <div className="tile self-start px-6 py-8 sm:px-9 sm:py-10 lg:px-10">
+              <h2 className="font-display text-[1.75rem] font-medium leading-tight tracking-tight text-q-ink">Start with your details.</h2>
+              <p className="mb-8 mt-2 text-q-gray-600">Name, company and work email are required.</p>
               <form onSubmit={handleSubmit} className="flex flex-col gap-6">
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div className="flex flex-col gap-2">
@@ -236,23 +236,23 @@ export default function ContactPage() {
             </div>
           )}
 
-          <div className="flex flex-col gap-12 lg:gap-14 lg:pt-10">
+          <div className="flex flex-col gap-12 lg:gap-14 lg:pt-2">
             <div>
-              <h2 className="font-display text-2xl font-medium tracking-tight text-q-ink">What happens next.</h2>
+              <h2 className="font-display text-[1.75rem] font-medium leading-tight tracking-tight text-q-ink">What happens next.</h2>
               <ol className="mt-6 border-t border-black/10">
                 {nextSteps.map((step, i) => (
-                  <li key={step} className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-center gap-x-4 border-b border-black/10 py-5">
-                    <span className="font-display text-[2.5rem] font-light leading-none tracking-tight text-q-brand-ember" aria-hidden="true">
+                  <li key={step} className="grid grid-cols-[4.25rem_minmax(0,1fr)] items-center gap-x-4 border-b border-black/10 py-6 lg:grid-cols-[5.5rem_minmax(0,1fr)] lg:py-7">
+                    <span className="font-display text-[3.25rem] font-light leading-none tracking-tight text-q-brand-ember" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="leading-relaxed text-q-gray-700">{step}</span>
+                    <span className="text-lg leading-relaxed text-q-gray-700">{step}</span>
                   </li>
                 ))}
               </ol>
             </div>
 
             <div>
-              <h2 className="font-display text-2xl font-medium tracking-tight text-q-ink">Or reach us directly.</h2>
+              <h2 className="font-display text-[1.75rem] font-medium leading-tight tracking-tight text-q-ink">Or reach us directly.</h2>
 
               <div className="mt-6 border-t border-black/10">
                 <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-center gap-x-4 border-b border-black/10 py-5">
@@ -264,7 +264,7 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-4 border-b border-black/10 py-5">
                   <MapPin className="mt-1 h-5 w-5 text-q-brand-deep" aria-hidden="true" />
-                  <div className="text-[15px] leading-relaxed text-q-gray-700">
+                  <div className="leading-relaxed text-q-gray-700">
                     <h3 className="mb-1 font-display text-xl font-medium tracking-tight text-q-ink">Amsterdam office</h3>
                     <p>
                       <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-q-ink">Infinium Consulting BV</a>
@@ -276,7 +276,7 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-4 border-b border-black/10 py-5">
                   <MapPin className="mt-1 h-5 w-5 text-q-brand-deep" aria-hidden="true" />
-                  <div className="text-[15px] leading-relaxed text-q-gray-700">
+                  <div className="leading-relaxed text-q-gray-700">
                     <h3 className="mb-1 font-display text-xl font-medium tracking-tight text-q-ink">Dubai office</h3>
                     <p>Level 02, Innovation One</p>
                     <p>Dubai International Financial Centre, UAE</p>

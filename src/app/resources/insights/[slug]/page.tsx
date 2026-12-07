@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { insights, insightImage } from "../data";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+import { Reveal } from "@/components/ui/Reveal";
 import { clip, pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -54,8 +55,8 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
               <h1 className="h-section font-medium">{brand(insight.title)}</h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-q-gray-700 sm:text-xl md:mt-7">{brand(insight.standfirst)}</p>
             </div>
-            <div className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-black/[0.06] bg-white">
-              <Image src={insightImage(insight.slug)} alt="" fill priority className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <div className="tile relative aspect-[3/2]">
+              <Image src={insightImage(insight.slug)} alt="" fill priority className="tile-img object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
             </div>
           </div>
         </div>
@@ -76,11 +77,11 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
               </div>
             ))}
 
-            {/* The takeaway: large light type between two hairlines, no box. */}
-            <div className="border-y border-black/10 py-10 md:py-14">
+            {/* The takeaway: large light type on a tile. */}
+            <Reveal className="tile px-6 py-8 sm:px-9 sm:py-10 lg:px-10 lg:py-12">
               <p className="eyebrow">The takeaway</p>
               <p className="mt-4 text-balance font-display text-[clamp(1.5rem,2.8vw,2.25rem)] font-normal leading-[1.15] tracking-[-0.02em] text-q-ink">{brand(insight.takeaway)}</p>
-            </div>
+            </Reveal>
 
             <p className="mt-10">
               <Link href="/resources" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { UseCases } from "@/components/interactive/UseCases";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText } from "@/components/ui/QBricksText";
+import { Reveal } from "@/components/ui/Reveal";
 import { pageMeta } from "@/lib/seo";
 import { CTA, SECONDARY_CTA } from "@/lib/story";
 
@@ -48,13 +49,20 @@ export default function UseCasesPage() {
       {/* Depth: the data products behind the use cases */}
       <section className="section-y-sm border-t border-black/5 bg-white">
         <div className="container-x">
-          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <div>
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
+            <Reveal className="tile relative min-h-[15rem] sm:min-h-[20rem] lg:min-h-[28rem]">
+              <Image
+                src="/assets/brand/hero-data-products.webp"
+                alt="A level row of clear glass cubes with a red cube at even intervals"
+                fill
+                sizes="(min-width: 1024px) 680px, 100vw"
+                className="tile-img object-cover object-bottom"
+              />
+            </Reveal>
+            <div className="flex flex-col justify-center">
               <p className="eyebrow mb-3">Data products</p>
               <h2 className="h-section">The data products behind the use cases.</h2>
-            </div>
-            <div className="lg:pt-8">
-              <p className="text-lg leading-relaxed text-q-gray-700">
+              <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
                 Each use case runs on data products. We set out sample data products for five areas of banking: risk data and regulatory reporting, AML transaction monitoring, credit risk, Customer 360 (one joined-up view of each customer) and reference data.
               </p>
               <p className="mt-6">

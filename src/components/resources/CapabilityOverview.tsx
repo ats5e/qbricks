@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
+import { Reveal } from "@/components/ui/Reveal";
 import { CTA, SECONDARY_CTA, STEPS } from "@/lib/story";
 
 /*
@@ -113,12 +114,12 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
               </p>
               <p className="mt-4 leading-relaxed text-q-gray-600">{brand(content.fits.complementary)}</p>
             </div>
-            <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:pt-10">
-              <div>
-                <h3 className="border-b border-black/10 pb-4 font-display text-xl font-medium tracking-tight text-q-ink">
+            <Reveal className="grid gap-4 sm:grid-cols-2 lg:gap-5 lg:pt-10">
+              <div className="tile px-6 py-8 sm:px-8 sm:py-9">
+                <h3 className="border-b border-black/10 pb-4 font-display text-2xl font-medium tracking-tight text-q-ink">
                   <QBricksText /> takes on
                 </h3>
-                <ul className="divide-y divide-black/10 border-b border-black/10">
+                <ul className="divide-y divide-black/10">
                   {content.fits.qbricksHandles.map((item) => (
                     <li key={item} className="py-3.5 leading-snug text-q-gray-700">
                       {brand(item)}
@@ -126,9 +127,9 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
                   ))}
                 </ul>
               </div>
-              <div>
-                <h3 className="border-b border-black/10 pb-4 font-display text-xl font-medium tracking-tight text-q-ink">{short} keeps</h3>
-                <ul className="divide-y divide-black/10 border-b border-black/10">
+              <div className="tile px-6 py-8 sm:px-8 sm:py-9">
+                <h3 className="border-b border-black/10 pb-4 font-display text-2xl font-medium tracking-tight text-q-ink">{short} keeps</h3>
+                <ul className="divide-y divide-black/10">
                   {content.fits.partnerHandles.map((item) => (
                     <li key={item} className="py-3.5 leading-snug text-q-gray-700">
                       {item}
@@ -136,7 +137,7 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
                   ))}
                 </ul>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -186,7 +187,7 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
                       {step.name}
                       {last && <span className="font-normal text-q-gray-500"> to {short}</span>}
                     </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-q-gray-600">{last ? keepTogether(content.deliver, "push-down") : brand(step.text)}</p>
+                    <p className="mt-2 leading-relaxed text-q-gray-700">{last ? keepTogether(content.deliver, "push-down") : brand(step.text)}</p>
                   </div>
                 </li>
               );
@@ -200,20 +201,20 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
         <div className="container-x">
           <p className="eyebrow mb-3">In more detail</p>
           <h2 className="h-section max-w-3xl">Where the work runs, who governs what, and what format the data is in.</h2>
-          <div className="mt-10 grid gap-x-8 lg:mt-14 lg:grid-cols-3 lg:gap-x-12">
-            <article className="border-t border-black/10 pb-9 pt-7 lg:pb-0">
+          <Reveal className="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-3 lg:gap-5">
+            <article className="tile px-6 py-8 sm:px-9 sm:py-10 lg:px-8 xl:px-10">
               <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-q-ink">Where the work runs</h3>
-              <p className="mt-3 leading-relaxed text-q-gray-600">
+              <p className="mt-3 leading-relaxed text-q-gray-700">
                 The pipeline work runs on EOS: one machine in place of a cluster, and it can run on compute you already own. The engine runs as a container inside your own environment, and your data never leaves it. {brand(content.keptFor)}
               </p>
             </article>
             {content.cards.map((card) => (
-              <article key={card.title} className="border-t border-black/10 pb-9 pt-7 last:pb-0 lg:pb-0">
+              <article key={card.title} className="tile px-6 py-8 sm:px-9 sm:py-10 lg:px-8 xl:px-10">
                 <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-q-ink">{brand(card.title)}</h3>
-                <p className="mt-3 leading-relaxed text-q-gray-600">{brand(card.text)}</p>
+                <p className="mt-3 leading-relaxed text-q-gray-700">{brand(card.text)}</p>
               </article>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 

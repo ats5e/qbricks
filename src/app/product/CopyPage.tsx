@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { brand } from "@/components/ui/QBricksText";
+import { Reveal } from "@/components/ui/Reveal";
 import { CTA, SECONDARY_CTA } from "@/lib/story";
 
 export type CopySection = {
@@ -63,16 +64,27 @@ export function CopyPage({ content }: { content: CopyPageContent }) {
       {/* Intro */}
       <section className="border-b border-black/5 bg-white section-y-sm">
         <div className="container-x">
-          {/* Same two columns as the sections below, so the left edge does not jump. */}
-          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <div>
-              <p className="eyebrow mb-3">Where it fits</p>
-              <h2 className="h-sub max-w-md">{brand(content.introHeading)}</h2>
+          {/* Text beside an image tile, as "Nothing to rip out" on the homepage. */}
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
+            <div className="flex flex-col justify-center lg:py-6">
+              <div>
+                <p className="eyebrow mb-3">Where it fits</p>
+                <h2 className="h-section">{brand(content.introHeading)}</h2>
+              </div>
+              <div className="mt-6 lg:mt-8">
+                <p className="font-display text-[1.375rem] font-normal leading-snug tracking-tight text-q-ink md:text-2xl">{brand(content.subhead)}</p>
+                <p className="mt-6 border-t border-black/10 pt-6 text-lg leading-relaxed text-q-gray-700">{brand(content.intro)}</p>
+              </div>
             </div>
-            <div className="lg:pt-1">
-              <p className="font-display text-[1.375rem] font-normal leading-snug tracking-tight text-q-ink md:text-2xl">{brand(content.subhead)}</p>
-              <p className="mt-6 border-t border-black/10 pt-6 text-lg leading-relaxed text-q-gray-700">{brand(content.intro)}</p>
-            </div>
+            <Reveal className="tile relative min-h-[15rem] sm:min-h-[20rem] lg:min-h-[32rem]">
+              <Image
+                src="/assets/brand/section-features.webp"
+                alt="Clear and red glass tiles of different sizes laid out in diagonal rows"
+                fill
+                sizes="(min-width: 1024px) 680px, 100vw"
+                className="tile-img object-cover object-right"
+              />
+            </Reveal>
           </div>
         </div>
       </section>
@@ -82,12 +94,12 @@ export function CopyPage({ content }: { content: CopyPageContent }) {
         <section
           key={section.id}
           id={section.id}
-          className={`scroll-mt-28 bg-white section-y-sm ${index === content.sections.length - 1 ? "" : "border-b border-black/5"}`}
+          className={`scroll-mt-28 bg-white ${index === 0 ? "pt-14 md:pt-20 lg:pt-24" : "pt-4 lg:pt-5"} ${index === content.sections.length - 1 ? "pb-14 md:pb-20 lg:pb-24" : ""}`}
         >
           <div className="container-x">
-            <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <Reveal className="tile grid gap-8 px-6 py-8 sm:px-9 sm:py-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:px-12 lg:py-12">
               <div>
-                <p className="font-display text-[3.25rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember md:text-[4.5rem]">
+                <p className="font-display text-[4rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember md:text-[5.5rem] lg:text-[6.5rem]">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <p className="eyebrow mb-3 mt-6 md:mt-8">{brand(section.label)}</p>
@@ -108,7 +120,7 @@ export function CopyPage({ content }: { content: CopyPageContent }) {
                   </p>
                 )}
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       ))}

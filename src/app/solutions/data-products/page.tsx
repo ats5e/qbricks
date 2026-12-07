@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
+import { Reveal } from "@/components/ui/Reveal";
 import { pageMeta } from "@/lib/seo";
 import { CTA, SECONDARY_CTA } from "@/lib/story";
 import { useCases } from "./data";
@@ -65,23 +66,27 @@ export default function DataProductsPage() {
             A data product is a clean, approved data set that carries its rules, quality score and history. The outcome beside each one is the aim, not a measured result.
           </p>
 
-          <ol className="mt-10 divide-y divide-black/10 border-y border-black/10">
-            {useCases.map((uc) => (
-              <li key={uc.id}>
-                <Link
-                  href={`#${uc.id}`}
-                  className="group grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-4 gap-y-3 py-7 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1fr)_10.5rem] md:items-center md:gap-x-8 lg:py-9"
-                >
-                  <span className="font-display text-[2.75rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember md:text-[3.5rem]">{uc.number}</span>
-                  <div>
-                    <h3 className="font-display text-xl font-medium leading-tight tracking-tight text-q-ink transition-colors group-hover:text-q-brand-deep md:text-2xl">{brand(uc.title)}</h3>
-                    <p className="mt-2 text-sm text-q-gray-500">{brand(uc.scope)}</p>
-                  </div>
-                  <p className="col-start-2 leading-relaxed text-q-gray-700 md:col-start-auto">{brand(uc.oneLiner)}</p>
-                  <span className="col-start-2 justify-self-start rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-semibold text-q-brand-deep md:col-start-auto md:justify-self-end">
-                    {uc.value}
-                  </span>
-                </Link>
+          <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-6 lg:gap-5">
+            {useCases.map((uc, i) => (
+              <li key={uc.id} className={i < 2 ? "lg:col-span-3" : i === useCases.length - 1 ? "md:col-span-2 lg:col-span-2" : "lg:col-span-2"}>
+                <Reveal delay={(i % 2) * 0.08} className="h-full">
+                  <Link
+                    href={`#${uc.id}`}
+                    className="tile group flex h-full flex-col px-6 py-8 transition-colors hover:bg-q-panel-hover sm:px-9 sm:py-10 lg:px-10"
+                  >
+                    <span className="font-display text-[clamp(3.25rem,6.2vw,5.5rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">{uc.number}</span>
+                    <div className="mt-6">
+                      <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-q-ink transition-colors group-hover:text-q-brand-deep lg:text-[1.75rem]">{brand(uc.title)}</h3>
+                      <p className="mt-2 text-q-gray-500">{brand(uc.scope)}</p>
+                    </div>
+                    <p className="mt-5 max-w-lg leading-relaxed text-q-gray-700">{brand(uc.oneLiner)}</p>
+                    <span className="mt-auto block pt-7">
+                      <span className="inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold text-q-brand-deep shadow-[0_1px_2px_rgba(0,0,0,0.05),0_8px_24px_-12px_rgba(0,0,0,0.12)]">
+                        {uc.value}
+                      </span>
+                    </span>
+                  </Link>
+                </Reveal>
               </li>
             ))}
           </ol>
@@ -102,9 +107,9 @@ export default function DataProductsPage() {
                   {uc.number} · {uc.value}
                 </p>
                 <h2 className="h-section">{brand(uc.title)}</h2>
-                <p className="mt-5 text-sm text-q-gray-500">{brand(uc.scope)}</p>
+                <p className="mt-5 text-q-gray-500">{brand(uc.scope)}</p>
                 {uc.related.length > 0 && (
-                  <p className="mt-3 text-sm text-q-gray-500">
+                  <p className="mt-3 text-q-gray-500">
                     On the use cases page:{" "}
                     {uc.related.map((r, i) => (
                       <span key={r.href}>
@@ -118,27 +123,29 @@ export default function DataProductsPage() {
                 )}
               </div>
               <div className="lg:pt-8">
-                <p className="mb-3 text-sm font-semibold text-q-gray-500">
+                <p className="mb-3 font-semibold text-q-ink">
                   How <QBricksText /> supports it
                 </p>
                 <p className="text-lg leading-relaxed text-q-gray-700">{brand(uc.support)}</p>
               </div>
             </div>
 
-            <div className="mt-12 lg:mt-16">
-              <p className="mb-5 text-sm font-semibold text-q-gray-500">Sample data products</p>
-              <div className="grid gap-y-8 md:grid-cols-3 md:gap-x-8 md:gap-y-0 lg:gap-x-12">
-                {uc.products.map((product) => (
-                  <div
-                    key={product.name}
-                    className="border-t border-black/10 pt-6 md:grid md:[grid-row:span_2] md:[grid-template-rows:subgrid]"
-                  >
-                    <h3 className="font-display text-xl font-medium leading-tight tracking-tight text-q-ink md:text-2xl">{brand(product.name)}</h3>
-                    <p className="mt-3 leading-relaxed text-q-gray-700 md:mt-4">{keepTogether(product.text, "model-risk")}</p>
-                  </div>
-                ))}
+            <Reveal className="mt-10 lg:mt-14">
+              <div className="tile px-6 py-8 sm:px-9 sm:py-10 lg:px-10 lg:py-12">
+                <p className="mb-6 font-semibold text-q-ink lg:mb-8">Sample data products</p>
+                <div className="grid gap-y-8 md:grid-cols-3 md:gap-x-8 md:gap-y-0 lg:gap-x-12">
+                  {uc.products.map((product) => (
+                    <div
+                      key={product.name}
+                      className="border-t border-black/10 pt-6 md:grid md:[grid-row:span_2] md:[grid-template-rows:subgrid]"
+                    >
+                      <h3 className="font-display text-xl font-medium leading-tight tracking-tight text-q-ink md:text-2xl">{brand(product.name)}</h3>
+                      <p className="mt-3 leading-relaxed text-q-gray-700 md:mt-4">{keepTogether(product.text, "model-risk")}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       ))}
@@ -146,32 +153,31 @@ export default function DataProductsPage() {
       {/* Why data products: built once, reused (David's copy, kept; the buttons moved to the shared closing block) */}
       <section className="bg-white section-y-sm">
         <div className="container-x">
-          <div className="relative overflow-hidden rounded-3xl border border-black/10 bg-white p-8 md:p-12 lg:p-16">
-            <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 lg:block" aria-hidden="true">
-              {/* One smooth fade: the image is masked so it runs out into the white card. */}
-              <Image
-                src="/assets/brand/section-features.webp"
-                alt=""
-                fill
-                className="object-cover object-right-top [mask-image:linear-gradient(to_right,transparent,black_55%)]"
-                sizes="(min-width: 1024px) 60vw, 1px"
-              />
-            </div>
-            <div className="relative z-10 max-w-xl lg:max-w-[26rem] xl:max-w-xl">
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
+            <div className="flex flex-col justify-center">
               <p className="eyebrow mb-3">One foundation</p>
-              <h2 className="h-sub">
+              <h2 className="h-section">
                 <span className="block">Build the data products once.</span>
                 <span className="block">Each of the five reuses them.</span>
               </h2>
-              <p className="mt-6 leading-relaxed text-q-gray-700">
+              <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
                 The same resolved party and reference data sit under several of the five, so the second one starts from products that already exist. <QBricksText /> contracts, reconciles, versions and proves them; your engines, platforms and models stay where they are.
               </p>
-              <p className="mt-8">
+              <p className="mt-6">
                 <Link href="/solutions" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">
                   See the use cases <ArrowRight className="h-4 w-4" />
                 </Link>
               </p>
             </div>
+            <Reveal className="tile relative min-h-[15rem] sm:min-h-[20rem] lg:min-h-[30rem]">
+              <Image
+                src="/assets/brand/section-features.webp"
+                alt="Clear and red glass squares laid out in a grid"
+                fill
+                sizes="(min-width: 1024px) 680px, 100vw"
+                className="tile-img object-cover object-right-top"
+              />
+            </Reveal>
           </div>
         </div>
       </section>
