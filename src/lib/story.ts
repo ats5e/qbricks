@@ -10,15 +10,12 @@ export const SECONDARY_CTA = { label: "See how it works", href: "/product" } as 
 /** Closing block, the same on every page. */
 export const CLOSING = {
   heading: "Test it on your own data",
-  line: "Give us one real data job. We will run it and show you the compute bill before and after.",
+  line: "Do not take our estimate on trust. Pick one real data job, such as a nightly load from a core system. We will run it and show you the compute bill before and after. You decide what happens next.",
 } as const;
 
-/** What QBricks is, for metadata and structured data (plain text, no word mark). */
+/** What QBricks is, for metadata and structured data (plain text, no word mark). 160 characters or fewer. */
 export const ONE_LINE =
-  "QBricks significantly reduces the cost of compute. It is a streaming data management platform that gets the data in your systems of record ready for AI on one machine in place of a cluster, at a capped, fixed compute cost.";
-
-/** The headline, the same in the hero, tab title and share card. */
-export const HEADLINE = "Significantly reduce your compute costs";
+  "QBricks significantly reduces compute costs for banks. It runs data pipelines on one machine, so the compute bill for the work you move is capped and fixed.";
 
 export const WORKS_WITH = "Works with Microsoft Fabric, Snowflake or your own database.";
 
@@ -26,7 +23,7 @@ export const WORKS_WITH = "Works with Microsoft Fabric, Snowflake or your own da
 export const STEPS = [
   {
     name: "Connect",
-    text: "QBricks connects to your systems of record, such as core banking and payments, and streams changes as they land.",
+    text: "QBricks connects to your core systems, such as core banking and payments. After the first load it moves only what has changed.",
   },
   {
     name: "Check",
@@ -34,7 +31,7 @@ export const STEPS = [
   },
   {
     name: "Build",
-    text: "QBricks builds the pipelines automatically from those rules, not by hand, and produces data products: clean, approved data sets.",
+    text: "QBricks builds the pipelines, the jobs that move and shape your data, from those rules, not by hand. Each one produces a data product: a clean, approved data set.",
   },
   {
     name: "Deliver",

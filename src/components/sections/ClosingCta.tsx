@@ -9,7 +9,7 @@ import { CLOSING, CTA, SECONDARY_CTA } from "@/lib/story";
  */
 export function ClosingCta({ secondary = false }: { secondary?: boolean }) {
   return (
-    <section id="demo" className="section-y border-t border-black/5 bg-white">
+    <section id="demo" className="section-y-sm border-t border-black/5 bg-white">
       <div className="container-x">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="h-section">
@@ -17,9 +17,9 @@ export function ClosingCta({ secondary = false }: { secondary?: boolean }) {
             <span className="text-q-brand-ember">.</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-q-gray-700">{CLOSING.line}</p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
             <Link href={CTA.href} className="btn-primary group">
-              {CTA.label} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              {CTA.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             {secondary && (
               <Link href={SECONDARY_CTA.href} className="btn-secondary">

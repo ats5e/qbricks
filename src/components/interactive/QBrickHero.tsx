@@ -9,22 +9,30 @@ import type * as T3 from "three";
  * The mark is built like masonry: two staggered courses of bricks around the
  * ring, so it has the logo's weight, and a tail of bricks following the
  * logo's own swash (traced from the Q outline used in the brand film).
- * Raw charcoal bricks fly in, accelerating, and lock into place, turning the
- * logo red (#ff1e27) as they are governed. Once the Q is whole, one brick at
- * a time lights, is released, and a fresh raw brick streams in to replace it.
- * The mark tilts gently towards the pointer.
  *
- * Vanilla three.js, client only. DPR capped at 2, paused off-screen or when
- * the tab is hidden, and a single finished frame for reduced motion.
+ * A still of the finished Q (POSTER) is shown at once, so the hero is never
+ * empty. The canvas starts on that same finished frame and fades in over the
+ * still, which stays if WebGL is unavailable. Then one brick at a time lights,
+ * is released, and a raw charcoal brick streams in to replace it, turning the
+ * logo red (#ff1e27) as it locks into place. The mark tilts gently towards
+ * the pointer.
+ *
+ * Vanilla three.js, client only. Nothing is loaded while the host is hidden
+ * (display: none). DPR capped at 2, paused off-screen or when the tab is
+ * hidden, and a single finished frame for reduced motion.
  */
 
 type Props = { still: boolean };
 
 const RED = 0xff1e27; // the logo red, sampled from qbricks-logo.png
 const RAW = 0x26262b;
-const FLY = 0.3; // seconds each brick spends flying in
-const BUILD = 1.5; // seconds to lay the whole Q
+const FLY = 0.3; // seconds a replacement brick spends flying in
+const READY = 2; // the clock starts here, on the finished mark the poster shows
 const SCALE = 0.85; // overall size of the mark in the hero
+
+// The finished frame, captured from this scene on white. It is as tall as the canvas and centred,
+// which matches the camera exactly on any landscape host (the vertical field of view is fixed).
+const POSTER = "/assets/brand/hero-q.webp";
 
 // brick sizes: length along the course, thickness across it, depth
 const RING_BRICK = [0.74, 0.4, 0.5] as const;
@@ -63,29 +71,41 @@ const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 
 export default function QBrickHero({ still }: Props) {
   const host = useRef<HTMLDivElement>(null);
+  const poster = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = host.current;
-    if (!el) return;
+    const posterEl = poster.current;
+    if (!el || !posterEl) return;
     let disposed = false;
     let cleanup = () => {};
 
-    (async () => {
+    const boot = async () => {
       const THREE = await import("three");
       const { RoundedBoxGeometry } = await import("three/examples/jsm/geometries/RoundedBoxGeometry.js");
       const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js");
       if (disposed) return;
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+      let renderer: T3.WebGLRenderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+      } catch {
+        return; // no WebGL here: the poster stays
+      }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.NoToneMapping; // keep the logo red exact
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.VSMShadowMap;
-      renderer.domElement.style.width = "100%";
-      renderer.domElement.style.height = "100%";
-      renderer.domElement.style.display = "block";
-      el.appendChild(renderer.domElement);
+      const canvas = renderer.domElement;
+      canvas.style.position = "absolute";
+      canvas.style.inset = "0";
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
+      canvas.style.display = "block";
+      canvas.style.opacity = "0";
+      canvas.style.transition = "opacity 0.4s ease-out";
+      el.appendChild(canvas);
 
       const scene = new THREE.Scene();
       const pmrem = new THREE.PMREMGenerator(renderer);
@@ -112,9 +132,6 @@ export default function QBrickHero({ still }: Props) {
       const rim = new THREE.DirectionalLight(0xffffff, 0.6);
       rim.position.set(6, 3, -4);
       scene.add(rim);
-      const glow = new THREE.PointLight(RED, 0, 10, 2);
-      glow.position.set(0, 0, 2.2);
-      scene.add(glow);
 
       const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.09 }));
       floor.rotation.x = -Math.PI / 2;
@@ -130,7 +147,7 @@ export default function QBrickHero({ still }: Props) {
       const tailGeo = new RoundedBoxGeometry(...TAIL_BRICK, 5, 0.075);
 
       // slots: each brick's resting place, orientation and the direction it arrives from
-      type Slot = { p: T3.Vector3; rz: number; geo: T3.BufferGeometry; out: T3.Vector2; order: number };
+      type Slot = { p: T3.Vector3; rz: number; geo: T3.BufferGeometry; out: T3.Vector2 };
       const slots: Slot[] = [];
       COURSES.forEach((c, ci) => {
         for (let k = 0; k < c.n; k++) {
@@ -141,7 +158,6 @@ export default function QBrickHero({ still }: Props) {
             rz: th + Math.PI / 2,
             geo: ringGeo,
             out: new THREE.Vector2(Math.cos(th), Math.sin(th)),
-            order: u,
           });
         }
       });
@@ -156,13 +172,9 @@ export default function QBrickHero({ still }: Props) {
           const p = tail.getPointAt(u);
           const d = tail.getTangentAt(u);
           p.add(new THREE.Vector3(-d.y * c.side, d.x * c.side, 0));
-          slots.push({ p, rz: Math.atan2(d.y, d.x), geo: tailGeo, out: new THREE.Vector2(0.55, -0.85), order: 1 + u * 0.35 });
+          slots.push({ p, rz: Math.atan2(d.y, d.x), geo: tailGeo, out: new THREE.Vector2(0.55, -0.85) });
         }
       });
-      slots.sort((a, b) => a.order - b.order);
-      // accelerating arrivals: intervals shrink as the Q fills
-      const arrivals = slots.map((_, i) => FLY + BUILD * Math.sqrt(i / (slots.length - 1)));
-      const built = arrivals[arrivals.length - 1];
 
       const raw = new THREE.Color(RAW);
       const red = new THREE.Color(RED);
@@ -206,7 +218,7 @@ export default function QBrickHero({ still }: Props) {
           leaveDir: new THREE.Vector3(slot.out.x * 1.3 + 0.3, slot.out.y * 1.3 + 0.8, 2.6),
         });
       };
-      slots.forEach((s, i) => spawn(s, arrivals[i], false));
+      slots.forEach((s) => spawn(s, 0, false)); // already in place when the clock starts
 
       const BASE_GLOW = 0.16; // keeps shaded faces in the logo red rather than maroon
 
@@ -238,7 +250,7 @@ export default function QBrickHero({ still }: Props) {
         return false;
       };
 
-      let nextSwap = built + 1.4;
+      let nextSwap = READY + 1.4;
       const swap = (t: number) => {
         const live = bricks.filter((b) => b.leaving < 0 && t > b.arrive + 0.6);
         if (!live.length) return;
@@ -266,10 +278,8 @@ export default function QBrickHero({ still }: Props) {
         camera.updateProjectionMatrix();
       };
       resize();
-      const ro = new ResizeObserver(resize);
-      ro.observe(el);
 
-      let clock = 0;
+      let clock = READY;
       let last = performance.now();
       let raf = 0;
       let running = false;
@@ -286,15 +296,12 @@ export default function QBrickHero({ still }: Props) {
           swap(t);
           nextSwap = t + 2.2 + r() * 1.3;
         }
-        const whole = clamp01((t - built) / 0.8);
-        glow.intensity = 5 * Math.max(0, 1 - Math.abs(t - built - 0.25) / 0.9);
         pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 2.5);
         pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 2.5);
-        const idle = still ? 0 : Math.sin(t * 0.4) * 0.05;
-        // turns from three-quarter to face the viewer as it completes
-        group.rotation.y = -0.42 + whole * 0.3 + pointer.x * 0.14 + idle;
+        const idle = still ? 0 : Math.sin((t - READY) * 0.4) * 0.05;
+        group.rotation.y = -0.12 + pointer.x * 0.14 + idle;
         group.rotation.x = 0.04 + pointer.y * 0.08;
-        group.position.set(portrait ? -0.75 : -0.45, 0.3 + (still ? 0 : Math.sin(t * 0.7) * 0.05), 0);
+        group.position.set(portrait ? -0.75 : -0.45, 0.3 + (still ? 0 : Math.sin((t - READY) * 0.7) * 0.05), 0);
         floor.position.x = group.position.x;
         renderer.render(scene, camera);
       };
@@ -317,28 +324,97 @@ export default function QBrickHero({ still }: Props) {
         cancelAnimationFrame(raf);
       };
 
-      if (still) render(built + 2, 0.016);
-      else start();
+      // The loop runs only while the mark is on screen, in a visible tab, with a live context.
+      let onScreen = false;
+      let lost = false;
+      const sync = () => (onScreen && !document.hidden && !lost ? start() : stop());
 
-      const io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()));
+      // First frame, then the canvas fades in over the poster and the poster steps back.
+      render(clock, 0);
+      const showCanvas = () => {
+        // A portrait host does not match the poster, so swap in one frame instead of crossfading two offset marks.
+        if (portrait) {
+          canvas.style.transition = "none";
+          posterEl.style.transition = "none";
+        }
+        canvas.style.opacity = "1";
+        posterEl.style.opacity = "0";
+      };
+      const showPoster = () => {
+        canvas.style.opacity = "0";
+        posterEl.style.opacity = "1";
+      };
+      const reveal = requestAnimationFrame(showCanvas);
+
+      // Resizing clears a WebGL canvas, so draw again whenever the loop is not about to.
+      const ro = new ResizeObserver(() => {
+        if (!el.clientWidth || !el.clientHeight) return;
+        resize();
+        if (!running && !lost) render(clock, 0);
+      });
+      ro.observe(el);
+
+      const io = new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        sync();
+      });
       io.observe(el);
-      const onVis = () => (document.hidden ? stop() : start());
-      document.addEventListener("visibilitychange", onVis);
+      document.addEventListener("visibilitychange", sync);
+
+      const onLost = (ev: Event) => {
+        ev.preventDefault();
+        lost = true;
+        sync();
+        showPoster();
+      };
+      const onRestored = () => {
+        lost = false;
+        render(clock, 0);
+        showCanvas();
+        sync();
+      };
+      canvas.addEventListener("webglcontextlost", onLost);
+      canvas.addEventListener("webglcontextrestored", onRestored);
 
       cleanup = () => {
         stop();
+        cancelAnimationFrame(reveal);
         io.disconnect();
         ro.disconnect();
-        document.removeEventListener("visibilitychange", onVis);
+        document.removeEventListener("visibilitychange", sync);
+        canvas.removeEventListener("webglcontextlost", onLost);
+        canvas.removeEventListener("webglcontextrestored", onRestored);
         window.removeEventListener("pointermove", onMove);
+        posterEl.style.opacity = "1";
         bricks.forEach((b) => b.mesh.material.dispose());
         ringGeo.dispose();
         tailGeo.dispose();
+        scene.environment?.dispose();
+        floor.geometry.dispose();
+        floor.material.dispose();
         pmrem.dispose();
         renderer.dispose();
-        renderer.domElement.remove();
+        renderer.forceContextLoss();
+        canvas.remove();
       };
-    })();
+    };
+
+    // Any failure (the chunk does not load, the scene cannot be built) leaves the poster in place.
+    const run = () => {
+      boot().catch(() => {});
+    };
+
+    // A host inside a display: none parent has no size. Wait until it is shown before loading anything.
+    if (el.clientWidth && el.clientHeight) run();
+    else {
+      const wait = new ResizeObserver(() => {
+        if (!el.clientWidth || !el.clientHeight) return;
+        wait.disconnect();
+        run();
+      });
+      wait.observe(el);
+      cleanup = () => wait.disconnect();
+    }
 
     return () => {
       disposed = true;
@@ -346,5 +422,13 @@ export default function QBrickHero({ still }: Props) {
     };
   }, [still]);
 
-  return <div ref={host} aria-hidden className="absolute inset-0" />;
+  return (
+    <div ref={host} aria-hidden className="absolute inset-0">
+      <div
+        ref={poster}
+        className="absolute inset-0 bg-center bg-no-repeat transition-opacity delay-200 duration-300"
+        style={{ backgroundImage: `url(${POSTER})`, backgroundSize: "auto 100%" }}
+      />
+    </div>
+  );
 }
