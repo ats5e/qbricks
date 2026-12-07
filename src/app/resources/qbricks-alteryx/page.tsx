@@ -11,7 +11,7 @@ const content: CapabilityContent = {
   builtFor:
     "Alteryx is built to let analysts prepare, blend and analyse data without code.",
   deliver:
-    "Each data product lands in the stores your Alteryx workflows already read: warehouse tables, databases or files, by way of Databricks, Fabric, Snowflake or your own database.",
+    "Each data product lands in the stores your Alteryx workflows already read: warehouse tables, databases or files, by way of Fabric, Snowflake or your own database.",
   keptFor:
     "Your analysts start from governed data, so their time goes on analysis and automation, not on cleaning the same sources again.",
   fits: {

@@ -527,14 +527,12 @@ export function IngestFlow() {
               <use href="#qf-i-publish" className="ic" x="1082" y="114" width="22" height="22" />
               <text className="t-eyebrow" x="1076" y="164">To the lakehouse</text>
               <text className="t-title" x="1076" y="186" style={{ fontSize: 14 }}>Governed data product</text>
-              <rect className="pill" data-k="pDbx" x="1076" y="200" width="80" height="22" rx="6" />
-              <text className="t-pill" x="1116" y="215" textAnchor="middle">Databricks</text>
-              <rect className="pill" x="1162" y="200" width="54" height="22" rx="6" />
-              <text className="t-pill" x="1189" y="215" textAnchor="middle">Fabric</text>
-              <rect className="pill" x="1076" y="228" width="76" height="22" rx="6" />
-              <text className="t-pill" x="1114" y="243" textAnchor="middle">Snowflake</text>
-              <rect className="pill" x="1158" y="228" width="54" height="22" rx="6" />
-              <text className="t-pill" x="1185" y="243" textAnchor="middle">Oracle</text>
+              <rect className="pill" data-k="pDbx" x="1076" y="200" width="54" height="22" rx="6" />
+              <text className="t-pill" x="1103" y="215" textAnchor="middle">Fabric</text>
+              <rect className="pill" x="1136" y="200" width="76" height="22" rx="6" />
+              <text className="t-pill" x="1174" y="215" textAnchor="middle">Snowflake</text>
+              <rect className="pill" x="1076" y="228" width="54" height="22" rx="6" />
+              <text className="t-pill" x="1103" y="243" textAnchor="middle">Oracle</text>
               <text className="t-sub" x="1076" y="278">Iceberg or Delta table,</text>
               <text className="t-sub" x="1076" y="295">contract published</text>
               <text className="t-sub" x="1076" y="330" data-k="lStat">Waiting for data product</text>

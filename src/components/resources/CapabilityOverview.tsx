@@ -8,7 +8,7 @@ import { CTA, SECONDARY_CTA, STEPS } from "@/lib/story";
 
 /*
  * The one template behind the six platform pages
- * (/resources/qbricks-{databricks,fabric,snowflake,quantexa,cloudera,alteryx}).
+ * (/resources/qbricks-{fabric,snowflake,quantexa,cloudera,alteryx}).
  * Every page opens the same way and answers the same questions in the same
  * order: what QBricks does with this platform, who does what, why it helps,
  * how the data gets there, and the detail. Only the platform facts change.

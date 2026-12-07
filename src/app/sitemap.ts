@@ -20,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/resources",
     "/resources/cost-calculator",
     "/resources/10-reasons-why",
-    "/resources/qbricks-databricks",
     "/resources/qbricks-fabric",
     "/resources/qbricks-snowflake",
     "/resources/qbricks-quantexa",

@@ -16,7 +16,11 @@ const nextConfig: NextConfig = staticExport
       // Pages removed in the December 2026 overhaul. Static exports cannot redirect,
       // so the same rules also live in deploy/siteground.htaccess for qbricks.ai.
       async redirects() {
-        return [{ source: "/why-qbricks", destination: "/product", permanent: true }];
+        return [
+          { source: "/why-qbricks", destination: "/product", permanent: true },
+          // 7 Dec 2026: Databricks page removed at David's request.
+          { source: "/resources/qbricks-databricks", destination: "/integrations", permanent: true },
+        ];
       },
     };
 
