@@ -25,7 +25,7 @@ const costLines = [
     title: "Build and processing compute",
     todayText: "Quality jobs spin up dedicated clusters and scan full data sets again on every run.",
     todayDriver: "cost per run × runs per year",
-    withText: "Pipeline work runs on EOS, our engine, on one machine in place of a cluster. After the first load it moves only what has changed. That means significantly less compute on each job you move.",
+    withText: "Pipeline work runs on EOS, our engine, which needs significantly less compute than a cluster. After the first load it moves only what has changed. That means significantly less compute on each job you move.",
     savingText: "Processing compute reduced",
   },
   {

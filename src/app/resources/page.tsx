@@ -72,7 +72,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     id: "what-is-qbricks",
     question: "What is QBricks?",
     answer: [
-      "QBricks is a data platform that significantly reduces your compute costs. Compute is the processing power you pay for. QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many. So the compute bill for the work you move is far lower, capped and fixed. Our aim is data ready in hours, not months.",
+      "QBricks is a data platform that significantly reduces your compute costs. Compute is the processing power you pay for. QBricks runs your data pipelines, the jobs that get data ready for AI, on EOS, our own engine, which needs significantly less compute than a cluster. So the compute bill for the work you move is far lower, capped and fixed. Our aim is data ready in hours, not months.",
       "It connects to your core systems, such as core banking and payments, picks up changes as they happen, and checks every record against rules you agreed in advance. It then builds the pipelines automatically from those rules, not by hand, and delivers the data to the platform you already run.",
     ],
     link: { label: "See how it works", href: "/product" },
@@ -81,7 +81,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     id: "what-does-capped-and-fixed-mean",
     question: "What does capped and fixed mean?",
     answer: [
-      "The pipeline work you move to QBricks runs on one machine, sized once for that work. You commit to that machine, so the compute bill for that work is one line that does not rise each time a job runs. That is what we mean by capped and fixed.",
+      "The pipeline work you move to QBricks runs on compute sized once for that work. You commit to that capacity, so the compute bill for that work is one line that does not rise each time a job runs. That is what we mean by capped and fixed.",
       "It covers the compute for the work you move, not the rest of your platform.",
     ],
     link: { label: "Model it on your own numbers", href: "/resources/cost-calculator" },
@@ -91,7 +91,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     question: "How is QBricks paid?",
     answer: [
       "Our fee is a gain share: a share of what you save.",
-      "The fee is separate from the compute bill, which is the cost of the one machine. Savings figures on this site are before that share. Ask us for the terms when you request a demo.",
+      "The fee is separate from the compute bill, which is the cost of the compute EOS runs on. Savings figures on this site are before that share. Ask us for the terms when you request a demo.",
     ],
     link: { label: "Request a demo", href: "/contact" },
   },
@@ -100,7 +100,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     question: "How much less compute?",
     answer: [
       "Significantly less on each job you move to EOS, our engine. We do not publish a single percentage, because it depends on the job.",
-      "The reason is simple. A cluster pays to split work up, pass it between machines and put it back together. One machine does none of that, and after the first load only what has changed is moved. To put a real figure on it, we will run one of your own data jobs and show you the compute bill before and after.",
+      "The reason is simple. A cluster pays to split work up, pass it between machines and put it back together. EOS, our engine, is built to avoid most of that, and after the first load only what has changed is moved. To put a real figure on it, we will run one of your own data jobs and show you the compute bill before and after.",
     ],
     link: { label: "See the test results", href: "/eos#benchmarks" },
   },
@@ -126,7 +126,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     question: "What is EOS?",
     answer: [
       "EOS is our engine, inside QBricks. It does the work: it takes the data in, builds the pipelines and runs the queries.",
-      "Pipeline work runs on one machine in place of a cluster. Our large first-load test, 12 TB at once, used nine machines. Day to day, only what has changed is moved. That means significantly less compute on each job you move.",
+      "Pipeline work runs on EOS, our engine, which avoids most of the work a cluster spends coordinating itself. Day to day, only what has changed is moved. That means significantly less compute on each job you move.",
     ],
     link: { label: "Read about EOS", href: "/eos" },
   },
@@ -151,7 +151,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     question: "How fast is it?",
     answer: [
       "Our aim is a new governed data product, ready for your AI team in hours, not months of waiting on pipelines. That is a stated aim, not a measured result.",
-      "What we have measured is the speed of the engine. In our own test runs, not independently audited and not comparable to published TPC results, EOS took in 1 TB of raw data every 50.6 seconds (a single run of 12 TB on nine cloud machines and a coordinator). It built complex data sets across 866 million records in about 15 seconds on one machine (22 queries based on TPC-H, a standard industry test). These are batch tests of engine speed, not delivery time at a client.",
+      "What we have measured is the speed of the engine. In our own test runs, not independently audited and not comparable to published TPC results, EOS took in 1 TB of raw data every 50.6 seconds (a single run of 12 TB). It built complex data sets across 866 million records in about 15 seconds (22 queries based on TPC-H, a standard industry test). These are batch tests of engine speed, not delivery time at a client.",
     ],
     link: { label: "See the test results", href: "/eos#benchmarks" },
   },

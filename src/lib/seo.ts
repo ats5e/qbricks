@@ -7,7 +7,7 @@ const OG_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: "QBricks
  * The default description for the site and for its structured data.
  */
 export const SITE_DESCRIPTION =
-  "QBricks runs the data pipelines that get your data ready for AI on one machine in place of a cluster. The compute bill for that work is capped and fixed.";
+  "QBricks runs the data pipelines that get your data ready for AI on EOS, our own engine, with significantly less compute than a cluster. The compute bill for that work is capped and fixed.";
 
 // Trim to a search-friendly length on a word boundary, never mid-word.
 export function clip(text: string, max = 155) {

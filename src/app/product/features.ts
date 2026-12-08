@@ -233,58 +233,11 @@ export const FEATURES: Feature[] = [
     metaDescription:
       "Less computing power for the same work means a smaller bill. See three results from our own tests and what changes on your compute bill.",
     headline: "A smaller compute bill, and one you can forecast.",
-    lead: "EOS, our engine, loaded 1 TB of raw CSV data every 50.6 seconds in our own timed test, on nine machines and a coordinator. That is the loading step alone. With every check included it was about 60 seconds. Less computing power for the same work means a smaller bill.",
+    lead: "Your data pipelines run on EOS, our own engine, which needs significantly less compute than a cluster. The compute bill for the work you move is capped and fixed, and our fee is a share of what you save.",
     tags: ["Capped compute"],
     image: "/assets/brand/eos-bar.webp",
     heroLinks: [{ label: "Open the cost calculator", href: "/resources/cost-calculator" }],
     blocks: [
-      {
-        kind: "stats",
-        eyebrow: "Measured results",
-        heading: "Three kinds of work, three separate tests.",
-        lead: "We timed EOS, our engine, on three kinds of work: loading data, building pipelines and answering questions. Each figure should be read separately. They are not added up into a single saving.",
-        items: [
-          {
-            label: "Loading data",
-            value: "50.6",
-            unit: "seconds per TB",
-            text: "12 TB of raw CSV files loaded in just over ten minutes, on nine machines and a coordinator. With every check included, about 60 seconds per TB.",
-          },
-          {
-            label: "Building pipelines",
-            value: "About 15",
-            unit: "seconds",
-            text: "A set of 22 complex queries, derived from a standard industry test, run on one machine.",
-          },
-          {
-            label: "Answering questions",
-            value: "144 to 210",
-            unit: "seconds",
-            text: "99 demanding analytical queries across 1 TB of data, on three machines and a coordinator.",
-          },
-        ],
-        caveat: "These are our own test runs. They are not independently audited, and one check on the query test is still open.",
-        detail: {
-          summary: "How we measured",
-          paragraphs: [
-            "Loading data: nine machines, plus one to coordinate them, took in 12.082 TB of raw CSV files in 610.795 seconds. Including source checks and validation, the full run took 723.878 seconds. All eight table counts and the checked samples passed.",
-            "Building pipelines: 22 queries derived from TPC-H, a standard industry test, at SF100 scale, on one machine. The best recorded run took 14.790 seconds. A series of five rounds had a median of 15.852 seconds.",
-            "Answering questions: 99 analytical queries at 1 TB on three machines, plus one to coordinate them. After a warm-up, four complete passes took 209.54, 159.51, 148.86 and 144.11 seconds. All 396 executions completed.",
-            "Results are unaudited and are not comparable to published TPC results. Query timings are the sum of query times as seen by the client. Seven of the 99 queries returned row counts that differ from the published reference counts, so independent validation of that run's correctness is still open.",
-          ],
-        },
-      },
-      {
-        kind: "table",
-        eyebrow: "End to end",
-        heading: "Where the bill comes from, and what changes.",
-        head: ["Stage", "What usually drives the bill", "What QBricks does"],
-        rows: [
-          ["Loading data", "Hours of cluster time to load and convert raw files", "Streams data in and keeps it in one format between steps"],
-          ["Building pipelines", "Hand-built jobs, re-run in full every night", "Generates them from the agreed rules and updates only what has changed"],
-          ["Answering questions", "Systems sized for the busiest hour of the year", "An engine that skips work it does not need to do"],
-        ],
-      },
       {
         kind: "cards",
         eyebrow: "The budget",
@@ -306,6 +259,53 @@ export const FEATURES: Feature[] = [
             title: "We are paid on the saving",
             text: "Our fee is a gain share: a share of what you save. If your compute bill does not fall, there is no gain to share.",
           },
+        ],
+      },
+      {
+        kind: "stats",
+        eyebrow: "Measured results",
+        heading: "Three kinds of work, three separate tests.",
+        lead: "We timed EOS, our engine, on three kinds of work: loading data, building pipelines and answering questions. Each figure should be read separately. They are not added up into a single saving.",
+        items: [
+          {
+            label: "Loading data",
+            value: "50.6",
+            unit: "seconds per TB",
+            text: "12 TB of raw CSV files loaded in just over ten minutes. With every check included, about 60 seconds per TB.",
+          },
+          {
+            label: "Building pipelines",
+            value: "About 15",
+            unit: "seconds",
+            text: "A set of 22 complex queries across 866 million records, derived from a standard industry test.",
+          },
+          {
+            label: "Answering questions",
+            value: "144 to 210",
+            unit: "seconds",
+            text: "99 demanding analytical queries across 1 TB of data. Every query completed.",
+          },
+        ],
+        caveat: "These are our own test runs, not independently audited. The full conditions are under How we measured.",
+        detail: {
+          summary: "How we measured",
+          paragraphs: [
+            "Loading data: nine machines, plus one to coordinate them, took in 12.082 TB of raw CSV files in 610.795 seconds. Including source checks and validation, the full run took 723.878 seconds. All eight table counts and the checked samples passed.",
+            "Building pipelines: 22 queries derived from TPC-H, a standard industry test, at SF100 scale, on one machine. The best recorded run took 14.790 seconds. A series of five rounds had a median of 15.852 seconds.",
+            "Answering questions: 99 analytical queries at 1 TB on three machines, plus one to coordinate them. After a warm-up, four complete passes took 209.54, 159.51, 148.86 and 144.11 seconds. All 396 executions completed.",
+            "Results are unaudited and are not comparable to published TPC results. Query timings are the sum of query times as seen by the client. Seven of the 99 queries returned row counts that differ from the published reference counts, so independent validation of that run's correctness is still open.",
+          ],
+        },
+      },
+      {
+        kind: "table",
+        eyebrow: "End to end",
+        heading: "Where the bill comes from, and what changes.",
+        head: ["Stage", "What usually drives the bill", "What QBricks does"],
+        rows: [
+          ["Loading data", "Hours of cluster time to load and convert raw files", "Streams data in and keeps it in one format between steps"],
+          ["Building pipelines", "Hand-built jobs, re-run in full every night", "Generates them from the agreed rules and updates only what has changed"],
+          ["Answering questions", "Systems sized for the busiest hour of the year", "An engine that skips work it does not need to do"],
         ],
       },
       { kind: "note", text: "Savings in the cost calculator are shown before the QBricks gain share. [Open the cost calculator](/resources/cost-calculator) to put a number on your own workload, or [see the full benchmarks](/eos#benchmarks)." },

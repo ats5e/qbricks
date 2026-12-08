@@ -1,4 +1,3 @@
-import { CLEAR_PILLARS } from "@/app/product/features";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,16 +24,16 @@ const costPoints: { figure: ReactNode; title: string; text: string; img: string;
   {
     figure: "Less compute",
     title: "Significantly less on each job you move",
-    text: "A cluster pays to split work up, pass it between machines and put it back together. One machine does none of that. After the first load, only what has changed is moved.",
+    text: "A cluster pays to split work up, pass it between machines and put it back together. EOS, our engine, is built to avoid most of that. After the first load, only what has changed is moved.",
     img: "/assets/brand/eos-bar.webp",
     alt: "Many small red glass cubes gathering into one large block",
     span: "lg:col-span-7",
     pos: "object-[72%_50%]",
   },
   {
-    figure: "1 machine",
-    title: "In place of a cluster of many",
-    text: "Your data pipelines run on one machine, sized for the work you move. The machine in our own pipeline test costs about $31 a day at cloud list price.",
+    figure: "About $31",
+    title: "A day, for the compute in our own test",
+    text: "That is the cloud list price of the compute our own pipeline test ran on. Compute is sized once for the work you move, so the bill does not grow each time a job runs.",
     img: "/assets/brand/hero-why.webp",
     alt: "One red glass cube standing on a floor of clear glass cubes",
     span: "lg:col-span-5",
@@ -87,7 +86,7 @@ export default function Home() {
               <h2 className="h-section">A compute bill you can forecast.</h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              On a cluster, the bill rises each time you add work. <QBricksText /> moves that work to one machine.
+              On a cluster, the bill rises each time you add work. <QBricksText /> runs that work on a fixed amount of compute.
             </p>
           </div>
 
@@ -127,7 +126,7 @@ export default function Home() {
                         <span className="sr-only">1. </span>The compute bill
                       </h4>
                       <p className="mt-2 leading-relaxed text-q-gray-700">
-                        This is the cost of the one machine. It is sized once for the work you move and you commit to it. That is why this bill is capped and fixed.
+                        This is the cost of the compute EOS runs on. It is sized once for the work you move and you commit to it. That is why this bill is capped and fixed.
                       </p>
                     </div>
                   </div>
@@ -180,41 +179,11 @@ export default function Home() {
           <div className="mt-12 lg:mt-16">
             <HowItWorks />
           </div>
-          <p className="mt-8">
+          <p className="mt-8 flex flex-col gap-3 sm:block">
             <Link href="/product" className={textLink}>
               See each step in detail <ArrowRight className="h-4 w-4" />
             </Link>
-          </p>
-        </div>
-      </section>
-
-      {/* CLEAR: the five commitments, in short */}
-      <section id="clear" className="section-y-sm border-t border-black/5 bg-white">
-        <div className="container-x">
-          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <div>
-              <p className="eyebrow mb-3">CLEAR data</p>
-              <h2 className="h-section">Lower cost, and nothing hidden.</h2>
-            </div>
-            <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              Open any decision and see the evidence, the model version and the approval behind it. CLEAR is five commitments that apply to every pipeline, data product and agent <QBricksText /> runs.
-            </p>
-          </div>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-5 lg:gap-5">
-            {CLEAR_PILLARS.map((pillar, i) => (
-              <li key={pillar.letter} className="last:sm:col-span-2 last:lg:col-span-1">
-                <Reveal delay={i * 0.06} className="tile flex h-full flex-col px-6 pb-7 pt-6 lg:px-7 lg:pb-8">
-                  <p className="font-display text-[4.5rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember lg:text-[5.5rem]" aria-hidden="true">
-                    {pillar.letter}
-                  </p>
-                  <h3 className="mt-6 font-display text-2xl font-medium tracking-tight text-q-ink lg:mt-10">{pillar.name}</h3>
-                  <p className="mt-2 leading-relaxed text-q-gray-700">{pillar.short}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-8">
-            <Link href="/product/clear" className={textLink}>
+            <Link href="/product/clear" className={`${textLink} sm:ml-8`}>
               See what CLEAR means in practice <ArrowRight className="h-4 w-4" />
             </Link>
           </p>
@@ -238,7 +207,7 @@ export default function Home() {
               <p className="eyebrow mb-3">Works with what you run</p>
               <h2 className="h-section">Nothing to rip out.</h2>
               <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                The one machine runs inside your own environment, alongside the data platform you already have. Your data does not leave it. You choose which work to move. Everything else stays where it is.
+                EOS runs inside your own environment, alongside the data platform you already have. Your data does not leave it. You choose which work to move. Everything else stays where it is.
               </p>
               <p className="mt-6">
                 <Link href="/integrations" className={textLink}>

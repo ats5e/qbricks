@@ -337,3 +337,17 @@ David edited the artifact again. The update is wording only: no new facts, figur
 ## 16. The 85% estimate removed (David, 8 Dec 2026, 14:24)
 
 David asked to drop the 85% estimate and say "significantly less compute". He expects a higher figure but does not want a percentage published at this stage. The figure is gone from every page: homepage hero and cost tile, How it works, Platforms, EOS, Sustainability, the Resources questions and the cost calculator copy. The calculator slider still runs from 0 to 85 and starts at 85, now labelled "your assumption". The white paper PDFs and articles were not changed.
+
+## 17. Effectiveness review and "one machine" dropped (8 Dec 2026)
+
+Four independent reviews (bank buyer, CFO, message discipline, sceptical evaluator) all said the site had partly lost its way: the hero held the compute lead, the middle had become a feature catalogue. David then asked to drop the single-machine claim.
+
+- "One machine in place of a cluster" is gone as a claim on every page, in the meta descriptions and in the footer. The line is now "on EOS, our own engine, which needs significantly less compute than a cluster". Machine counts stay only in the "How we measured" test notes.
+- Compute savings opens on the bill and the fee; "The budget" cards sit above the test results.
+- The menu has three groups, cost first: Lower compute cost, Data you can trust, AI on your data (7 links, was 11). Agent and model detail pages stay on the How it works index and in the footer.
+- The homepage CLEAR section is replaced by one link under How it works.
+- How it works now says "You decide which changes need a person to approve them", matching Agentic Crew.
+- "Not audited" said once per page; the seven-query point is only under How we measured.
+- EOS no longer says QBricks "builds the pipeline in about 15 seconds and writes the data contract".
+
+Still for David: sustainability −96% and $7,300; white papers (Databricks, −80%, 70%, fixed fee, audited savings); calculator headcount defaults; what happens if the engine's machine fails; a trust page (team, entity, certifications, pilots); one rule for data leaving the account (Quantexa, hosted models).

@@ -78,7 +78,7 @@ export function Footer() {
               <Logo height={34} />
             </Link>
             <p className="max-w-sm leading-relaxed text-q-gray-600">
-              {brand("QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many.")}
+              {brand("QBricks runs your data pipelines, the jobs that get data ready for AI, on EOS, our own engine, which needs significantly less compute than a cluster.")}
             </p>
             <p className="mt-5">
               <a href={`mailto:${SALES_EMAIL}`} className="font-display text-xl font-medium tracking-tight text-q-ink underline decoration-black/15 decoration-1 underline-offset-[6px] transition-colors hover:decoration-q-brand">

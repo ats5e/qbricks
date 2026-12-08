@@ -12,7 +12,7 @@ import { CTA, STEPS, WORKS_WITH } from "@/lib/story";
 export const metadata = pageMeta({
   title: "How it works: connect, check, build, deliver",
   description:
-    "How QBricks gets your data ready for AI in four steps: connect, check, build and deliver. The pipeline work runs on one machine in place of a cluster.",
+    "How QBricks gets your data ready for AI in four steps: connect, check, build and deliver. The pipeline work runs on EOS, our engine, with significantly less compute.",
   path: "/product",
 });
 
@@ -64,7 +64,7 @@ const depth = [
       },
       {
         title: "The agents built into QBricks",
-        text: "QBricks has agents built in. They propose improvements to the descriptions of your data and to the quality rules, and they are kept isolated from the data itself. A person approves every change.",
+        text: "QBricks has agents built in. They propose improvements to the descriptions of your data and to the quality rules, and they are kept isolated from the data itself. You decide which changes need a person to approve them.",
       },
     ],
   },
@@ -124,7 +124,7 @@ const savings = [
   {
     step: 2,
     title: "No cluster to coordinate.",
-    text: "A cluster pays to split work up, pass it between machines and put it back together. EOS, our engine, runs the pipeline work on one machine and does none of that.",
+    text: "A cluster pays to split work up, pass it between machines and put it back together. EOS, our engine, is built to avoid most of that.",
   },
 ];
 
@@ -143,7 +143,7 @@ export default function ProductPage() {
           <p className="eyebrow mb-6">How it works</p>
           <h1 className="h-display mx-auto max-w-5xl text-balance">Four steps from your core systems to data your AI can use.</h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl md:text-2xl">
-            <QBricksText /> connects to your core systems, checks every record, builds the pipelines and delivers the data. The pipeline work runs on one machine in place of a cluster, which is where the saving comes from.
+            <QBricksText /> connects to your core systems, checks every record, builds the pipelines and delivers the data. The pipeline work runs on EOS, our engine, which needs significantly less compute. That is where the saving comes from.
           </p>
           <Link href={CTA.href} className="btn-primary group mt-10 w-full sm:w-auto">
             {CTA.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -253,7 +253,7 @@ export default function ProductPage() {
               <p className="eyebrow mb-3">Where it runs</p>
               <h2 className="h-section">Inside your environment, alongside what you run.</h2>
               <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                The engine runs inside your own environment, and your data never leaves it. {brand(WORKS_WITH)} The pipeline work you choose moves to EOS, our engine, and runs there on one machine in place of a cluster. Everything else stays where it is.
+                The engine runs inside your own environment, and your data never leaves it. {brand(WORKS_WITH)} The pipeline work you choose moves to EOS, our engine, and runs there with significantly less compute. Everything else stays where it is.
               </p>
               <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
                 <Link href="/integrations" className={textLink}>

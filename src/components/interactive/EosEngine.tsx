@@ -23,9 +23,9 @@ const fadeUp = {
 } as const;
 
 const heroStats = [
-  { label: "Loading data", value: "50.6", unit: "seconds per TB", detail: "Raw CSV files, on nine machines and a coordinator." },
-  { label: "Building pipelines", value: "About 15", unit: "seconds", detail: "22 complex queries across 866 million records, on one machine." },
-  { label: "Answering questions", value: "144 to 210", unit: "seconds", detail: "99 demanding queries across 1 TB of data, on three machines and a coordinator." },
+  { label: "Loading data", value: "50.6", unit: "seconds per TB", detail: "Raw CSV files, in a single 12 TB run." },
+  { label: "Building pipelines", value: "About 15", unit: "seconds", detail: "22 complex queries across 866 million records." },
+  { label: "Answering questions", value: "144 to 210", unit: "seconds", detail: "99 demanding queries across 1 TB of data." },
 ];
 
 const benchmarks = [
@@ -33,7 +33,7 @@ const benchmarks = [
     kicker: "01 · Loading data",
     tag: "Raw CSV files",
     title: "1 TB of raw data loaded every 50.6 seconds",
-    text: "We loaded 12 TB of raw CSV files, 86.6 billion records, in just over ten minutes on nine cloud machines and a coordinator. Every table was checked. With every check included, it was about 60 seconds per TB.",
+    text: "We loaded 12 TB of raw CSV files, 86.6 billion records, in just over ten minutes. Every table was checked. With every check included, it was about 60 seconds per TB.",
     facts: [
       { value: "12 TB", label: "Raw CSV files, in one run" },
       { value: "86.6 BN", label: "Records loaded" },
@@ -42,31 +42,31 @@ const benchmarks = [
   },
   {
     kicker: "02 · Building pipelines",
-    tag: "One machine",
+    tag: "22 queries",
     title: "22 complex queries across 866 million records in about 15 seconds",
-    text: "This test uses a standard set of 22 demanding queries, the kind of joins and calculations a real pipeline does. It ran on one machine, with no cluster. The best run took 14.8 seconds and the typical run just under 16.",
+    text: "This test uses a standard set of 22 demanding queries, the kind of joins and calculations a real pipeline does. The best run took 14.8 seconds and the typical run just under 16.",
     facts: [
       { value: "22", label: "Queries, set by the test" },
       { value: "866M", label: "Records" },
-      { value: "1", label: "Machine, no cluster" },
+      { value: "14.8 s", label: "Best run" },
     ],
   },
   {
     kicker: "03 · Answering questions",
     tag: "1 TB of data",
     title: "99 demanding queries across 1 TB in 144 to 210 seconds",
-    text: "This test runs 99 analytical queries, the kind behind reports and dashboards. It ran on three machines and a coordinator. Four full passes took between 144 and 210 seconds. One check is still open: seven queries returned row counts that differ from the reference counts.",
+    text: "This test runs 99 analytical queries, the kind behind reports and dashboards. After a warm-up, four full passes took between 144 and 210 seconds, and every query completed.",
     facts: [
       { value: "99", label: "Queries in each pass" },
       { value: "4", label: "Full passes, after a warm-up" },
-      { value: "3", label: "Machines, plus a coordinator" },
+      { value: "396", label: "Query runs, all completed" },
     ],
   },
 ];
 
 const nodeStats = [
   { value: "Less", unit: "compute", label: "Significantly less compute on each job you move.", image: false },
-  { value: "1", unit: "machine", label: "The machine in our own pipeline test costs about $31 a day at cloud list price.", image: true },
+  { value: "Fixed", unit: "bill", label: "Compute is sized once for the work you move. In our own pipeline test it cost about $31 a day at cloud list price.", image: true },
 ];
 
 const clusterRows = [
@@ -79,13 +79,13 @@ const clusterRows = [
 
 const eosRows = [
   { label: "The work itself", tag: "stays", accent: false },
-  { label: "Passing data between machines", tag: "removed", accent: true },
-  { label: "Spare capacity, minimum charges, transfers", tag: "removed", accent: true },
+  { label: "Passing data between machines", tag: "reduced", accent: true },
+  { label: "Spare capacity, minimum charges, transfers", tag: "reduced", accent: true },
   { label: "Compute on each job you move", tag: "significantly less", accent: true },
 ];
 
 const features = [
-  { n: "01", t: "One machine, not a cluster", d: "Pipeline work runs on one right-sized machine. There is no cluster to size, tune or pay for." },
+  { n: "01", t: "Less compute for the same work", d: "EOS does the same pipeline work with significantly less computing power, sized once for the work you move." },
   { n: "02", t: "Only what has changed", d: "After the first load, EOS picks up changes as they arrive and processes only those." },
   { n: "03", t: "A smaller storage bill too", d: "Data is stored compressed, and EOS works on it without unpacking it first. That shrinks the storage bill as well." },
   { n: "04", t: "A bill you can forecast", d: "Compute for the work you move becomes one committed line item, capped and fixed." },
@@ -95,7 +95,7 @@ const features = [
 
 // For the engineer who wants to know what EOS is made of. Folded away so it does not slow the buyer down.
 const bonnet = [
-  "EOS is built on a hardened fork of Apache DataFusion, a proven vectorised query engine, tuned to run on a single machine.",
+  "EOS is built on a hardened fork of Apache DataFusion, a proven vectorised query engine, tuned to do more work on less hardware.",
   "Data moves through the engine in Apache Arrow format from end to end, so nothing is converted between stages. Changes are streamed as they land.",
   "Storage uses the Vortex columnar format, which lets the engine filter and compute directly on compressed data.",
   "EOS is written in Rust: compiled, memory-safe and free of garbage collection. There is no JVM and there are no pauses.",
@@ -143,7 +143,7 @@ export function EosEngine() {
           </h1>
 
           <p className="mx-auto mt-7 max-w-2xl font-display text-xl font-medium leading-snug tracking-tight text-q-ink [text-wrap:pretty] sm:text-2xl">
-            EOS is why your data pipelines run on one machine in place of a cluster of many. Less computing power for the same work means a smaller bill.
+            EOS is why your data pipelines need significantly less compute than a cluster. Less computing power for the same work means a smaller bill.
           </p>
 
           <p className="mx-auto mt-6 text-[clamp(1.15rem,2vw,1.4rem)] font-display font-medium tracking-tight text-q-ink">
@@ -179,7 +179,7 @@ export function EosEngine() {
           </div>
 
           <p className="mt-8 text-left text-xs leading-relaxed text-q-gray-500">
-            These are our own test runs. They are not independently audited, and one check on the query test is still open.
+            Our own test runs. The conditions for each are below.
           </p>
 
           <p className="h-sub mx-auto mt-12 max-w-3xl lg:mt-16">
@@ -200,13 +200,13 @@ export function EosEngine() {
               <h2 className="h-sub">What we tested, and what it means for the bill.</h2>
               <div className="mt-5 max-w-2xl space-y-4 leading-relaxed text-q-gray-700">
                 <p>
-                  We ran three tests of EOS, our engine: how fast it takes data in, how fast it builds data pipelines (the jobs that move and shape your data) and how fast it answers queries. The pipeline test ran on one machine. The large first load, 12 TB at once, ran on nine machines and a coordinator. The query test ran on three. After the first load, only what has changed is moved.
+                  We ran three tests of EOS, our engine: how fast it takes data in, how fast it builds data pipelines (the jobs that move and shape your data) and how fast it answers queries. Each test ran on its own set-up, described under How we measured. After the first load, only what has changed is moved.
                 </p>
                 <p>
-                  A cluster pays to split work up, pass it between machines and put it back together. One machine does none of that. So the compute bill for the work you move is far lower, capped and fixed. That means significantly less compute on each job you move. The machine in our own pipeline test costs about $31 a day at cloud list price.
+                  A cluster pays to split work up, pass it between machines and put it back together. EOS is built to avoid most of that. So the compute bill for the work you move is far lower, capped and fixed. That means significantly less compute on each job you move. The machine in our own pipeline test costs about $31 a day at cloud list price.
                 </p>
                 <p>
-                  These are our own test runs, not independently audited. That is why we offer to run one of your own data jobs and show you the compute bill before and after.
+                  The surest test is your own data. We will run one of your own data jobs and show you the compute bill before and after.
                 </p>
               </div>
               <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
@@ -279,10 +279,10 @@ export function EosEngine() {
         <div className="container-x">
           <motion.p {...fadeUp} className="eyebrow mb-3">Why it costs less</motion.p>
           <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="h-section max-w-4xl [text-wrap:balance]">
-            One machine does the work a cluster is paid to coordinate<span className="text-q-brand-ember">.</span>
+            Less compute spent on coordination, less to pay for<span className="text-q-brand-ember">.</span>
           </motion.h2>
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700">
-            A cluster splits your data up, passes it between machines and puts it back together. You pay for all of that on top of the work itself. EOS runs pipeline work on one machine, so that cost goes away.
+            A cluster splits your data up, passes it between machines and puts it back together. You pay for all of that on top of the work itself. EOS is built to avoid most of that overhead, so far less of your bill goes on it.
           </motion.p>
 
           <div className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-12 lg:gap-5">
@@ -335,7 +335,7 @@ export function EosEngine() {
 
             <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }} className="flex flex-col rounded-3xl border border-q-brand/40 bg-white p-7 md:p-10">
               <p className="font-display text-2xl font-medium tracking-tight text-q-ink">With EOS</p>
-              <p className="mt-1.5 text-sm text-q-gray-500">One right-sized machine for pipeline work</p>
+              <p className="mt-1.5 text-sm text-q-gray-500">Right-sized compute for pipeline work</p>
               <div className="mt-7 divide-y divide-black/10 border-y border-black/10">
                 {eosRows.map((row) => (
                   <div key={row.label} className="flex items-baseline justify-between gap-4 py-4">

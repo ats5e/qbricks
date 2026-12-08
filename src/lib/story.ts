@@ -15,7 +15,7 @@ export const CLOSING = {
 
 /** What QBricks is, for metadata and structured data (plain text, no word mark). 160 characters or fewer. */
 export const ONE_LINE =
-  "QBricks significantly reduces compute costs for banks. It runs data pipelines on one machine, so the compute bill for the work you move is capped and fixed.";
+  "QBricks significantly reduces compute costs for banks. It runs data pipelines on EOS, its own engine, so the compute bill for the work you move is capped and fixed.";
 
 export const WORKS_WITH = "Works with Microsoft Fabric, Snowflake or your own database.";
 

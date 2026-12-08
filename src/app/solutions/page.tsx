@@ -31,7 +31,7 @@ export default function UseCasesPage() {
             What banks can use <QBricksText /> for.
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl md:text-2xl">
-            Six areas where a bank has to get its data right and be able to prove it. In each one, <QBricksText /> checks every record, keeps the evidence and runs the pipeline work on one machine in place of a cluster.
+            Six areas where a bank has to get its data right and be able to prove it. In each one, <QBricksText /> checks every record, keeps the evidence and runs the pipeline work on EOS, our engine, with significantly less compute.
           </p>
           <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
             <Link href={CTA.href} className="btn-primary group">

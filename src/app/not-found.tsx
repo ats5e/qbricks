@@ -29,7 +29,7 @@ export default function NotFound() {
           The link may be out of date, or the page may have moved.
         </p>
         <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-q-gray-700">
-          <QBricksText /> runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many.
+          <QBricksText /> runs your data pipelines, the jobs that get data ready for AI, on EOS, our own engine, which needs significantly less compute than a cluster.
         </p>
         <div className="mt-10 flex justify-center">
           <Link href="/" className="btn-primary group w-full sm:w-auto">

@@ -42,7 +42,7 @@ const STAGES = ["Ingest", "Build data product", "Publish"];
 /* Phones get the three stages as a short list, not a diagram wider than the screen. Wording from the section lead. */
 const STAGE_NOTES = [
   "Your source systems hand over raw files. QBricks loads them at 50.6 seconds per TB.",
-  "QBricks builds the pipeline in about 15 seconds and writes the data contract.",
+  "QBricks builds the pipeline from the agreed rules and writes the data contract. In a separate test, a pipeline's 22 queries ran in about 15 seconds.",
   "A checked data product is published, with its specification, to your data platform or your data science team.",
 ];
 const TILE_GROUPS = [
@@ -377,9 +377,9 @@ export function IngestFlow() {
         </motion.h2>
         <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700">
           {brand("Your source systems hand over raw files. QBricks loads them at ")}
-          <strong className="font-semibold text-q-ink">50.6 seconds per TB</strong>, builds the pipeline in{" "}
-          <strong className="font-semibold text-q-ink">about 15 seconds</strong>, writes the data contract, and publishes a checked data product to your data
-          platform or your data science team. The two timings come from separate tests.
+          <strong className="font-semibold text-q-ink">50.6 seconds per TB</strong>, builds the pipeline from the agreed rules, writes the data contract, and publishes a
+          checked data product to your data platform or your data science team. In a separate test, a pipeline&apos;s 22 queries ran in{" "}
+          <strong className="font-semibold text-q-ink">about 15 seconds</strong>.
         </motion.p>
 
         <div ref={rootRef} className="qf mt-10">
@@ -633,9 +633,9 @@ export function IngestFlow() {
           <p className="mt-5 max-w-5xl text-xs leading-relaxed text-q-gray-600">
             Ingest figures from a single measured run on 29 September 2026: TPC-H-derived SF10000 CSV (12.08 TB, 86.6 billion rows), nine
             workers and a coordinator, 576 vCPUs, Azure West Europe. Compute cost covers the timed ingestion window only. SQL pipeline build: best run 14.8 s for 866
-            million rows, 22 queries derived from TPC-H SF100, on one machine (32 vCPU, 64 GiB). The ingestion and pipeline build figures
+            million rows, 22 queries derived from TPC-H SF100, on a 32 vCPU, 64 GiB virtual machine. The ingestion and pipeline build figures
             come from two separate test runs on different data sizes and hardware. They are batch tests of engine speed, not one end-to-end
-            run, not streaming results and not delivery time at a client. Not independently audited. Source systems, data product details
+            run, not streaming results and not delivery time at a client. Source systems, data product details
             and SDK code are illustrative.
           </p>
         </div>

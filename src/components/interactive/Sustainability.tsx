@@ -117,7 +117,7 @@ export function Sustainability() {
             One pipeline, restated as a carbon overview.
           </motion.h2>
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700">
-            An illustrative example, not a client result: a financial crime risk management (FCRM) pipeline, 3 runs a day, 1,095 runs a year, modelled on one <QBricksText /> machine against a cloud warehouse we assume is provisioned at about 280 vCPU-equivalent.
+            An illustrative example, not a client result: a financial crime risk management (FCRM) pipeline, 3 runs a day, 1,095 runs a year, modelled on <QBricksText /> against a cloud warehouse we assume is provisioned at about 280 vCPU-equivalent.
           </motion.p>
 
           {/* The comparison as a plain table on hairlines: quiet column labels, the delta as the figure. */}
@@ -126,7 +126,7 @@ export function Sustainability() {
               <thead>
                 <tr className="border-b border-black/10">
                   <th className="py-4 pr-6 text-sm font-semibold text-q-gray-600">Dimension</th>
-                  <th className="px-6 py-4 text-sm font-semibold text-q-brand-deep"><QBricksText /> · one machine (modelled)</th>
+                  <th className="px-6 py-4 text-sm font-semibold text-q-brand-deep"><QBricksText /> (modelled)</th>
                   <th className="px-6 py-4 text-sm font-semibold text-q-gray-600">Cloud warehouse, provisioned (assumed)</th>
                   <th className="py-4 pl-6 text-right text-sm font-semibold text-q-gray-600">Delta</th>
                 </tr>
@@ -154,7 +154,7 @@ export function Sustainability() {
                 </div>
                 <dl className="mt-4 grid gap-3">
                   <div>
-                    <dt className="text-sm font-semibold text-q-brand-deep"><QBricksText /> · one machine (modelled)</dt>
+                    <dt className="text-sm font-semibold text-q-brand-deep"><QBricksText /> (modelled)</dt>
                     <dd className="mt-0.5 text-q-ink">{brand(row.qbricks)}</dd>
                   </div>
                   <div>

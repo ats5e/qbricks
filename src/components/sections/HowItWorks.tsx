@@ -44,7 +44,7 @@ export function HowItWorks() {
             <p className="text-[1.75rem] leading-none">
               <QBricksText />
             </p>
-            <p className="mt-2 text-sm leading-snug text-q-gray-600">Pipeline work runs on EOS, our engine, on one machine</p>
+            <p className="mt-2 text-sm leading-snug text-q-gray-600">Pipeline work runs on EOS, our engine, with significantly less compute</p>
           </div>
 
           <Connector delay={1.3} />

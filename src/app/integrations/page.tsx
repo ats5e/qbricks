@@ -10,7 +10,7 @@ import { CTA, SECONDARY_CTA } from "@/lib/story";
 export const metadata = pageMeta({
   title: "How it fits your platform: Fabric and Snowflake",
   description:
-    "QBricks runs alongside Microsoft Fabric, Snowflake or your own database. The pipeline work you move runs on one machine, at a capped, fixed compute cost.",
+    "QBricks runs alongside Microsoft Fabric, Snowflake or your own database. The pipeline work you move runs at a capped, fixed compute cost.",
   path: "/integrations",
 });
 
@@ -94,7 +94,7 @@ export default function IntegrationsPage() {
             How <QBricksText /> fits the platform you run.
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl md:text-2xl">
-            Nothing to rip out. <QBricksText /> runs alongside Microsoft Fabric, Snowflake or your own database. The pipeline work you move runs on one machine in place of a cluster, at a capped, fixed compute cost.
+            Nothing to rip out. <QBricksText /> runs alongside Microsoft Fabric, Snowflake or your own database. The pipeline work you move runs on EOS, our engine, at a capped, fixed compute cost.
           </p>
           <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
             <Link href={CTA.href} className="btn-primary group">
@@ -119,7 +119,7 @@ export default function IntegrationsPage() {
             </div>
             <div className="lg:pt-8">
               <p className="text-lg leading-relaxed text-q-gray-700">
-                You choose which pipelines move: the jobs that move and shape your data. They then run on EOS, our engine, on one machine in place of a cluster. Nothing else moves. The engine runs inside your own environment, and your data never leaves it.
+                You choose which pipelines move: the jobs that move and shape your data. They then run on EOS, our engine, with significantly less compute. Nothing else moves. The engine runs inside your own environment, and your data never leaves it.
               </p>
               <p className="mt-4 leading-relaxed text-q-gray-700">
                 Expect significantly less compute on each job you move. It is yours to test.

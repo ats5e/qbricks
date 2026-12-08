@@ -42,7 +42,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-q-gray-700 sm:mt-7 sm:text-xl">
-            Every time your bank moves, checks or queries data, it pays for processing power. That is compute. <QBricksText /> runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many. The compute bill for the work you move to it is far lower, capped and fixed.
+            Every time your bank moves, checks or queries data, it pays for processing power. That is compute. <QBricksText /> runs your data pipelines, the jobs that get data ready for AI, on EOS, our own engine, which needs significantly less compute than a cluster. The compute bill for the work you move to it is far lower, capped and fixed.
           </p>
 
           <div className="mt-7 flex flex-col gap-3 whitespace-nowrap sm:mt-9 sm:flex-row sm:flex-wrap sm:gap-4">
@@ -56,7 +56,7 @@ export function Hero() {
           </div>
 
           <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-q-gray-700">
-            <span className="font-semibold text-q-ink">Significantly less compute</span> on each job you move. It runs alongside the data platform you already have, so there is nothing to rip out.
+            <span className="font-semibold text-q-ink">Nothing to rip out.</span> It runs alongside the data platform you already have.
           </p>
         </div>
       </div>

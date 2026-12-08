@@ -6,11 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
-import { PRODUCT_GROUPS } from "@/lib/productNav";
+import { MENU_GROUPS } from "@/lib/productNav";
 import { CTA } from "@/lib/story";
 
 // Six links. Cost is the lead message, so it sits second and opens the measured results.
-// "How it works" also opens a panel listing every product page (PRODUCT_GROUPS).
+// "How it works" also opens a panel listing the main product pages (MENU_GROUPS).
 const navLinks = [
   { name: "How it works", href: "/product" },
   { name: "Cost", href: "/product/compute-savings" },
@@ -134,7 +134,7 @@ export function Navbar() {
                   {productOpen && (
                     <div className="absolute inset-x-0 top-full pt-2">
                       <div className="grid grid-cols-3 gap-x-10 rounded-[1.75rem] border border-black/[0.14] bg-white px-9 py-8 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.18)]">
-                        {PRODUCT_GROUPS.map((group) => (
+                        {MENU_GROUPS.map((group) => (
                           <div key={group.title}>
                             <p className="mb-3 border-b border-black/10 pb-3 text-sm text-q-gray-500">{group.title}</p>
                             <ul>
@@ -213,7 +213,7 @@ export function Navbar() {
                       </Link>
                       {link.href === "/product" && (
                         <ul className="-mt-1 grid grid-cols-2 gap-x-4 pb-4">
-                          {PRODUCT_GROUPS.flatMap((group) => group.links)
+                          {MENU_GROUPS.flatMap((group) => group.links)
                             .filter((sub) => sub.href !== "/product" && sub.href !== "/product/compute-savings")
                             .map((sub) => (
                               <li key={sub.href}>

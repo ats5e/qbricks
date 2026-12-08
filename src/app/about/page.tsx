@@ -55,7 +55,7 @@ export default function AboutPage() {
               <p className="eyebrow mb-3">Why we built it</p>
               <h2 className="h-section">Getting data ready for AI should not need a cluster.</h2>
               <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                In most organisations the compute bill for preparing data rises each time work is added, and the right data still takes months to reach the people building models. We built <QBricksText /> to change both. It runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many, so the compute bill for the work you move is capped, fixed and far lower. Our aim is checked, approved data in hours, not months. Today we focus on banks and financial institutions.
+                In most organisations the compute bill for preparing data rises each time work is added, and the right data still takes months to reach the people building models. We built <QBricksText /> to change both. It runs your data pipelines, the jobs that get data ready for AI, on EOS, our own engine, which needs significantly less compute than a cluster, so the compute bill for the work you move is capped, fixed and far lower. Our aim is checked, approved data in hours, not months. Today we focus on banks and financial institutions.
               </p>
               <p className="mt-6">
                 <Link href="/product" className={textLink}>

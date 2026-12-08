@@ -40,12 +40,12 @@ export type CapabilityContent = {
 
 /** The opening of the hero, the same on every platform page: where the data lands, then the compute line. */
 function capabilityIntro(content: Pick<CapabilityContent, "delivers">) {
-  return `The data products QBricks builds ${content.delivers}. The pipeline work you move runs on one machine in place of a cluster.`;
+  return `The data products QBricks builds ${content.delivers}. The pipeline work you move runs on EOS, our engine, with significantly less compute.`;
 }
 
 /** Meta description, the same on every platform page. Plain text, 155 characters or fewer for every platform. */
 export function capabilityDescription(content: Pick<CapabilityContent, "partner">) {
-  return `QBricks works with ${content.partner}. The pipeline work you move runs on one machine in place of a cluster, at a capped, fixed compute cost.`;
+  return `QBricks works with ${content.partner}. The pipeline work you move runs on EOS, our engine, at a capped, fixed compute cost.`;
 }
 
 /** Stops a line break at the hyphen in one term; the characters are unchanged. */
@@ -205,7 +205,7 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
             <article className="tile px-6 py-8 sm:px-9 sm:py-10 lg:px-8 xl:px-10">
               <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-q-ink">Where the work runs</h3>
               <p className="mt-3 leading-relaxed text-q-gray-700">
-                The pipeline work runs on EOS: one machine in place of a cluster, and it can run on compute you already own. The engine runs inside your own environment, and your data never leaves it. {brand(content.keptFor)}
+                The pipeline work runs on EOS, our engine, with significantly less compute, and it can run on compute you already own. The engine runs inside your own environment, and your data never leaves it. {brand(content.keptFor)}
               </p>
             </article>
             {content.cards.map((card) => (
