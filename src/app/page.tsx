@@ -99,7 +99,7 @@ export default function Home() {
                     <h3 className="mt-5 font-display text-2xl font-medium leading-snug tracking-tight text-q-ink">{point.title}</h3>
                     <p className="mt-3 max-w-lg leading-relaxed text-q-gray-700">{point.text}</p>
                   </div>
-                  <div className="relative mt-auto aspect-[21/9] w-full overflow-hidden">
+                  <div className="relative mt-auto aspect-[21/9] w-full overflow-hidden lg:aspect-auto lg:h-72">
                     <Image
                       src={point.img}
                       alt={point.alt}
@@ -114,9 +114,9 @@ export default function Home() {
 
             {/* The commercial model: two separate things */}
             <Reveal delay={0.08} className="lg:col-span-7">
-              <div className="tile flex h-full flex-col px-6 py-8 sm:px-9 sm:py-10 lg:px-10">
+              <div className="tile flex h-full flex-col justify-center px-6 py-8 sm:px-9 sm:py-10 lg:px-10">
                 <h3 className="h-sub">What you pay: two separate things.</h3>
-                <div className="mt-6 flex flex-1 flex-col justify-end divide-y divide-black/10 border-t border-black/10 lg:mt-8">
+                <div className="mt-6 flex flex-col divide-y divide-black/10 border-t border-black/10 lg:mt-8">
                   <div className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 py-6 lg:grid-cols-[6rem_minmax(0,1fr)] lg:py-7">
                     <p className="font-display text-[3.25rem] font-light leading-none tracking-tight text-q-brand-ember md:text-[4rem]" aria-hidden="true">
                       01
