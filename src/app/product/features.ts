@@ -116,9 +116,9 @@ export const CLEAR_PILLARS: {
   {
     letter: "R",
     name: "Real-time",
-    short: "A corrected record updates everything built on it.",
+    short: "A corrected record updates everything that depends on it.",
     heading: "Always working on current data.",
-    text: "Data updates as changes arrive, not overnight. When a source record is corrected, everything built on it updates too.",
+    text: "Data updates as changes arrive, not overnight. When a source record is corrected, every figure that depends on it is updated.",
     links: [
       { label: "Streaming data", href: "/product/streaming-data" },
       { label: "Built-in ML models", href: "/product/built-in-ml-models" },
@@ -142,7 +142,7 @@ export const FEATURES: Feature[] = [
     tags: ["Sovereign", "Capped compute", "Streaming data"],
     image: "/assets/brand/hero-product.webp",
     blocks: [
-      { kind: "pillars", eyebrow: "The five commitments", heading: "What every QBricks deployment is built on." },
+      { kind: "pillars", eyebrow: "The five commitments", heading: "What you get with every QBricks deployment." },
       {
         kind: "steps",
         eyebrow: "CLEAR in one case",
@@ -159,7 +159,7 @@ export const FEATURES: Feature[] = [
           },
           {
             title: "A source record is corrected",
-            text: "The investigator can see which conclusion used that record, and what now needs a second look.",
+            text: "The investigator can see which conclusion used that record, and what needs to be looked at again.",
           },
           {
             title: "The decision stays on record",
@@ -177,7 +177,7 @@ export const FEATURES: Feature[] = [
           ["Your data is processed in someone else's cloud", "Local: your environment, your cloud, your models"],
           ["A compute bill that moves with every workload", "Efficient: a capped compute bill for the work you move"],
           ["Decisions nobody can explain afterwards", "Auditable: the evidence and approval behind every decision"],
-          ["Conclusions built on last night's data", "Real-time: a corrected record updates everything built on it"],
+          ["Conclusions drawn from last night's data", "Real-time: a corrected record updates everything that depends on it"],
         ],
       },
     ],
@@ -190,7 +190,7 @@ export const FEATURES: Feature[] = [
     metaTitle: "Bring your own cloud",
     metaDescription:
       "QBricks runs in the cloud you already use. Your data stays in your account, your teams keep their tools and you choose which work moves.",
-    headline: "Keep your data, your controls and your tools. Choose what moves.",
+    headline: "Keep your data, your controls and your tools. You choose what moves.",
     lead: "QBricks runs in the cloud you already use. Your data stays in your account, your teams keep the tools they know, and you decide which work moves to EOS, our engine.",
     tags: ["Sovereign"],
     image: "/assets/brand/hero-integrations.webp",
@@ -242,7 +242,7 @@ export const FEATURES: Feature[] = [
         kind: "stats",
         eyebrow: "Measured results",
         heading: "Three kinds of work, three separate tests.",
-        lead: "We timed EOS, our engine, on three kinds of work: loading data, building pipelines and answering questions. Each figure stands on its own. They are not added up into a single saving.",
+        lead: "We timed EOS, our engine, on three kinds of work: loading data, building pipelines and answering questions. Each figure should be read separately. They are not added up into a single saving.",
         items: [
           {
             label: "Loading data",
@@ -281,7 +281,7 @@ export const FEATURES: Feature[] = [
         head: ["Stage", "What usually drives the bill", "What QBricks does"],
         rows: [
           ["Loading data", "Hours of cluster time to load and convert raw files", "Streams data in and keeps it in one format between steps"],
-          ["Building pipelines", "Hand-built jobs, re-run in full every night", "Builds them from the agreed rules and updates only what has changed"],
+          ["Building pipelines", "Hand-built jobs, re-run in full every night", "Generates them from the agreed rules and updates only what has changed"],
           ["Answering questions", "Systems sized for the busiest hour of the year", "An engine that skips work it does not need to do"],
         ],
       },
@@ -315,12 +315,12 @@ export const FEATURES: Feature[] = [
   {
     slug: "agentic-crew",
     name: "Agentic Crew",
-    summary: "Stanley and the crew bring the evidence and wait for your decision.",
+    summary: "Stanley and the crew gather the evidence and wait for your decision.",
     metaTitle: "The Agentic Crew, led by Stanley",
     metaDescription:
       "The QBricks Agentic Crew is a team of AI agents that keeps data governed. You see what each agent found and what it proposes.",
-    headline: "A crew that brings the evidence, proposes the action and waits for your decision.",
-    lead: "The QBricks Agentic Crew is a team of AI agents, led by Stanley, that does the specialist work of keeping data in order. You see what each agent found and what it proposes before anything is decided.",
+    headline: "A crew that gathers the evidence, proposes the action and waits for your decision.",
+    lead: "The QBricks Agentic Crew is a team of AI agents, led by Stanley, that keeps your data in order. You see what each agent found and what it proposes before anything is decided.",
     tags: ["Sovereign", "Capped compute"],
     image: "/assets/brand/hero-agents.webp",
     heroLinks: [{ label: "Agents on QBricks", href: "/product/agents" }],
@@ -355,7 +355,7 @@ export const FEATURES: Feature[] = [
           { title: "Stanley, crew lead", text: "Assigns the work, checks the results and brings in a person when a decision needs one." },
           { title: "Source profiling", text: "Examines each new data source, so your analysts start with data that is already described and scored." },
           { title: "Contracts and quality rules", text: "Drafts the data contracts and the quality rules that every record is checked against." },
-          { title: "Pipeline building", text: "Builds data pipelines from the agreed rules, in place of hand-written jobs." },
+          { title: "Pipeline building", text: "Creates data pipelines from the agreed rules, replacing hand-written jobs." },
           { title: "Regulation mapping", text: "Maps regulatory requirements to the data they apply to." },
         ],
       },
@@ -365,7 +365,7 @@ export const FEATURES: Feature[] = [
           {
             label: "You set the autonomy",
             heading: "Choose what needs review and what may run unattended.",
-            text: "You choose which actions need review and which verified actions may run unattended. Tighten the rules for a new process and relax them as the crew proves itself.",
+            text: "You choose which actions need review and which verified actions may run unattended. Tighten the rules for a new process and relax them as confidence grows.",
           },
           {
             label: "Your own models",
@@ -377,7 +377,7 @@ export const FEATURES: Feature[] = [
             label: "Decision history",
             heading: "Open any decision and see what was behind it.",
             text: "Every agent action is recorded. Risk, Compliance and Internal Audit can open a decision and see the evidence, the model version and the approval behind it.",
-            links: [{ label: "See how this fits CLEAR", href: "/product/clear" }],
+            links: [{ label: "This is the Auditable commitment in CLEAR", href: "/product/clear" }],
           },
         ],
       },
@@ -390,7 +390,7 @@ export const FEATURES: Feature[] = [
     summary: "Corrections reach every result, and yesterday's position can be reproduced.",
     metaTitle: "Streaming data",
     metaDescription:
-      "In QBricks, data updates as changes arrive. A correction reaches every result built on it, and yesterday's position can still be reproduced.",
+      "In QBricks, data updates as changes arrive. A correction reaches every figure that depends on it, and yesterday's position can still be reproduced.",
     headline: "A payment is reversed. The exposure updates. Yesterday's position is still there.",
     lead: "In QBricks, data updates as changes arrive, not overnight. The customer's exposure updates, and you can still reproduce the position the analyst saw yesterday.",
     tags: ["Streaming data"],
@@ -401,7 +401,7 @@ export const FEATURES: Feature[] = [
         items: [
           {
             label: "Late corrections",
-            heading: "A correction reaches every conclusion built on it.",
+            heading: "A correction reaches every figure that depends on it.",
             text: "When a source record is corrected or a payment is reversed, everything that depends on it is updated. The exposure, the score and the report all move together, with no waiting for the next full run.",
           },
           {
@@ -412,7 +412,7 @@ export const FEATURES: Feature[] = [
           {
             label: "Always current",
             heading: "Define a data set once. It stays current.",
-            text: "You do not need to build a separate streaming system for this. After the first load, QBricks brings in each change as it happens and checks it on arrival. Quality scores and history move with the data, so nothing reaches your teams unchecked.",
+            text: "You do not need to set up a separate streaming system for this. After the first load, QBricks brings in each change as it happens and checks it on arrival. Quality scores and history move with the data, so nothing reaches your teams unchecked.",
           },
           {
             label: "Less work, less compute",
@@ -446,11 +446,11 @@ export const FEATURES: Feature[] = [
   {
     slug: "custom-agents",
     name: "Custom agents",
-    summary: "Build an agent workflow around your own process, with every run on record.",
+    summary: "Design an agent workflow around your own process, with every run on record.",
     metaTitle: "Custom agents with QCrew Workflows",
     metaDescription:
       "With QCrew Workflows your team sets out the steps of an agent workflow and where a person must review. Every run is recorded.",
-    headline: "Build an agent workflow around your own process, with every run on record.",
+    headline: "Design an agent workflow around your own process, with every run on record.",
     lead: "With QCrew Workflows, your team sets out the steps, what each step may use and where a person must review. Every run records which version of the workflow ran, the evidence it used and the decisions taken.",
     tags: ["Sovereign", "Capped compute"],
     image: "/assets/brand/section-features.webp",
@@ -459,8 +459,8 @@ export const FEATURES: Feature[] = [
       {
         kind: "steps",
         eyebrow: "QCrew Workflows",
-        heading: "How your team builds a workflow.",
-        lead: "Four steps, done by the people who own the process.",
+        heading: "How your team sets up a workflow.",
+        lead: "Four steps, carried out by the people who own the process.",
         steps: [
           { title: "Set out the steps", text: "Describe the steps of your process in a form." },
           { title: "Set the limits", text: "Choose what each step may use and where a person must review." },
@@ -477,7 +477,7 @@ export const FEATURES: Feature[] = [
             text: "When a case is questioned months later, you open the run and see the version of the workflow that handled it, the evidence it used and each decision taken.",
           },
           {
-            label: "Built around your process",
+            label: "Designed for your process",
             heading: "The work only your institution does.",
             text: "Off-the-shelf agents do not know how your institution works. Build one for a reconciliation that follows your own rules, a review step unique to your risk framework, or a report your regulator asks for in a particular way.",
           },
@@ -490,7 +490,7 @@ export const FEATURES: Feature[] = [
           {
             label: "Where to start",
             heading: "Start where the manual effort is highest.",
-            text: "Alert triage, customer due diligence refresh and evidence gathering are heavy on people and rules, which makes them good first workflows. See the [AML](/solutions#aml) and [KYC](/solutions#kyc) use cases.",
+            text: "Alert triage, customer due diligence refresh and evidence gathering take a lot of people and follow set rules, which makes them good first workflows. See the [AML](/solutions#aml) and [KYC](/solutions#kyc) use cases.",
           },
         ],
       },
@@ -539,7 +539,7 @@ export const FEATURES: Feature[] = [
           {
             label: "Better inputs, same model",
             heading: "Most model problems are data problems.",
-            text: "Every input is checked against the agreed rules, scored for quality and traceable to its source before your model sees it. The model does not change. What it is fed does.",
+            text: "Every input is checked against the agreed rules, scored for quality and traceable to its source before your model sees it. The model does not change. The quality of its inputs does.",
           },
           {
             label: "Results you can explain",
@@ -557,9 +557,9 @@ export const FEATURES: Feature[] = [
     summary: "Score a case in one query and send the uncertain ones for review.",
     metaTitle: "Built-in machine learning models",
     metaDescription:
-      "Four types of model are built into QBricks. Score a case in one query, on data that has already been checked, and send the uncertain ones for review.",
+      "Four types of model are included in QBricks. Score a case in one query, on data that has already been checked, and send the uncertain ones for review.",
     headline: "Score a case in one query. Send the uncertain ones for review.",
-    lead: "Four types of model are built into EOS, the engine inside QBricks. They run where your checked data already is, so there is no separate machine learning platform to set up.",
+    lead: "Four types of model are included in EOS, the engine inside QBricks. They run where your checked data already is, so there is no separate machine learning platform to set up.",
     tags: ["Streaming data"],
     image: "/assets/brand/hero-why.webp",
     heroLinks: [{ label: "Machine learning on QBricks", href: "/product/machine-learning" }],
@@ -571,7 +571,7 @@ export const FEATURES: Feature[] = [
         items: [
           { title: "Logistic regression", text: "A simple, transparent starting point, where it is easy to explain what drove each result." },
           { title: "Random forests", text: "Many decision trees voting together. Copes well with mixed and messy data." },
-          { title: "Gradient-boosted trees", text: "Trees built in sequence, each correcting the last. A strong default for risk and fraud data." },
+          { title: "Gradient-boosted trees", text: "Trees trained in sequence, each correcting the last. A strong default for risk and fraud data." },
           { title: "Graph attention networks", text: "Learns from how records connect to each other, not only from each record on its own." },
         ],
       },
@@ -584,8 +584,8 @@ export const FEATURES: Feature[] = [
             text: "A classification model returns a calibrated set of possible answers. Where one answer remains, the case can proceed. Where more than one remains plausible, the model flags the case for a person.",
           },
           {
-            label: "Build your own",
-            heading: "If you can write a query, you can build a model.",
+            label: "Train your own",
+            heading: "If you can write a query, you can train a model.",
             text: "Choose a model type, point it at your data and train it in place. There is no export, no separate environment and no hand-off between teams. The prediction appears in the results your analyst is already working with.",
           },
           {
@@ -597,7 +597,7 @@ export const FEATURES: Feature[] = [
           {
             label: "QLabs for data science teams",
             heading: "Data science on checked, current data.",
-            text: "QLabs gives data science teams direct access to checked, current data. What they build is governed from the first experiment, not fixed up before go-live.",
+            text: "QLabs gives data science teams direct access to checked, current data. Their work is governed from the first experiment, not fixed up before go-live.",
             links: [{ label: "Bring your own model", href: "/product/bring-your-own-model" }],
           },
         ],

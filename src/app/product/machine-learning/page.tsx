@@ -35,7 +35,7 @@ const content: CopyPageContent = {
     {
       id: "sql",
       label: "Build your own model with SQL",
-      headline: "If you can write a query, you can build a model.",
+      headline: "If you can write a query, you can train a model.",
       subhead:
         "Turn checked data into a trained model. No separate environment, no data copies, no hand-off between analyst and data scientist.",
       intro:

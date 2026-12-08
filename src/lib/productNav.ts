@@ -18,8 +18,8 @@ export const PRODUCT_GROUPS: { title: string; links: NavLink[] }[] = [
     title: "Agents",
     links: [
       { label: "Agents", href: "/product/agents", summary: "Three ways to put agents on governed data." },
-      { label: "Agentic Crew", href: "/product/agentic-crew", summary: "Stanley and the crew bring the evidence and wait for your decision." },
-      { label: "Custom agents", href: "/product/custom-agents", summary: "Build an agent workflow around your own process, with every run on record." },
+      { label: "Agentic Crew", href: "/product/agentic-crew", summary: "Stanley and the crew gather the evidence and wait for your decision." },
+      { label: "Custom agents", href: "/product/custom-agents", summary: "Design an agent workflow around your own process, with every run on record." },
     ],
   },
   {

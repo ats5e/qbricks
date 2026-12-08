@@ -202,7 +202,7 @@ export default function Home() {
               <h2 className="h-section">Lower cost, and nothing hidden.</h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              Open any decision and see the evidence, the model version and the approval behind it. CLEAR is five commitments that hold for every pipeline, data product and agent <QBricksText /> runs.
+              Open any decision and see the evidence, the model version and the approval behind it. CLEAR is five commitments that apply to every pipeline, data product and agent <QBricksText /> runs.
             </p>
           </div>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-5 lg:gap-5">

@@ -329,3 +329,7 @@ The EOS page now reads like the rest of the site. Layout and the ingestion diagr
 - Spark is no longer named. The comparison is with "a cluster".
 - Nine technical tiles became six plain ones. DataFusion, Arrow, Vortex, Rust and the contract standard sit in an "Under the bonnet, for your engineers" fold. Exact test figures sit in a "How we measured" fold.
 - Not changed: the Sustainability page ($7,300 a year against $31 a day is still open).
+
+## 15. David's updated draft (8 Dec 2026, afternoon)
+
+David edited the artifact again. The update is wording only: no new facts, figures, pages or sections. About 30 lines changed, mostly replacing "build/built" and a few idioms. The matching lines on the site now follow his new wording (for example "gathers the evidence", "every figure that depends on it", "You choose what moves", "train a model", "as confidence grows"). Lines the site had already rewritten in plainer words were left as they were. The Databricks and Unity Catalog lines are still held back.
