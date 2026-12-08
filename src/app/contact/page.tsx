@@ -97,7 +97,7 @@ export default function ContactPage() {
           <p className="eyebrow mb-5">Contact</p>
           <h1 className="h-display">{CTA.label}.</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:text-xl">
-            Give us one data job you already run. We run it on <QBricksText /> and show you the compute bill before and after. You need to bring nothing: a rough description of the job is enough.
+            Give us one data job you already run. We run it on <QBricksText /> and show you the compute bill before and after. You do not need to prepare anything. A rough description of the job is enough.
           </p>
         </div>
 
@@ -267,7 +267,7 @@ export default function ContactPage() {
                   <div className="leading-relaxed text-q-gray-700">
                     <h3 className="mb-1 font-display text-xl font-medium tracking-tight text-q-ink">Amsterdam office</h3>
                     <p>
-                      <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-q-ink">Infinium Consulting BV</a>
+                      <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-q-ink">Infinium Consulting B.V.</a>
                     </p>
                     <p>Edge Olympic, Fred. Roeskestraat 115</p>
                     <p>Amsterdam, The Netherlands</p>

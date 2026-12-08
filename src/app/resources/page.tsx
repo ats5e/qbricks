@@ -72,8 +72,8 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     id: "what-is-qbricks",
     question: "What is QBricks?",
     answer: [
-      "QBricks is a streaming data management platform that significantly reduces your compute costs. Compute is the processing power you pay for. QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many. So the compute bill for the work you move is far lower, capped and fixed. Our aim is data ready in hours, not months.",
-      "It connects to your core systems, such as core banking and payments, streams changes as they land, and checks every record against rules you agreed in advance. It then builds the pipelines automatically from those rules, not by hand, and delivers the data to the platform you already run.",
+      "QBricks is a data platform that significantly reduces your compute costs. Compute is the processing power you pay for. QBricks runs your data pipelines, the jobs that get data ready for AI, on one machine in place of a cluster of many. So the compute bill for the work you move is far lower, capped and fixed. Our aim is data ready in hours, not months.",
+      "It connects to your core systems, such as core banking and payments, picks up changes as they happen, and checks every record against rules you agreed in advance. It then builds the pipelines automatically from those rules, not by hand, and delivers the data to the platform you already run.",
     ],
     link: { label: "See how it works", href: "/product" },
   },
@@ -90,7 +90,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     id: "how-is-qbricks-paid",
     question: "How is QBricks paid?",
     answer: [
-      "Our fee is a gain share: a share of what you save. We are paid from what you save.",
+      "Our fee is a gain share: a share of what you save.",
       "The fee is separate from the compute bill, which is the cost of the one machine. Savings figures on this site are before that share. Ask us for the terms when you request a demo.",
     ],
     link: { label: "Request a demo", href: "/contact" },
@@ -109,7 +109,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     question: "What is a data product?",
     answer: [
       "A data product is a clean, approved data set that carries its rules, quality score and history with it. It is what QBricks delivers to your AI teams.",
-      "Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines.",
+      "Data products are built from the description of your data and the rules it must meet, not from hand-built pipelines.",
     ],
     link: { label: "See the sample data products", href: "/solutions/data-products" },
   },
@@ -143,7 +143,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     id: "where-does-it-run",
     question: "Where does it run?",
     answer: [
-      "The engine runs as a container inside your own environment, and your data never leaves it. The container inherits the host platform's identity, encryption and access controls.",
+      "The engine runs inside your own environment, and your data never leaves it. It uses the sign-in, encryption and access controls your platform already has.",
     ],
   },
   {
@@ -151,7 +151,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     question: "How fast is it?",
     answer: [
       "Our aim is a new governed data product, ready for your AI team in hours, not months of waiting on pipelines. That is a stated aim, not a measured result.",
-      "What we have measured is the speed of the engine. In our own test runs, not independently audited and not comparable to published TPC results, EOS took in 1 TB of raw CSV data every 50.6 seconds (a single run of 12.08 TB on nine cloud machines, 29 Sept 2026) and built complex data sets across 866 million records in 14.5 seconds on one machine (22 queries derived from TPC-H). These are batch tests of engine speed, not delivery time at a client.",
+      "What we have measured is the speed of the engine. In our own test runs, not independently audited and not comparable to published TPC results, EOS took in 1 TB of raw data every 50.6 seconds (a single run of 12.08 TB on nine cloud machines, 29 Sept 2026). It built complex data sets across 866 million records in 14.5 seconds on one machine (22 queries based on TPC-H, a standard industry test). These are batch tests of engine speed, not delivery time at a client.",
     ],
     link: { label: "See the test results", href: "/eos#benchmarks" },
   },

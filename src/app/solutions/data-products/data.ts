@@ -49,7 +49,7 @@ export const useCases: UseCaseArea[] = [
     ],
     products: [
       { name: "Monitored transaction set", text: "The full population your scenarios run against, with every exclusion held in an exclusion register." },
-      { name: "Alert feature vector", text: "The features behind each alert's triage score, held with the alert so the score can be explained." },
+      { name: "Alert scoring inputs", text: "The inputs behind each alert's triage score, held with the alert so the score can be explained." },
       { name: "Tuning evidence pack", text: "Thresholds, below-the-line test samples and outcomes kept together as model-risk evidence." },
     ],
   },
@@ -80,7 +80,7 @@ export const useCases: UseCaseArea[] = [
       "One resolved customer (client data is resolved by our partner, Quantexa), with households, holdings, interactions and consent, is built as contracted data products that your CRM, marketing and decisioning platforms read. Consent, objections, suppressions and suitability are tested before any offer is ranked, and control groups and an action log measure the incremental value of each action.",
     related: [{ label: "Master data", href: "/solutions#mdm" }],
     products: [
-      { name: "Customer golden record", text: "One resolved customer per person or business (client data is resolved by our partner, Quantexa), with the survivorship rule recorded for every attribute." },
+      { name: "Customer golden record", text: "One resolved customer per person or business (client data is resolved by our partner, Quantexa), with the rule that decided which source to use recorded for every detail." },
       { name: "Permitted-use flag", text: "Whether the bank may act for a given purpose, derived from consent and objections, with the rule version on every row." },
       { name: "Propensity score", text: "A score per customer and product, with model id and version, computed only where permitted use is true." },
     ],

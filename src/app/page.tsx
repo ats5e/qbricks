@@ -145,7 +145,7 @@ export default function Home() {
                         <span className="sr-only">2. </span>Our fee
                       </h4>
                       <p className="mt-2 leading-relaxed text-q-gray-700">
-                        Our fee is a gain share: a share of what you save. We are paid from what you save. The savings figures on this site are before that share.
+                        Our fee is a gain share: a share of what you save. The savings figures on this site are before that share.
                       </p>
                     </div>
                   </div>
@@ -156,7 +156,7 @@ export default function Home() {
 
           <div className="mt-8 flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
             <p className="max-w-xl text-sm leading-relaxed text-q-gray-500">
-              These figures are our own estimates and tests, and a cloud list price. They are not independently audited and they are not client results.
+              These figures come from our own estimates, our own tests and a cloud list price. They are not independently audited and they are not client results.
             </p>
             <p className="flex shrink-0 flex-col gap-3 whitespace-nowrap sm:flex-row sm:gap-8">
               <Link href="/product/compute-savings" className={textLink}>

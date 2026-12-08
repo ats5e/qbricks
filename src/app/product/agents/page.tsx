@@ -13,14 +13,14 @@ export const metadata = pageMeta({
 const content: CopyPageContent = {
   crumb: "Agents",
   image: "/assets/brand/hero-agents.webp",
-  headline: "Agents that work on governed data, not around it.",
+  headline: "AI agents that work on checked data, not around it.",
   placing:
-    "Agents are one thing you can run on the data QBricks delivers: data that has already been checked against rules you agreed in advance.",
+    "AI agents are software that carries out tasks for your teams. On QBricks they work on data that has already been checked against rules you agreed in advance, and a person approves wherever a decision matters.",
   introHeading: "Three ways to put agents on governed data.",
   subhead:
     "Put the QBricks Agentic Crew to work, build agents of your own, or connect your governed data to the agentic platforms you already use.",
   intro:
-    "Agents are only as trustworthy as the data they act on. In financial services, an agent that reads an unchecked table or skips a control is a liability, not a productivity gain. QBricks gives agents governed data products: each carries its data contract, quality score and lineage, and a person approves wherever a decision matters.",
+    "Agents are only as trustworthy as the data they act on. In financial services, an agent that reads an unchecked table or skips a control is a liability, not a productivity gain. QBricks gives agents data products: clean, approved data sets that carry their rules, quality score and history. A person approves wherever a decision matters.",
   sections: [
     {
       id: "crew",
@@ -47,9 +47,9 @@ const content: CopyPageContent = {
       label: "Connect your agent platform",
       headline: "Governed data for every agent you run.",
       subhead:
-        "Your customer-facing and operational agents may live on another platform. The QBricks API gives them data that has already passed its contract.",
+        "Your customer-facing and operational agents may live on another platform. QBricks supplies them with data that has already passed its checks.",
       intro:
-        "Many institutions are deploying agents on dedicated agentic platforms, such as Wonderful, for customer service across voice, chat and email, or for back-office workflows. Those agents are only as good as the answers behind them. When an agent quotes a balance, a fee or a claim status, that answer needs to come from data your institution can stand behind. QBricks turns the data in your systems of record into governed data products, so the agents that speak for you answer from data that has already been checked.",
+        "Many institutions run agents on specialist agent platforms, such as Wonderful, for customer service across voice, chat and email, or for back-office work. When an agent quotes a balance, a fee or a claim status, that answer needs to come from data your institution can stand behind. QBricks turns the data in your core systems into clean, approved data sets, so the agents that speak for you answer from data that has already been checked.",
     },
   ],
   next: { label: "Read about machine learning", href: "/product/machine-learning" },

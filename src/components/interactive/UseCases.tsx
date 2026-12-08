@@ -19,7 +19,7 @@ const cases: UseCase[] = [
     id: "pkyc",
     label: "Perpetual KYC and AMLR",
     pain: "The EU AML Regulation (AMLR) applies from 10 July 2027. Know your customer (KYC) checks move towards continuous review: an event, such as a change of owner, must update the customer record. Expect supervisors to ask for the data behind each decision.",
-    help: "QBricks streams every owner, sanctions and transaction change as it lands, in place of a nightly batch. Each change is checked against rules you agree in advance, written down as a data contract, and only the customers affected are recomputed.",
+    help: "QBricks picks up every change to owners, sanctions and transactions as it happens, not in a nightly run. Each change is checked against rules you agreed in advance. Only the customers affected are updated.",
     aim: "Reviews triggered by risk, not the calendar, on current, traceable data.",
   },
   {
@@ -47,8 +47,8 @@ const cases: UseCase[] = [
   {
     id: "mdm",
     label: "Master data",
-    pain: "Master data is the core record every system shares, such as customers and legal entities. Traditional master data management (MDM) is brittle and loses the business context needed for customer intelligence.",
-    help: "QBricks holds the metadata (the description of your data and the rules it must meet) with the hierarchy, links and lineage behind each record, so each customer record keeps what it is linked to. QBricks works with Quantexa for entity resolution: working out which records refer to the same person or company.",
+    pain: "Master data is the core record every system shares, such as customers and legal entities. Traditional master data management (MDM) breaks easily and loses the business context needed to understand customers.",
+    help: "QBricks keeps the description of your data and its rules together with the links and history behind each record, so each customer record keeps what it is linked to. QBricks works with Quantexa to work out which records refer to the same person or company.",
     aim: "Customer intelligence and cross-sell built on a single view you can trust.",
     dataProducts: "/solutions/data-products#customer-360",
   },

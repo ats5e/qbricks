@@ -299,3 +299,23 @@ For David:
 - Absolute claims taken from the draft as written: "Your data never leaves your account", "QBricks does not train on your data and does not send it to a third party", "no per-token provider fees". Confirm each.
 - The Agentic Crew page says verified actions may run unattended. The older Agents page says a person approves every change. Say which is right.
 - New product names on the site: QCrew Workflows and QLabs.
+
+## 13. Customer-friendly pass and full check, 8 December 2026
+
+Jack: double check everything before the link goes to David and Ben, and make the site more digestible. Technical detail must not bog down the sale; the essence must carry through.
+
+What changed:
+
+- The eight new pages were rewritten for a senior, non-technical reader at a bank. One short paragraph per point. Terms such as ODCS, Parquet, Iceberg, SDK, JSON, point-in-time features and prediction sets are replaced with plain words.
+- Compute savings now opens on the customer outcome ("A smaller compute bill, and one you can forecast."), keeps the three measured figures, and folds the full test detail and caveats under "How we measured". A short caveat stays visible beside the figures.
+- Plain-language edits on How it works (steps 1 to 4), Agents, Machine learning, Use cases, Data products, Platforms, the questions on Resources, Contact and the homepage fee wording. "Runs as a container" and "tenancy" are now "runs inside your own environment".
+- Checks: 1,649 internal links and anchors, titles, descriptions and the sitemap by script; a customer-read review and a fact and consistency audit by independent reviewers; all 28 pages captured at three widths.
+
+Left for David (his /eos and /sustainability pages were not rewritten):
+
+- /eos and /product/compute-savings show different results for the same tests (14.5 against about 15 seconds; 266.7 against 144 to 210 seconds). The "1.81x Spark" line is calculated from the older figure.
+- /eos: "-90% cost per workload vs managed Spark" has no stated basis and no "our estimate" label; "in minutes" sits against "our aim is hours, not months"; "Best-in-class", "lightning speed", "A new era" are stronger than the rest of the site; Spark is compared by name throughout.
+- $31 a day (about $11,300 a year) against "$7,300 annual platform cost" on /sustainability for the same machine.
+- Agentic Crew: "waits for your decision" against "verified actions may run unattended". The older pages say a person approves every change.
+- "Your data never leaves your account" against the option of an approved hosted model.
+- Whether "such as Wonderful" should stay on the Agents page.

@@ -22,15 +22,15 @@ export const metadata = pageMeta({
 // each step chapter opens with its depth, not the summary again.
 const depth = [
   {
-    heading: "It starts with the systems you already record your data in.",
+    heading: "It starts with your core systems.",
     points: [
       {
-        title: "What streams",
-        text: "Change. After the first load, QBricks moves only what has changed, not the whole table again each night. It takes the place of the nightly full reload.",
+        title: "Only changes move",
+        text: "After the first load, QBricks moves only what has changed, not the whole table again each night. It takes the place of the nightly full reload.",
       },
       {
         title: "Two ways in",
-        text: "Directly from your core systems (your systems of record), or from a governed database you already land data in. Either way, every record is processed and governed in the same way.",
+        text: "Directly from your core systems, or from a governed database you already load data into. Either way, every record is processed and governed in the same way.",
       },
     ],
   },
@@ -39,7 +39,7 @@ const depth = [
     points: [
       {
         title: "Who agrees the rules",
-        text: "You do, up front, before any data lands. The rules are written down as a data contract in the Open Data Contract Standard (ODCS), an open standard. A contract sets out the structure of the data, the quality thresholds it must meet and who owns it.",
+        text: "You do, up front, before any data arrives. The rules are written down as a data contract. It sets out the structure of the data, the quality it must meet and who owns it. The contract follows an open standard, the Open Data Contract Standard.",
       },
       {
         title: "When a record fails",
@@ -55,16 +55,16 @@ const depth = [
     heading: "Pipelines generated from the rules you agreed.",
     points: [
       {
-        title: "The ETL layer",
-        text: "This is the ETL layer, the pipelines that move and shape your data. QBricks generates them from the data contracts and runs them on EOS, our engine.",
+        title: "The pipelines",
+        text: "QBricks generates the pipelines, the jobs that move and shape your data, from the data contracts. They run on EOS, our engine.",
       },
       {
-        title: "Built from metadata",
-        text: "Data products are built from metadata, the description of your data and the rules it must meet, not from hand-built pipelines. Each data product carries its rules, as a data contract, its quality score and its history, known as lineage: the record of where the data came from and what was done to it.",
+        title: "Built from the rules, not by hand",
+        text: "Data products are built from the description of your data and the rules it must meet, not from hand-built pipelines. Each data product carries its rules, its quality score and its history: the record of where the data came from and what was done to it.",
       },
       {
         title: "The agents built into QBricks",
-        text: "QBricks has agents built in. They help with the metadata work: they propose improvements to metadata and quality rules, while isolated from the data lake. A person approves every change.",
+        text: "QBricks has agents built in. They propose improvements to the descriptions of your data and to the quality rules, and they are kept isolated from the data itself. A person approves every change.",
       },
     ],
   },
@@ -73,7 +73,7 @@ const depth = [
     points: [
       {
         title: "Into your data platform",
-        text: "As tables in open formats (Delta and Iceberg), so they stay portable, in Microsoft Fabric or Snowflake. They can be registered in your governance catalogue, the place your organisation lists and controls its data.",
+        text: "As tables in Microsoft Fabric or Snowflake, in open formats, so your data stays portable. They can be registered in your governance catalogue, the place your organisation lists and controls its data.",
       },
       {
         title: "Into your own database",
@@ -81,7 +81,7 @@ const depth = [
       },
       {
         title: "Straight to your data scientists",
-        text: "Through the QBricks Python SDK. Data science teams connect with a few lines of Python and pull data products directly, with no waiting on engineering for each new data set.",
+        text: "Data science teams connect with a few lines of code and pull data products directly, with no waiting on engineering for each new data set.",
       },
     ],
   },
@@ -253,7 +253,7 @@ export default function ProductPage() {
               <p className="eyebrow mb-3">Where it runs</p>
               <h2 className="h-section">Inside your environment, alongside what you run.</h2>
               <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                The engine runs as a container inside your environment, and data never leaves your tenancy. {brand(WORKS_WITH)} The pipeline work you choose moves to EOS, our engine, and runs there on one machine in place of a cluster. Everything else stays where it is.
+                The engine runs inside your own environment, and your data never leaves it. {brand(WORKS_WITH)} The pipeline work you choose moves to EOS, our engine, and runs there on one machine in place of a cluster. Everything else stays where it is.
               </p>
               <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
                 <Link href="/integrations" className={textLink}>
@@ -289,7 +289,7 @@ export default function ProductPage() {
               <h2 className="h-section">What you can run on the data.</h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              Machine learning and agents are two things you can run on the data <QBricksText /> delivers, alongside the models and agent platforms you already use. Most of the agents here are yours, working on data that has already been checked. The agents built into <QBricksText />, met in step 3, help with the work of keeping data governed, such as metadata and quality rules.
+              Machine learning and agents are two things you can run on the data <QBricksText /> delivers, alongside the models and agent platforms you already use. Most of the agents here are yours, working on data that has already been checked. The agents built into <QBricksText />, met in step 3, help keep data governed.
             </p>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:mt-14 lg:gap-5">

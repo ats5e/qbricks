@@ -37,21 +37,21 @@ const platforms: { name: string; href: string; link?: string; logo: string; logo
     href: "/resources/qbricks-fabric",
     logo: "/assets/partners/Fabric-dark.png",
     logoClass: "h-10 max-w-[12rem]",
-    text: "Data products land as open Delta Parquet in OneLake, where Fabric stores its data, ready for Power BI and Copilot.",
+    text: "Data products land in OneLake, where Fabric stores its data, in the format Fabric reads natively. They are ready for Power BI and Copilot.",
   },
   {
     name: "Snowflake",
     href: "/resources/qbricks-snowflake",
     logo: "/assets/partners/Snowflake.png",
     logoClass: "h-8 max-w-[10rem]",
-    text: "Data products arrive as Apache Iceberg tables, which Snowflake reads natively.",
+    text: "Data products arrive in an open format that Snowflake reads natively.",
   },
   {
     name: "Cloudera",
     href: "/resources/qbricks-cloudera",
     logo: "/assets/partners/Cloudera_logo.webp",
     logoClass: "h-6 max-w-[10rem]",
-    text: "Data products are delivered as Apache Iceberg tables and can be registered through Apache Polaris, an open catalogue.",
+    text: "Data products are delivered in an open format and can be listed in an open catalogue.",
   },
   {
     name: "Alteryx",
@@ -202,7 +202,7 @@ export default function IntegrationsPage() {
               </h2>
             </div>
             <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
-              <QBricksText /> delivers data products: clean, approved data sets that carry their rules, quality score and history. They arrive in open, portable formats, such as Delta and Iceberg, in the platform you already run or in your own database.
+              <QBricksText /> delivers data products: clean, approved data sets that carry their rules, quality score and history. They arrive in open, portable formats, in the platform you already run or in your own database.
             </p>
           </div>
 

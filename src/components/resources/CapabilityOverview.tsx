@@ -205,7 +205,7 @@ export function CapabilityOverview({ content }: { content: CapabilityContent }) 
             <article className="tile px-6 py-8 sm:px-9 sm:py-10 lg:px-8 xl:px-10">
               <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-q-ink">Where the work runs</h3>
               <p className="mt-3 leading-relaxed text-q-gray-700">
-                The pipeline work runs on EOS: one machine in place of a cluster, and it can run on compute you already own. The engine runs as a container inside your own environment, and your data never leaves it. {brand(content.keptFor)}
+                The pipeline work runs on EOS: one machine in place of a cluster, and it can run on compute you already own. The engine runs inside your own environment, and your data never leaves it. {brand(content.keptFor)}
               </p>
             </article>
             {content.cards.map((card) => (

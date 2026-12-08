@@ -370,7 +370,7 @@ export function IngestFlow() {
       <div className="container-x">
         <motion.p {...fadeUp} className="eyebrow mb-3">Ingest to data product</motion.p>
         <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="h-section max-w-3xl">
-          <span className="block">Large scale data ingestion in.</span>
+          <span className="block">Large-scale data ingestion in.</span>
           <span className="block">
             Data products out<span className="text-q-brand-ember">.</span>
           </span>

@@ -34,7 +34,7 @@ const costLines = [
     title: "Ongoing compute and maintenance",
     todayText: "Pipelines, clusters and rules need constant upkeep: re-runs, uptime, version maintenance. Every rule change is an engineering ticket.",
     todayDriver: "run and maintain cost per year",
-    withText: "The engine runs as a container inside your environment. A rule change is a change to the data contract, approved by a person, not a pipeline re-engineered by hand.",
+    withText: "The engine runs inside your own environment. A rule change is a change to the data contract, approved by a person, not a pipeline re-engineered by hand.",
     savingText: "Run and maintain cost reduced",
   },
 ];

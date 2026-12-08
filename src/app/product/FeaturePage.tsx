@@ -126,9 +126,8 @@ function Block({ block }: { block: FeatureBlock }) {
                       <p className="eyebrow lg:mt-5">{brand(item.label)}</p>
                     </div>
                     <h2 className="h-sub max-w-lg">{brand(item.heading)}</h2>
-                    <div className="lg:pt-1">
-                      <p className="font-display text-xl font-normal leading-snug tracking-tight text-q-ink md:text-[1.375rem]">{brand(item.subhead)}</p>
-                      <p className="mt-4 text-lg leading-relaxed text-q-gray-700">{rich(item.text)}</p>
+                    <div className="lg:pt-1.5">
+                      <p className="text-lg leading-relaxed text-q-gray-700">{rich(item.text)}</p>
                       <Links links={item.links} />
                     </div>
                   </Reveal>
@@ -228,6 +227,20 @@ function Block({ block }: { block: FeatureBlock }) {
                 </li>
               ))}
             </ol>
+            <p className="mt-7 max-w-3xl text-sm leading-relaxed text-q-gray-600">{rich(block.caveat)}</p>
+            <details className="group mt-5 max-w-4xl border-y border-black/10">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-lg font-medium tracking-tight text-q-ink [&::-webkit-details-marker]:hidden">
+                {block.detail.summary}
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-q-panel text-q-brand-deep transition-transform group-open:rotate-180" aria-hidden="true">
+                  <ArrowDown className="h-4 w-4" />
+                </span>
+              </summary>
+              <div className="space-y-4 pb-6 text-[0.95rem] leading-relaxed text-q-gray-700">
+                {block.detail.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{rich(paragraph)}</p>
+                ))}
+              </div>
+            </details>
           </div>
         </section>
       );
@@ -243,7 +256,7 @@ function Block({ block }: { block: FeatureBlock }) {
                 <thead>
                   <tr className="border-b border-black/15 text-sm text-q-gray-600">
                     {block.head.map((cell, i) => (
-                      <th key={cell} scope="col" className={`pb-4 pr-8 font-normal ${i === 0 ? "w-[16%]" : "w-[28%]"}`}>
+                      <th key={cell} scope="col" className={`pb-4 pr-8 font-normal ${i === 0 ? "w-[24%]" : "w-[38%]"}`}>
                         {brand(cell)}
                       </th>
                     ))}
@@ -256,8 +269,7 @@ function Block({ block }: { block: FeatureBlock }) {
                         {row[0]}
                       </th>
                       <td className="py-8 pr-8 text-lg leading-snug text-q-gray-600">{row[1]}</td>
-                      <td className="py-8 pr-8 text-lg leading-snug text-q-ink">{rich(row[2])}</td>
-                      <td className="py-8 text-base leading-relaxed text-q-gray-700">{row[3]}</td>
+                      <td className="py-8 text-lg leading-snug text-q-ink">{rich(row[2])}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -269,7 +281,7 @@ function Block({ block }: { block: FeatureBlock }) {
                 <li key={row[0]} className="tile px-6 py-7">
                   <h3 className="font-display text-2xl font-medium tracking-tight text-q-ink">{row[0]}</h3>
                   <dl className="mt-5 space-y-4">
-                    {[1, 2, 3].map((i) => (
+                    {[1, 2].map((i) => (
                       <div key={i} className="border-t border-black/10 pt-4">
                         <dt className="text-sm text-q-gray-600">{brand(block.head[i])}</dt>
                         <dd className={`mt-1 leading-snug ${i === 2 ? "text-q-ink" : "text-q-gray-700"}`}>{row[i]}</dd>

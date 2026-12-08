@@ -286,7 +286,7 @@ export function EosEngine() {
               Spark splits your data up, runs it in parallel and recompiles it, and you pay for all of that before a single row is processed.
             </span>
             <span className="mt-2 block text-balance">
-              EOS removes the coordination layer. Achieve large scale, complex joins{" "}
+              EOS removes the coordination layer. Achieve large-scale, complex joins{" "}
               <span className="whitespace-nowrap">(60M × 15M rows)</span> in less than a second.
             </span>
           </motion.p>

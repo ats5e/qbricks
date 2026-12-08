@@ -61,7 +61,7 @@ export default function DataProductsPage() {
       <section className="border-b border-black/5 bg-white section-y-sm">
         <div className="container-x">
           <p className="eyebrow mb-3">The top five</p>
-          <h2 className="h-section max-w-5xl">Five data products, crucial for the running of a financial organisation.</h2>
+          <h2 className="h-section max-w-5xl">Five data products a bank relies on.</h2>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700">
             A data product is a clean, approved data set that carries its rules, quality score and history. The outcome beside each one is the aim, not a measured result.
           </p>
@@ -161,7 +161,7 @@ export default function DataProductsPage() {
                 <span className="block">Each of the five reuses them.</span>
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                The same resolved party and reference data sit under several of the five, so the second one starts from products that already exist. <QBricksText /> contracts, reconciles, versions and proves them; your engines, platforms and models stay where they are.
+                The same resolved party and reference data sit under several of the five, so the second one starts from products that already exist. <QBricksText /> sets their rules, reconciles them, keeps each version and keeps the evidence. Your engines, platforms and models stay where they are.
               </p>
               <p className="mt-6">
                 <Link href="/solutions" className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">
