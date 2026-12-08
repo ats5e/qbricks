@@ -333,3 +333,7 @@ The EOS page now reads like the rest of the site. Layout and the ingestion diagr
 ## 15. David's updated draft (8 Dec 2026, afternoon)
 
 David edited the artifact again. The update is wording only: no new facts, figures, pages or sections. About 30 lines changed, mostly replacing "build/built" and a few idioms. The matching lines on the site now follow his new wording (for example "gathers the evidence", "every figure that depends on it", "You choose what moves", "train a model", "as confidence grows"). Lines the site had already rewritten in plainer words were left as they were. The Databricks and Unity Catalog lines are still held back.
+
+## 16. The 85% estimate removed (David, 8 Dec 2026, 14:24)
+
+David asked to drop the 85% estimate and say "significantly less compute". He expects a higher figure but does not want a percentage published at this stage. The figure is gone from every page: homepage hero and cost tile, How it works, Platforms, EOS, Sustainability, the Resources questions and the cost calculator copy. The calculator slider still runs from 0 to 85 and starts at 85, now labelled "your assumption". The white paper PDFs and articles were not changed.

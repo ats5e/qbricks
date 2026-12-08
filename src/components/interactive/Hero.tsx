@@ -56,7 +56,7 @@ export function Hero() {
           </div>
 
           <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-q-gray-700">
-            <span className="font-semibold text-q-ink">We estimate up to 85% less compute</span> on each job you move. It runs alongside the data platform you already have, so there is nothing to rip out.
+            <span className="font-semibold text-q-ink">Significantly less compute</span> on each job you move. It runs alongside the data platform you already have, so there is nothing to rip out.
           </p>
         </div>
       </div>

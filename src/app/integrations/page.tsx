@@ -122,7 +122,7 @@ export default function IntegrationsPage() {
                 You choose which pipelines move: the jobs that move and shape your data. They then run on EOS, our engine, on one machine in place of a cluster. Nothing else moves. The engine runs inside your own environment, and your data never leaves it.
               </p>
               <p className="mt-4 leading-relaxed text-q-gray-700">
-                Our estimate is up to 85% less compute on each job you move. It is yours to test.
+                Expect significantly less compute on each job you move. It is yours to test.
               </p>
               <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
                 <Link href="/product/bring-your-own-cloud" className={textLink}>

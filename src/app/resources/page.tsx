@@ -96,11 +96,11 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     link: { label: "Request a demo", href: "/contact" },
   },
   {
-    id: "where-does-the-85-come-from",
-    question: "Where does the 85% come from?",
+    id: "how-much-less-compute",
+    question: "How much less compute?",
     answer: [
-      "It is our estimate: up to 85% less compute on each job you move to EOS, our engine. It is an engineering estimate, not a measured result.",
-      "The reason is simple. A cluster pays to split work up, pass it between machines and put it back together. One machine does none of that, and after the first load only what has changed is moved. To replace the estimate with a real figure, we will run one of your own data jobs and show you the compute bill before and after.",
+      "Significantly less on each job you move to EOS, our engine. We do not publish a single percentage, because it depends on the job.",
+      "The reason is simple. A cluster pays to split work up, pass it between machines and put it back together. One machine does none of that, and after the first load only what has changed is moved. To put a real figure on it, we will run one of your own data jobs and show you the compute bill before and after.",
     ],
     link: { label: "See the test results", href: "/eos#benchmarks" },
   },
@@ -126,7 +126,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     question: "What is EOS?",
     answer: [
       "EOS is our engine, inside QBricks. It does the work: it takes the data in, builds the pipelines and runs the queries.",
-      "Pipeline work runs on one machine in place of a cluster. Our large first-load test, 12 TB at once, used nine machines. Day to day, only what has changed is moved. Our estimate is up to 85% less compute on each job you move.",
+      "Pipeline work runs on one machine in place of a cluster. Our large first-load test, 12 TB at once, used nine machines. Day to day, only what has changed is moved. That means significantly less compute on each job you move.",
     ],
     link: { label: "Read about EOS", href: "/eos" },
   },

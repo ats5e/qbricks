@@ -187,7 +187,7 @@ export function Sustainability() {
             The quiet 40% of the data centre, on our assumption.
           </motion.h2>
           <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700">
-            Data preparation and pipelines (ETL, clusters, orchestration, warehouse transforms) account for roughly 40% of today’s data-centre compute estate. That is our impact model’s working assumption, not an external figure, and we stress-test it at 20 to 30%. Our estimate is up to 85% less compute per job moved to EOS, the engine inside <QBricksText />. At scale, in our model, that is capacity that would not have to be built.
+            Data preparation and pipelines (ETL, clusters, orchestration, warehouse transforms) account for roughly 40% of today’s data-centre compute estate. That is our impact model’s working assumption, not an external figure, and we stress-test it at 20 to 30%. We expect significantly less compute per job moved to EOS, the engine inside <QBricksText />. At scale, in our model, that is capacity that would not have to be built.
           </motion.p>
           <p className="mt-5">
             <Link href="/eos#benchmarks" className={textLink}>

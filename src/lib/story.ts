@@ -10,7 +10,7 @@ export const SECONDARY_CTA = { label: "See how it works", href: "/product" } as 
 /** Closing block, the same on every page. */
 export const CLOSING = {
   heading: "Test it on your own data",
-  line: "Do not take our estimate on trust. Pick one real data job, such as a nightly load from a core system. We will run it and show you the compute bill before and after. You decide what happens next.",
+  line: "Do not take our word for it. Pick one real data job, such as a nightly load from a core system. We will run it and show you the compute bill before and after. You decide what happens next.",
 } as const;
 
 /** What QBricks is, for metadata and structured data (plain text, no word mark). 160 characters or fewer. */

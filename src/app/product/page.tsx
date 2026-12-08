@@ -187,7 +187,7 @@ export default function ProductPage() {
             </div>
             <div className="lg:pt-8">
               <p className="text-lg leading-relaxed text-q-gray-700">
-                Three of the four steps are also the reason the compute bill for the work you move is lower. Together, our estimate is up to 85% less compute on each job you move.
+                Three of the four steps are also the reason the compute bill for the work you move is lower. Together, they mean significantly less compute on each job you move.
               </p>
               <p className="mt-6">
                 <Link href="/resources/cost-calculator" className={textLink}>

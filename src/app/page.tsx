@@ -6,7 +6,6 @@ import type { ReactNode } from "react";
 import { Hero } from "@/components/interactive/Hero";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HowItWorks } from "@/components/sections/HowItWorks";
-import { CountUp } from "@/components/ui/CountUp";
 import { InfiniumLockup } from "@/components/ui/InfiniumLockup";
 import { QBricksText } from "@/components/ui/QBricksText";
 import { Reveal } from "@/components/ui/Reveal";
@@ -24,13 +23,9 @@ export const metadata = pageMeta({
 // Every figure is as on /eos (src/components/interactive/EosEngine.tsx) and keeps its basis beside it.
 const costPoints: { figure: ReactNode; title: string; text: string; img: string; alt: string; span: string; pos: string }[] = [
   {
-    figure: (
-      <>
-        Up to <CountUp to={85} />%
-      </>
-    ),
-    title: "Less compute on each job you move",
-    text: "This is our estimate. A cluster pays to split work up, pass it between machines and put it back together. One machine does none of that. After the first load, only what has changed is moved.",
+    figure: "Less compute",
+    title: "Significantly less on each job you move",
+    text: "A cluster pays to split work up, pass it between machines and put it back together. One machine does none of that. After the first load, only what has changed is moved.",
     img: "/assets/brand/eos-bar.webp",
     alt: "Many small red glass cubes gathering into one large block",
     span: "lg:col-span-7",
@@ -156,7 +151,7 @@ export default function Home() {
 
           <div className="mt-8 flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
             <p className="max-w-xl text-sm leading-relaxed text-q-gray-500">
-              These figures come from our own estimates, our own tests and a cloud list price. They are not independently audited and they are not client results.
+              These figures come from our own tests and a cloud list price. They are not independently audited and they are not client results.
             </p>
             <p className="flex shrink-0 flex-col gap-3 whitespace-nowrap sm:flex-row sm:gap-8">
               <Link href="/product/compute-savings" className={textLink}>

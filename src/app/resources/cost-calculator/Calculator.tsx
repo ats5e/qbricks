@@ -7,7 +7,7 @@ import Link from "next/link";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
 import { CTA } from "@/lib/story";
 
-// Our estimate is "up to 85%" less compute on each job moved, so the slider stops there.
+// The slider stops at 85. The figure is not published as a claim (David, 8 Dec 2026): the copy says "significantly less compute".
 const MAX_SHARE_REMOVED = 85;
 
 // A value kept in localStorage. Only used inside CalculatorBody, which renders
@@ -207,7 +207,7 @@ function CalculatorBody() {
             <InputGroup number="03" title="Build and processing compute">
               <Slider id="calc-8" label="Runs per year" display={brand(runs)} tone="neutral" min={10} max={2000} step={10} value={runs} onChange={setRuns} />
               <Slider id="calc-9" label="Cost per run" display={euro(costPerRun)} tone="neutral" min={100} max={5000} step={50} value={costPerRun} onChange={setCostPerRun} />
-              <Slider id="calc-10" label="Share of compute removed (our estimate: up to 85%)" display={`${shareRemoved}%`} tone="with" min={0} max={MAX_SHARE_REMOVED} value={shareRemoved} onChange={setShareRemoved} className="sm:col-span-2" />
+              <Slider id="calc-10" label="Share of compute removed (your assumption)" display={`${shareRemoved}%`} tone="with" min={0} max={MAX_SHARE_REMOVED} value={shareRemoved} onChange={setShareRemoved} className="sm:col-span-2" />
             </InputGroup>
 
             <InputGroup number="04" title="Ongoing compute and maintenance">

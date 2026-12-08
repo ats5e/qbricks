@@ -2,8 +2,7 @@ import { Plus } from "lucide-react";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
 
 // The four cost lines the calculator models. "With QBricks" wording follows
-// Context/website-overhaul-dec-2026/STRATEGY.md; no figure is stated here that the calculator does not ask the reader for,
-// apart from the sitewide compute estimate, which keeps its "our estimate" label.
+// Context/website-overhaul-dec-2026/STRATEGY.md; no figure is stated here that the calculator does not ask the reader for.
 const costLines = [
   {
     id: "01",
@@ -26,7 +25,7 @@ const costLines = [
     title: "Build and processing compute",
     todayText: "Quality jobs spin up dedicated clusters and scan full data sets again on every run.",
     todayDriver: "cost per run × runs per year",
-    withText: "Pipeline work runs on EOS, our engine, on one machine in place of a cluster. After the first load it moves only what has changed. We estimate up to 85% less compute on each job you move.",
+    withText: "Pipeline work runs on EOS, our engine, on one machine in place of a cluster. After the first load it moves only what has changed. That means significantly less compute on each job you move.",
     savingText: "Processing compute reduced",
   },
   {

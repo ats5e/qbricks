@@ -65,7 +65,7 @@ const benchmarks = [
 ];
 
 const nodeStats = [
-  { prefix: "up to", value: "−85", unit: "%", label: "Compute on each job you move. This is our estimate.", image: false },
+  { value: "Less", unit: "compute", label: "Significantly less compute on each job you move.", image: false },
   { value: "1", unit: "machine", label: "The machine in our own pipeline test costs about $31 a day at cloud list price.", image: true },
 ];
 
@@ -81,7 +81,7 @@ const eosRows = [
   { label: "The work itself", tag: "stays", accent: false },
   { label: "Passing data between machines", tag: "removed", accent: true },
   { label: "Spare capacity, minimum charges, transfers", tag: "removed", accent: true },
-  { label: "Compute on each job you move (our estimate)", tag: "up to 85% less", accent: true },
+  { label: "Compute on each job you move", tag: "significantly less", accent: true },
 ];
 
 const features = [
@@ -106,7 +106,7 @@ const measured = [
   "Loading data: nine Azure D64ds_v5 machines (576 vCPU), plus one to coordinate them, took in 12.082 TB of raw CSV files, 86.6 BN records, in 610.795 seconds. Including source checks and validation, the full run took 723.878 seconds. All eight table counts and the checked samples passed. Timed compute for the load was €0.48 per TB.",
   "Building pipelines: 22 queries derived from TPC-H, a standard industry test, at SF100 scale (about 866M rows), on one machine. The best recorded run took 14.790 seconds. A series of five rounds had a median of 15.852 seconds. The machine in our own pipeline test (32 vCPU, 64 GiB) costs about $31 a day at cloud list price.",
   "Answering questions: 99 analytical queries derived from TPC-DS at 1 TB, on three machines plus one to coordinate them. After a warm-up, four complete passes took 209.54, 159.51, 148.86 and 144.11 seconds. All 396 executions completed. Seven of the 99 queries returned row counts that differ from the published reference counts, so independent validation of that run is still open.",
-  "Results are unaudited and are not comparable to published TPC-H or TPC-DS results. The three tests ran separately, on different data sizes and hardware. They measure engine speed, not delivery time at a client. The compute reduction of up to 85% is a QBricks engineering estimate. Savings are before the QBricks gain share.",
+  "Results are unaudited and are not comparable to published TPC-H or TPC-DS results. The three tests ran separately, on different data sizes and hardware. They measure engine speed, not delivery time at a client. Savings are before the QBricks gain share.",
 ];
 
 // A white card inside a tile, as on the homepage "how it works" tile.
@@ -203,7 +203,7 @@ export function EosEngine() {
                   We ran three tests of EOS, our engine: how fast it takes data in, how fast it builds data pipelines (the jobs that move and shape your data) and how fast it answers queries. The pipeline test ran on one machine. The large first load, 12 TB at once, ran on nine machines and a coordinator. The query test ran on three. After the first load, only what has changed is moved.
                 </p>
                 <p>
-                  A cluster pays to split work up, pass it between machines and put it back together. One machine does none of that. So the compute bill for the work you move is far lower, capped and fixed. Our estimate is up to 85% less compute on each job you move. The machine in our own pipeline test costs about $31 a day at cloud list price.
+                  A cluster pays to split work up, pass it between machines and put it back together. One machine does none of that. So the compute bill for the work you move is far lower, capped and fixed. That means significantly less compute on each job you move. The machine in our own pipeline test costs about $31 a day at cloud list price.
                 </p>
                 <p>
                   These are our own test runs, not independently audited. That is why we offer to run one of your own data jobs and show you the compute bill before and after.
@@ -295,9 +295,6 @@ export function EosEngine() {
               >
                 <div className={`relative z-10 px-6 py-8 sm:px-9 sm:py-10 lg:px-10 ${stat.image ? "lg:max-w-[52%]" : ""}`}>
                 <p className="font-display text-[clamp(3.5rem,6.4vw,6rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">
-                  {"prefix" in stat && (
-                    <span className="mr-2 font-sans text-base font-semibold tracking-normal text-q-gray-600">{stat.prefix}</span>
-                  )}
                   {stat.value}
                   {stat.unit === "%" ? stat.unit : <span className="ml-2 text-[0.3em] font-normal tracking-normal text-q-gray-500">{stat.unit}</span>}
                 </p>
