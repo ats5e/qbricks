@@ -30,6 +30,7 @@ const content: CopyPageContent = {
         "Classification, regression and graph neural networks built into QBricks. Train and score where your data lives, with prediction sets that tell you how confident each answer is.",
       intro:
         "QBricks ships with a library of models built directly into EOS, the engine inside QBricks. There is no separate ML platform to provision, no data to copy, and no notebook hand-off. Point a model at a governed query, and QBricks handles training, pre-processing and scoring in place.",
+      more: [{ label: "See the built-in models", href: "/product/built-in-ml-models" }],
     },
     {
       id: "sql",
@@ -48,6 +49,7 @@ const content: CopyPageContent = {
         "Use the QBricks Python SDK to pull governed data products straight into the frameworks and proprietary models your data scientists already rely on. Your data science team can also design their own data products, with access and security governed by your organisation's own security protocols.",
       intro:
         "Most institutions have years invested in their own models: credit scorecards, fraud engines, pricing and risk models that have passed validation and earned trust. QBricks does not ask you to replace them. The QBricks Python SDK gives your data science teams direct, governed access to QBricks data, so every model starts from data that has already been approved and is ready for use.",
+      more: [{ label: "Bring your own model", href: "/product/bring-your-own-model" }],
     },
   ],
   next: { label: "Read about agents", href: "/product/agents" },

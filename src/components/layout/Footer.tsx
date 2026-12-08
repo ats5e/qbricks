@@ -14,12 +14,25 @@ const columns = [
     title: "Product",
     links: [
       ["How it works", "/product"],
+      ["CLEAR", "/product/clear"],
+      ["Compute savings", "/product/compute-savings"],
       ["Cost calculator", "/resources/cost-calculator"],
       ["EOS", "/eos"],
-      ["Machine learning", "/product/machine-learning"],
-      ["Agents", "/product/agents"],
+      ["Streaming data", "/product/streaming-data"],
+      ["Bring your own cloud", "/product/bring-your-own-cloud"],
       ["How it fits your platform", "/integrations"],
       ["Sustainability", "/sustainability"],
+    ],
+  },
+  {
+    title: "Agents and models",
+    links: [
+      ["Agents", "/product/agents"],
+      ["Agentic Crew", "/product/agentic-crew"],
+      ["Custom agents", "/product/custom-agents"],
+      ["Machine learning", "/product/machine-learning"],
+      ["Built-in ML models", "/product/built-in-ml-models"],
+      ["Bring your own model", "/product/bring-your-own-model"],
     ],
   },
   {
@@ -59,7 +72,7 @@ export function Footer() {
   return (
     <footer className="border-t border-black/10 bg-white pb-10 pt-16 lg:pt-24">
       <div className="container-x">
-        <div className="mb-16 grid grid-cols-1 gap-14 lg:mb-24 lg:grid-cols-[1fr_2fr] lg:gap-12">
+        <div className="mb-16 grid grid-cols-1 gap-14 lg:mb-24 lg:grid-cols-[1fr_2fr] lg:gap-12 xl:grid-cols-[0.8fr_3fr]">
           <div>
             <Link href="/" className="mb-6 inline-flex" aria-label="QBricks home">
               <Logo height={34} />
@@ -85,7 +98,7 @@ export function Footer() {
             </a>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-4 sm:gap-x-8">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 sm:gap-x-8 xl:grid-cols-5">
             {columns.map((column) => (
               <div key={column.title}>
                 <p className="mb-5 border-b border-black/10 pb-4 text-sm text-q-gray-500">{column.title}</p>

@@ -1,3 +1,4 @@
+import { PRODUCT_GROUPS } from "@/lib/productNav";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -148,8 +149,8 @@ export default function ProductPage() {
             {CTA.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
           <p className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-8">
-            <Link href="/eos#benchmarks" className={textLink}>
-              See the test results <ArrowRight className="h-4 w-4" />
+            <Link href="/product/compute-savings" className={textLink}>
+              See the measured results <ArrowRight className="h-4 w-4" />
             </Link>
             <Link href="/resources/cost-calculator" className={textLink}>
               Model it on your own numbers <ArrowRight className="h-4 w-4" />
@@ -254,9 +255,12 @@ export default function ProductPage() {
               <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
                 The engine runs as a container inside your environment, and data never leaves your tenancy. {brand(WORKS_WITH)} The pipeline work you choose moves to EOS, our engine, and runs there on one machine in place of a cluster. Everything else stays where it is.
               </p>
-              <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-8">
+              <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
                 <Link href="/integrations" className={textLink}>
                   See how it fits each platform <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href="/product/bring-your-own-cloud" className={textLink}>
+                  Bring your own cloud <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link href="/eos#benchmarks" className={textLink}>
                   Read about EOS <ArrowRight className="h-4 w-4" />
@@ -320,6 +324,43 @@ export default function ProductPage() {
               Watch the 10 reasons video <ArrowRight className="h-4 w-4" />
             </Link>
           </p>
+        </div>
+      </section>
+
+      {/* Every product page, grouped as in the menu */}
+      <section id="explore" className="section-y-sm scroll-mt-24 border-t border-black/5 bg-white">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="eyebrow mb-3">Go deeper</p>
+              <h2 className="h-section">Everything in the product.</h2>
+            </div>
+            <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
+              Each page takes one part of <QBricksText /> and shows what it does, with a worked example or the measured figures behind it.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-3 lg:mt-14">
+            {PRODUCT_GROUPS.map((group) => (
+              <div key={group.title}>
+                <h3 className="border-b border-black/15 pb-4 text-q-gray-600">{group.title}</h3>
+                <ul>
+                  {group.links
+                    .filter((link) => link.href !== "/product")
+                    .map((link) => (
+                      <li key={link.href} className="border-b border-black/10">
+                        <Link href={link.href} className="group flex items-start justify-between gap-4 py-5">
+                          <span>
+                            <span className="block font-display text-[1.375rem] font-medium leading-snug tracking-tight text-q-ink transition-colors group-hover:text-q-brand-deep">{link.label}</span>
+                            <span className="mt-1 block leading-relaxed text-q-gray-700">{link.summary}</span>
+                          </span>
+                          <ArrowRight className="mt-1.5 h-4 w-4 shrink-0 text-q-brand-deep transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

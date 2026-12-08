@@ -124,7 +124,10 @@ export default function IntegrationsPage() {
               <p className="mt-4 leading-relaxed text-q-gray-700">
                 Our estimate is up to 85% less compute on each job you move. It is yours to test.
               </p>
-              <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-8">
+              <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
+                <Link href="/product/bring-your-own-cloud" className={textLink}>
+                  Bring your own cloud <ArrowRight className="h-4 w-4" />
+                </Link>
                 <Link href="/eos#benchmarks" className={textLink}>
                   See the test results <ArrowRight className="h-4 w-4" />
                 </Link>

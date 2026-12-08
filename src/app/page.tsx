@@ -1,3 +1,4 @@
+import { CLEAR_PILLARS } from "@/app/product/features";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -158,8 +159,8 @@ export default function Home() {
               These figures are our own estimates and tests, and a cloud list price. They are not independently audited and they are not client results.
             </p>
             <p className="flex shrink-0 flex-col gap-3 whitespace-nowrap sm:flex-row sm:gap-8">
-              <Link href="/eos#benchmarks" className={textLink}>
-                See the test results <ArrowRight className="h-4 w-4" />
+              <Link href="/product/compute-savings" className={textLink}>
+                See the measured results <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="/resources/cost-calculator" className={textLink}>
                 Model it on your own numbers <ArrowRight className="h-4 w-4" />
@@ -187,6 +188,39 @@ export default function Home() {
           <p className="mt-8">
             <Link href="/product" className={textLink}>
               See each step in detail <ArrowRight className="h-4 w-4" />
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* CLEAR: the five commitments, in short */}
+      <section id="clear" className="section-y-sm border-t border-black/5 bg-white">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="eyebrow mb-3">CLEAR data</p>
+              <h2 className="h-section">Lower cost, and nothing hidden.</h2>
+            </div>
+            <p className="text-lg leading-relaxed text-q-gray-700 lg:pt-8">
+              Open any decision and see the evidence, the model version and the approval behind it. CLEAR is five commitments that hold for every pipeline, data product and agent <QBricksText /> runs.
+            </p>
+          </div>
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-5 lg:gap-5">
+            {CLEAR_PILLARS.map((pillar, i) => (
+              <li key={pillar.letter} className="last:sm:col-span-2 last:lg:col-span-1">
+                <Reveal delay={i * 0.06} className="tile flex h-full flex-col px-6 pb-7 pt-6 lg:px-7 lg:pb-8">
+                  <p className="font-display text-[4.5rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember lg:text-[5.5rem]" aria-hidden="true">
+                    {pillar.letter}
+                  </p>
+                  <h3 className="mt-6 font-display text-2xl font-medium tracking-tight text-q-ink lg:mt-10">{pillar.name}</h3>
+                  <p className="mt-2 leading-relaxed text-q-gray-700">{pillar.short}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8">
+            <Link href="/product/clear" className={textLink}>
+              See what CLEAR means in practice <ArrowRight className="h-4 w-4" />
             </Link>
           </p>
         </div>

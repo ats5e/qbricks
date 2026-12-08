@@ -270,3 +270,32 @@ Jack: the four-step diagram "doesn't look good", the site should look "as slick 
 Carried over from Infinium: Outfit as the display face at light to medium weight with tight tracking (body stays Plus Jakarta); very large light figures and 01 to 04 numerals on hairline rows and columns in place of grey boxed cards; the pill button with its arrow in a white disc; a lighter white navigation bar and footer. Not carried over: upper-case letter-spaced labels and dark or tinted bands (brand rules).
 
 The four steps (`HowItWorks.tsx`) are now a route line (core systems, QBricks, your teams) above four numbered columns. The same language was then applied to every page by four agents, visual only: no copy, numbers or links changed, apart from the "1." and "2." markers on the homepage fee panel becoming 01 and 02 numerals. Checked at 1440, 1024 and 390 in captures, and in a real browser for the homepage, /eos and the buttons.
+
+## 12. David's eight new product pages, 8 December 2026
+
+Source: David's draft "QBricks new site pages" (claude.ai artifact, eight pages: CLEAR, Bring your own cloud, Compute savings, Agentic Crew, Streaming data, Custom agents, Bring your own model, Built-in ML models). Jack: add it all where it fits and make it better.
+
+Where it went:
+
+- Eight pages under `/product/` (`clear`, `compute-savings`, `streaming-data`, `bring-your-own-cloud`, `agentic-crew`, `custom-agents`, `built-in-ml-models`, `bring-your-own-model`). Content is in `src/app/product/features.ts`, one layout in `src/app/product/FeaturePage.tsx`, one route in `src/app/product/[slug]/page.tsx`.
+- Menu: "How it works" opens a panel listing every product page in three groups (`src/lib/productNav.ts`). "Cost" now opens Compute savings, which leads to the calculator. The same groups are indexed at `/product#explore` and in the footer.
+- Homepage: a short CLEAR section (five letters) after the four steps; the cost section links to the measured results.
+- Agents and Machine learning pages link down to the four new pages beneath them. Platforms and How it works link to Bring your own cloud.
+
+Changed from the draft, and why:
+
+- Databricks left out, following David's instruction of 7 December. "Analysts keep working in Databricks, Microsoft Fabric or Snowflake" became "Microsoft Fabric, Snowflake or your own database". The section "Query Unity Catalog tables without starting a SQL warehouse" is not on the site: it cannot be written without naming Databricks. Needs David's decision.
+- "Capped compute, less the gain share" reworded to the cost canon: a capped compute bill for the work you move, and a fee that is a share of what you save.
+- "If your compute bill does not fall, we do not earn" became "If your compute bill does not fall, there is no gain to share", because the homepage says compute is paid for separately from the gain share.
+- "Infrastructure and workloads come up together from a single file, in hours" became "Our aim is hours, not months".
+- The 50.6 seconds per TB headline now says it is the loading step alone, and gives the full run with checks (723.878 seconds, about 60 seconds per TB).
+- Plainer wording for "no serialisation between stages", "separate streaming stack", "ML platform to stand up".
+- The draft's "New in QBricks" strip and "New" footer column were scaffolding and are replaced by related-page links and the grouped menu. Calls to action follow the site: "Request a demo", with text links to the calculator and benchmarks.
+- Every benchmark caveat in the draft is kept beside the figures, and both "Illustrative example" labels are kept.
+
+For David:
+
+- The new figures differ from the /eos page, which was left as it is: pipeline builds "about 15 seconds" (best 14.790) against 14.5 seconds on /eos; queries 144 to 210 seconds on three workers against 266.7 seconds on /eos. Say which set /eos should show.
+- Absolute claims taken from the draft as written: "Your data never leaves your account", "QBricks does not train on your data and does not send it to a third party", "no per-token provider fees". Confirm each.
+- The Agentic Crew page says verified actions may run unattended. The older Agents page says a person approves every change. Say which is right.
+- New product names on the site: QCrew Workflows and QLabs.
