@@ -65,8 +65,21 @@ const benchmarks = [
 ];
 
 const nodeStats = [
-  { value: "Less", unit: "compute", label: "Significantly less compute on each job you move.", image: false },
-  { value: "Fixed", unit: "bill", label: "Compute is sized once for the work you move. In our own pipeline test it cost about $31 a day at cloud list price.", image: true },
+  {
+    value: "Less compute",
+    label: "Significantly less compute on each job you move.",
+    img: "/assets/brand/hero-why.webp",
+    alt: "One red glass cube standing on a floor of clear glass cubes",
+    pos: "object-[72%_100%]",
+  },
+  {
+    value: "Fixed bill",
+    label: "Compute is sized once for the work you move. In our own pipeline test it cost about $31 a day at cloud list price.",
+    img: "/assets/brand/hero-data-products.webp",
+    alt: "A level row of glass cubes with a red cube at even intervals",
+    // The cube row sits two thirds down this image; zoom from above it so it lands on the same floor line as the image beside it.
+    pos: "object-center lg:origin-[50%_40%] lg:scale-[1.35]",
+  },
 ];
 
 const clusterRows = [
@@ -291,26 +304,15 @@ export function EosEngine() {
                 key={stat.label}
                 {...fadeUp}
                 transition={{ duration: 0.6, delay: index * 0.08 }}
-                className={`tile flex flex-col ${stat.image ? "lg:col-span-7 lg:min-h-[19rem] lg:justify-center" : "lg:col-span-5"}`}
+                className="tile flex flex-col lg:col-span-6"
               >
-                <div className={`relative z-10 px-6 py-8 sm:px-9 sm:py-10 lg:px-10 ${stat.image ? "lg:max-w-[52%]" : ""}`}>
-                <p className="font-display text-[clamp(3.5rem,6.4vw,6rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">
-                  {stat.value}
-                  {stat.unit === "%" ? stat.unit : <span className="ml-2 text-[0.3em] font-normal tracking-normal text-q-gray-500">{stat.unit}</span>}
-                </p>
-                <p className="mt-5 max-w-sm text-lg leading-relaxed text-q-gray-700">{brand(stat.label)}</p>
+                <div className="px-6 pt-8 sm:px-9 sm:pt-10 lg:px-10">
+                  <p className="font-display text-[clamp(3.25rem,5.6vw,5.5rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">{stat.value}</p>
+                  <p className="mt-5 max-w-md text-lg leading-relaxed text-q-gray-700">{brand(stat.label)}</p>
                 </div>
-                {stat.image && (
-                  <div className="relative mt-auto aspect-[21/9] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[48%]">
-                    <Image
-                      src="/assets/brand/hero-why.webp"
-                      alt="One red glass cube standing on a floor of clear glass cubes"
-                      fill
-                      sizes="(min-width: 1024px) 400px, 100vw"
-                      className="tile-img object-cover object-[78%_100%]"
-                    />
-                  </div>
-                )}
+                <div className="relative mt-auto aspect-[21/9] w-full overflow-hidden lg:aspect-auto lg:h-64">
+                  <Image src={stat.img} alt={stat.alt} fill sizes="(min-width: 1024px) 680px, 100vw" className={`tile-img object-cover ${stat.pos}`} />
+                </div>
               </motion.div>
             ))}
           </div>
