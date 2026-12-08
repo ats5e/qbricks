@@ -151,7 +151,7 @@ const faqs: Array<{ id: string; question: string; answer: string[]; link?: { lab
     question: "How fast is it?",
     answer: [
       "Our aim is a new governed data product, ready for your AI team in hours, not months of waiting on pipelines. That is a stated aim, not a measured result.",
-      "What we have measured is the speed of the engine. In our own test runs, not independently audited and not comparable to published TPC results, EOS took in 1 TB of raw data every 50.6 seconds (a single run of 12.08 TB on nine cloud machines, 29 Sept 2026). It built complex data sets across 866 million records in 14.5 seconds on one machine (22 queries based on TPC-H, a standard industry test). These are batch tests of engine speed, not delivery time at a client.",
+      "What we have measured is the speed of the engine. In our own test runs, not independently audited and not comparable to published TPC results, EOS took in 1 TB of raw data every 50.6 seconds (a single run of 12 TB on nine cloud machines and a coordinator). It built complex data sets across 866 million records in about 15 seconds on one machine (22 queries based on TPC-H, a standard industry test). These are batch tests of engine speed, not delivery time at a client.",
     ],
     link: { label: "See the test results", href: "/eos#benchmarks" },
   },

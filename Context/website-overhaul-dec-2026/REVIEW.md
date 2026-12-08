@@ -319,3 +319,13 @@ Left for David (his /eos and /sustainability pages were not rewritten):
 - Agentic Crew: "waits for your decision" against "verified actions may run unattended". The older pages say a person approves every change.
 - "Your data never leaves your account" against the option of an approved hosted model.
 - Whether "such as Wonderful" should stay on the Agents page.
+
+## 14. EOS page rewritten for customers (8 Dec 2026, at Jack's request)
+
+The EOS page now reads like the rest of the site. Layout and the ingestion diagram are unchanged.
+
+- Figures now match David's 8 Dec results on Compute savings: 50.6 seconds per TB (nine machines and a coordinator), about 15 seconds (best 14.790, median 15.852), 144 to 210 seconds (three machines and a coordinator). The older 14.5 s and 266.7 s are gone, including from the diagram and the Resources question.
+- Removed, for David to restore with a basis if he wants them: "1.81× Spark's estimated speed" (derived from the old 266.7 s), "−90% cost per workload vs managed Spark" (no basis), "complex joins (60M × 15M rows) in less than a second" (no basis), "9.5% gain from table statistics", "Best-in-class", "lightning speed", "A new era in data management", and "in minutes" (now "Our aim is hours, not months").
+- Spark is no longer named. The comparison is with "a cluster".
+- Nine technical tiles became six plain ones. DataFusion, Arrow, Vortex, Rust and the contract standard sit in an "Under the bonnet, for your engineers" fold. Exact test figures sit in a "How we measured" fold.
+- Not changed: the Sustainability page ($7,300 a year against $31 a day is still open).

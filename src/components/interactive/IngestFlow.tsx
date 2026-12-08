@@ -33,7 +33,7 @@ const TILES: [string, string, string, string, number, string][] = [
   ["71.2", "TB / hour", "Sustained", "throughput", 1, "gauge"],
   ["7.17", "B rows / TB", "Rows", "ingested", 1, "rows"],
   ["€0.48", "per TB", "Timed ingest", "compute", 1, "euro"],
-  ["14.5", "seconds", "SQL pipeline", "build time", 2, "clock"],
+  ["14.8", "seconds", "SQL pipeline", "build time", 2, "clock"],
   ["866", "M rows", "Rows built", "by pipeline", 2, "rows"],
 ];
 
@@ -41,9 +41,9 @@ const STAGES = ["Ingest", "Build data product", "Publish"];
 
 /* Phones get the three stages as a short list, not a diagram wider than the screen. Wording from the section lead. */
 const STAGE_NOTES = [
-  "Source systems hand over CSV. QBricks ingests it at 50.6 s per TB.",
-  "QBricks builds the SQL pipeline in 14.5 s and generates the ODCS data contract.",
-  "A governed data product is published with its ODPS specification, to the lakehouse or to the data science team.",
+  "Your source systems hand over raw files. QBricks loads them at 50.6 seconds per TB.",
+  "QBricks builds the pipeline in about 15 seconds and writes the data contract.",
+  "A checked data product is published, with its specification, to your data platform or your data science team.",
 ];
 const TILE_GROUPS = [
   { label: "Ingestion, per TB of CSV", stage: 1 },
@@ -64,7 +64,7 @@ const CODE = ["import qbricks", "dp = qbricks.product(", '  "payments_settled")'
 const S = [0, 0, 8400, 13400, 19900];
 const LOOP = 22400;
 /* Report figures, per TB */
-const R = { ingestS: 50.56, rowsB: 7.168, tph: 71.2, cost: 0.48, landTB: 12.08, pipeS: 14.5, pipeRowsM: 866 };
+const R = { ingestS: 50.56, rowsB: 7.168, tph: 71.2, cost: 0.48, landTB: 12.08, pipeS: 14.8, pipeRowsM: 866 };
 
 const css = `
 .qf{--ink:#0b0b0c;--muted:#52525b;--line:#e4e4e7;--soft:#f4f4f5;--bg:#f7f7f8;--red:${RED};--bar:#e8200f;--red-soft:#fdeceb;--good:#1a8a4a}
@@ -370,16 +370,16 @@ export function IngestFlow() {
       <div className="container-x">
         <motion.p {...fadeUp} className="eyebrow mb-3">Ingest to data product</motion.p>
         <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="h-section max-w-3xl">
-          <span className="block">Large-scale data ingestion in.</span>
+          <span className="block">Raw data in.</span>
           <span className="block">
             Data products out<span className="text-q-brand-ember">.</span>
           </span>
         </motion.h2>
         <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700">
-          {brand("Source systems hand over CSV. QBricks ingests it at ")}
-          <strong className="font-semibold text-q-ink">50.6 s per TB</strong>, builds the SQL pipeline in{" "}
-          <strong className="font-semibold text-q-ink">14.5 s</strong>, generates the Open Data Contract Standard (ODCS) data contract, and publishes a governed data
-          product with an ODPS (Open Data Product Standard) specification, to the lakehouse or to the data science team.
+          {brand("Your source systems hand over raw files. QBricks loads them at ")}
+          <strong className="font-semibold text-q-ink">50.6 seconds per TB</strong>, builds the pipeline in{" "}
+          <strong className="font-semibold text-q-ink">about 15 seconds</strong>, writes the data contract, and publishes a checked data product to your data
+          platform or your data science team. The two timings come from separate tests.
         </motion.p>
 
         <div ref={rootRef} className="qf mt-10">
@@ -451,7 +451,7 @@ export function IngestFlow() {
               viewBox="0 0 1280 630"
               className="block h-auto w-full min-w-[1180px] lg:min-w-0"
               role="img"
-              aria-label="Animated flow: five systems of record hand over CSV; QBricks ingests one terabyte in 50.6 seconds at 71.2 TB per hour for 0.48 euros of compute, then builds a SQL pipeline in 14.5 seconds producing 866 million rows; the pipeline carries an ODCS data contract and the resulting data product an ODPS specification, and is published back to the lakehouse and to data scientists through the QBricks Python SDK."
+              aria-label="Animated flow: five systems of record hand over CSV; QBricks ingests one terabyte in 50.6 seconds at 71.2 TB per hour for 0.48 euros of compute, then builds a SQL pipeline in about 15 seconds producing 866 million rows; the pipeline carries an ODCS data contract and the resulting data product an ODPS specification, and is published back to the lakehouse and to data scientists through the QBricks Python SDK."
             >
               <defs>
                 <marker id="qf-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -632,7 +632,7 @@ export function IngestFlow() {
 
           <p className="mt-5 max-w-5xl text-xs leading-relaxed text-q-gray-600">
             Ingest figures from a single measured run on 29 September 2026: TPC-H-derived SF10000 CSV (12.08 TB, 86.6 billion rows), nine
-            workers, 576 vCPUs, Azure West Europe. Compute cost covers the timed ingestion window only. SQL pipeline build: 14.5 s for 866
+            workers and a coordinator, 576 vCPUs, Azure West Europe. Compute cost covers the timed ingestion window only. SQL pipeline build: best run 14.8 s for 866
             million rows, 22 queries derived from TPC-H SF100, on one machine (32 vCPU, 64 GiB). The ingestion and pipeline build figures
             come from two separate test runs on different data sizes and hardware. They are batch tests of engine speed, not one end-to-end
             run, not streaming results and not delivery time at a client. Not independently audited. Source systems, data product details
