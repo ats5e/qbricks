@@ -5,6 +5,7 @@ import { CtaTracker } from "@/components/analytics/CtaTracker";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { AutoReveal } from "@/components/ui/AutoReveal";
 import { SITE_DESCRIPTION } from "@/lib/seo";
 import "./globals.css";
 
@@ -100,6 +101,7 @@ export default function RootLayout({
           <Navbar />
           <div id="main-content">{children}</div>
           <Footer />
+          <AutoReveal />
         </MotionProvider>
         <Analytics />
         <CtaTracker />

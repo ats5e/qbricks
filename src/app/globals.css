@@ -84,14 +84,15 @@
   /* One button system: primary (red, darker on hover so white text keeps its contrast) and secondary (quiet grey), one size. */
   .btn-primary,
   .btn-secondary {
-    @apply inline-flex min-h-[2.875rem] items-center justify-center gap-3 rounded-full px-6 py-3 text-[0.95rem] font-semibold leading-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-q-brand focus-visible:ring-offset-2;
+    @apply inline-flex min-h-[2.875rem] items-center justify-center gap-3 whitespace-nowrap rounded-full px-6 py-3 text-[0.95rem] font-semibold leading-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-q-brand focus-visible:ring-offset-2;
   }
   .btn-primary {
     @apply bg-q-brand text-white hover:bg-q-brand-deep;
   }
   /* The arrow sits in a white disc at the end of the pill, as on the Infinium site. */
+  /* Text sits centred between the left edge and the disc: left padding matches the gap. */
   .btn-primary:has(> svg:last-child) {
-    @apply py-1.5 pl-6 pr-1.5;
+    @apply gap-4 py-1.5 pl-5 pr-1.5;
   }
   .btn-primary > svg:last-child {
     @apply box-content h-4 w-4 shrink-0 rounded-full bg-white p-2 text-q-brand-deep;
@@ -191,6 +192,16 @@
   transition:
     opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Linked tiles lift slightly on hover, as cards did on the live site. */
+@media (prefers-reduced-motion: no-preference) {
+  a.tile {
+    transition: background-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  a.tile:hover {
+    transform: translateY(-4px);
+  }
 }
 
 @media print {

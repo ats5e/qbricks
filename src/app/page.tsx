@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CardGrid, Compare, GainShareNote, LetterList, PageHero, QuotePanel, Section, SectionHead, TextSection } from "@/components/sections/Blocks";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { ComputeMeter } from "@/components/sections/ComputeMeter";
+import { HeroQ } from "@/components/interactive/HeroQ";
 import { rich } from "@/components/ui/rich";
 import { pageMeta } from "@/lib/seo";
 
@@ -33,7 +34,8 @@ export default function Home() {
     <main className="min-h-screen bg-white selection:bg-q-brand/30 selection:text-q-ink">
       <PageHero
         title={"Significantly reduce compute.\nScale A.I. across your organisation."}
-        titleClass="!text-[clamp(2.25rem,5.2vw,5rem)] !leading-[1.02]"
+        titleClass="!text-[clamp(2.25rem,4.4vw,4.25rem)] !leading-[1.02]"
+        visual={<HeroQ />}
         sub="QBricks combines a high-performance SQL engine ([EOS](/eos/)) with the tools to manage, govern and provide enterprise-wide streaming AI ready data. It runs on cloud, or on premise, and compute costs are capped*, so scaling and cost uncertainty are removed."
         buttons={{
           primary: { label: "Evaluate your workload", href: "/contact" },

@@ -56,7 +56,7 @@ export function SectionHead({
   noStop?: boolean;
 }) {
   return (
-    <div>
+    <Reveal>
       {eyebrow && <p className="eyebrow mb-3">{rich(eyebrow)}</p>}
       <h2 className={`h-section ${headingClass}`}>{noStop ? rich(heading) : stop(heading)}</h2>
       {intro && (
@@ -64,7 +64,7 @@ export function SectionHead({
           {typeof intro === "string" ? rich(intro) : intro}
         </div>
       )}
-    </div>
+    </Reveal>
   );
 }
 
@@ -120,6 +120,7 @@ export function PageHero({
   banner,
   highlight,
   image = "/assets/brand/hero-product.webp",
+  visual,
 }: {
   crumbs?: Crumb[];
   title: string;
@@ -130,8 +131,45 @@ export function PageHero({
   banner?: { heading?: string; items: BannerItem[] };
   highlight?: { title: string; text: string };
   image?: string;
+  /** A live visual (the home page's brick-built Q): copy on the left, visual on the right, as on the live site. */
+  visual?: ReactNode;
 }) {
   const lines = title.split("\n");
+  if (visual) {
+    return (
+      <section className="page-hero relative overflow-hidden pb-14 lg:pb-20">
+        <div className="container-x relative z-10">
+          <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
+            <div className="hero-in">
+              <h1 className={`h-display text-balance ${titleClass}`}>
+                {lines.map((line, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && " "}
+                    {brand(line)}
+                  </Fragment>
+                ))}
+              </h1>
+              {sub && <p className={`mt-6 max-w-[40rem] text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl ${subClass}`}>{rich(sub)}</p>}
+              {buttons && (
+                <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+                  <Link href={buttons.primary.href} className="btn-primary group">
+                    {buttons.primary.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  {buttons.secondary && (
+                    <Link href={buttons.secondary.href} className="btn-secondary group">
+                      {buttons.secondary.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  )}
+                </div>
+              )}
+            </div>
+            <div className="relative h-[34svh] max-h-80 min-h-56 lg:h-[34rem] lg:max-h-none">{visual}</div>
+          </div>
+          {banner && <Banner {...banner} />}
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="page-hero relative overflow-hidden pb-[max(16vw,128px)]">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[max(14vw,112px)]" aria-hidden="true">
@@ -210,12 +248,12 @@ export function TextSection({
   return (
     <Section id={id}>
       {heading && <SectionHead eyebrow={eyebrow} heading={heading} />}
-      {figure && <div className="mt-10 lg:mt-14">{figure}</div>}
-      <div className={`${heading || figure ? "mt-8 lg:mt-10" : ""} space-y-5 text-lg leading-relaxed text-q-gray-700 ${wide ? "" : "max-w-4xl"}`}>
+      {figure && <Reveal delay={0.1} className="mt-10 lg:mt-14">{figure}</Reveal>}
+      <Reveal delay={0.1} className={`${heading || figure ? "mt-8 lg:mt-10" : ""} space-y-5 text-lg leading-relaxed text-q-gray-700 ${wide ? "" : "max-w-4xl"}`}>
         {paragraphs.map((paragraph) => (
           <p key={paragraph}>{rich(paragraph)}</p>
         ))}
-      </div>
+      </Reveal>
       <Links links={links} />
     </Section>
   );
@@ -223,7 +261,7 @@ export function TextSection({
 
 /** One large line, full width (a statement under cards, a strapline under a section). */
 export function Statement({ text, className = "mt-10 lg:mt-14" }: { text: string; className?: string }) {
-  return <p className={`${className} font-display text-[clamp(1.6rem,3vw,2.6rem)] font-medium leading-tight tracking-tight text-q-ink`}>{brand(text)}</p>;
+  return <Reveal className={className}><p className={`font-display text-[clamp(1.6rem,3vw,2.6rem)] font-medium leading-tight tracking-tight text-q-ink`}>{brand(text)}</p></Reveal>;
 }
 
 /** Small grey text: sources, caveats and the gain share footnote. */
@@ -589,7 +627,7 @@ export function Table({
   return (
     <Section id={id}>
       <SectionHead eyebrow={eyebrow} heading={heading} />
-      <div className="-mx-4 mt-10 overflow-x-auto px-4 sm:mx-0 sm:px-0 lg:mt-14">
+      <Reveal delay={0.1} className="-mx-4 mt-10 overflow-x-auto px-4 sm:mx-0 sm:px-0 lg:mt-14">
         <table className="w-full min-w-[48rem] border-collapse text-left">
           <thead>
             <tr className="border-b border-black/15 text-sm text-q-gray-600">
@@ -621,7 +659,7 @@ export function Table({
             ))}
           </tbody>
         </table>
-      </div>
+      </Reveal>
     </Section>
   );
 }
@@ -632,12 +670,14 @@ export function CodePanel({ eyebrow, heading, intro, code }: { eyebrow?: string;
   return (
     <Section>
       <SectionHead eyebrow={eyebrow} heading={heading} intro={intro} wideIntro />
+      <Reveal delay={0.1}>
       <pre
         className="mt-10 overflow-x-auto rounded-[1.25rem] bg-q-ink px-6 py-7 font-mono text-[0.9rem] leading-relaxed text-white sm:px-8 lg:mt-12"
         tabIndex={0}
       >
         <code>{code}</code>
       </pre>
+      </Reveal>
     </Section>
   );
 }

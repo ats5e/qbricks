@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Reveal } from "@/components/ui/Reveal";
 import { rich, stop } from "@/components/ui/rich";
 
 export type CtaLink = { label: string; href: string };
@@ -24,7 +25,7 @@ export function ClosingCta({
   return (
     <section id="demo" className="section-y-sm bg-white">
       <div className="container-x">
-        <div className="tile lg:min-h-[30rem]">
+        <Reveal className="tile lg:min-h-[30rem]">
           <div className="relative z-10 px-6 pb-2 pt-9 sm:px-10 sm:pt-12 lg:max-w-[58%] lg:px-14 lg:py-16">
             <h2 className="font-display text-[clamp(2.25rem,4.6vw,4.25rem)] font-light leading-[1] tracking-[-0.04em] text-q-ink">{stop(heading)}</h2>
             {line && <div className="mt-6 max-w-xl text-lg leading-relaxed text-q-gray-700 lg:mt-8">{typeof line === "string" ? rich(line) : line}</div>}
@@ -48,7 +49,7 @@ export function ClosingCta({
               className="tile-img object-cover object-right"
             />
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

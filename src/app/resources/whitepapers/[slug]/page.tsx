@@ -65,8 +65,8 @@ function firstMentionLinker() {
 function DownloadButton({ href }: { href: string }) {
   return (
     <a href={href} download className="btn-primary group w-full shrink-0 whitespace-nowrap sm:w-auto">
-      <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
       Download the white paper
+      <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
     </a>
   );
 }
