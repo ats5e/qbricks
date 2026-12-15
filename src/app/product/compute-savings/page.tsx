@@ -1,4 +1,4 @@
-import { CardGrid, PageHero, Statement, Table } from "@/components/sections/Blocks";
+import { CardGrid, Footnote, GainShareNote, PageHero, Statement, Table } from "@/components/sections/Blocks";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { pageMeta } from "@/lib/seo";
 
@@ -20,13 +20,11 @@ export default function ComputeSavingsPage() {
           secondary: { label: "Explore the benchmarks", href: "/eos#benchmarks" },
         }}
         image="/assets/brand/eos-bar.webp"
-        imagePosition="50% 48%"
       />
 
       <CardGrid
         eyebrow="Measured results"
         heading="Three workloads, three separate runs"
-        variant="ruled"
         intro="Initial benchmarks reveal market-leading ingestion, pipelining and query speeds, all without the cost of Spark processing."
         items={[
           { tag: "01 · Ingestion", value: "50.6 seconds per TB", text: "Nine workers plus a coordinator ingested 12.082 TB of raw CSV in 610.795 seconds. Including source checks and validation, the full run took 723.878 seconds." },
@@ -51,23 +49,18 @@ export default function ComputeSavingsPage() {
       <CardGrid
         heading="What changes for the budget holder"
         cols={4}
-        tone="panel"
         items={[
           { tag: "01", title: "One forecasted compute line", text: "Unlimited usage, no need for FinOps. In place of a bill that constantly grows, uncontrolled, with every workload." },
           { tag: "02", title: "You choose what moves and when", text: "QBricks routes each workload to EOS or leaves it on the lakehouse. Start with the work that costs most to run." },
           { tag: "03", title: "A hedge against rising compute prices", text: "AI demand is pushing the cost of compute up. The less of it you need, the less exposed your organisation and the more you can scale." },
           { tag: "04", title: "We share in the savings. No cure, no pay.", text: "QBricks is priced as a gain share. We share in the savings. If your compute bill does not fall, you do not pay." },
         ]}
-        after={
-          <div className="mt-12 max-w-4xl space-y-3 text-sm leading-relaxed text-q-gray-600 lg:mt-16">
-            <span className="mb-4 block w-10 border-t border-black/15" aria-hidden="true" />
-            <p>
-              Benchmark results are unaudited and are not comparable to published TPC results. Query timings sum client-observed query times. Seven of the 99 queries returned row counts that differ from published reference counts, so independent correctness validation of that run is still open.
-            </p>
-            <p>* Less a gain share percentage.</p>
-          </div>
-        }
       />
+
+      <Footnote className="pt-8">
+        Benchmark results are unaudited and are not comparable to published TPC results. Query timings sum client-observed query times. Seven of the 99 queries returned row counts that differ from published reference counts, so independent correctness validation of that run is still open.
+      </Footnote>
+      <GainShareNote />
 
       <ClosingCta
         heading="Put a number on your own workload"

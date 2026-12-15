@@ -83,18 +83,18 @@ export default function ContactPage() {
           <h1 className="h-display mx-auto max-w-5xl">
             Evaluate <QBricksText /> on your workload.
           </h1>
-          <p className="lede mx-auto mt-6 max-w-2xl [text-wrap:pretty] sm:mt-7">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl">
             Bring us a representative workload. We will show you where <QBricksText /> helps, where it does not, and what adoption would require.
           </p>
         </div>
 
-        <div className="grid-12 gap-y-14">
-          {/* Left column: offices and email, as a ruled list on the page */}
-          <div className="self-start lg:col-span-5 lg:pt-12">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
+          {/* Left column: offices and email */}
+          <div className="tile self-start px-6 py-8 sm:px-9 sm:py-10 lg:px-10">
             <h2 className={panelHeading}>Our Offices</h2>
 
-            <div className="rule-top mt-8 !pt-0">
-              <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 border-b border-black/10 py-6">
+            <div className="mt-6 border-t border-black/10">
+              <div className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-4 border-b border-black/10 py-5">
                 <MapPin className="mt-1 h-5 w-5 text-q-brand-deep" aria-hidden="true" />
                 <div className="leading-relaxed text-q-gray-700">
                   <h3 className="mb-1 font-display text-xl font-medium tracking-tight text-q-ink">Amsterdam Office</h3>
@@ -106,7 +106,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 border-b border-black/10 py-6">
+              <div className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-4 border-b border-black/10 py-5">
                 <MapPin className="mt-1 h-5 w-5 text-q-brand-deep" aria-hidden="true" />
                 <div className="leading-relaxed text-q-gray-700">
                   <h3 className="mb-1 font-display text-xl font-medium tracking-tight text-q-ink">Dubai Office</h3>
@@ -115,7 +115,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] items-center gap-x-4 border-b border-black/10 py-6">
+              <div className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-center gap-x-4 border-b border-black/10 py-5">
                 <Mail className="h-5 w-5 text-q-brand-deep" aria-hidden="true" />
                 <a href="mailto:sales@infinium.consulting" className="w-fit font-display text-xl font-medium tracking-tight text-q-ink underline-offset-4 hover:underline">
                   sales@infinium.consulting
@@ -125,7 +125,7 @@ export default function ContactPage() {
           </div>
 
           {/* Right column: contact form */}
-          <div className="tile self-start px-6 py-8 sm:px-9 sm:py-10 lg:col-span-7 lg:px-12 lg:py-12">
+          <div className="tile self-start px-6 py-8 sm:px-9 sm:py-10 lg:px-10">
             <h2 className={`${panelHeading} mb-8`}>Send us a message</h2>
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
               <div className="grid gap-6 sm:grid-cols-2">

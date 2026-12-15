@@ -76,11 +76,11 @@ export function Navbar() {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:pt-4">
-      <div className="relative mx-auto w-full max-w-6xl">
+    <header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4">
+      <div className="container-x relative">
         <div
-          className={`flex items-center justify-between gap-4 rounded-full border bg-white py-1.5 pl-5 pr-1.5 transition-[border-color,box-shadow] duration-300 sm:pl-7 ${
-            scrolled || mobileMenuOpen ? "border-black/[0.1] shadow-[0_6px_24px_-12px_rgba(0,0,0,0.18)]" : "border-black/[0.08]"
+          className={`flex items-center justify-between gap-4 rounded-full border bg-white py-1.5 pl-5 pr-1.5 transition-colors duration-300 sm:pl-7 ${
+            scrolled || mobileMenuOpen ? "border-black/[0.14]" : "border-black/[0.08]"
           }`}
         >
           <Link href="/" onClick={closeMenu} className="group flex shrink-0 items-center" aria-label="QBricks home">

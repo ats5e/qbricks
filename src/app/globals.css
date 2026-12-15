@@ -45,10 +45,8 @@
     @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full;
   }
 
-  /* Vertical rhythm. Tone bands and statements breathe most; default white sections keep the
-     long-standing .section-y-sm values (interactive sections use them too); Split rows are tighter. */
   .section-y {
-    @apply py-20 md:py-28 lg:py-32;
+    @apply py-16 md:py-24 lg:py-32;
   }
 
   /* Tighter band (logo rows, proof bands, sub-sections). */
@@ -56,119 +54,32 @@
     @apply py-12 sm:py-16 lg:py-24;
   }
 
-  .section-y-xs {
-    @apply py-10 md:py-12 lg:py-14;
-  }
-
   /* Top of every inner page: clears the floating nav without a void on phones. */
   .page-hero {
     @apply pt-32 md:pt-40 lg:pt-44;
   }
 
-  /* The editorial grid: one column on phones, twelve from lg. The recurring split is 5 / 7
-     (label lg:col-span-5, content lg:col-span-6 lg:col-start-7). */
-  .grid-12 {
-    @apply grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-12 lg:gap-x-10;
-  }
-
-  /* Full-bleed soft grey band. Tiles inside it turn white, so a band never holds a grey box. */
-  .band-panel {
-    @apply bg-q-panel;
-  }
-  .band-panel .tile {
-    @apply bg-white;
-  }
-  .band-panel a.tile:hover {
-    @apply bg-white;
-  }
-  /* Right after a band, the band's own edge is the separator: a container hairline would double it,
-     and a footnote needs room to clear the edge instead of sitting jammed under it. */
-  .band-panel + section > .container-x > .section-rule {
-    border-top-color: transparent;
-  }
-  .band-panel + .footnote {
-    @apply pt-8 lg:pt-10;
-  }
-  /* A footnote belongs to the section above it, so the closing block after it starts a little closer. */
-  .footnote + #demo {
-    @apply pt-10 sm:pt-12 lg:pt-16;
-  }
-
-  /* Index mark: a hairline with a short red segment sitting on it at the left. Shape only. */
-  .rule-top {
-    @apply relative border-t border-black/10 pt-6;
-  }
-  .rule-top::before {
-    content: "";
-    @apply absolute -top-px left-0 h-[2px] w-10 bg-q-brand;
-  }
-  .on-ink.rule-top,
-  .on-ink .rule-top {
-    @apply border-white/15;
-  }
-  .on-ink.rule-top::before,
-  .on-ink .rule-top::before {
-    @apply bg-q-brand-ember;
-  }
-  /* The same short red segment on its own (above a label or a large line). */
-  .mark {
-    @apply block h-[2px] w-10 bg-q-brand;
-  }
-
   /* Type scale: one display size for page titles, one for section headings. */
+  /* Headings in one regular weight with tight tracking: calm, not shouty (after Legora). */
   .h-display {
-    @apply font-display font-medium text-q-ink;
-    font-size: clamp(2.5rem, 4.8vw, 4.5rem);
-    line-height: 1;
-    letter-spacing: -0.035em;
-  }
-
-  /* Sentence-length page titles: one step down, so a centred hero does not stack four heavy lines. */
-  .h-display-long {
-    font-size: clamp(2.25rem, 4vw, 3.75rem);
-    line-height: 1.04;
+    @apply font-display font-normal text-q-ink;
+    font-size: clamp(2.5rem, 6.2vw, 5.75rem);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
   }
 
   .h-sub {
-    @apply font-display font-medium text-q-ink;
-    font-size: clamp(1.625rem, 1rem + 1.4vw, 2.25rem);
+    @apply font-display font-normal text-q-ink;
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
     line-height: 1.1;
     letter-spacing: -0.02em;
   }
 
   .h-section {
     @apply font-display font-normal text-q-ink;
-    font-size: clamp(2rem, 3.6vw, 3.5rem);
-    line-height: 1.04;
-    letter-spacing: -0.03em;
-  }
-
-  /* Every card and item title, one size. */
-  .h-card {
-    @apply font-display text-[1.25rem] font-medium text-q-ink lg:text-[1.375rem];
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-  }
-
-  /* Hero subs and section intros. */
-  .lede {
-    @apply text-lg leading-relaxed text-q-gray-700 md:text-xl;
-  }
-
-  /* A single intro paragraph set large. */
-  .lead-type {
-    @apply font-display font-normal text-q-ink;
-    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-  }
-
-  /* Figures. */
-  .stat {
-    @apply font-display font-light text-q-brand-ember;
-    font-size: clamp(3rem, 5vw, 4.5rem);
-    line-height: 1;
-    letter-spacing: -0.04em;
+    font-size: clamp(1.9rem, 3.9vw, 3.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.028em;
   }
 
   /* One button system: primary (red, darker on hover so white text keeps its contrast) and secondary (quiet grey), one size. */
@@ -198,7 +109,7 @@
   /* Tile: a soft neutral rounded panel. Brand images sit in it with .tile-img, so their white
      backgrounds take the panel colour and the red glass appears to stand on the tile itself. */
   .tile {
-    @apply relative overflow-hidden rounded-[1.5rem] bg-q-panel lg:rounded-[1.75rem];
+    @apply relative overflow-hidden rounded-[1.75rem] bg-q-panel lg:rounded-[2.25rem];
   }
   .tile-img {
     mix-blend-mode: multiply;
@@ -290,7 +201,7 @@
     transition: background-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
   a.tile:hover {
-    transform: translateY(-2px);
+    transform: translateY(-4px);
   }
 }
 
@@ -652,5 +563,97 @@ summary:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Home cost figure (ComputeMeter): each stage builds in turn as it scrolls into view.
+   --i = column, --j = block position from the bottom. Hidden only once JS has set "hold". */
+@media (prefers-reduced-motion: no-preference) {
+  .meter[data-meter="hold"] :is(.meter-stage, .meter-src, .meter-old, .meter-new, .meter-paid, .meter-cap) {
+    opacity: 0;
+  }
+  .meter[data-meter="run"] .meter-stage {
+    animation: meter-stage 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 0.42s);
+  }
+  .meter[data-meter="run"] .meter-cap {
+    animation: meter-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 0.42s + 0.15s);
+  }
+  .meter[data-meter="run"] .meter-src {
+    animation: meter-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 0.42s + 0.1s);
+  }
+  .meter[data-meter="run"] .meter-old {
+    animation: meter-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 0.42s + 0.12s + var(--j) * 0.05s);
+  }
+  .meter[data-meter="run"] .meter-new {
+    animation: meter-drop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(var(--i) * 0.42s + 0.3s);
+  }
+  .meter[data-meter="run"] .meter-paid {
+    animation: meter-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(var(--i) * 0.42s + 0.5s);
+  }
+  .meter .meter-col {
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .meter:hover .meter-col:not(:hover) {
+    opacity: 0.45;
+  }
+  .meter .meter-col:hover {
+    transform: translateY(-4px);
+  }
+}
+@keyframes meter-stage {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes meter-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes meter-drop {
+  0% { opacity: 0; transform: translateY(-28px) scale(0.96); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes meter-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Cost figure, desktop scroll scene: pinned while the page scrolls; data-step says how many stages
+   are built. Waiting stages show only a faint outline of their label; built ones drop their bricks
+   in; the current one is highlighted. The closing line appears once all six are built. */
+.meter-new {
+  background-image: linear-gradient(180deg, #ff5b4c 0%, #e8291d 55%, #c4170f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 10px 22px -12px rgba(200, 23, 15, 0.7);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .meter[data-meter="scroll"] :is(.meter-old, .meter-new, .meter-src, .meter-paid, .meter-stage, .meter-cap) {
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), color 0.3s ease;
+  }
+  .meter[data-meter="scroll"] .is-waiting :is(.meter-old, .meter-new, .meter-src, .meter-paid) {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+  .meter[data-meter="scroll"] .is-waiting :is(.meter-stage, .meter-cap) {
+    opacity: 0.18;
+  }
+  .meter[data-meter="scroll"] .is-built .meter-src { transition-delay: 0s; }
+  .meter[data-meter="scroll"] .is-built .meter-old { transition-delay: calc(0.04s + var(--j) * 0.04s); }
+  .meter[data-meter="scroll"] .is-built .meter-new { transition-delay: 0.22s; }
+  .meter[data-meter="scroll"] .is-built .meter-paid { transition-delay: 0.36s; }
+  .meter[data-meter="scroll"] .is-built:not(.is-current) .meter-cap { opacity: 0.55; }
+  .meter[data-meter="scroll"] .is-current .meter-cap { color: #18181b; }
+  .meter[data-meter="scroll"] .is-current .meter-paid { transform: scale(1.12); transform-origin: right bottom; }
+  .meter-punch {
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-meter-scene] .meter-punch:not(.is-shown) {
+    opacity: 0;
+    transform: translateY(16px);
   }
 }
