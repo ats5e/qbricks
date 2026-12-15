@@ -1,5 +1,6 @@
 import { Compare, PageHero, Split, Statement } from "@/components/sections/Blocks";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+import { ChapterBand, ChapterFeature, ChapterPair } from "@/app/product/_components/Chapters";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -32,26 +33,34 @@ export default function StreamingDataPage() {
         body="A data scientist defines a feature set once, as a managed view. Because every data product is a managed, incremental view, ingestion becomes streaming: [EOS](/eos/) keeps each feature current as source records change, so a feature for a credit or fraud model reflects the latest payment, limit or exposure. Each feature carries its data contract, quality score and lineage."
         links={[{ label: "ML Models", href: "/product/ml-models" }]}
       />
-      <Split
+      <ChapterBand
         eyebrow="02 · Data modelling"
         heading="Develop models on the complete data set, not a sample"
         lede="Governed, versioned data sets for model development."
         body="Build governed, versioned data sets from internal and external sources and develop on the full history, rather than a sub-set. Incremental views process only what changed, so a larger data set does not mean rebuilding it in full every night."
       />
-      <Split
-        eyebrow="03 · Model validation"
-        heading="Reproduce exactly what the model saw"
-        lede="Point-in-time replay for the validation team."
-        body="An analyst can query the features as they stood on a given date and rerun the model against them. Yesterday's position is not overwritten, so a result can be reproduced and evidenced for model risk, internal audit or a supervisor."
+      <ChapterPair
+        divider="none"
+        items={[
+          {
+            eyebrow: "03 · Model validation",
+            heading: "Reproduce exactly what the model saw",
+            lede: "Point-in-time replay for the validation team.",
+            body: "An analyst can query the features as they stood on a given date and rerun the model against them. Yesterday's position is not overwritten, so a result can be reproduced and evidenced for model risk, internal audit or a supervisor.",
+          },
+          {
+            eyebrow: "04 · Model testing",
+            heading: "Develop and test alternative data sets",
+            lede: "Significantly accelerate model development and validation.",
+            body: "Run and re-run data sets at scale. No more waiting for pipelines to be built and technology teams to provide the data. Access streaming data sets via the Python SDK.",
+            links: [{ label: "Bring your own model", href: "/product/bring-your-own-model" }],
+          },
+        ]}
       />
-      <Split
-        eyebrow="04 · Model testing"
-        heading="Develop and test alternative data sets"
-        lede="Significantly accelerate model development and validation."
-        body="Run and re-run data sets at scale. No more waiting for pipelines to be built and technology teams to provide the data. Access streaming data sets via the Python SDK."
-        links={[{ label: "Bring your own model", href: "/product/bring-your-own-model" }]}
-      />
-      <Split
+      <ChapterFeature
+        image="/assets/brand/resources/wp-realtime-regulation.webp"
+        imagePosition="50% 100%"
+        aspect="aspect-[15/8]"
         eyebrow="05 · Scoring in production"
         heading="Support new regulatory requirements, such as AMLR"
         lede="Changes are reflected in near real time, without the need to run batches."
@@ -60,6 +69,7 @@ export default function StreamingDataPage() {
       />
 
       <Compare
+        tone="panel"
         heading="Batch pipelines and incremental views"
         rows={[
           ["Data hours to days/months old", "Updated as changes are made"],

@@ -53,7 +53,7 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-black/10 bg-white pb-10 pt-16 lg:pt-24">
+    <footer className="border-t border-black/10 bg-white pb-10 pt-20 lg:pt-28">
       <div className="container-x">
         <div className="mb-16 grid grid-cols-1 gap-14 lg:mb-24 lg:grid-cols-[1fr_2fr] lg:gap-12 xl:grid-cols-[0.8fr_3fr]">
           <div>
@@ -70,16 +70,16 @@ export function Footer() {
               aria-label="A product of Infinium. Engineering with context. Opens in a new tab."
               className="mt-10 flex w-fit flex-col items-start gap-2.5 transition-opacity hover:opacity-80"
             >
-              <span className="text-sm text-q-gray-500">A product of</span>
+              <span className="text-sm text-q-gray-600">A product of</span>
               <InfiniumLockup className="text-[24px]" />
-              <span className="text-sm text-q-gray-500">Engineering with context.</span>
+              <span className="text-sm text-q-gray-600">Engineering with context.</span>
             </a>
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 sm:gap-x-8 xl:grid-cols-5">
             {columns.map((column) => (
               <div key={column.title}>
-                <h2 className="mb-5 border-b border-black/10 pb-4 text-sm font-normal text-q-gray-500">{column.title}</h2>
+                <h2 className="mb-5 border-b border-black/10 pb-4 text-sm font-normal text-q-gray-600">{column.title}</h2>
                 <ul className="space-y-3 text-[0.95rem] text-q-ink">
                   {column.links.map(([label, href]) => (
                     <li key={label}>
@@ -95,14 +95,14 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col items-start justify-between gap-3 border-t border-black/10 pt-8 sm:flex-row sm:items-center">
-          <p className="text-sm text-q-gray-500">
+          <p className="text-sm text-q-gray-600">
             &copy; {new Date().getFullYear()}{" "}
             <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-q-ink">
               Infinium Consulting B.V.
             </a>{" "}
             All rights reserved.
           </p>
-          <p className="text-sm text-q-gray-500">qbricks.ai</p>
+          <p className="text-sm text-q-gray-600">qbricks.ai</p>
         </div>
       </div>
     </footer>

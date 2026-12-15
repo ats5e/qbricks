@@ -81,55 +81,63 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
     <main className="min-h-screen bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
 
-      <section className="page-hero border-b border-black/5 pb-16 md:pb-20 lg:pb-24">
+      <section className="page-hero pb-16 md:pb-20 lg:pb-24">
         <div className="container-x">
-          <Link href="/resources" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-q-gray-600 transition-colors hover:text-q-ink md:mb-10">
-            <ArrowLeft className="h-4 w-4" /> Resources
-            <span className="text-q-gray-500">/</span>
+          <Link href="/resources" className="group mb-8 inline-flex items-center gap-2 text-sm font-medium text-q-gray-600 transition-colors hover:text-q-ink md:mb-10">
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" /> Resources
+            <span className="text-q-gray-600">/</span>
             <span className="text-q-gray-700">Insight</span>
           </Link>
-          <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-            <div>
-              <p className="eyebrow mb-4">Insight · {insight.category}</p>
-              <h1 className="h-section font-medium">{brand(insight.title)}</h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-q-gray-700 sm:text-xl md:mt-7">{linked(insight.standfirst)}</p>
+          <div className="grid-12 items-center gap-y-10">
+            <div className="lg:col-span-6">
+              <p className="eyebrow mb-5">Insight · {insight.category}</p>
+              <h1 className="h-section font-medium text-balance">{brand(insight.title)}</h1>
+              <p className="lede mt-6 max-w-2xl md:mt-7">{linked(insight.standfirst)}</p>
             </div>
-            <div className="tile relative aspect-[3/2]">
-              <Image src={insightImage(insight.slug)} alt="" fill priority className="tile-img object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <div className="tile relative aspect-[3/2] lg:col-span-6">
+              <Image src={insightImage(insight.slug)} alt="" fill priority className="tile-img object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* The article: one readable column, each section opened by a hairline. */}
-      <section className="section-y-sm bg-white">
+      {/* The article: each section a row on the 12-column grid, heading left, reading column right. */}
+      <section className="section-y-sm border-t border-black/5 bg-white">
         <div className="container-x">
-          {/* Section headings run the full width (site v2); the reading column stays narrow. */}
           <div>
             {insight.sections.map((section) => (
-              <div key={section.heading} className="border-t border-black/10 py-10 first:border-t-0 first:pt-0 md:py-12">
-                <h2 className="h-sub">{brand(section.heading)}</h2>
-                {section.paragraphs.map((paragraph, index) => (
-                  <p key={index} className="mt-5 max-w-3xl text-[17px] leading-relaxed text-q-gray-700 sm:text-lg">
-                    {linked(paragraph)}
-                  </p>
-                ))}
+              <div key={section.heading} className="grid-12 gap-y-5 border-t border-black/10 py-10 first:border-t-0 first:pt-0 md:py-14">
+                <div className="lg:col-span-5 lg:pr-8">
+                  <h2 className="h-sub lg:sticky lg:top-32">{brand(section.heading)}</h2>
+                </div>
+                <div className="space-y-5 lg:col-span-6 lg:col-start-7 lg:pt-1">
+                  {section.paragraphs.map((paragraph, index) => (
+                    <p key={index} className="max-w-[42rem] text-[17px] leading-relaxed text-q-gray-700 sm:text-lg">
+                      {linked(paragraph)}
+                    </p>
+                  ))}
+                </div>
               </div>
             ))}
 
-            {/* The takeaway: large light type on a tile. */}
-            <Reveal className="tile max-w-3xl px-6 py-8 sm:px-9 sm:py-10 lg:px-10 lg:py-12">
-              <p className="eyebrow">The takeaway</p>
-              <p className="mt-4 text-balance font-display text-[clamp(1.5rem,2.8vw,2.25rem)] font-normal leading-[1.15] tracking-[-0.02em] text-q-ink">{linked(insight.takeaway)}</p>
-            </Reveal>
+            {/* The takeaway and the next step, in the reading column. */}
+            <div className="grid-12 border-t border-black/10 pt-12 md:pt-16">
+              <div className="lg:col-span-6 lg:col-start-7">
+                <Reveal className="tile px-7 py-9 sm:px-10 sm:py-11 lg:px-12 lg:py-12">
+                  <span className="mark mb-6" aria-hidden="true" />
+                  <p className="eyebrow">The takeaway</p>
+                  <p className="mt-4 text-balance font-display text-[clamp(1.5rem,2.6vw,2.125rem)] font-normal leading-[1.18] tracking-[-0.02em] text-q-ink">{linked(insight.takeaway)}</p>
+                </Reveal>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Link href="/contact" className="btn-primary group">
-                Request a demo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link href="/resources" className="btn-secondary">
-                More resources
-              </Link>
+                <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+                  <Link href="/contact" className="btn-primary group">
+                    Request a demo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  <Link href="/resources" className="btn-secondary">
+                    More resources
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>

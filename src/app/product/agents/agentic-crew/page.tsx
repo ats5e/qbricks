@@ -1,6 +1,7 @@
 import { CardGrid, PageHero, Split, Steps } from "@/components/sections/Blocks";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { rich } from "@/components/ui/rich";
+import { ChapterPair } from "@/app/product/_components/Chapters";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -49,7 +50,7 @@ export default function AgenticCrewPage() {
           { tag: "03", title: "Agentic Queries", bullets: ["Free text queries", "Local LLMs", "Low token costs", "Real insight and reports into your data"] },
         ]}
         after={
-          <p className="mt-10 text-lg leading-relaxed text-q-gray-700 lg:mt-12">
+          <p className="lede mt-12 max-w-4xl lg:mt-16">
             {rich(
               "We understand that every organisation is different. The platform does not provide a set of hard-coded agentic workflows. Instead, a palette and agentic toolkit is offered, so a tailored end solution and workflows can be built for your organisation. Agents on rails. Specific to your business.",
             )}
@@ -93,22 +94,27 @@ export default function AgenticCrewPage() {
       />
 
       <Split
+        divider="none"
         eyebrow="Agentic Queries · Local LLMs"
         heading="Run agents on your own models without expensive token fees"
         lede="Prompts, metadata and results stay in your environment."
         body="The crew can run on a local LLM inside your organisation's perimeter, with low per-token provider fees. No need to keep paying when querying your own data."
       />
-      <Split
-        eyebrow="Across all three · You set the autonomy"
-        heading="Choose what needs review and what can run unattended"
-        lede="Stay in control at each step of the journey."
-        body="You choose which actions require review, assessed by a human, and which verified actions may run unattended. Tighten the policy for a new process and relax it as confidence grows in the results."
-      />
-      <Split
-        eyebrow="Across all three · Decision history"
-        heading="Dive into any decision and see the data that was used"
-        lede="Every agent action is tracked."
-        body="Risk, Compliance and Audit can review a decision and see the evidence, the version of the data set, the model version and the approval behind it. This is the Auditable pillar of [CLEAR](/why-qbricks/clear/)."
+      <ChapterPair
+        items={[
+          {
+            eyebrow: "Across all three · You set the autonomy",
+            heading: "Choose what needs review and what can run unattended",
+            lede: "Stay in control at each step of the journey.",
+            body: "You choose which actions require review, assessed by a human, and which verified actions may run unattended. Tighten the policy for a new process and relax it as confidence grows in the results.",
+          },
+          {
+            eyebrow: "Across all three · Decision history",
+            heading: "Dive into any decision and see the data that was used",
+            lede: "Every agent action is tracked.",
+            body: "Risk, Compliance and Audit can review a decision and see the evidence, the version of the data set, the model version and the approval behind it. This is the Auditable pillar of [CLEAR](/why-qbricks/clear/).",
+          },
+        ]}
       />
 
       <ClosingCta

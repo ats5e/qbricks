@@ -54,34 +54,37 @@ const sections: Array<{ heading: string; paragraphs: string[] }> = [
 export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-white">
-      <section className="page-hero border-b border-black/5 pb-16">
+      <section className="page-hero pb-16 md:pb-20">
         <div className="container-x">
           <div className="max-w-3xl">
-            <p className="eyebrow mb-4">Privacy</p>
+            <p className="eyebrow mb-5">Privacy</p>
             <h1 className="h-display">Privacy notice</h1>
-            <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
+            <p className="lede mt-6">
               What personal data qbricks.ai collects, why, and what you can ask us to do with it.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="section-y-sm bg-white">
+      {/* Reading layout: each section a row, heading left, text in the reading column, hairlines between. */}
+      <section className="section-y-sm border-t border-black/5 bg-white">
         <div className="container-x">
-          <div className="space-y-12">
+          <div className="border-b border-black/10">
             {sections.map((section) => (
-              <div key={section.heading}>
-                <h2 className="h-sub">{section.heading}</h2>
-                <div className="mt-4 max-w-3xl space-y-4">
+              <div key={section.heading} className="grid-12 gap-y-4 border-t border-black/10 py-10 first:border-t-0 first:pt-0 md:py-12">
+                <h2 className="h-sub lg:col-span-5 lg:pr-8">{section.heading}</h2>
+                <div className="max-w-[42rem] space-y-4 lg:col-span-6 lg:col-start-7 lg:pt-1">
                   {section.paragraphs.map((text) => (
-                    <p key={text} className="leading-relaxed text-q-gray-700">
+                    <p key={text} className="leading-relaxed text-q-gray-700 lg:text-[1.0625rem]">
                       {text}
                     </p>
                   ))}
                 </div>
               </div>
             ))}
-            <p className="text-sm text-q-gray-500">Last updated October 2026.</p>
+          </div>
+          <div className="grid-12 mt-8">
+            <p className="text-sm text-q-gray-600 lg:col-span-6 lg:col-start-7">Last updated October 2026.</p>
           </div>
         </div>
       </section>

@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { CardGrid, Compare, GainShareNote, LetterList, PageHero, QuotePanel, Section, SectionHead, TextSection } from "@/components/sections/Blocks";
+import { Card, Compare, GainShareNote, LetterList, MediaSplit, PageHero, QuotePanel, Section, SectionHead } from "@/components/sections/Blocks";
+import { Reveal } from "@/components/ui/Reveal";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { ComputeMeter } from "@/components/sections/ComputeMeter";
 import { HeroQ } from "@/components/interactive/HeroQ";
@@ -45,34 +46,46 @@ export default function Home() {
           heading: "The enterprise data platform for the agentic AI era",
           items: [
             { title: "Sovereign data platform", text: "Your cloud, your models. Data never leaves the organisation. Designed and built in the EU.", href: "/product/bring-your-own-cloud" },
-            { title: "Capped compute", text: "Up to 90% of compute costs removed*. One compute line, capped*. No rising Spark costs at each step of the data journey.", href: "/product/compute-savings" },
+            { title: "Capped compute", text: "Up to 90% of compute costs removed*. One compute line, capped. No rising Spark costs at each step of the data journey.", href: "/product/compute-savings" },
             { title: "Streaming data", text: "Managed, incremental views enable streaming data products. Near real-time data, live insights.", href: "/product/streaming-data" },
           ],
         }}
       />
 
-      <TextSection
+      <MediaSplit
         heading="No more data pipelines. No large teams of engineers."
+        image="/assets/brand/poster-use-cases.webp"
         paragraphs={[
           "From Raw to Gold in seconds, underpinned by the ODCS (Open Data Contract Standard), with embedded governance and quality rules applied at the Lakehouse stage. Source, build, query and use in minutes.",
         ]}
-        wide
       />
 
-      <TextSection
-        id="the-problem"
-        heading={"Everyone is racing to deploy AI. The issue?\nThe cost of compute outweighs the benefits."}
-        figure={<ComputeMeter />}
-        paragraphs={[
-          "To date, the answer to the data quality issue has been to throw money at the problem. Money for data remediation, for data engineers, for data management platforms, for pipeline building and on-going pipeline management, all underpinned by the cloud, rising Spark, memory and compute costs.",
-          "Organisations are now recognising that all of these spiralling costs outweigh the potential savings that can be made by adopting AI and are questioning the business case and value.",
-          "A different approach is needed. A scalable data platform that does not rely on Spark, is powered by an efficient SQL engine, with streaming data capabilities, and workflow-specific agentic teams focused on specific industry use cases. The answer is QBricks.",
-        ]}
-      />
+      <Section id="the-problem" tone="panel">
+        <SectionHead heading={"Everyone is racing to deploy AI. The issue?\nThe cost of compute outweighs the benefits."} />
+        <Reveal delay={0.1} className="mt-12 lg:mt-16">
+          <ComputeMeter />
+        </Reveal>
+        <div className="grid-12 mt-16 gap-y-10 lg:mt-24 lg:items-center">
+          <Reveal className="max-w-[42rem] space-y-5 text-lg leading-relaxed text-q-gray-700 lg:col-span-5">
+            <p>{rich("To date, the answer to the data quality issue has been to throw money at the problem. Money for data remediation, for data engineers, for data management platforms, for pipeline building and on-going pipeline management, all underpinned by the cloud, rising Spark, memory and compute costs.")}</p>
+            <p>{rich("Organisations are now recognising that all of these spiralling costs outweigh the potential savings that can be made by adopting AI and are questioning the business case and value.")}</p>
+          </Reveal>
+          <Reveal delay={0.1} className="tile flex flex-col overflow-hidden lg:col-span-7">
+            <div className="relative aspect-[16/9]" aria-hidden="true">
+              <Image src="/assets/brand/poster-10-reasons.webp" alt="" fill sizes="(min-width: 1024px) 58vw, 100vw" className="tile-img object-cover object-[50%_50%]" />
+            </div>
+            <div className="px-7 pb-9 pt-2 sm:px-10 lg:px-12 lg:pb-12">
+              <span className="mark mb-6" aria-hidden="true" />
+              <p className="font-display text-[clamp(1.35rem,2vw,1.75rem)] font-normal leading-[1.3] tracking-[-0.015em] text-q-ink">{rich("A different approach is needed. A scalable data platform that does not rely on Spark, is powered by an efficient SQL engine, with streaming data capabilities, and workflow-specific agentic teams focused on specific industry use cases. The answer is QBricks.")}</p>
+            </div>
+          </Reveal>
+        </div>
+      </Section>
 
       <QuotePanel
         large="More than 40% of agentic AI projects will be cancelled by the end of 2027."
-        largeOneLine
+        split
+        tone="ink"
         support="Gartner gives three reasons:"
         bullets={["Escalating costs", "Unclear business value", "Inadequate risk controls"]}
         source={GARTNER}
@@ -80,6 +93,7 @@ export default function Home() {
 
       <LetterList
         id="clear"
+        across
         eyebrow="CLEAR data, powered by EOS"
         heading="Five commitments on every deployment"
         sub="Introducing CLEAR. Our Data & Agentic Framework. [Read how the CLEAR framework tackles the challenges outlined by Gartner](/why-qbricks/)."
@@ -127,19 +141,26 @@ export default function Home() {
         links={[{ label: "What CLEAR means", href: "/why-qbricks/clear" }]}
       />
 
-      <CardGrid
-        eyebrow="From our white papers"
-        heading="Trusted data is overpriced. There has to be a better way."
-        cols={4}
-        items={[
-          { tag: "White paper · Why the AI numbers don't add up", value: "$650B", text: "of annual revenue, in perpetuity, required for a 10% return on the AI infrastructure buildout, per J.P. Morgan analysts.", href: "/resources/whitepapers/ai-compute-numbers" },
-          { tag: "White paper · Why the AI numbers don't add up", value: "100×", text: "the compute a reasoning model can need over single-shot inference, while most “AI spend” still feeds data preparation.", href: "/resources/whitepapers/ai-compute-numbers" },
-          { tag: "White paper · The hidden cost of Fabric compute", value: "2×", text: "the cost of every data fabric capacity upgrade step, a blunt instrument for what is usually one inefficient pipeline.", href: "/resources/whitepapers/fabric-compute" },
-          { tag: "Cost calculator", title: "Where QBricks takes cost out", text: "Model the saving on your own numbers across the four cost lines an organisation carries to keep data fit for use.", href: "/resources/cost-calculator" },
-        ]}
-      />
+      <Section>
+        <SectionHead eyebrow="From our white papers" heading="Trusted data is overpriced. There has to be a better way." />
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-5">
+          <li className="sm:col-span-2">
+            <Card index={0} tagTone="muted" item={{ tag: "White paper · Why the AI numbers don't add up", value: "$650B", text: "of annual revenue, in perpetuity, required for a 10% return on the AI infrastructure buildout, per J.P. Morgan analysts.", href: "/resources/whitepapers/ai-compute-numbers", image: "/assets/brand/resources/wp-ai-compute-numbers.webp", imageSide: true }} />
+          </li>
+          <li className="">
+            <Card index={1} tagTone="muted" item={{ tag: "White paper · Why the AI numbers don't add up", value: "100×", text: "the compute a reasoning model can need over single-shot inference, while most “AI spend” still feeds data preparation.", href: "/resources/whitepapers/ai-compute-numbers" }} />
+          </li>
+          <li className="">
+            <Card index={2} tagTone="muted" item={{ tag: "White paper · The hidden cost of Fabric compute", value: "2×", text: "the cost of every data fabric capacity upgrade step, a blunt instrument for what is usually one inefficient pipeline.", href: "/resources/whitepapers/fabric-compute" }} />
+          </li>
+          <li className="sm:col-span-2 lg:col-span-4">
+            <Card index={3} tagTone="muted" item={{ tag: "Cost calculator", title: "Where QBricks takes cost out", text: "Model the saving on your own numbers across the four cost lines an organisation carries to keep data fit for use.", href: "/resources/cost-calculator", image: "/assets/brand/resources/wp-cfo-compute-cost.webp", imageSide: true }} />
+          </li>
+        </ul>
+      </Section>
 
       <Compare
+        tone="panel"
         heading="What changes with QBricks"
         before="Data platforms today"
         rows={[
@@ -155,20 +176,27 @@ export default function Home() {
         ]}
       />
 
-      <Section id="works-with">
-        <SectionHead heading="Works with the platforms your organisation already runs." />
-        <p className="mt-8 text-lg leading-relaxed text-q-gray-700">
-          {rich(
-            "Many organisations have already made significant investments in data platforms. QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database via SQL push-down, delivering governed, portable data products in open formats.",
-          )}
-        </p>
-        <ul className="mt-12 grid grid-cols-2 items-center gap-x-10 gap-y-8 border-t border-black/10 pt-10 sm:grid-cols-3 lg:grid-cols-6">
-          {logos.map((logo) => (
-            <li key={logo.name} className="flex h-10 min-w-0 items-center justify-center">
-              <Image src={logo.src} alt={logo.name} width={logo.w} height={logo.h} sizes="160px" className={`w-auto max-w-full object-contain ${logo.cls}`} />
-            </li>
-          ))}
-        </ul>
+      <Section id="works-with" divider="none">
+        <SectionHead
+          layout="split"
+          heading="Works with the platforms your organisation already runs."
+          intro={
+            <p>
+              {rich(
+                "Many organisations have already made significant investments in data platforms. QBricks works with Databricks, Microsoft Fabric, Snowflake or your own database via SQL push-down, delivering governed, portable data products in open formats.",
+              )}
+            </p>
+          }
+        />
+        <div className="mt-12 overflow-hidden border-y border-black/10 lg:mt-16">
+          <ul className="-ml-px -mt-px grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+            {logos.map((logo) => (
+              <li key={logo.name} className="flex h-24 min-w-0 items-center justify-center border-l border-t border-black/10 px-6 lg:h-28">
+                <Image src={logo.src} alt={logo.name} width={logo.w} height={logo.h} sizes="160px" className={`w-auto max-w-full object-contain opacity-90 transition-opacity hover:opacity-100 ${logo.cls}`} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       <GainShareNote />

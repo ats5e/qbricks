@@ -89,20 +89,20 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ slu
   return (
     <main className="min-h-screen bg-white selection:bg-q-brand/30 selection:text-q-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
-      {/* Hero */}
-      <section className="page-hero border-b border-black/5 pb-16 md:pb-20 lg:pb-24">
+      {/* Hero: the article archetype, words left and the paper's picture right. */}
+      <section className="page-hero pb-16 md:pb-20 lg:pb-24">
         <div className="container-x">
-          <Link href="/resources" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-q-gray-600 transition-colors hover:text-q-ink md:mb-10">
-            <ArrowLeft className="h-4 w-4" /> Resources
-            <span className="text-q-gray-500">/</span>
+          <Link href="/resources" className="group mb-8 inline-flex items-center gap-2 text-sm font-medium text-q-gray-600 transition-colors hover:text-q-ink md:mb-10">
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" /> Resources
+            <span className="text-q-gray-600">/</span>
             <span className="text-q-gray-700">White paper</span>
           </Link>
 
-          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <div>
-              <h1 className="h-section font-medium">{brand(paper.title)}</h1>
+          <div className="grid-12 items-center gap-y-10">
+            <div className="lg:col-span-6">
+              <h1 className="h-section font-medium text-balance">{brand(paper.title)}</h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-q-gray-700 md:mt-7">{linked(paper.standfirst)}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
                 <DownloadButton href={paper.pdf} />
                 <Link href="/contact" className="btn-secondary group">
                   Request a demo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -110,18 +110,19 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ slu
               </div>
             </div>
 
-            <div className="tile relative aspect-[3/2]">
+            <div className="tile relative aspect-[3/2] lg:col-span-6">
               <Image src={whitepaperImage(paper.slug)} alt="" fill priority className="tile-img object-cover" sizes="(min-width: 1024px) 45vw, 100vw" />
             </div>
           </div>
 
-          {/* The paper's figures: large light numbers, one tile each. */}
-          <div className="mt-14 grid gap-4 md:mt-16 lg:mt-20 lg:grid-cols-3 lg:gap-5">
+          {/* The paper's figures: stat-size numbers on hairlines with the red index mark, no boxes.
+              Below lg each figure sits beside its label, so long figures never squeeze. */}
+          <div className="mt-16 grid gap-y-8 md:mt-20 lg:mt-24 lg:grid-cols-3 lg:gap-x-10">
             {paper.stats.map((stat, index) => (
-              <Reveal key={stat.label} delay={index * 0.08}>
-                <div className="tile h-full px-6 py-8 sm:px-9 sm:py-10 lg:px-8 xl:px-10">
-                  <p className="font-display text-[3.25rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember sm:text-[4rem] lg:text-[2.75rem] xl:text-[3.5rem]">{brand(stat.value)}</p>
-                  <p className="mt-4 max-w-sm leading-relaxed text-q-gray-700 lg:mt-5">{linked(stat.label)}</p>
+              <Reveal key={stat.label} delay={index * 0.08} className="h-full">
+                <div className="rule-top h-full pt-7 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-baseline md:gap-x-8 lg:block">
+                  <p className="stat">{brand(stat.value)}</p>
+                  <p className="mt-4 max-w-sm leading-relaxed text-q-gray-700 md:mt-0 lg:mt-5">{linked(stat.label)}</p>
                 </div>
               </Reveal>
             ))}
@@ -129,36 +130,42 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ slu
         </div>
       </section>
 
-      {/* Numbered points: one tile each, the numeral in light Outfit, two columns from md. */}
-      <section className="section-y-sm bg-white">
+      {/* Numbered points: a ruled list, numeral, title and text on one baseline. */}
+      <section className="section-y-sm border-t border-black/5 bg-white">
         <div className="container-x">
-          <h2 className="h-section">{brand(paper.pointsTitle)}</h2>
-          <ol className="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:gap-5">
+          <h2 className="h-section max-w-4xl">{brand(paper.pointsTitle)}</h2>
+          <ol className="mt-12 border-b border-black/10 md:mt-16">
             {paper.points.map((point, index) => (
-              <li key={point.title}>
-                <Reveal delay={(index % 2) * 0.08} className="tile h-full px-6 py-8 sm:px-9 sm:py-10 lg:px-10">
-                  <p className="font-display text-[3.25rem] font-light leading-none tracking-tight text-q-brand-ember md:text-[4rem]">
+              <li key={point.title} className="border-t border-black/10">
+                <Reveal delay={0.04} className="grid-12 gap-y-3 py-8 lg:items-baseline lg:py-10">
+                  <p className="font-display text-[3rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember lg:col-span-2">
                     0{index + 1}
                   </p>
-                  <h3 className="mt-6 font-display text-2xl font-medium leading-snug tracking-tight text-q-ink">{brand(point.title)}</h3>
-                  <p className="mt-2.5 leading-relaxed text-q-gray-700">{linked(point.text)}</p>
+                  <h3 className="h-card mt-2 lg:col-span-4 lg:mt-0 lg:pr-4">{brand(point.title)}</h3>
+                  <p className="max-w-[42rem] leading-relaxed text-q-gray-700 lg:col-span-6 lg:text-[1.0625rem]">{linked(point.text)}</p>
                 </Reveal>
               </li>
             ))}
           </ol>
 
-          {/* Solution */}
-          <div className="tile mt-12 px-6 py-8 sm:px-9 sm:py-10 md:mt-16 lg:px-12 lg:py-12">
-            <h2 className="h-sub">{brand(paper.solutionTitle)}</h2>
-            <p className="mt-6 max-w-4xl text-base leading-relaxed text-q-gray-700 sm:text-lg">{linked(paper.solutionText)}</p>
+          {/* Solution: the page's one tile, heading left and the argument right. */}
+          <div className="tile mt-16 px-7 py-10 sm:px-10 md:mt-20 lg:px-14 lg:py-16">
+            <div className="grid-12 gap-y-6">
+              <div className="lg:col-span-5">
+                <span className="mark mb-6" aria-hidden="true" />
+                <h2 className="h-sub">{brand(paper.solutionTitle)}</h2>
+              </div>
+              <p className="max-w-3xl text-base leading-relaxed text-q-gray-700 sm:text-lg lg:col-span-6 lg:col-start-7">{linked(paper.solutionText)}</p>
+            </div>
           </div>
 
-          {/* Pull quote and download */}
-          <div className="mt-14 border-t border-black/10 pt-14 text-center md:mt-20 md:pt-20">
-            <p className="mx-auto max-w-4xl font-display text-[clamp(1.625rem,3.2vw,2.75rem)] font-normal leading-[1.12] tracking-[-0.025em] text-q-ink [text-wrap:balance]">
+          {/* Pull quote and download, anchored on a hairline with the red mark at its centre. */}
+          <div className="relative mt-16 border-t border-black/10 pt-14 text-center md:mt-24 md:pt-20">
+            <span className="absolute -top-px left-1/2 h-[2px] w-10 -translate-x-1/2 bg-q-brand" aria-hidden="true" />
+            <p className="mx-auto max-w-4xl font-display text-[clamp(1.75rem,3.4vw,3rem)] font-normal leading-[1.1] tracking-[-0.025em] text-q-ink [text-wrap:balance]">
               “{paper.quote}”
             </p>
-            <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <DownloadButton href={paper.pdf} />
               <Link href="/resources" className="btn-secondary">
                 More resources

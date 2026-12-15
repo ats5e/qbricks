@@ -71,6 +71,8 @@ export default function ClearPage() {
         heading="One engine, bank-wide"
         intro="EOS is the SQL engine behind QBricks. The same engine does the work at every stage, for every team, so there is one set of controls, one compute line and one place to look when a number is questioned. [Meet EOS](/eos/)."
         cols={4}
+        variant="ruled"
+        tone="panel"
         items={[
           { tag: "01 · Ingestion", title: "Data in", text: "EOS ingests from your source systems and checks each record against its data contract on arrival." },
           { tag: "02 · Data products", title: "Kept current", text: "EOS creates the data products and keeps them up to date through managed, incremental views." },
@@ -80,6 +82,7 @@ export default function ClearPage() {
       />
 
       <Steps
+        tone="white"
         eyebrow="CLEAR in one case"
         heading="What happens when the evidence changes"
         intro="A financial-crime investigator is looking at two customer records that appear to match."
@@ -93,6 +96,7 @@ export default function ClearPage() {
       />
 
       <Compare
+        tone="panel"
         heading="The black box vs. CLEAR"
         rows={[
           ["Pipeline logic buried in hand-built code", "Contracted: logic agreed, versioned and published"],

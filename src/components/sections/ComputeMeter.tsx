@@ -53,8 +53,8 @@ export function ComputeMeter() {
           })}
         </div>
       </div>
-      <figcaption className="mt-6 rounded-[1.25rem] bg-q-ink px-6 py-5 font-display text-xl font-medium tracking-tight text-white sm:px-8 sm:text-2xl">
-        Organisations pay again and again <span className="text-q-brand-ember">when trying to create AI ready data.</span>
+      <figcaption className="rule-top mt-10 pt-8 font-display text-[clamp(1.5rem,2.6vw,2.25rem)] font-medium leading-[1.15] tracking-[-0.02em] text-q-ink">
+        Organisations pay again and again <span className="text-q-brand-deep">when trying to create AI ready data.</span>
       </figcaption>
     </figure>
   );

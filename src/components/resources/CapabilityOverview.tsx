@@ -73,7 +73,11 @@ function heading(text: string): ReactNode {
   return text.endsWith(".") ? stop(text) : rich(text);
 }
 
-const tileHeading = "font-display text-[1.375rem] font-medium leading-snug tracking-tight text-q-ink lg:text-2xl";
+const tileHeading = "h-card";
+
+/** Handoff cells: an open strip on hairlines; the QBricks cell is the one soft highlight. */
+/** Below lg the four stages sit two by two (arrows hidden); from lg they run in one line. */
+const handoffCell = "border-t border-black/10 py-6 first:border-t-0 lg:border-t-0 lg:px-5 lg:py-5 xl:px-6";
 
 export function CapabilityOverview({ content, diagram }: { content: CapabilityContent; diagram?: ReactNode }) {
   const Scene = scenes[content.scene];
@@ -82,22 +86,22 @@ export function CapabilityOverview({ content, diagram }: { content: CapabilityCo
   return (
     <main className="min-h-screen bg-white selection:bg-q-brand/30 selection:text-q-ink">
       {/* Hero */}
-      <section className="page-hero border-b border-black/5 bg-white pb-16 lg:pb-24">
+      <section className="page-hero bg-white pb-16 lg:pb-24">
         <div className="container-x">
           <Link
             href="/resources"
-            className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-q-gray-600 transition-colors hover:text-q-ink"
+            className="group mb-10 inline-flex items-center gap-2 text-sm font-semibold text-q-gray-600 transition-colors hover:text-q-ink"
           >
-            <ArrowLeft className="h-4 w-4" /> Resources
-            <span className="text-q-gray-500">/</span>
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" /> Resources
+            <span className="text-q-gray-600">/</span>
             <span className="text-q-gray-700">Capability overview</span>
           </Link>
 
-          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <div>
-              <p className="eyebrow mb-6">{brand(content.eyebrow)}</p>
+          <div className="grid-12 items-center gap-y-10">
+            <div className="lg:col-span-6">
+              <p className="eyebrow mb-5">{brand(content.eyebrow)}</p>
               <h1 className="h-display text-balance">Trusted data, before it reaches {content.partner}.</h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl">{rich(content.heroIntro)}</p>
+              <p className="lede mt-6 max-w-2xl [text-wrap:pretty] sm:mt-8">{rich(content.heroIntro)}</p>
               <div className="mt-9 flex flex-col items-stretch gap-3 whitespace-nowrap sm:flex-row sm:items-center sm:gap-4">
                 <Link href="/contact" className="btn-primary group">
                   Request a demo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -108,18 +112,18 @@ export function CapabilityOverview({ content, diagram }: { content: CapabilityCo
               </div>
             </div>
 
-            <div className="tile p-5 sm:p-7">
-              <div className="relative h-[300px] sm:h-[320px]">
+            <div className="tile p-5 sm:p-7 lg:col-span-6">
+              <div className="relative h-[300px] sm:h-[340px]">
                 <Scene {...sceneProps} />
               </div>
             </div>
           </div>
 
-          {/* The handoff */}
-          <p className="eyebrow mb-5 mt-16 lg:mt-20">{brand(content.handoffLabel)}</p>
-          <Reveal className="grid gap-3 md:grid-cols-[1fr_auto_1.1fr_auto_1fr_auto_1.1fr] md:items-stretch">
-            <div className="rounded-[1.25rem] bg-q-panel p-5">
-              <p className="mb-3 text-sm font-semibold text-q-gray-500">Systems of record</p>
+          {/* The handoff: one strip on hairlines, read left to right; the QBricks stage carries the highlight. */}
+          <p className="eyebrow mb-5 mt-20 lg:mt-28">{brand(content.handoffLabel)}</p>
+          <Reveal className="grid border-y border-black/10 md:grid-cols-2 md:gap-x-8 lg:grid-cols-[1fr_auto_1.1fr_auto_1fr_auto_1.1fr] lg:items-stretch lg:gap-x-0 lg:py-3">
+            <div className={`${handoffCell} lg:!pl-0`}>
+              <p className="mb-3 text-sm font-semibold text-q-gray-600">Systems of record</p>
               <ul className="space-y-1.5">
                 {content.handoff.sourceItems.map((item) => (
                   <li key={item} className="font-display text-[1.05rem] font-medium tracking-tight text-q-ink">
@@ -129,7 +133,8 @@ export function CapabilityOverview({ content, diagram }: { content: CapabilityCo
               </ul>
             </div>
             <FlowArrow />
-            <div className="rounded-[1.25rem] border-2 border-q-brand bg-white p-5">
+            <div className="relative my-3 rounded-2xl bg-q-panel px-5 py-6 lg:my-0 lg:py-5 xl:px-6">
+              <span className="mark mb-4" aria-hidden="true" />
               <p className="mb-3 font-display text-lg leading-none">
                 <QBricksText />
               </p>
@@ -143,19 +148,19 @@ export function CapabilityOverview({ content, diagram }: { content: CapabilityCo
               {/* First mention of local compute on these pages: linked to its page. */}
               <Link
                 href="/product/bring-your-own-cloud"
-                className="mt-3 inline-block rounded-full bg-[#fdeceb] px-3 py-1 text-xs font-semibold text-q-brand-deep underline-offset-4 hover:underline"
+                className="mt-3 inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-q-brand-deep underline-offset-4 hover:underline"
               >
                 Local compute
               </Link>
             </div>
             <FlowArrow />
-            <div className="flex flex-col items-center justify-center rounded-[1.25rem] bg-q-panel p-5 text-center">
+            <div className={`${handoffCell} flex flex-col items-start justify-center lg:items-center lg:text-center`}>
               <p className="text-sm text-q-gray-600">data product</p>
               <p className="mt-1 font-display text-2xl font-medium tracking-tight text-q-ink">governed</p>
               <p className="mt-2 text-xs font-semibold text-q-brand-deep">{brand(content.handoff.productTags)}</p>
             </div>
             <FlowArrow />
-            <div className="rounded-[1.25rem] bg-q-panel p-5">
+            <div className={`${handoffCell} lg:!pr-0`}>
               <div className="mb-3 flex h-6 items-center">
                 {content.partnerLogo ? (
                   <Image src={content.partnerLogo} alt={content.partner} width={120} height={24} className="h-5 w-auto object-contain" />
@@ -166,31 +171,31 @@ export function CapabilityOverview({ content, diagram }: { content: CapabilityCo
               <ul className="space-y-1.5">
                 {content.handoff.partnerItems.map((item) => (
                   <li key={item} className="flex items-center gap-2 text-[15px] text-q-gray-800">
-                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-q-gray-500" /> {brand(item)}
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-q-gray-600" /> {brand(item)}
                   </li>
                 ))}
               </ul>
-              <span className="mt-3 inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-q-gray-600">
+              <span className="mt-3 inline-block rounded-full bg-q-panel px-3 py-1 text-xs font-semibold text-q-gray-600">
                 {brand(content.handoff.partnerTag)}
               </span>
             </div>
           </Reveal>
 
           {/* Pillars */}
-          <div className="mt-4 grid gap-4 md:grid-cols-3 lg:mt-5 lg:gap-5">
+          <div className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-3 lg:gap-5">
             {content.pillars.map((pillar, index) => {
               const Icon = pillarIcons[index % pillarIcons.length];
               return (
                 <Reveal key={pillar.title} delay={index * 0.06} className="h-full">
-                  <div className="tile h-full px-6 py-7 sm:px-8 sm:py-9">
-                    <div className="mb-5 flex items-center gap-3">
+                  <div className="tile h-full p-7 md:max-lg:grid md:max-lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:max-lg:gap-x-8 lg:p-8">
+                    <div className="mb-6 flex items-center gap-3 md:max-lg:row-span-2 md:max-lg:mb-0 md:max-lg:self-start">
                       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-q-brand-deep">
                         <Icon className="h-4 w-4" />
                       </span>
                       <span className="eyebrow">{rich(pillar.kicker)}</span>
                     </div>
-                    <h3 className={tileHeading}>{rich(pillar.title)}</h3>
-                    <p className="mt-3 leading-relaxed text-q-gray-700">{rich(pillar.text)}</p>
+                    <h3 className={`${tileHeading} md:max-lg:col-start-2`}>{rich(pillar.title)}</h3>
+                    <p className="mt-3 leading-relaxed text-q-gray-700 md:max-lg:col-start-2">{rich(pillar.text)}</p>
                   </div>
                 </Reveal>
               );
@@ -199,49 +204,56 @@ export function CapabilityOverview({ content, diagram }: { content: CapabilityCo
         </div>
       </section>
 
-      {/* The gap, and what QBricks does */}
-      <section className="section-y-sm bg-white">
+      {/* The gap: heading on the left, the argument on the right. */}
+      <section className="section-y-sm border-t border-black/5 bg-white">
+        <div className="container-x">
+          <Reveal className="grid-12 gap-y-6">
+            <div className="lg:col-span-6">
+              <p className="eyebrow mb-4">{brand(content.gap.eyebrow)}</p>
+              <h2 className="h-section">{heading(content.gap.title)}</h2>
+            </div>
+            <p className="max-w-[42rem] text-lg leading-relaxed text-q-gray-700 lg:col-span-5 lg:col-start-8 lg:pt-12">{rich(content.gap.text)}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* What QBricks does: the page's grey band. Steps on a hairline with red dots, as on the product pages. */}
+      <section className="band-panel section-y">
         <div className="container-x">
           <Reveal>
-            <p className="eyebrow mb-3">{brand(content.gap.eyebrow)}</p>
-            <h2 className="h-section">{heading(content.gap.title)}</h2>
-            <p className="mt-6 max-w-4xl text-lg leading-relaxed text-q-gray-700 lg:mt-8">{rich(content.gap.text)}</p>
+            <p className="eyebrow mb-4">
+              What <QBricksText /> does
+            </p>
+            <h3 className="h-section max-w-4xl">{rich(content.stepsTitle)}</h3>
+            <p className="lede mt-5 max-w-3xl lg:mt-6">
+              Four steps, one continuous flow, running on local compute, with a data contract enforced at every handoff.
+            </p>
           </Reveal>
 
-          <div className="mt-16 lg:mt-24">
-            <Reveal>
-              <p className="eyebrow mb-3">
-                What <QBricksText /> does
-              </p>
-              <h3 className="h-sub">{rich(content.stepsTitle)}</h3>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-q-gray-700">
-                Four steps, one continuous flow, running on local compute, with a data contract enforced at every handoff.
-              </p>
-            </Reveal>
+          <ol className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-x-10">
+            {content.steps.map((step, index) => (
+              <li key={step.title}>
+                <p className="font-display text-[2.75rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember">
+                  <span className="sr-only">Step </span>0{index + 1}
+                </p>
+                <div className="relative mt-5 border-t border-black/10" aria-hidden="true">
+                  <span className="absolute -top-[4.5px] left-0 h-2 w-2 rounded-full bg-q-brand" />
+                </div>
+                <div>
+                  <h4 className="h-card mt-5">{rich(step.title)}</h4>
+                  <p className="mt-2 leading-relaxed text-q-gray-700">{rich(step.text)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
 
-            {/* Numbered columns on hairlines, as on the homepage. */}
-            <ol className="mt-10 grid border-t border-black/10 md:grid-cols-2 lg:mt-14 xl:grid-cols-4">
-              {content.steps.map((step, index) => (
-                <li
-                  key={step.title}
-                  className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 border-b border-black/10 py-7 md:block md:py-9 md:odd:border-r md:odd:pr-10 md:even:pl-10 xl:border-b-0 xl:border-r xl:!px-8 xl:pb-2 xl:first:!pl-0 xl:last:border-r-0 xl:last:!pr-0"
-                >
-                  <p className="font-display text-[3.25rem] font-light leading-none tracking-tight text-q-brand-ember md:text-[4rem]">
-                    <span className="sr-only">Step </span>0{index + 1}
-                  </p>
-                  <div>
-                    <h4 className="font-display text-2xl font-medium tracking-tight text-q-ink md:mt-6">{rich(step.title)}</h4>
-                    <p className="mt-2 leading-relaxed text-q-gray-700">{rich(step.text)}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+          <div className="grid-12 mt-16 gap-y-8 lg:mt-24 lg:items-center">
+            <p className="max-w-[42rem] text-lg leading-relaxed text-q-gray-700 lg:col-span-5">{rich(content.computeNote)}</p>
 
-            <p className="mt-10 max-w-4xl text-lg leading-relaxed text-q-gray-700 lg:mt-14">{rich(content.computeNote)}</p>
-
-            <Reveal className="tile mt-10 border-l-4 border-q-brand px-6 py-9 sm:px-10 sm:py-12 lg:px-14">
+            <Reveal className="tile px-7 py-9 sm:px-10 sm:py-11 lg:col-span-7 lg:px-12 lg:py-12">
+              <span className="mark mb-6" aria-hidden="true" />
               <p className="eyebrow">The outcome</p>
-              <p className="mt-4 font-display text-[clamp(1.6rem,3vw,2.6rem)] font-medium leading-tight tracking-tight text-q-ink">{brand(content.outcome)}</p>
+              <p className="mt-4 font-display text-[clamp(1.6rem,2.8vw,2.5rem)] font-medium leading-[1.12] tracking-tight text-q-ink">{brand(content.outcome)}</p>
             </Reveal>
           </div>
         </div>
@@ -254,16 +266,18 @@ export function CapabilityOverview({ content, diagram }: { content: CapabilityCo
       <section className="section-y-sm border-t border-black/5 bg-white">
         <div className="container-x">
           <Reveal>
-            <p className="eyebrow mb-3">
+            <p className="eyebrow mb-4">
               How <QBricksText /> fits
             </p>
-            <h2 className="h-section">{heading(content.fits.title)}</h2>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700 lg:mt-8">{rich(content.fits.intro)}</p>
+            <h2 className="h-section max-w-5xl">{heading(content.fits.title)}</h2>
+            <p className="lede mt-5 max-w-3xl lg:mt-6">{rich(content.fits.intro)}</p>
           </Reveal>
 
-          <div className="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-2 lg:gap-5">
+          {/* The division of labour: the QBricks side on the soft tile, the partner side on the page, same rhythm. */}
+          <div className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-2 lg:gap-5">
             <Reveal className="h-full">
-              <div className="tile h-full border-t-4 border-q-brand px-6 py-8 sm:px-9 sm:py-10 lg:px-10">
+              <div className="tile h-full px-7 py-9 sm:px-10 sm:py-11">
+                <span className="mark mb-6" aria-hidden="true" />
                 <p className="eyebrow">Upstream, production</p>
                 <h3 className="mt-3 font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-medium leading-tight tracking-tight text-q-ink">
                   <QBricksText /> handles
@@ -281,8 +295,9 @@ export function CapabilityOverview({ content, diagram }: { content: CapabilityCo
               </div>
             </Reveal>
             <Reveal delay={0.08} className="h-full">
-              <div className="tile h-full px-6 py-8 sm:px-9 sm:py-10 lg:px-10">
-                <p className="eyebrow text-q-gray-500">Downstream, consumption</p>
+              <div className="h-full px-0 py-9 sm:py-11 lg:px-10">
+                <span className="mb-6 block h-[2px] w-10 bg-black/15" aria-hidden="true" />
+                <p className="eyebrow text-q-gray-600">Downstream, consumption</p>
                 {content.partnerLogo ? (
                   <p className="mt-3 flex h-[clamp(2.1rem,3.4vw,3rem)] items-center gap-3 font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-medium leading-tight tracking-tight text-q-ink">
                     <Image src={content.partnerLogo} alt={content.partner} width={160} height={32} className="h-7 w-auto object-contain" />
@@ -296,7 +311,7 @@ export function CapabilityOverview({ content, diagram }: { content: CapabilityCo
                 <ul className="mt-6 divide-y divide-black/10 border-t border-black/10 lg:mt-8">
                   {content.fits.partnerHandles.map((item) => (
                     <li key={item} className="flex items-start gap-3 py-4 text-lg leading-snug text-q-gray-700">
-                      <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-q-gray-500" aria-hidden="true" />
+                      <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-q-gray-600" aria-hidden="true" />
                       <span>{rich(item)}</span>
                     </li>
                   ))}
@@ -305,15 +320,21 @@ export function CapabilityOverview({ content, diagram }: { content: CapabilityCo
             </Reveal>
           </div>
 
-          <p className="mt-10 max-w-4xl text-lg leading-relaxed text-q-gray-700 lg:mt-14">{rich(content.fits.complementary)}</p>
+          {/* The closing line, anchored like every Statement: hairline with the red index mark. */}
+          <Reveal className="mt-14 lg:mt-20">
+            <div className="rule-top pt-8">
+              <p className="max-w-5xl font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-normal leading-[1.15] tracking-[-0.02em] text-q-ink">{rich(content.fits.complementary)}</p>
+            </div>
+          </Reveal>
 
-          <div className="mt-10 grid gap-4 lg:grid-cols-2 lg:gap-5">
+          {/* Two closing points, ruled with the red index mark: no second pair of boxes. */}
+          <div className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:mt-16">
             {content.fits.cards.map((card, index) => (
               <Reveal key={card.title} delay={index * 0.06} className="h-full">
-                <article className="tile h-full px-6 py-8 sm:px-9 sm:py-10 lg:px-10">
+                <article className="rule-top h-full pt-7">
                   <p className="eyebrow">{rich(card.kicker)}</p>
                   <h3 className={`mt-3 ${tileHeading}`}>{rich(card.title)}</h3>
-                  <p className="mt-3 leading-relaxed text-q-gray-700">{rich(card.text)}</p>
+                  <p className="mt-3 max-w-[42rem] leading-relaxed text-q-gray-700">{rich(card.text)}</p>
                 </article>
               </Reveal>
             ))}
@@ -332,7 +353,7 @@ export function CapabilityOverview({ content, diagram }: { content: CapabilityCo
 
 function FlowArrow() {
   return (
-    <div className="hidden items-center justify-center md:flex" aria-hidden="true">
+    <div className="hidden items-center justify-center px-1 lg:flex" aria-hidden="true">
       <ArrowRight className="h-5 w-5 text-q-brand-ember" />
     </div>
   );

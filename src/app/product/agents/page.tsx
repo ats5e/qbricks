@@ -1,4 +1,4 @@
-import { CardGrid, Footnote, PageHero, QuotePanel, Split, TextSection } from "@/components/sections/Blocks";
+import { CardGrid, PageHero, QuotePanel, Split, TextSection } from "@/components/sections/Blocks";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { pageMeta } from "@/lib/seo";
 
@@ -31,6 +31,7 @@ export default function AgentsPage() {
       />
 
       <TextSection
+        layout="lead"
         paragraphs={[
           "Agents and their responses are only as trustworthy as the data they act on. An agent that reads an unchecked table or skips a control represents a liability and a risk, not a productivity gain. QBricks gives agents a governed foundation, within an organisation's infrastructure. Agents work on curated, versioned data sets with ODCS data contracts, quality scores and lineage on every dataset they touch, and a human in the loop wherever a decision matters.",
         ]}
@@ -48,14 +49,21 @@ export default function AgentsPage() {
         heading="By 2028, agents will be part of everyday work"
         intro="Gartner's forecast for 2028. The agents that last will be the ones working on governed data."
         cols={2}
+        variant="ruled"
+        layout="split"
         items={[
           { value: "15%", title: "Day-to-day work decisions", text: "At least 15% of day-to-day work decisions will be made autonomously through agentic AI by 2028, up from 0% in 2024." },
           { value: "33%", title: "Enterprise software applications", text: "33% of enterprise software applications will include agentic AI by 2028, up from less than 1% in 2024." },
         ]}
+        after={
+          <div className="mt-12 lg:mt-16">
+            <span className="mb-4 block w-10 border-t border-black/15" aria-hidden="true" />
+            <p className="max-w-4xl text-sm leading-relaxed text-q-gray-600">
+              Source for both figures: Gartner, press release, 25 June 2025, “Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027”.
+            </p>
+          </div>
+        }
       />
-      <Footnote>
-        Source for both figures: Gartner, press release, 25 June 2025, “Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027”.
-      </Footnote>
 
       <Split
         id="crew"
