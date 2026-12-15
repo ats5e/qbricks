@@ -3,16 +3,17 @@
 import { Fragment } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { QBricksText, brand } from "@/components/ui/QBricksText";
+import { stop } from "@/components/ui/rich";
 import { IngestFlow } from "@/components/interactive/IngestFlow";
 import { ClosingCta } from "@/components/sections/ClosingCta";
-import { CTA, SECONDARY_CTA } from "@/lib/story";
+import { Footnote, textLink } from "@/components/sections/Blocks";
 
-// Copy follows David's revised EOS page (28 Sept 2026), rewritten in plain language for a customer
-// reader on 8 Dec 2026 at Jack's request. Figures follow David's 8 Dec 2026 test results, the same
-// ones as /product/compute-savings. Engine detail sits in the "Under the bonnet" fold.
+// Copy follows David's revised EOS page (28 Sept 2026), as on the live site, with his site v2 edits
+// (Dec 2026): the distributed tax heading, "With EOS & QBricks" and compute per migrated workload at −90%.
+// Ingestion figures follow the Ingest Performance Report v3.2 (per TB, 29 Sept 2026), per David on 5 Oct 2026.
+// Look follows the Dec 2026 redesign.
 
 const fadeUp = {
   initial: { opacity: 0, y: 22 },
@@ -22,110 +23,90 @@ const fadeUp = {
   "data-fade": "",
 } as const;
 
+// Query card and TPC footnote per David, 21 Oct 2026; query figures from his "EOS vs Spark" slide (25 Oct 2026).
 const heroStats = [
-  { label: "Loading data", value: "50.6", unit: "seconds per TB", detail: "Raw CSV files, in a single 12 TB run." },
-  { label: "Building pipelines", value: "About 15", unit: "seconds", detail: "22 complex queries across 866 million records." },
-  { label: "Answering questions", value: "144 to 210", unit: "seconds", detail: "99 demanding queries across 1 TB of data." },
+  { label: "Ingestion", value: "50.6", unit: "s", detail: "per TB of raw CSV · €0.48 compute per TB" },
+  { label: "Complex pipeline builds", value: "14.79", unit: "s", detail: "866M records · full 22-query TPC-H suite*" },
+  { label: "Query", value: "144–210", unit: "s", detail: "1.81× Spark's speed · 99 analytical queries at 1\u00a0TB*" },
 ];
 
 const benchmarks = [
   {
-    kicker: "01 · Loading data",
-    tag: "Raw CSV files",
-    title: "1 TB of raw data loaded every 50.6 seconds",
-    text: "We loaded 12 TB of raw CSV files, 86.6 billion records, in just over ten minutes. Every table was checked. With every check included, it was about 60 seconds per TB.",
+    kicker: "01 · Ingestion",
+    tag: "CSV at scale",
+    title: "1 TB of CSV ingested every 50.6 seconds. €0.48 compute per TB",
+    text: "Raw, uncompressed CSV turned into governed, query-ready data at 71 TB an hour. Measured on a 12.08 TB run of 86.6 BN records, with every table validated.",
+    range: ["0.0s", "50.6s per TB"],
     facts: [
-      { value: "12 TB", label: "Raw CSV files, in one run" },
-      { value: "86.6 BN", label: "Records loaded" },
-      { value: "€0.48", label: "Compute per TB for the timed load" },
+      { value: "12.08 TB", label: "Raw CSV, one run" },
+      { value: "86.6 BN", label: "Records" },
+      { value: "€0.48", label: "Compute per TB" },
     ],
   },
   {
-    kicker: "02 · Building pipelines",
-    tag: "22 queries",
-    title: "22 complex queries across 866 million records in about 15 seconds",
-    text: "This test uses a standard set of 22 demanding queries, the kind of joins and calculations a real pipeline does. The best run took 14.8 seconds and the typical run just under 16.",
+    kicker: "02 · Complex pipeline builds",
+    tag: "TPC-H SF100",
+    title: "866M records through the full TPC-H suite in 14.79 seconds",
+    text: "TPC-H is the industry-standard analytics benchmark: one retail schema and 22 fixed queries of joins, aggregations and sub-queries. There's no network shuffle or cluster tuning to hide behind, so the result shows pure engine efficiency.",
+    range: ["0.0s", "14.79s"],
     facts: [
-      { value: "22", label: "Queries, set by the test" },
-      { value: "866M", label: "Records" },
-      { value: "14.8 s", label: "Best run" },
+      { value: "22", label: "Queries, fixed by spec" },
+      { value: "8", label: "Tables, ~100 GB" },
+      { value: "1 VM", label: "No cluster, no tuning" },
     ],
   },
   {
-    kicker: "03 · Answering questions",
-    tag: "1 TB of data",
-    title: "99 demanding queries across 1 TB in 144 to 210 seconds",
-    text: "This test runs 99 analytical queries, the kind behind reports and dashboards. After a warm-up, four full passes took between 144 and 210 seconds, and every query completed.",
+    kicker: "03 · Query",
+    tag: "TPC-DS 1 TB",
+    title: "99 analytical queries at 1 TB in 144 to 210 seconds, 1.81× Spark's speed",
+    text: "TPC-DS is the industry-standard decision-support benchmark: 99 complex queries of joins, aggregations and sub-queries. EOS finishes the full suite in just over half of Spark's estimated time (0.55×), 81% faster. Compiled Rust and no JVM mean less compute on every query.",
+    range: ["0.0s", "144–210s"],
     facts: [
-      { value: "99", label: "Queries in each pass" },
-      { value: "4", label: "Full passes, after a warm-up" },
-      { value: "396", label: "Query runs, all completed" },
+      { value: "99", label: "Queries, best of two" },
+      { value: "1.81×", label: "Spark's speed" },
+      { value: "9.5%", label: "Gain from table statistics" },
     ],
   },
 ];
 
 const nodeStats = [
-  {
-    value: "Less compute",
-    label: "Significantly less compute on each job you move.",
-    img: "/assets/brand/hero-why.webp",
-    alt: "One red glass cube standing on a floor of clear glass cubes",
-    pos: "object-[72%_100%]",
-  },
-  {
-    value: "Fixed bill",
-    label: "Compute is sized once for the work you move. In our own pipeline test it cost about $31 a day at cloud list price.",
-    img: "/assets/brand/hero-data-products.webp",
-    alt: "A level row of glass cubes with a red cube at even intervals",
-    // The cube row sits two thirds down this image; zoom from above it so it lands on the same floor line as the image beside it.
-    pos: "object-center lg:origin-[50%_40%] lg:scale-[1.35]",
-  },
+  { value: "−90", unit: "%", label: "Compute per migrated workload" },
+  { value: "−90", unit: "%", label: "Cost per workload vs managed Spark" },
+  { value: "1", unit: " VM", label: "32 vCPU / 64 GiB, ≈ $31/day, replaces the cluster (for pipelines)" },
 ];
 
-const clusterRows = [
-  { label: "The work itself", tag: "the work", tax: false },
-  { label: "Passing data between machines", tag: "overhead", tax: true },
-  { label: "Spare capacity kept ready for peaks", tag: "overhead", tax: true },
-  { label: "Scheduling and minimum charges for each step", tag: "overhead", tax: true },
-  { label: "Moving data between services", tag: "overhead", tax: true },
+const sparkRows = [
+  { label: "Executor & driver compute", tag: "the work", tax: false },
+  { label: "Shuffle, serialisation, replication", tag: "coordination tax", tax: true },
+  { label: "Idle and autoscale headroom", tag: "coordination tax", tax: true },
+  { label: "Orchestration and per-step minimums", tag: "coordination tax", tax: true },
+  { label: "Cross-service data movement", tag: "coordination tax", tax: true },
 ];
 
 const eosRows = [
-  { label: "The work itself", tag: "stays", accent: false },
-  { label: "Passing data between machines", tag: "reduced", accent: true },
-  { label: "Spare capacity, minimum charges, transfers", tag: "reduced", accent: true },
-  { label: "Compute on each job you move", tag: "significantly less", accent: true },
+  { label: "The work itself", tag: "remains", accent: false },
+  { label: "Shuffle, replication, serialisation", tag: "removed", accent: true },
+  { label: "Idle headroom, minimums, transfers", tag: "removed", accent: true },
+  { label: "Compute per migrated workload", tag: "−90%", accent: true },
 ];
 
 const features = [
-  { n: "01", t: "Less compute for the same work", d: "EOS does the same pipeline work with significantly less computing power, sized once for the work you move." },
-  { n: "02", t: "Only what has changed", d: "After the first load, EOS picks up changes as they arrive and processes only those." },
-  { n: "03", t: "A smaller storage bill too", d: "Data is stored compressed, and EOS works on it without unpacking it first. That shrinks the storage bill as well." },
-  { n: "04", t: "A bill you can forecast", d: "Compute for the work you move becomes one committed line item, capped and fixed." },
-  { n: "05", t: "Checked and on record", d: "Every record is checked against an agreed data contract. Every step can be audited, and a person stays in the loop." },
-  { n: "06", t: "Ready for your data scientists", d: "Data science teams pull checked data products with a few lines of Python. No hand-built pipeline, and no wait on engineering." },
+  { n: "01", t: "Forked, not wrapped", d: "A hardened fork of Apache DataFusion, a proven vectorised query core, tuned for the single-node execution path that managed Spark can’t take." },
+  { n: "02", t: "Arrow-native streaming", d: "Data moves through the engine as Arrow from end to end, with no serialisation between stages. Incremental changes are streamed as they land." },
+  { n: "03", t: "Vortex columnar format", d: "State-of-the-art compression means the engine can filter and compute directly on compressed data." },
+  { n: "04", t: "Built with Rust", d: "Compiled, memory-safe and free of garbage collection. No JVM and no pauses mean predictable low latency with a fraction of the memory footprint." },
+  { n: "05", t: "Capped** compute cost", d: "The whole pipeline estate runs on one right-sized VM as a single committed line item. Compression also shrinks your lakehouse storage bill." },
+  { n: "06", t: "Governed by design", d: "Every record is checked against an Open Data Contract Standard contract. Fully auditable, with a human in the loop." },
+  { n: "07", t: "Python SDK", d: "Data science teams connect with a few lines of Python and pull governed data products in seconds, with no hand-built pipeline and no wait on engineering." },
+  { n: "08", t: "Best-in-class ingestion", d: "1 TB of raw CSV landed every 50.6 seconds, at €0.48 compute per TB. 86.6 BN records validated in a single 12 TB run." },
+  { n: "09", t: "Best-in-class pipeline builds", d: "Complex, multi-join pipelines over 866M records built in 14.79 seconds across the full TPC-H suite. Uses managed tables to deliver incremental changes." },
 ];
 
-// For the engineer who wants to know what EOS is made of. Folded away so it does not slow the buyer down.
-const bonnet = [
-  "EOS is built on a hardened fork of Apache DataFusion, a proven vectorised query engine, tuned to do more work on less hardware.",
-  "Data moves through the engine in Apache Arrow format from end to end, so nothing is converted between stages. Changes are streamed as they land.",
-  "Storage uses the Vortex columnar format, which lets the engine filter and compute directly on compressed data.",
-  "EOS is written in Rust: compiled, memory-safe and free of garbage collection. There is no JVM and there are no pauses.",
-  "Data contracts follow the Open Data Contract Standard.",
-];
-
-const measured = [
-  "Loading data: nine Azure D64ds_v5 machines (576 vCPU), plus one to coordinate them, took in 12.082 TB of raw CSV files, 86.6 BN records, in 610.795 seconds. Including source checks and validation, the full run took 723.878 seconds. All eight table counts and the checked samples passed. Timed compute for the load was €0.48 per TB.",
-  "Building pipelines: 22 queries derived from TPC-H, a standard industry test, at SF100 scale (about 866M rows), on one machine. The best recorded run took 14.790 seconds. A series of five rounds had a median of 15.852 seconds. The machine in our own pipeline test (32 vCPU, 64 GiB) costs about $31 a day at cloud list price.",
-  "Answering questions: 99 analytical queries derived from TPC-DS at 1 TB, on three machines plus one to coordinate them. After a warm-up, four complete passes took 209.54, 159.51, 148.86 and 144.11 seconds. All 396 executions completed. Seven of the 99 queries returned row counts that differ from the published reference counts, so independent validation of that run is still open.",
-  "Results are unaudited and are not comparable to published TPC-H or TPC-DS results. The three tests ran separately, on different data sizes and hardware. They measure engine speed, not delivery time at a client. Savings are before the QBricks gain share.",
-];
+const basis =
+  "Ingestion: 12.08 TB TPC-H-derived CSV (SF10000), 86.6 BN records in 610.8s on nine Azure D64ds_v5 workers (576 vCPU), so 50.6s and €0.48 timed compute per TB; 8/8 tables validated; single run, 29 Sept 2026 · Pipeline builds: TPC-H SF100 (~866M rows total, lineitem ~600M), 22 queries, single Azure D32als_v6 (32 vCPU / 64 GiB), pay-as-you-go ≈ $31/day at the $1.286/hr US baseline · Query: 99 analytical queries at 1 TB on three workers plus a coordinator; four complete passes took 209.54, 159.51, 148.86 and 144.11 seconds, after a warm-up; the Spark time is an estimate, not a measured run · Compute reduction: QBricks engineering estimate, up to 90% · Cost savings are subject to the QBricks gain share and aren't shown here.";
 
 // A white card inside a tile, as on the homepage "how it works" tile.
 const card = "rounded-[1.25rem] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05),0_8px_24px_-12px_rgba(0,0,0,0.12)]";
-
-const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
 
 // Keeps benchmark names and "hand-built" on one line, so a line never breaks at their hyphen.
 function nb(text: string) {
@@ -143,35 +124,19 @@ export function EosEngine() {
     <main className="min-h-screen bg-white">
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-black/5 pb-16 page-hero lg:pb-24">
-
         {/* The hero uses the CSS entrance (hero-in), so its text is in the page without JavaScript. */}
         <div className="container-x hero-in relative z-10 text-center">
-          {/* Placing line and plain-words lead (Dec 2026 overhaul): the only additions to David's hero. */}
-          <p className="eyebrow mb-5">
-            The engine inside <QBricksText />
-          </p>
-
           <h1 className="h-display mx-auto max-w-4xl">
             Meet <span className="text-q-brand-ember">EOS</span>.
           </h1>
 
-          <p className="mx-auto mt-7 max-w-2xl font-display text-xl font-medium leading-snug tracking-tight text-q-ink [text-wrap:pretty] sm:text-2xl">
-            EOS is why your data pipelines need significantly less compute than a cluster. Less computing power for the same work means a smaller bill.
+          <p className="mx-auto mt-7 max-w-2xl text-xl leading-relaxed text-q-gray-700 [text-wrap:pretty]">
+            Built on Apache DataFusion, Arrow-native streaming and Vortex, EOS represents the next generation of SQL engines. It runs an organisation&apos;s entire pipeline estate at lightning speed and with minimal compute cost. EOS powers <QBricksText />.
           </p>
 
-          <p className="mx-auto mt-6 text-[clamp(1.15rem,2vw,1.4rem)] font-display font-medium tracking-tight text-q-ink">
-            Streaming data. Low compute. <span className="text-q-brand-deep">A bill you can forecast.</span>
+          <p className="mx-auto mt-6 font-display text-[clamp(1.15rem,2vw,1.4rem)] font-medium tracking-tight text-q-ink">
+            Streaming data. No Spark. <span className="text-q-brand-deep">Low compute.</span>
           </p>
-
-          {/* The single sitewide call to action (Dec 2026 overhaul). */}
-          <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <Link href={CTA.href} className="btn-primary">
-              {CTA.label} <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link href={SECONDARY_CTA.href} className="btn-secondary">
-              {SECONDARY_CTA.label}
-            </Link>
-          </div>
 
           {/* The three headline figures, one tile each: quiet label, large light figure, the conditions beneath. */}
           <div className="mt-14 grid gap-4 text-left lg:mt-20 lg:grid-cols-3 lg:gap-5">
@@ -183,21 +148,28 @@ export function EosEngine() {
               >
                 <p className="font-display text-xl font-medium tracking-tight text-q-ink">{brand(stat.label)}</p>
                 <p className="mt-6 font-display text-[clamp(2.75rem,4.2vw,4rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">
-                  {stat.value}
+                  {brand(stat.value)}
+                  <span className="ml-1 text-[0.55em] tracking-tight">{brand(stat.unit)}</span>
                 </p>
-                <p className="mt-2 text-q-gray-500">{stat.unit}</p>
-                <p className="mt-5 max-w-sm leading-relaxed text-q-gray-700">{stat.detail}</p>
+                <p className="mt-5 max-w-sm leading-relaxed text-q-gray-700">{nb(stat.detail)}</p>
               </a>
             ))}
           </div>
 
-          <p className="mt-8 text-left text-xs leading-relaxed text-q-gray-500">
-            Our own test runs. The conditions for each are below.
+          <p className="mt-6 text-left text-xs leading-relaxed text-q-gray-500">
+            * Workloads derived from the TPC-H and TPC-DS benchmarks. Results are not audited and are not comparable to published TPC-H or TPC-DS results.
+          </p>
+
+          <p className="mt-5 text-sm text-q-gray-600">
+            Benchmarked against recognised industry standards ·{" "}
+            <Link href="/contact" className="font-medium text-q-brand-deep underline decoration-q-brand/30 underline-offset-4 transition-colors hover:decoration-q-brand">
+              Results available on request
+            </Link>
           </p>
 
           <p className="h-sub mx-auto mt-12 max-w-3xl lg:mt-16">
-            From your source systems to a data product your team can use. Our aim is{" "}
-            <span className="text-q-brand-ember">hours, not months.</span>
+            From system of record to data product, available for consumption via a Python SDK, in{" "}
+            <span className="text-q-brand-ember">minutes.</span>
           </p>
         </div>
       </section>
@@ -205,50 +177,13 @@ export function EosEngine() {
       {/* Benchmarks */}
       <section id="benchmarks" className="section-y-sm scroll-mt-24 border-b border-black/5 bg-white">
         <div className="container-x">
-          {/* Plain-words bridge (Dec 2026 overhaul) for the reader who arrives from "See the test results".
-              It sits in front of David's figures and changes none of them. Not animated, so it reads without JavaScript. */}
-          <div className="tile mb-16 grid lg:mb-24 lg:grid-cols-[1.15fr_0.85fr]">
-            <div className="px-6 py-8 sm:px-9 sm:py-10 lg:px-12 lg:py-12">
-              <p className="eyebrow mb-3">In plain words</p>
-              <h2 className="h-sub">What we tested, and what it means for the bill.</h2>
-              <div className="mt-5 max-w-2xl space-y-4 leading-relaxed text-q-gray-700">
-                <p>
-                  We ran three tests of EOS, our engine: how fast it takes data in, how fast it builds data pipelines (the jobs that move and shape your data) and how fast it answers queries. Each test ran on its own set-up, described under How we measured. After the first load, only what has changed is moved.
-                </p>
-                <p>
-                  A cluster pays to split work up, pass it between machines and put it back together. EOS is built to avoid most of that. So the compute bill for the work you move is far lower, capped and fixed. That means significantly less compute on each job you move. The machine in our own pipeline test costs about $31 a day at cloud list price.
-                </p>
-                <p>
-                  The surest test is your own data. We will run one of your own data jobs and show you the compute bill before and after.
-                </p>
-              </div>
-              <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
-                <Link href={CTA.href} data-cta="EOS plain words: Request a demo" className={textLink}>
-                  {CTA.label} <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link href="/resources/cost-calculator" className={textLink}>
-                  Model it on your own numbers <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-            <div className="relative min-h-[220px]">
-              <Image
-                src="/assets/brand/eos-bar.webp"
-                alt="Many small red glass cubes gathering into one large block"
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="tile-img object-cover object-[78%_50%]"
-              />
-            </div>
-          </div>
-
-          <p className="eyebrow mb-3">The tests</p>
-          <h2 className="h-section max-w-3xl">
-            Three tests, with the conditions for each<span className="text-q-brand-ember">.</span>
-          </h2>
-          <p className="mt-6 max-w-3xl leading-relaxed text-q-gray-600">
-            {nb("Each test ran separately, on different data sizes and hardware. They measure engine speed, not delivery time at a client. The pipeline and query tests use workloads derived from TPC-H and TPC-DS, two standard industry tests. Results are not audited and are not comparable to published TPC-H or TPC-DS results.")}
-          </p>
+          <motion.p {...fadeUp} className="eyebrow mb-3">Benchmarked</motion.p>
+          <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="h-section">
+            {stop("From system of record to data product in minutes.")}
+          </motion.h2>
+          <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-6 text-lg text-q-gray-700">
+            A new era in Data Management.
+          </motion.p>
 
           {/* Three results, one tile each. Below xl a tile is two columns (claim left, detail right); from xl the three stand side by side with the facts card at the foot. */}
           <div className="mt-12 grid gap-4 lg:mt-16 lg:gap-5 xl:grid-cols-3">
@@ -263,13 +198,29 @@ export function EosEngine() {
                   <span className="font-display text-lg font-medium tracking-tight text-q-ink">{brand(b.kicker)}</span>
                   <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-q-gray-700">{nb(b.tag)}</span>
                 </div>
-                <h3 className="mt-7 max-w-3xl font-display text-[clamp(1.6rem,2.6vw,2.1rem)] font-medium leading-[1.1] tracking-tight text-q-ink lg:row-span-2 lg:self-start xl:text-[1.75rem]">
+                <h3 className="mt-7 max-w-3xl font-display text-[clamp(1.6rem,2.6vw,2.1rem)] font-medium leading-[1.1] tracking-tight text-q-ink lg:row-span-3 lg:self-start xl:text-[1.75rem]">
                   {nb(b.title)}
                   <span className="text-q-brand-ember">.</span>
                 </h3>
                 <p className="mt-5 max-w-3xl leading-relaxed text-q-gray-700 lg:col-start-2 lg:mt-7 lg:self-start xl:mt-5">{nb(b.text)}</p>
 
-                <div className="pt-8 lg:col-start-2 lg:self-start xl:mt-auto xl:self-stretch">
+                <div className="pt-8 lg:col-start-2 xl:mt-auto">
+                  <div className="h-1.5 overflow-hidden rounded-full bg-white">
+                    <motion.div
+                      className="h-full rounded-full bg-q-brand"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: "100%" }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  </div>
+                  <div className="mt-2 flex justify-between text-xs text-q-gray-600">
+                    <span>{brand(b.range[0])}</span>
+                    <span>{brand(b.range[1])}</span>
+                  </div>
+                </div>
+
+                <div className="pt-6 lg:col-start-2 lg:self-start xl:self-stretch">
                   <div className={`${card} divide-y divide-black/10 px-5 lg:px-6`}>
                     {b.facts.map((fact) => (
                       <div key={fact.label} className="grid grid-cols-[6.75rem_minmax(0,1fr)] items-baseline gap-x-4 py-4">
@@ -282,37 +233,49 @@ export function EosEngine() {
               </motion.article>
             ))}
           </div>
+
+          <p className="mt-8">
+            <Link href="/product/compute-savings" className={textLink}>
+              Compute savings <ArrowRight className="h-4 w-4" />
+            </Link>
+          </p>
         </div>
       </section>
 
       <IngestFlow />
 
-      {/* Why it costs less */}
+      {/* The distributed tax */}
       <section className="section-y-sm border-b border-black/5 bg-white">
         <div className="container-x">
-          <motion.p {...fadeUp} className="eyebrow mb-3">Why it costs less</motion.p>
-          <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="h-section max-w-4xl [text-wrap:balance]">
-            Less compute spent on coordination, less to pay for<span className="text-q-brand-ember">.</span>
+          <motion.p {...fadeUp} className="eyebrow mb-3">The distributed tax</motion.p>
+          <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="h-section">
+            {nb("SQL prompts replace hand-built pipelines")}
+            <span className="text-q-brand-ember">.</span>
           </motion.h2>
-          <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700">
-            A cluster splits your data up, passes it between machines and puts it back together. You pay for all of that on top of the work itself. EOS is built to avoid most of that overhead, so far less of your bill goes on it.
+          <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700 lg:max-w-5xl">
+            <span className="block text-balance">
+              Spark splits your data up, runs it in parallel and recompiles it, and you pay for all of that before a single row is processed.
+            </span>
+            <span className="mt-2 block text-balance">
+              EOS removes the coordination layer. Achieve large scale, complex joins{" "}
+              <span className="whitespace-nowrap">(60M × 15M rows)</span> in less than a second.
+            </span>
           </motion.p>
 
-          <div className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-12 lg:gap-5">
+          {/* Three figures, one tile each. */}
+          <div className="mt-12 grid gap-4 sm:grid-cols-3 lg:mt-16 lg:gap-5">
             {nodeStats.map((stat, index) => (
               <motion.div
                 key={stat.label}
                 {...fadeUp}
                 transition={{ duration: 0.6, delay: index * 0.08 }}
-                className="tile flex flex-col lg:col-span-6"
+                className="tile px-6 py-8 sm:px-7 sm:py-10 lg:px-10"
               >
-                <div className="px-6 pt-8 sm:px-9 sm:pt-10 lg:px-10">
-                  <p className="font-display text-[clamp(3.25rem,5.6vw,5.5rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">{stat.value}</p>
-                  <p className="mt-5 max-w-md text-lg leading-relaxed text-q-gray-700">{brand(stat.label)}</p>
-                </div>
-                <div className="relative mt-auto aspect-[21/9] w-full overflow-hidden lg:aspect-auto lg:h-64">
-                  <Image src={stat.img} alt={stat.alt} fill sizes="(min-width: 1024px) 680px, 100vw" className={`tile-img object-cover ${stat.pos}`} />
-                </div>
+                <p className="font-display text-[clamp(3rem,5vw,4.75rem)] font-light leading-none tracking-[-0.04em] text-q-brand-ember">
+                  {brand(stat.value)}
+                  <span className="text-[0.6em]">{brand(stat.unit)}</span>
+                </p>
+                <p className="mt-5 max-w-sm leading-relaxed text-q-gray-700">{brand(stat.label)}</p>
               </motion.div>
             ))}
           </div>
@@ -320,10 +283,10 @@ export function EosEngine() {
           {/* Before and after: two white cards, rows on hairlines, footers on one line. */}
           <div className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-2 lg:gap-6">
             <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="flex flex-col rounded-3xl border border-black/10 bg-white p-7 md:p-10">
-              <p className="font-display text-2xl font-medium tracking-tight text-q-ink">Today, on a cluster</p>
-              <p className="mt-1.5 text-sm text-q-gray-500">Many machines, working in parallel</p>
+              <p className="font-display text-2xl font-medium tracking-tight text-q-ink">Today with Spark</p>
+              <p className="mt-1.5 text-sm text-q-gray-500">Distributed cluster · memory-heavy</p>
               <div className="mt-7 divide-y divide-black/10 border-y border-black/10">
-                {clusterRows.map((row) => (
+                {sparkRows.map((row) => (
                   <div key={row.label} className="flex items-baseline justify-between gap-4 py-4">
                     <span className="text-q-ink">{brand(row.label)}</span>
                     <span className={`shrink-0 text-right text-sm ${row.tax ? "text-q-gray-500" : "text-q-gray-700"}`}>{brand(row.tag)}</span>
@@ -331,13 +294,15 @@ export function EosEngine() {
                 ))}
               </div>
               <p className="mt-auto pt-7 text-sm leading-relaxed text-q-gray-600">
-                Cluster compute is often billed in units that include a fixed amount of memory. Memory prices are rising, so the bill rises with them.
+                Every Spark billing unit comes with a fixed 16 GB of DRAM. Memory prices are rising fast, so you&apos;re locked into a rising market.
               </p>
             </motion.div>
 
             <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }} className="flex flex-col rounded-3xl border border-q-brand/40 bg-white p-7 md:p-10">
-              <p className="font-display text-2xl font-medium tracking-tight text-q-ink">With EOS</p>
-              <p className="mt-1.5 text-sm text-q-gray-500">Right-sized compute for pipeline work</p>
+              <p className="font-display text-2xl font-medium tracking-tight text-q-ink">
+                With EOS &amp; <QBricksText />
+              </p>
+              <p className="mt-1.5 text-sm text-q-gray-500">One right-sized VM node</p>
               <div className="mt-7 divide-y divide-black/10 border-y border-black/10">
                 {eosRows.map((row) => (
                   <div key={row.label} className="flex items-baseline justify-between gap-4 py-4">
@@ -346,18 +311,12 @@ export function EosEngine() {
                   </div>
                 ))}
                 <div className="py-5 font-display text-lg font-medium leading-snug tracking-tight text-q-ink">
-                  Less exposure to rising compute prices and memory shortages, and a smaller energy footprint.
+                  Insulate your organisation from rising compute costs, memory shortages and environmental and geopolitical impact.
                 </div>
               </div>
-              <p className="mt-auto pt-7 text-sm leading-relaxed text-q-gray-600">One committed line item for pipeline compute.</p>
+              <p className="mt-auto pt-7 text-sm leading-relaxed text-q-gray-600">One committed line item, forecastable to the euro.</p>
             </motion.div>
           </div>
-
-          <p className="mt-8">
-            <Link href="/sustainability" className={textLink}>
-              See the energy and carbon model <ArrowRight className="h-4 w-4" />
-            </Link>
-          </p>
         </div>
       </section>
 
@@ -365,7 +324,7 @@ export function EosEngine() {
       <section className="section-y-sm bg-white">
         <div className="container-x">
           <motion.h2 {...fadeUp} className="h-section">
-            What EOS gives you<span className="text-q-brand-ember">.</span>
+            {stop("Why EOS is different.")}
           </motion.h2>
 
           <div className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-5">
@@ -385,28 +344,24 @@ export function EosEngine() {
             ))}
           </div>
 
-          <div className="mt-10 grid gap-4 lg:grid-cols-2 lg:gap-5">
-            {[
-              { summary: "Under the bonnet, for your engineers", paragraphs: bonnet },
-              { summary: "How we measured", paragraphs: measured },
-            ].map((fold) => (
-              <details key={fold.summary} className="group rounded-3xl border border-black/10 bg-white px-6 py-5 sm:px-8">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-medium tracking-tight text-q-ink [&::-webkit-details-marker]:hidden">
-                  {fold.summary}
-                  <ArrowRight className="h-4 w-4 shrink-0 text-q-brand-deep transition-transform group-open:rotate-90" />
-                </summary>
-                <div className="mt-4 space-y-3 text-sm leading-relaxed text-q-gray-600">
-                  {fold.paragraphs.map((para) => (
-                    <p key={para}>{nb(para)}</p>
-                  ))}
-                </div>
-              </details>
-            ))}
-          </div>
+          <p className="mt-8">
+            <Link href="/product/streaming-data" className={textLink}>
+              Streaming data <ArrowRight className="h-4 w-4" />
+            </Link>
+          </p>
         </div>
       </section>
 
-      <ClosingCta secondary />
+      <Footnote className="pt-8">** Less the gain share.</Footnote>
+
+      <ClosingCta
+        heading={"See EOS on your own workload."}
+        line="We'll run your pipeline estate on one right-sized node and show you the compute bill before and after."
+        primary={{ label: "Request a demo", href: "/contact" }}
+        secondary={{ label: "Less compute, less carbon", href: "/sustainability" }}
+      />
+
+      <Footnote className="pb-10">{brand(basis)}</Footnote>
     </main>
   );
 }

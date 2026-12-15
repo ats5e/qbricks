@@ -22,10 +22,10 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const siteTitle = "QBricks | Significantly reduce your compute costs";
-const shareTitle = "QBricks: significantly reduce your compute costs";
+const siteTitle = "QBricks | Significantly reduce compute. Scale A.I. across your organisation.";
+const shareTitle = "QBricks, No more hand-built data pipelines.";
 // The line on the share image (public/og-image.png).
-const shareDescription = "Data ready for AI, at a capped, fixed compute cost.";
+const shareDescription = "Governed, AI-ready data products, in hours, not years.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://qbricks.ai"),
@@ -64,7 +64,7 @@ const organizationJsonLd = {
     addressLocality: "Amsterdam",
     addressCountry: "NL",
   },
-  description: SITE_DESCRIPTION,
+  description: "AI-enabled metadata management platform delivering governed, contract-enforced data products.",
   sameAs: ["https://infinium-technology.com/"],
   parentOrganization: {
     "@type": "Organization",

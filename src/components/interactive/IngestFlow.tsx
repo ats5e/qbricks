@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
 import { brand, brandSvg } from "@/components/ui/QBricksText";
 
 /*
@@ -33,30 +33,11 @@ const TILES: [string, string, string, string, number, string][] = [
   ["71.2", "TB / hour", "Sustained", "throughput", 1, "gauge"],
   ["7.17", "B rows / TB", "Rows", "ingested", 1, "rows"],
   ["€0.48", "per TB", "Timed ingest", "compute", 1, "euro"],
-  ["14.8", "seconds", "SQL pipeline", "build time", 2, "clock"],
+  ["14.79", "seconds", "SQL pipeline", "build time", 2, "clock"],
   ["866", "M rows", "Rows built", "by pipeline", 2, "rows"],
 ];
 
 const STAGES = ["Ingest", "Build data product", "Publish"];
-
-/* Phones get the three stages as a short list, not a diagram wider than the screen. Wording from the section lead. */
-const STAGE_NOTES = [
-  "Your source systems hand over raw files. QBricks loads them at 50.6 seconds per TB.",
-  "QBricks builds the pipeline from the agreed rules and writes the data contract. In a separate test, a pipeline's 22 queries ran in about 15 seconds.",
-  "A checked data product is published, with its specification, to your data platform or your data science team.",
-];
-const TILE_GROUPS = [
-  { label: "Ingestion, per TB of CSV", stage: 1 },
-  { label: "SQL pipeline build", stage: 2 },
-];
-
-/* The animated diagram is shown from tablet width up; below that it is hidden and its timeline does not run. */
-const DIAGRAM_QUERY = "(min-width: 768px)";
-const subscribeDiagram = (onChange: () => void) => {
-  const query = window.matchMedia(DIAGRAM_QUERY);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-};
 
 const CODE = ["import qbricks", "dp = qbricks.product(", '  "payments_settled")', "df = dp.to_pandas()"];
 
@@ -64,7 +45,7 @@ const CODE = ["import qbricks", "dp = qbricks.product(", '  "payments_settled")'
 const S = [0, 0, 8400, 13400, 19900];
 const LOOP = 22400;
 /* Report figures, per TB */
-const R = { ingestS: 50.56, rowsB: 7.168, tph: 71.2, cost: 0.48, landTB: 12.08, pipeS: 14.8, pipeRowsM: 866 };
+const R = { ingestS: 50.56, rowsB: 7.168, tph: 71.2, cost: 0.48, landTB: 12.08, pipeS: 14.79, pipeRowsM: 866 };
 
 const css = `
 .qf{--ink:#0b0b0c;--muted:#52525b;--line:#e4e4e7;--soft:#f4f4f5;--bg:#f7f7f8;--red:${RED};--bar:#e8200f;--red-soft:#fdeceb;--good:#1a8a4a}
@@ -123,11 +104,10 @@ const fadeUp = {
 
 export function IngestFlow() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const diagramShown = useSyncExternalStore(subscribeDiagram, () => window.matchMedia(DIAGRAM_QUERY).matches, () => false);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || !diagramShown) return;
+    if (!root) return;
     const $ = (k: string) => root.querySelector<SVGElement & HTMLElement>(`[data-k="${k}"]`)!;
     const all = (k: string) => Array.from(root.querySelectorAll<SVGElement>(`[data-k="${k}"]`));
     const clamp = (v: number) => Math.max(0, Math.min(1, v));
@@ -236,13 +216,13 @@ export function IngestFlow() {
       $("qBar").setAttribute("width", (260 * pI).toFixed(1));
       unit("qEl", (R.ingestS * pI).toFixed(1));
       unit("qRows", (R.rowsB * pI).toFixed(2));
-      unit("qTp", t >= 300 ? R.tph.toFixed(1) : "0.0");
+      unit("qTp", t >= 300 ? R.tph.toFixed(1) : "–");
       $("qCost").textContent = "€" + (R.cost * pI).toFixed(2);
 
       // SQL pipeline build
       const pV = clamp((t - S[2]) / 3500);
       $("pBar").setAttribute("width", (260 * pV).toFixed(1));
-      unit("pEl", (R.pipeS * pV).toFixed(1));
+      unit("pEl", (R.pipeS * pV).toFixed(2));
       unit("pRows", Math.round(R.pipeRowsM * pV).toString());
       $("qPst").textContent = t < S[2] ? "queued" : pV < 1 ? "building" : "built ✓";
       $("hIng").style.fill = st === 1 ? "var(--red)" : "var(--muted)";
@@ -363,59 +343,28 @@ export function IngestFlow() {
       stBtns.forEach((b, k) => b.removeEventListener("click", stageHandlers[k]));
       pool.forEach((d) => d.remove());
     };
-  }, [diagramShown]);
+  }, []);
 
   return (
     <section className="section-y-sm border-b border-black/5 bg-white">
       <div className="container-x">
         <motion.p {...fadeUp} className="eyebrow mb-3">Ingest to data product</motion.p>
-        <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="h-section max-w-3xl">
-          <span className="block">Raw data in.</span>
+        <motion.h2 {...fadeUp} transition={{ duration: 0.7 }} className="h-section">
+          <span className="block">Large scale data ingestion in.</span>
           <span className="block">
             Data products out<span className="text-q-brand-ember">.</span>
           </span>
         </motion.h2>
         <motion.p {...fadeUp} transition={{ duration: 0.7, delay: 0.08 }} className="mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700">
-          {brand("Your source systems hand over raw files. QBricks loads them at ")}
-          <strong className="font-semibold text-q-ink">50.6 seconds per TB</strong>, builds the pipeline from the agreed rules, writes the data contract, and publishes a
-          checked data product to your data platform or your data science team. In a separate test, a pipeline&apos;s 22 queries ran in{" "}
-          <strong className="font-semibold text-q-ink">about 15 seconds</strong>.
+          {brand("Source systems hand over CSV. QBricks ingests it at ")}
+          <strong className="font-semibold text-q-ink">50.6 s per TB</strong>, builds the SQL pipeline in{" "}
+          <strong className="font-semibold text-q-ink">14.79 s</strong>, generates the ODCS data contract, and publishes a governed data
+          product with an ODPS (Open Data Product Standard) specification, to the lakehouse or to the data science team.
         </motion.p>
 
         <div ref={rootRef} className="qf mt-10">
           <style>{css}</style>
 
-          {/* Phones: the same three stages and the same measured figures, as a list. */}
-          <div className="md:hidden">
-            <ol className="divide-y divide-black/10 border-y border-black/10">
-              {STAGES.map((label, i) => (
-                <li key={label} className="grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-4 py-6">
-                  <span className="font-display text-[2.75rem] font-light leading-none tracking-[-0.04em] text-q-brand-ember" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <p className="font-display text-xl font-medium tracking-tight text-q-ink">{label}</p>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-q-gray-600">{brand(STAGE_NOTES[i])}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            {TILE_GROUPS.map((group) => (
-              <div key={group.label} className="mt-10">
-                <p className="text-sm font-semibold text-q-gray-600">{group.label}</p>
-                <dl className="mt-4 grid grid-cols-2 gap-x-6">
-                  {TILES.filter((tile) => tile[4] === group.stage).map(([num, u, l1, l2]) => (
-                    <div key={l1 + l2} className="flex flex-col border-t border-black/10 pb-6 pt-4">
-                      <dt className="text-sm text-q-gray-600">{l1} {l2}</dt>
-                      <dd className="mt-auto pt-2 font-display text-[2rem] font-light leading-none tracking-[-0.03em] text-q-brand-ember">
-                        {num} <span className="font-sans text-xs font-semibold tracking-normal text-q-gray-600">{u}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ))}
-          </div>
-
-          <div className="hidden md:block">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
             <ol className="flex flex-wrap gap-2">
               {STAGES.map((label, i) => (
@@ -449,9 +398,9 @@ export function IngestFlow() {
           <div className="overflow-x-auto rounded-3xl border border-black/10 bg-white">
             <svg
               viewBox="0 0 1280 630"
-              className="block h-auto w-full min-w-[1180px] lg:min-w-0"
+              className="block h-auto w-full min-w-[780px] lg:min-w-0"
               role="img"
-              aria-label="Animated flow: five systems of record hand over CSV; QBricks ingests one terabyte in 50.6 seconds at 71.2 TB per hour for 0.48 euros of compute, then builds a SQL pipeline in about 15 seconds producing 866 million rows; the pipeline carries an ODCS data contract and the resulting data product an ODPS specification, and is published back to the lakehouse and to data scientists through the QBricks Python SDK."
+              aria-label="Animated flow: five systems of record hand over CSV; QBricks ingests one terabyte in 50.6 seconds at 71.2 TB per hour for 0.48 euros of compute, then builds a SQL pipeline in 14.79 seconds producing 866 million rows; the pipeline carries an ODCS data contract and the resulting data product an ODPS specification, and is published back to the lakehouse and to data scientists through the QBricks Python SDK."
             >
               <defs>
                 <marker id="qf-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -536,7 +485,7 @@ export function IngestFlow() {
               <text className="t-small" x="856" y="198">Rows ingested</text>
               <text className="t-num" x="856" y="218" data-k="qRows" style={{ fontSize: 18 }}>0.00<tspan className="t-unit" dx="4">B</tspan></text>
               <text className="t-small" x="720" y="238">Throughput</text>
-              <text className="t-num" x="720" y="258" data-k="qTp" style={{ fontSize: 18 }}>0.0<tspan className="t-unit" dx="4">TB/h</tspan></text>
+              <text className="t-num" x="720" y="258" data-k="qTp" style={{ fontSize: 18 }}>–<tspan className="t-unit" dx="4">TB/h</tspan></text>
               <text className="t-small" x="856" y="238">Compute cost</text>
               <text className="t-num" x="856" y="258" data-k="qCost" style={{ fontSize: 18 }}>€0.00</text>
 
@@ -581,12 +530,14 @@ export function IngestFlow() {
               <use href="#qf-i-publish" className="ic" x="1082" y="114" width="22" height="22" />
               <text className="t-eyebrow" x="1076" y="164">To the lakehouse</text>
               <text className="t-title" x="1076" y="186" style={{ fontSize: 14 }}>Governed data product</text>
-              <rect className="pill" data-k="pDbx" x="1076" y="200" width="54" height="22" rx="6" />
-              <text className="t-pill" x="1103" y="215" textAnchor="middle">Fabric</text>
-              <rect className="pill" x="1136" y="200" width="76" height="22" rx="6" />
-              <text className="t-pill" x="1174" y="215" textAnchor="middle">Snowflake</text>
-              <rect className="pill" x="1076" y="228" width="54" height="22" rx="6" />
-              <text className="t-pill" x="1103" y="243" textAnchor="middle">Oracle</text>
+              <rect className="pill" data-k="pDbx" x="1076" y="200" width="80" height="22" rx="6" />
+              <text className="t-pill" x="1116" y="215" textAnchor="middle">Databricks</text>
+              <rect className="pill" x="1162" y="200" width="54" height="22" rx="6" />
+              <text className="t-pill" x="1189" y="215" textAnchor="middle">Fabric</text>
+              <rect className="pill" x="1076" y="228" width="76" height="22" rx="6" />
+              <text className="t-pill" x="1114" y="243" textAnchor="middle">Snowflake</text>
+              <rect className="pill" x="1158" y="228" width="54" height="22" rx="6" />
+              <text className="t-pill" x="1185" y="243" textAnchor="middle">Oracle</text>
               <text className="t-sub" x="1076" y="278">Iceberg or Delta table,</text>
               <text className="t-sub" x="1076" y="295">contract published</text>
               <text className="t-sub" x="1076" y="330" data-k="lStat">Waiting for data product</text>
@@ -628,15 +579,11 @@ export function IngestFlow() {
           </div>
           <div aria-hidden className="pointer-events-none absolute inset-y-px right-px w-12 rounded-r-3xl bg-gradient-to-l from-white to-transparent lg:hidden" />
           </div>
-          </div>
 
           <p className="mt-5 max-w-5xl text-xs leading-relaxed text-q-gray-600">
             Ingest figures from a single measured run on 29 September 2026: TPC-H-derived SF10000 CSV (12.08 TB, 86.6 billion rows), nine
-            workers and a coordinator, 576 vCPUs, Azure West Europe. Compute cost covers the timed ingestion window only. SQL pipeline build: best run 14.8 s for 866
-            million rows, 22 queries derived from TPC-H SF100, on a 32 vCPU, 64 GiB virtual machine. The ingestion and pipeline build figures
-            come from two separate test runs on different data sizes and hardware. They are batch tests of engine speed, not one end-to-end
-            run, not streaming results and not delivery time at a client. Source systems, data product details
-            and SDK code are illustrative.
+            workers, 576 vCPUs, Azure West Europe. Compute cost covers the timed ingestion window only. SQL pipeline build: 14.79 s for 866
+            million rows, TPC-H SF100, September 2026. Source systems, data product details and SDK code are illustrative.
           </p>
         </div>
       </div>

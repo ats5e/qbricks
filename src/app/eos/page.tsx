@@ -2,11 +2,10 @@ import { EosEngine } from "@/components/interactive/EosEngine";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "EOS, the engine inside QBricks: our test results",
+  title: "EOS Engine",
   description:
-    "EOS is the engine inside QBricks. It runs data pipelines with significantly less compute than a cluster. See our own test results and what they mean for the bill.",
+    "Meet EOS, the SQL engine that powers QBricks. Built on Apache DataFusion, Arrow-native streaming and Vortex: 1 TB of CSV ingested every 50.6 seconds at €0.48 compute per TB, and 866M records through the full TPC-H suite in 14.79s on one right-sized VM.",
   path: "/eos",
-  absolute: true,
 });
 
 export default function EosPage() {

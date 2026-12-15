@@ -68,11 +68,11 @@ export default function PrivacyPage() {
 
       <section className="section-y-sm bg-white">
         <div className="container-x">
-          <div className="max-w-3xl space-y-12">
+          <div className="space-y-12">
             {sections.map((section) => (
               <div key={section.heading}>
                 <h2 className="h-sub">{section.heading}</h2>
-                <div className="mt-4 space-y-4">
+                <div className="mt-4 max-w-3xl space-y-4">
                   {section.paragraphs.map((text) => (
                     <p key={text} className="leading-relaxed text-q-gray-700">
                       {text}

@@ -1,11 +1,9 @@
+import { brand } from "@/components/ui/QBricksText";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { PosterVideo } from "@/components/resources/PosterVideo";
-import { ClosingCta } from "@/components/sections/ClosingCta";
-
-const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
 
 type VideoResourcePageProps = {
   description: ReactNode;
@@ -33,13 +31,15 @@ export function VideoResourcePage({
             className="mb-12 inline-flex items-center gap-2 text-sm font-semibold text-q-gray-600 transition-colors hover:text-q-ink"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to resources
+            Back to Resources
           </Link>
 
           <div className="mx-auto max-w-5xl text-center">
-            <p className="eyebrow mb-5">Video</p>
-            <h1 className="h-display">{title}</h1>
-            <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl md:text-2xl">{description}</p>
+            <p className="eyebrow mb-5">Video resource</p>
+            <h1 className="h-display">{brand(title)}</h1>
+            <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl md:text-2xl">
+              {brand(description)}
+            </p>
           </div>
         </div>
       </section>
@@ -56,19 +56,21 @@ export function VideoResourcePage({
               />
             </div>
           </div>
-          <p className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-8">
-            <Link href="/product" className={textLink}>
-              See how it works <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link href="/eos#benchmarks" className={textLink}>
-              See the test results <ArrowRight className="h-4 w-4" />
-            </Link>
-          </p>
         </div>
       </section>
 
-      {/* "See how it works" is the text link above, so the closing block carries the one button. */}
-      <ClosingCta />
+      <section className="section-y-sm bg-white pt-0">
+        <div className="container-x">
+          <div className="tile px-6 py-12 text-center sm:px-10 lg:py-16">
+            <p className="mx-auto max-w-3xl text-lg leading-relaxed text-q-gray-700 sm:text-xl">
+              Ready to turn governed enterprise data into trusted, AI-ready products?
+            </p>
+            <Link href="/contact" className="btn-primary group mt-8">
+              Request a demo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

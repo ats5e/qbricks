@@ -1,19 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { QBricksText } from "@/components/ui/QBricksText";
-import { CTA } from "@/lib/story";
 
 export const metadata = {
   title: "Page not found",
 };
-
-const links = [
-  { label: "How it works", href: "/product" },
-  { label: "Use cases", href: "/solutions" },
-  { label: "Resources", href: "/resources" },
-  { label: CTA.label, href: CTA.href },
-];
 
 export default function NotFound() {
   return (
@@ -28,26 +19,14 @@ export default function NotFound() {
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-q-gray-700">
           The link may be out of date, or the page may have moved.
         </p>
-        <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-q-gray-700">
-          <QBricksText /> runs your data pipelines, the jobs that get data ready for AI, on EOS, our own engine, which needs significantly less compute than a cluster.
-        </p>
-        <div className="mt-10 flex justify-center">
-          <Link href="/" className="btn-primary group w-full sm:w-auto">
-            Back to the homepage
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        <div className="mt-10 flex flex-col items-stretch justify-center gap-3 whitespace-nowrap sm:flex-row sm:items-center sm:gap-4">
+          <Link href="/" className="btn-primary group">
+            Back to the homepage <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+          <Link href="/contact" className="btn-secondary">
+            Contact us
           </Link>
         </div>
-        <nav aria-label="Other places to go" className="mt-10">
-          <ul className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-black/10 pt-7">
-            {links.map(({ label, href }) => (
-              <li key={href}>
-                <Link href={href} className="inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline">
-                  {label} <ArrowRight className="h-4 w-4" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
     </main>
   );

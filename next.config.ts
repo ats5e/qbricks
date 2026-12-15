@@ -13,13 +13,12 @@ const nextConfig: NextConfig = staticExport
       images: { unoptimized: true },
     }
   : {
-      // Pages removed in the December 2026 overhaul. Static exports cannot redirect,
-      // so the same rules also live in deploy/siteground.htaccess for qbricks.ai.
+      // Site v2 (December 2026). Static exports cannot redirect, so the same rules
+      // also live in deploy/siteground.htaccess for qbricks.ai.
       async redirects() {
         return [
-          { source: "/why-qbricks", destination: "/product", permanent: true },
-          // 7 Dec 2026: Databricks page removed at David's request.
-          { source: "/resources/qbricks-databricks", destination: "/integrations", permanent: true },
+          { source: "/product/machine-learning", destination: "/product", permanent: true },
+          { source: "/solutions/data-products", destination: "/solutions", permanent: true },
           // Folders with no page of their own: send them to the matching part of /resources.
           { source: "/resources/whitepapers", destination: "/resources#white-papers", permanent: true },
           { source: "/resources/insights", destination: "/resources#insights", permanent: true },

@@ -12,10 +12,9 @@ RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # --- Redirects for pages removed or merged (keep in step with next.config.ts) ---
-# December 2026 overhaul: "Why QBricks" merged into the homepage and "How it works".
-RewriteRule ^why-qbricks/?$ /product/ [R=301,L]
-# 7 December 2026: Databricks page removed.
-RewriteRule ^resources/qbricks-databricks/?$ /integrations/ [R=301,L]
+# Site v2 (December 2026): Machine learning page removed; Data products moved to /solutions/ (Use Cases).
+RewriteRule ^product/machine-learning/?$ /product/ [R=301,L]
+RewriteRule ^solutions/data-products/?$ /solutions/ [R=301,L]
 # Folders with no page of their own.
 RewriteRule ^resources/(whitepapers|insights)/?$ /resources/ [R=301,L]
 

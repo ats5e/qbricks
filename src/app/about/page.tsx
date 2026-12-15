@@ -1,23 +1,21 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Building2, Globe2, ShieldCheck } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { textLink } from "@/components/sections/Blocks";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { InfiniumLockup } from "@/components/ui/InfiniumLockup";
 import { Logo } from "@/components/ui/Logo";
 import { QBricksText } from "@/components/ui/QBricksText";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageMeta } from "@/lib/seo";
-import { CTA } from "@/lib/story";
 
 export const metadata = pageMeta({
-  title: "About QBricks and Infinium",
+  title: "About",
   description:
-    "QBricks is developed and owned by Infinium Consulting B.V., based in Amsterdam. We built it to cut what banks pay in compute to get data ready for AI.",
+    "QBricks is developed and owned by Infinium Consulting B.V., part of Infinium.",
   path: "/about",
-  absolute: true,
 });
 
-const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-q-brand-deep underline-offset-4 hover:underline";
+const cardTitle = "mt-6 font-display text-[1.375rem] font-medium leading-snug tracking-tight text-q-ink lg:text-2xl";
 
 export default function AboutPage() {
   return (
@@ -33,64 +31,51 @@ export default function AboutPage() {
             <span className="h-7 w-px bg-black/15" aria-hidden="true" />
             <InfiniumLockup className="text-[26px]" />
           </div>
-          <h1 className="h-display mx-auto max-w-5xl">
-            Who is behind <QBricksText />.
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-q-gray-700 [text-wrap:pretty] sm:mt-8 sm:text-xl">
-            <QBricksText /> is developed and owned by Infinium Consulting B.V., based in Amsterdam. We built it to cut what banks pay in compute to get their data ready for AI.
-          </p>
-          <div className="mt-9 flex justify-center">
-            <Link href={CTA.href} className="btn-primary group w-full sm:w-auto">
-              {CTA.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
+          <h1 className="h-display mx-auto max-w-5xl">The platform behind trustworthy AI.</h1>
         </div>
       </section>
 
-      {/* Why we built it */}
       <section className="section-y-sm bg-white">
         <div className="container-x">
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
-            <div className="flex flex-col justify-center">
-              <p className="eyebrow mb-3">Why we built it</p>
-              <h2 className="h-section">Getting data ready for AI should not need a cluster.</h2>
-              <p className="mt-6 text-lg leading-relaxed text-q-gray-700">
-                In most organisations the compute bill for preparing data rises each time work is added, and the right data still takes months to reach the people building models. We built <QBricksText /> to change both. It runs your data pipelines, the jobs that get data ready for AI, on EOS, our own engine, which needs significantly less compute than a cluster, so the compute bill for the work you move is capped, fixed and far lower. Our aim is checked, approved data in hours, not months. Today we focus on banks and financial institutions.
-              </p>
-              <p className="mt-6">
-                <Link href="/product" className={textLink}>
-                  See how it works <ArrowRight className="h-4 w-4" />
-                </Link>
-              </p>
-            </div>
-            <Reveal className="tile relative min-h-[15rem] sm:min-h-[20rem] lg:min-h-[34rem]">
-              <Image
-                src="/assets/brand/eos-bar.webp"
-                alt="Many small red glass cubes gathering into one large block"
-                fill
-                sizes="(min-width: 1024px) 680px, 100vw"
-                className="tile-img object-cover object-[72%_50%]"
-              />
-            </Reveal>
-          </div>
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            <li>
+              <Reveal className="tile h-full px-6 py-7 sm:px-8 sm:py-9">
+                <Building2 className="h-8 w-8 text-q-brand-ember" strokeWidth={1.5} aria-hidden="true" />
+                <h2 className={cardTitle}>Our mission</h2>
+                <p className="mt-3 leading-relaxed text-q-gray-700">To fix the layer the market skips: the governed data management foundation that makes AI, analytics and regulatory reporting trustworthy.</p>
+              </Reveal>
+            </li>
+            <li>
+              <Reveal delay={0.06} className="tile h-full px-6 py-7 sm:px-8 sm:py-9">
+                <ShieldCheck className="h-8 w-8 text-q-brand-ember" strokeWidth={1.5} aria-hidden="true" />
+                <h2 className={cardTitle}>Built for regulated data</h2>
+                <p className="mt-3 leading-relaxed text-q-gray-700"><QBricksText /> is an AI-enabled data management platform built for secure, governed enterprise data and auditable delivery.</p>
+              </Reveal>
+            </li>
+            <li>
+              <Reveal delay={0.12} className="tile h-full px-6 py-7 sm:px-8 sm:py-9">
+                <Globe2 className="h-8 w-8 text-q-brand-ember" strokeWidth={1.5} aria-hidden="true" />
+                <h2 className={cardTitle}>Built for every organisation</h2>
+                <p className="mt-3 leading-relaxed text-q-gray-700">Designed for the realities of data-driven organisations: AI ambition, governance and trust in every data decision.</p>
+              </Reveal>
+            </li>
+          </ul>
         </div>
       </section>
 
-      {/* Who is behind it */}
       <section className="section-y-sm border-t border-black/5 bg-white">
         <div className="container-x">
           <Reveal>
-            <div className="tile grid gap-8 px-6 py-8 sm:px-9 sm:py-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:px-14 lg:py-16">
+            <div className="tile grid gap-8 px-6 py-8 sm:px-9 sm:py-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12 lg:px-14 lg:py-16">
               <div>
-                <p className="eyebrow mb-3">The company</p>
-                <h2 className="h-section">A product of Infinium.</h2>
-              </div>
-              <div>
-                <div className="mb-7 w-fit rounded-[1.25rem] bg-white px-6 py-5 shadow-[0_1px_2px_rgba(0,0,0,0.05),0_8px_24px_-12px_rgba(0,0,0,0.12)] lg:px-7 lg:py-6">
+                <div className="w-fit rounded-[1.25rem] bg-white px-6 py-5 shadow-[0_1px_2px_rgba(0,0,0,0.05),0_8px_24px_-12px_rgba(0,0,0,0.12)] lg:px-7 lg:py-6">
                   <InfiniumLockup className="text-[30px] lg:text-[36px]" />
                 </div>
+              </div>
+              <div>
+                <p className="eyebrow mb-3">Part of Infinium</p>
                 <p className="max-w-xl text-lg leading-relaxed text-q-gray-700">
-                  Infinium delivers data, AI and transformation programmes, and built <QBricksText /> for that work. It has offices in Amsterdam and Dubai.
+                  <QBricksText /> is developed and owned by Infinium Consulting B.V., based in Amsterdam. Infinium delivers the data, AI and transformation programmes that <QBricksText /> was built to accelerate.
                 </p>
                 <p className="mt-6">
                   <a href="https://infinium-technology.com/" target="_blank" rel="noopener noreferrer" className={textLink}>
@@ -103,7 +88,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ClosingCta secondary />
+      <ClosingCta
+        heading="See QBricks on your own data."
+        line="Tell us your platform and priority use case, AML, KYC, fraud, MDM or risk, and we will tailor the demo."
+        primary={{ label: "Contact Us", href: "/contact" }}
+      />
     </main>
   );
 }
