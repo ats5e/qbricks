@@ -14,6 +14,7 @@ import { CTA } from "@/lib/story";
 const navLinks = [
   { name: "Product", href: "/product" },
   { name: "EOS", href: "/eos" },
+  { name: "Agents", href: "/product/agents" },
   { name: "Use Cases", href: "/solutions" },
   { name: "Why QBricks", href: "/why-qbricks" },
   { name: "Resources", href: "/resources" },
