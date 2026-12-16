@@ -61,7 +61,7 @@ export default function Home() {
       />
 
       <Section id="the-problem">
-        <ComputeMeter head={<SectionHead heading={"Everyone is racing to deploy AI. The issue?\nThe cost of compute outweighs the benefits."} />} />
+        <ComputeMeter head={<SectionHead still heading={"Everyone is racing to deploy AI. The issue?\nThe cost of compute outweighs the benefits."} />} />
         <Reveal className="mt-12 grid gap-5 text-lg leading-relaxed text-q-gray-700 md:grid-cols-2 md:gap-12 lg:mt-16">
           <p>{rich("To date, the answer to the data quality issue has been to throw money at the problem. Money for data remediation, for data engineers, for data management platforms, for pipeline building and on-going pipeline management, all underpinned by the cloud, rising Spark, memory and compute costs.")}</p>
           <p>{rich("Organisations are now recognising that all of these spiralling costs outweigh the potential savings that can be made by adopting AI and are questioning the business case and value.")}</p>

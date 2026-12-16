@@ -19,7 +19,7 @@ export function AutoReveal() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const els = [...document.querySelectorAll<HTMLElement>(TARGETS)].filter(
-      (el) => !el.closest("[data-reveal]") && !el.parentElement?.closest(".tile") && el.getBoundingClientRect().top >= window.innerHeight,
+      (el) => !el.closest("[data-reveal], [data-still]") && !el.parentElement?.closest(".tile") && el.getBoundingClientRect().top >= window.innerHeight,
     );
     // Tiles in one row follow each other a beat apart.
     const rowDelay = new Map<HTMLElement, number>();

@@ -46,6 +46,7 @@ export function SectionHead({
   wideIntro = false,
   headingClass = "",
   noStop = false,
+  still = false,
 }: {
   eyebrow?: string;
   heading: string;
@@ -54,9 +55,12 @@ export function SectionHead({
   headingClass?: string;
   /** Comparison-list headings carry no red full stop (as in David's v2 preview). */
   noStop?: boolean;
+  /** Shown in place, without the fade-in (the home cost figure is static at David's request). */
+  still?: boolean;
 }) {
+  const Wrap = still ? "div" : Reveal;
   return (
-    <Reveal>
+    <Wrap>
       {eyebrow && <p className="eyebrow mb-3">{rich(eyebrow)}</p>}
       <h2 className={`h-section ${headingClass}`}>{noStop ? rich(heading) : stop(heading)}</h2>
       {intro && (
@@ -64,7 +68,7 @@ export function SectionHead({
           {typeof intro === "string" ? rich(intro) : intro}
         </div>
       )}
-    </Reveal>
+    </Wrap>
   );
 }
 
